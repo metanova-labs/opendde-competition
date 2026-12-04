@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .codec import atomic_json, loads
-from .runner import Quarantined, RunFailure
+from .runner import InfrastructureUnavailable, Quarantined, RunFailure
 
 
 @dataclass(frozen=True)
@@ -95,7 +95,7 @@ class EC2Instances:
                 reserved += row.get("cost_bound", row["reservation"])
             reservation = self.config.hourly_bound * self.config.lifetime_seconds / 3600
             if reserved + reservation > self.config.spending_limit:
-                raise RunFailure("Disposable-worker spending bound reached")
+                raise InfrastructureUnavailable("Disposable-worker spending bound reached")
             now = self.clock()
             tags = [
                 {"Key": "opendde:campaign", "Value": self.config.campaign},
@@ -177,6 +177,7 @@ class EC2Instances:
                 }:
                     record |= {"phase": "rejected", "provider_rejection": code, "cost_bound": 0}
                     atomic_json(path, record)
+                    raise InfrastructureUnavailable(f"EC2 capacity unavailable: {code}") from error
                 raise
             if len(response["Instances"]) != 1:
                 raise Quarantined("Provider returned an unexpected instance count")

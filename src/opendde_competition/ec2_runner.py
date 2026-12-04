@@ -14,7 +14,16 @@ from .artifacts import Artifact
 from .cli import pack
 from .codec import atomic_json, loads
 from .ec2_instances import HOST_KEY_BOOTSTRAP
-from .runner import DockerConfig, Limits, Quarantined, Run, RunFailure, docker_command, exchange
+from .runner import (
+    DockerConfig,
+    InfrastructureUnavailable,
+    Limits,
+    Quarantined,
+    Run,
+    RunFailure,
+    docker_command,
+    exchange,
+)
 
 ATTEST = """import hashlib,json,subprocess
 from pathlib import Path
@@ -214,7 +223,14 @@ class EC2Runner:
             process = None
             started = time.monotonic()
             try:
-                config, observed = self._prepare(execution, artifact, cancelled)
+                try:
+                    config, observed = self._prepare(execution, artifact, cancelled)
+                except (Quarantined, InfrastructureUnavailable):
+                    raise
+                except Exception as error:
+                    raise InfrastructureUnavailable(
+                        f"Disposable worker preparation failed: {type(error).__name__}"
+                    ) from error
                 if cancelled is not None and cancelled.is_set():
                     raise RunFailure("Preparation cancelled by its coordinator")
                 provision_seconds = time.monotonic() - started

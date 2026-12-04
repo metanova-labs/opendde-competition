@@ -10,7 +10,12 @@ from test_ec2_instances import make_manager
 from opendde_competition.artifacts import Artifact
 from opendde_competition.codec import loads
 from opendde_competition.ec2_runner import EC2Runner
-from opendde_competition.runner import DockerConfig, Quarantined, RunFailure
+from opendde_competition.runner import (
+    DockerConfig,
+    InfrastructureUnavailable,
+    Quarantined,
+    RunFailure,
+)
 
 
 @pytest.fixture
@@ -100,3 +105,15 @@ def test_recovery_cleans_a_reserved_execution_without_launching_it(runner):
     runner.recover()
     assert runner.last_cleanup["absence_verified"]
     assert not runner.instances.client.requests
+
+
+def test_failed_ssh_preparation_is_infrastructure_with_confirmed_destruction(runner):
+    def unavailable(execution, artifact, cancelled):
+        runner.instances.launch(execution)
+        raise TimeoutError("No SSH connection")
+
+    runner._prepare = unavailable
+    with pytest.raises(InfrastructureUnavailable, match="preparation"):
+        runner.run(runner.artifact, {})
+    assert runner.last_cleanup["absence_verified"]
+    assert runner.instances.client.terminated

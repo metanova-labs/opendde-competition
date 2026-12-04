@@ -10,11 +10,15 @@ requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29,<0.30",
     "numpy>=2.2,<3",
- "scipy>=1.15,<2",
+    "scipy>=1.15,<2",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+research = [
+    "biopython==1.88",
+    "rdkit==2025.9.6",
+]
 
 [project.scripts]
 opendde-contest = "opendde_competition.cli:main"

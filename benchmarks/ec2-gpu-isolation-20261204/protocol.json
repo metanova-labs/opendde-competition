@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "purpose": "Controlled GPU failure and cleanup acceptance on disposable L4 instances, separate from model fidelity or speed-policy calibration",
+  "execution_count": 9,
+  "sequence": ["before-0", "before-1", "before-2", "backlog", "descendant", "oom", "after-0", "after-1", "after-2"],
+  "control": "Eight BF16 4096x4096 matrix products before readiness, then 512 products after input and a synchronized scalar result; identical code before and after failures",
+  "failures": {
+    "backlog": "Bounded queued CUDA sleeps followed by host sleep; prediction watchdog must terminate the execution",
+    "descendant": "A separate child process queues bounded CUDA sleeps; prediction watchdog must terminate the execution",
+    "oom": "Request twice reported GPU memory and preserve the actual CUDA OutOfMemoryError"
+  },
+  "isolation": "A distinct EC2 instance for every execution; fresh runtime and asset attestation; no network egress or instance role; metadata disabled before execution; provider-confirmed instance and disk deletion before the next probe",
+  "timeouts_seconds": {"setup": 120, "control_or_oom_prediction": 60, "backlog_or_descendant_prediction": 0.5, "instance_expiry": 1800},
+  "image": "sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "assets_manifest_sha256": "b7238f095d964e86047b6cd119adb4d14c359b37273121270ad7a61c779d5f91",
+  "gpu": "NVIDIA L4",
+  "driver": "595.112.07",
+  "instance_type": "g6.4xlarge",
+  "timing_scope": "Coordinator monotonic time, including SSH input/output transport; setup and provisioning excluded",
+  "success": "All six controls return the expected value, all three failure types match their declared cause, all nine instance identities differ, and every instance and attached disk has confirmed deletion",
+  "failure_policy": "Stop on an unexpected failure or unconfirmed cleanup; retain partial evidence; do not discard or selectively rerun a successful control",
+  "timing_analysis": "Report all controls and the after/before median ratio descriptively. Six controls on sequential cloud instances do not establish a competitive timing margin or independence of underlying physical GPUs.",
+  "production_policy_approval": false
+}

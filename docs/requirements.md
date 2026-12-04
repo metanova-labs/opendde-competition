@@ -6,7 +6,7 @@
 - Build the competition scaffold, not an optimized OpenDDE submission.
 - Do not access or change the running Nova Services submission API yet. Develop the future integration against fixtures and a mock service.
 - Do not deploy into existing Blueprint competitions or alter their state.
-- GPU rental through Lium is authorized for later inference, sandbox, evaluator, and mock-submission testing. No new monetary cap was specified; the historical benchmark cap must not be silently reused. Resolve a bounded spend policy before rental.
+- GPU rental through Lium is authorized for inference, sandbox, evaluator, and mock-submission testing, including a persistent Docker-capable development worker. The user explicitly authorized a new total cap of $100 on December 4. Set an automatic expiry, track costs, and reconcile cleanup.
 - Rewards and payouts are excluded.
 - No claim that cheating is impossible: define a threat model, enforce boundaries, and document residual risks.
 

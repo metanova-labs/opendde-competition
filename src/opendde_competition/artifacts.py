@@ -2,12 +2,14 @@ import hashlib
 import os
 import re
 import shutil
+import subprocess
+import sys
 import tarfile
 import tempfile
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path, PurePosixPath
 
-from .codec import loads
+from .codec import dumps, loads
 
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -97,6 +99,27 @@ class ArtifactStore:
         return Artifact(sha256, destination, manifest(destination))
 
     def _extract(self, packed: Path, destination: Path):
+        try:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "opendde_competition.unpack",
+                    str(packed),
+                    str(destination),
+                    dumps(asdict(self.limits)).decode(),
+                ],
+                env={"PATH": os.defpath},
+                capture_output=True,
+                timeout=30,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise ValueError("Archive parser exceeded wall-time limit") from error
+        if result.returncode:
+            message = result.stderr[:512].decode("utf-8", errors="replace")
+            raise ValueError(message or "Archive parser exceeded resource limits")
+
+    def _extract_bounded(self, packed: Path, destination: Path):
         total = 0
         seen = set()
         with tarfile.open(packed, mode="r|*") as archive:

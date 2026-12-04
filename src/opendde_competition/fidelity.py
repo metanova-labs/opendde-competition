@@ -10,6 +10,7 @@ from .codec import finite
 
 @dataclass(frozen=True)
 class Thresholds:
+    complex_rmsd: float = 0.75
     protein_rmsd: float = 0.5
     ligand_rmsd: float = 1.0
     interface_rmse: float = 0.75
@@ -127,11 +128,26 @@ def pair_metrics(candidate, reference, case, thresholds):
         contacts = float(
             np.count_nonzero(contacts_a ^ contacts_b) / max(np.count_nonzero(union), 1)
         )
-        metrics = {
-            k: float(np.max(np.abs(candidate[1][k] - target_metrics[k]), initial=0))
-            for k in case.metric_shapes
-        }
+        metrics = {}
+        chain_permutation = []
+        for chain in case.chain_order:
+            mapped = {
+                case.atoms[permutation[i]].split(":")[0]
+                for i, atom in enumerate(case.atoms)
+                if atom.split(":")[0] == chain
+            }
+            if len(mapped) != 1:
+                raise ValueError("Symmetry does not map whole chains")
+            chain_permutation.append(case.chain_order.index(mapped.pop()))
+        for key in case.metric_shapes:
+            value = candidate[1][key]
+            for axis in case.metric_atom_axes.get(key, ()):
+                value = np.take(value, permutation, axis=axis)
+            for axis in case.metric_chain_axes.get(key, ()):
+                value = np.take(value, chain_permutation, axis=axis)
+            metrics[key] = float(np.max(np.abs(value - target_metrics[key]), initial=0))
         values = {
+            "complex_rmsd": rmsd(x, target),
             "protein_rmsd": protein,
             "ligand_rmsd": ligand,
             "interface_rmse": interface,

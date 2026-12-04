@@ -18,6 +18,9 @@ class Case:
     metric_shapes: dict[str, tuple[int, ...]]
     bonds: tuple[tuple[int, int, float, float], ...] = ()
     chirality: tuple[tuple[int, int, int, int, int], ...] = ()
+    metric_atom_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
+    chain_order: tuple[str, ...] = ()
+    metric_chain_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.atoms)
@@ -32,7 +35,7 @@ class Case:
                 raise ValueError("Invalid atom indices")
         if set(self.receptor) & set(self.ligand) or not set(self.pocket) <= set(self.receptor):
             raise ValueError("Invalid receptor/ligand partition")
-        if len(self.pocket) > 512 or len(self.ligand) > 512:
+        if len(self.pocket) > 4096 or len(self.ligand) > 512:
             raise ValueError("Interface metric resource limit exceeded")
         if not 1 <= len(self.permutations) <= 256:
             raise ValueError("Bound the explicit chemical symmetry group")
@@ -63,6 +66,22 @@ class Case:
                 raise ValueError("Invalid chirality constraint")
         if not self.metric_shapes:
             raise ValueError("At least one default output metric is required")
+        for key, axes in self.metric_atom_axes.items():
+            if key not in self.metric_shapes or any(
+                not 0 <= axis < len(self.metric_shapes[key]) or self.metric_shapes[key][axis] != n
+                for axis in axes
+            ):
+                raise ValueError("Invalid metric atom axes")
+        if self.metric_chain_axes:
+            if set(self.chain_order) != {atom.split(":")[0] for atom in self.atoms}:
+                raise ValueError("Explicit chain order must match atom identities")
+            for key, axes in self.metric_chain_axes.items():
+                if key not in self.metric_shapes or any(
+                    not 0 <= axis < len(self.metric_shapes[key])
+                    or self.metric_shapes[key][axis] != len(self.chain_order)
+                    for axis in axes
+                ):
+                    raise ValueError("Invalid metric chain axes")
 
     @classmethod
     def from_dict(cls, data):
@@ -72,6 +91,13 @@ class Case:
         for name in ("permutations", "bonds", "chirality"):
             data[name] = tuple(tuple(row) for row in data.get(name, ()))
         data["metric_shapes"] = {k: tuple(v) for k, v in data["metric_shapes"].items()}
+        data["metric_atom_axes"] = {
+            k: tuple(v) for k, v in data.get("metric_atom_axes", {}).items()
+        }
+        data["chain_order"] = tuple(data.get("chain_order", ()))
+        data["metric_chain_axes"] = {
+            k: tuple(v) for k, v in data.get("metric_chain_axes", {}).items()
+        }
         return cls(**data)
 
 

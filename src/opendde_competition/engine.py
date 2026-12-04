@@ -197,22 +197,38 @@ class Evaluator:
 
 
 def ingest_inbox(inbox: Path, store: Store, artifacts: ArtifactStore):
-    accepted = []
+    accepted, rejected = [], []
     for path in sorted(inbox.glob("*.event.json")):
-        if path.is_symlink() or path.stat().st_size > 16384:
-            raise ValueError("Invalid inbox event")
-        event = loads(path.read_bytes())
-        if (
-            set(event) != {"schema", "event_id", "owner", "archive", "sha256"}
-            or event["schema"] != 1
-        ):
-            raise ValueError("Invalid submission event")
-        name = event["archive"]
-        if not isinstance(name, str) or Path(name).name != name or name in {".", ".."}:
-            raise ValueError("Archive must be an inbox filename")
-        archive = inbox / name
-        if archive.is_symlink() or not archive.is_file():
-            raise ValueError("Archive must be a regular inbox file")
-        artifact = artifacts.ingest(archive, event["sha256"])
-        accepted.append(store.enqueue(event["event_id"], event["owner"], artifact.sha256))
-    return accepted
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 16384:
+                raise ValueError("Invalid inbox event")
+            event = loads(path.read_bytes())
+            if (
+                not isinstance(event, dict)
+                or set(event) != {"schema", "event_id", "owner", "archive", "sha256"}
+                or event["schema"] != 1
+            ):
+                raise ValueError("Invalid submission event")
+            if any(
+                not isinstance(event[key], str) or not 1 <= len(event[key]) <= 256
+                for key in ("event_id", "owner", "archive", "sha256")
+            ):
+                raise ValueError("Invalid event fields")
+            prior = store.event(event["event_id"])
+            if prior:
+                if prior["owner"] != event["owner"] or prior["artifact"] != event["sha256"]:
+                    raise ValueError("Event identity reused with different content")
+                continue
+            name = event["archive"]
+            if not isinstance(name, str) or Path(name).name != name or name in {".", ".."}:
+                raise ValueError("Archive must be an inbox filename")
+            archive = inbox / name
+            if archive.is_symlink() or not archive.is_file():
+                raise ValueError("Archive must be a regular inbox file")
+            artifact = artifacts.ingest(archive, event["sha256"])
+            accepted.append(store.enqueue(event["event_id"], event["owner"], artifact.sha256))
+        except (ValueError, TypeError, OSError, KeyError, RecursionError) as error:
+            receipt = {"event_file": path.name, "error_type": type(error).__name__}
+            rejected.append(receipt)
+            atomic_json(store.root / "rejections" / f"{digest(path.name)}.json", receipt)
+    return {"accepted": accepted, "rejected": rejected}

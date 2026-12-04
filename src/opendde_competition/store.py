@@ -30,7 +30,7 @@ class Store:
                 id TEXT PRIMARY KEY, submission TEXT NOT NULL REFERENCES submissions(id)
             );
             CREATE TABLE IF NOT EXISTS jobs (
-                id TEXT PRIMARY KEY, submission TEXT NOT NULL UNIQUE REFERENCES submissions(id),
+                id TEXT PRIMARY KEY, submission TEXT NOT NULL REFERENCES submissions(id),
                 state TEXT NOT NULL, created REAL NOT NULL, incumbent TEXT,
                 generation INTEGER, result TEXT
             );
@@ -40,6 +40,17 @@ class Store:
             );
             INSERT OR IGNORE INTO champion VALUES (1, NULL, 0);
         """)
+        schema = self.db.execute("SELECT sql FROM sqlite_master WHERE name='jobs'").fetchone()[0]
+        if "submission TEXT NOT NULL UNIQUE" in schema:
+            with self.transaction():
+                self.db.execute("ALTER TABLE jobs RENAME TO jobs_v0")
+                self.db.execute("""CREATE TABLE jobs (
+                    id TEXT PRIMARY KEY, submission TEXT NOT NULL REFERENCES submissions(id),
+                    state TEXT NOT NULL, created REAL NOT NULL, incumbent TEXT,
+                    generation INTEGER, result TEXT)""")
+                self.db.execute("INSERT INTO jobs SELECT * FROM jobs_v0")
+                self.db.execute("DROP TABLE jobs_v0")
+        self.db.execute("PRAGMA user_version=1")
 
     @contextlib.contextmanager
     def transaction(self):
@@ -116,6 +127,14 @@ class Store:
             self.db.execute("SELECT artifact,generation FROM champion WHERE singleton=1").fetchone()
         )
 
+    def event(self, event_id):
+        row = self.db.execute(
+            """SELECT submissions.* FROM events JOIN submissions
+               ON events.submission=submissions.id WHERE events.id=?""",
+            (event_id,),
+        ).fetchone()
+        return dict(row) if row else None
+
     def finish(self, job: dict, result: dict, promote: bool):
         with self.transaction():
             row = self.db.execute("SELECT state FROM jobs WHERE id=?", (job["id"],)).fetchone()
@@ -139,6 +158,23 @@ class Store:
                 "UPDATE jobs SET state='interrupted',result=? WHERE state='running'",
                 (dumps({"outcome": "interrupted", "promoted": False}).decode(),),
             )
+
+    def retry(self, job_id: str):
+        with self.transaction():
+            job = self.db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
+            if not job or job["state"] not in {"interrupted", "finished"}:
+                raise ValueError("Only a terminal job can be explicitly retried")
+            if self.db.execute(
+                "SELECT 1 FROM jobs WHERE submission=? AND state IN ('queued','running')",
+                (job["submission"],),
+            ).fetchone():
+                raise Busy("This submission already has an active evaluation")
+            new_id = uuid.uuid4().hex
+            self.db.execute(
+                "INSERT INTO jobs VALUES (?,?,'queued',?,NULL,NULL,NULL)",
+                (new_id, job["submission"], time.time()),
+            )
+            return new_id
 
     def jobs(self):
         return [

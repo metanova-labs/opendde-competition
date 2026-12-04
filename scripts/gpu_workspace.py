@@ -130,7 +130,7 @@ def main():
         return
     if args.action == "cleanup":
         if pod:
-            client.rm(pod.id)
+            client.rm(pod)
         if any(p.id == state["pod_id"] for p in client.ps()):
             raise SystemExit("Removal not confirmed")
         public = KEY.with_suffix(".pub").read_text().strip()

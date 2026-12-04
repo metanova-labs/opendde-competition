@@ -1,0 +1,1 @@
+{"model_name":"opendde_v2","cycle":10,"step":200,"sample":5,"dtype":"bf16","device":"cuda","use_msa":false,"use_template":false,"use_rna_msa":false,"use_tfg_guidance":false,"deterministic":false,"enable_tf32":true,"enable_cache":true,"enable_fusion":true,"triatt_kernel":"auto","trimul_kernel":"auto"}

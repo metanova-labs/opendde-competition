@@ -1,7 +1,9 @@
 import contextlib
+import fcntl
 import os
 import selectors
 import subprocess
+import tempfile
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -9,11 +11,13 @@ from pathlib import Path
 from typing import Protocol
 
 from .artifacts import Artifact
-from .codec import atomic_json, dumps, loads
+from .codec import atomic_json, dumps, finite, loads
 
 
 class RunFailure(Exception):
-    pass
+    def __init__(self, message, stderr=""):
+        super().__init__(message)
+        self.stderr = stderr
 
 
 class Quarantined(RunFailure):
@@ -33,11 +37,9 @@ class Limits:
     pids: int = 256
 
     def __post_init__(self):
-        if any(
-            not isinstance(v, int | float) or isinstance(v, bool) or v <= 0
-            for v in self.__dict__.values()
-        ):
-            raise ValueError("Resource limits must be positive")
+        for value in self.__dict__.values():
+            if finite(value, minimum=0) == 0:
+                raise ValueError("Resource limits must be positive")
 
 
 @dataclass(frozen=True)
@@ -60,7 +62,6 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
         raise RunFailure("Challenge exceeds input limit")
     start = time.monotonic()
     revealed = None
-    end = None
     stdout, stderr = bytearray(), bytearray()
     sent = 0
     ready = False
@@ -72,8 +73,6 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
         os.set_blocking(process.stdin.fileno(), False)
         while selector.get_map() or process.poll() is None:
             now = time.monotonic()
-            if process.poll() is not None and end is None:
-                end = now
             deadline = (
                 start + limits.setup_seconds
                 if revealed is None
@@ -120,8 +119,12 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
                     revealed = time.monotonic()
                     selector.register(process.stdin, selectors.EVENT_WRITE, "in")
         code = process.wait(timeout=5)
+        end = time.monotonic()
     if not ready or sent != len(wire) or code != 0:
-        raise RunFailure("Entrypoint failed or did not finish the protocol")
+        raise RunFailure(
+            "Entrypoint failed or did not finish the protocol",
+            stderr.decode("utf-8", errors="replace"),
+        )
     try:
         message = loads(stdout)
         if (
@@ -134,7 +137,7 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
         raise RunFailure("Invalid bounded result JSON") from error
     return Run(
         message["output"],
-        (end or time.monotonic()) - revealed,
+        end - revealed,
         revealed - start,
         stderr.decode("utf-8", errors="replace"),
     )
@@ -198,9 +201,13 @@ def docker_command(config: DockerConfig, artifact: Artifact, name: str):
         "--shm-size=64m",
         "--log-driver=none",
         "--tmpfs",
-        f"/tmp:rw,nosuid,nodev,size={limits.tmp_bytes},mode=1777",
+        f"/tmp:rw,exec,nosuid,nodev,size={limits.tmp_bytes},mode=1777",
         "--workdir=/submission",
         "--env=HOME=/tmp",
+        "--env=USER=contest",
+        "--env=LOGNAME=contest",
+        "--env=TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor",
+        "--env=TRITON_CACHE_DIR=/tmp/triton",
         "--env=XDG_CACHE_HOME=/tmp/cache",
         "--env=PYTHONDONTWRITEBYTECODE=1",
         "--env=PYTHONUNBUFFERED=1",
@@ -226,6 +233,19 @@ class DockerRunner:
     def _command(self, *args):
         return subprocess.run(args, check=True, capture_output=True, text=True, timeout=30)
 
+    @contextlib.contextmanager
+    def exclusive(self):
+        path = Path(tempfile.gettempdir()) / "opendde-contest-docker.lock"
+        fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                raise RunFailure("Another process owns the Docker evaluation worker") from error
+            yield
+        finally:
+            os.close(fd)
+
     def _gpu_idle(self):
         if self.config.gpu_uuid:
             result = self._command(
@@ -246,6 +266,10 @@ class DockerRunner:
         self._gpu_idle()
 
     def recover(self):
+        with self.exclusive():
+            self._recover()
+
+    def _recover(self):
         if self.marker.exists():
             raise Quarantined("Worker is quarantined; investigate or replace it")
         try:
@@ -260,6 +284,10 @@ class DockerRunner:
             raise Quarantined("Worker recovery failed") from error
 
     def run(self, artifact: Artifact, payload: dict) -> Run:
+        with self.exclusive():
+            return self._run(artifact, payload)
+
+    def _run(self, artifact: Artifact, payload: dict) -> Run:
         if self.marker.exists():
             raise Quarantined("Worker is quarantined")
         self._gpu_idle()
@@ -287,6 +315,12 @@ class DockerRunner:
                     "container_state": inspection["State"],
                 },
             )
+        except RunFailure as error:
+            atomic_json(
+                self.state / "last-failure.private.json",
+                {"error": str(error), "stderr": error.stderr},
+            )
+            raise
         finally:
             try:
                 self._clean(name)

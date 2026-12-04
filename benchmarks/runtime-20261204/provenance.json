@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "image": "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "source_revision": "19bd569566c62e19879f1fd7cf77b55490336b69",
+  "checkpoint_sha256": "7befb64c6007abc3c76bad105e9bb9ab44130eab937e82b85d4f65d4662fe492",
+  "configurations": 5,
+  "target_predictions": 200,
+  "public_warmup_predictions": 50,
+  "independent_target_complexes": 2,
+  "containers_per_configuration": 2,
+  "ensembles_per_case_per_container": 2,
+  "structures_per_ensemble": 5,
+  "seed": 101,
+  "approval": false
+}

@@ -1,0 +1,25 @@
+{
+  "prepared": 56,
+  "failures": [
+    {
+      "system_id": "9f77__1__1.A__1.D",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "7aba__1__1.A__1.C",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "9rjp__1__1.C__1.G",
+      "reason": "ValueError: CCD component A1JG2 could not be parsed"
+    },
+    {
+      "system_id": "8ujy__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    }
+  ],
+  "rdkit_version": "2025.09.6",
+  "case_sha256": "0416c225b435512702d036d87fc29d94f9fbefa8a3fd580b22bfe88749169974",
+  "experimental_sha256": "64b4e3efead03dc1826ab41e658cefeda7a8f70416774d2a98a334b4bba4e4fd",
+  "chemical_bounds_status": "covalent radius bounds are provisional diagnostics, not approved fidelity limits"
+}

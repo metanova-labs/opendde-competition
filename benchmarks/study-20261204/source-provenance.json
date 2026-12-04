@@ -1,0 +1,611 @@
+{
+  "gemmi_version": "0.7.5",
+  "sources": [
+    {
+      "system_id": "7i4l__1__1.A__1.B",
+      "path": "7i4l_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/i4/pdb_00007i4l/pdb_00007i4l_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 75958,
+      "sha256": "bb67d8c4553a5de021f68cccde05ed70c21e38370ab160b7e42aeefe49fcd319",
+      "uncompressed_sha256": "0cfa22c64eb8380780c5be730895bbfef1a247246f9da631485b38e6060adfa9",
+      "status": "verified"
+    },
+    {
+      "system_id": "6q60__1__1.A__1.C",
+      "path": "6q60_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/q6/pdb_00006q60/pdb_00006q60_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 346833,
+      "sha256": "889d6ed2184c98ed129948992b602f538192393d09979989bc4c4a630494c22b",
+      "uncompressed_sha256": "fc507217f2c426c2216960d5957d81cc1a79c9ce5b64247fcb227e3f7ccd0364",
+      "status": "verified"
+    },
+    {
+      "system_id": "6sd7__1__1.A__1.F",
+      "path": "6sd7_v2-0.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/sd/pdb_00006sd7/pdb_00006sd7_xyz_v2-0.cif.gz",
+      "revision": "v2-0",
+      "bytes": 225929,
+      "sha256": "399836b2d70b8a71c5739c2669a17561d9b4cbde08bf5322dbaec0496bd9aebb",
+      "uncompressed_sha256": "d766a1a9157d53c5f442a217caccf76f315c067c0d04910ff0f441cad973f0e3",
+      "status": "verified"
+    },
+    {
+      "system_id": "1kht__1__1.B__1.D",
+      "path": "1kht_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/kh/pdb_00001kht/pdb_00001kht_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 128663,
+      "sha256": "764882e9d020518c5a7cb8ba56b0d38244e6c28ac06fd527e3cb2c1f782e1084",
+      "uncompressed_sha256": "44b09eaac29cb2a6a7f39ea155a0716c49733a7427ab864933112254ab8016a6",
+      "status": "verified"
+    },
+    {
+      "system_id": "7gzx__1__1.A__1.B",
+      "path": "7gzx_v1-0.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/gz/pdb_00007gzx/pdb_00007gzx_xyz_v1-0.cif.gz",
+      "revision": "v1-0",
+      "bytes": 85681,
+      "sha256": "85abdd26b6fc93d7a2425327ce1a1c865d88dbfcead083ea851b97d2f2e051b2",
+      "uncompressed_sha256": "57414cea678315893bdeb2fbbafbf70ae6cbd2c70e4c2d72c96b543fd78a463d",
+      "status": "verified"
+    },
+    {
+      "system_id": "3n0t__1__1.A__1.E",
+      "path": "3n0t_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/n0/pdb_00003n0t/pdb_00003n0t_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 702885,
+      "sha256": "3dd509ad9ba3e4b900d80f8cbda3df789cc9440f8f5959679c739135717fbefb",
+      "uncompressed_sha256": "8c298a5e09897a823bdf8030e67d689b0910aeb9accb57dfca0999616a24fe7a",
+      "status": "verified"
+    },
+    {
+      "system_id": "7rdp__1__1.A__1.B",
+      "path": "7rdp_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/rd/pdb_00007rdp/pdb_00007rdp_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 48945,
+      "sha256": "d8ebd3dfdfc1cbe8758deeaf132e11076ea91893a8c6433a5cc74bbcaafc31d7",
+      "uncompressed_sha256": "00e383002c42cfbf3c6e53ac847e534d0f07fb8ec6de2ffee466a95c6944029e",
+      "status": "verified"
+    },
+    {
+      "system_id": "3ca5__1__1.A__1.F",
+      "path": "3ca5_v2-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ca/pdb_00003ca5/pdb_00003ca5_xyz_v2-2.cif.gz",
+      "revision": "v2-2",
+      "bytes": 145382,
+      "sha256": "8f5c3962b803139c529fc6e14504c94db5df4a96d4b5528f4690cc639d14ce04",
+      "uncompressed_sha256": "c6d40cd3b2f6ad3e69c3dc306101c6ebd449700c68e0a7f95f64e0f4fac40475",
+      "status": "verified"
+    },
+    {
+      "system_id": "5ai6__1__1.A__1.F",
+      "path": "5ai6_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ai/pdb_00005ai6/pdb_00005ai6_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 132297,
+      "sha256": "d05ff2ba639dd06f0ef196624afe851fbf45d3ff14b275f7d89e5b5d00b0dc4f",
+      "uncompressed_sha256": "c321ff66756d8e85a3ba6fe981b2d29d9ce1ce917508aa09eb4b18f9f81964d7",
+      "status": "verified"
+    },
+    {
+      "system_id": "7ftz__1__1.A__1.D",
+      "path": "7ftz_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ft/pdb_00007ftz/pdb_00007ftz_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 312011,
+      "sha256": "dd85ff6f15680ab2f7c30fa438df1a274ddddb31d9e17c99b984a9c41848462f",
+      "uncompressed_sha256": "a2747f372ea717b72625e23c812d54c847bb6c77c1bf708c33b63005bb38f556",
+      "status": "verified"
+    },
+    {
+      "system_id": "7aba__1__1.A__1.C",
+      "path": "7aba_v2-0.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ab/pdb_00007aba/pdb_00007aba_xyz_v2-0.cif.gz",
+      "revision": "v2-0",
+      "bytes": 586430,
+      "sha256": "036ab3bce017bf1f969253f3490a3e802ffb5544645ce3690d3a6807132aa9a7",
+      "uncompressed_sha256": "a6beada0cb08c76c453fab39f02179d75e762a3cb487689ed98dc0509a3e6685",
+      "status": "verified"
+    },
+    {
+      "system_id": "1q36__1__1.A__1.B",
+      "path": "1q36_v1-5.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/q3/pdb_00001q36/pdb_00001q36_xyz_v1-5.cif.gz",
+      "revision": "v1-5",
+      "bytes": 111628,
+      "sha256": "0fb94b73fe2d712e9ea9e1f7d37e0e681d585d235cb589fd235bf5ba44a8b102",
+      "uncompressed_sha256": "a458f15ed668f7f47fc29bf64ae774a1e6fb45d9f0288ac2085daf4ae484f87b",
+      "status": "verified"
+    },
+    {
+      "system_id": "3suw__1__1.A__1.C",
+      "path": "3suw_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/su/pdb_00003suw/pdb_00003suw_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 229813,
+      "sha256": "aaad5a4eb25ebe2f243363ccb5acba18069400e54c488a31dc0de0d885cdc6c0",
+      "uncompressed_sha256": "67b3b718861128a5cc656e66c10afd34dc027ae0f20138f60905e7b283ec108e",
+      "status": "verified"
+    },
+    {
+      "system_id": "7raf__1__1.A__1.C",
+      "path": "7raf_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ra/pdb_00007raf/pdb_00007raf_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 178275,
+      "sha256": "b9b1062d13621bc00c09fee81f58b7491470f4ca097cac1bbbf4d3ec7ed92157",
+      "uncompressed_sha256": "10b65dcd1b585706dd894f954bce0d1ce87411eccf3bfee296c77caeb38864cc",
+      "status": "verified"
+    },
+    {
+      "system_id": "3qxm__1__1.A__1.C",
+      "path": "3qxm_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/qx/pdb_00003qxm/pdb_00003qxm_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 226917,
+      "sha256": "7a4fbd0525dc7e7259dfd683fae41b387900a5103f17850a04cf0de29eb4e2ac",
+      "uncompressed_sha256": "cdcb94fab77e0779d112c64887bb22b089f4a7955f41d1e5c536253659efdf68",
+      "status": "verified"
+    },
+    {
+      "system_id": "6p5x__1__1.B__1.F",
+      "path": "6p5x_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/p5/pdb_00006p5x/pdb_00006p5x_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 437172,
+      "sha256": "83a81d9087d8f99e713b0aaa718a16b8fe0f44af9dd2b26e8638c2fed83bf835",
+      "uncompressed_sha256": "15435bad6e891a4e85c8a490a087ab9cb5e31345b888172ceb13c951241fb849",
+      "status": "verified"
+    },
+    {
+      "system_id": "6xhg__2__1.B__1.E",
+      "path": "6xhg_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/xh/pdb_00006xhg/pdb_00006xhg_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 167598,
+      "sha256": "7c2b3ce5df8b5dbe93ae129ddde3eeaf283f4754cd741195f08a89e076a5c0ec",
+      "uncompressed_sha256": "3d397cc548683fa66c11603c04b684cb8f6168559a10b2068e8bb2e900240caf",
+      "status": "verified"
+    },
+    {
+      "system_id": "4ymb__1__1.B__1.I",
+      "path": "4ymb_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ym/pdb_00004ymb/pdb_00004ymb_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 330440,
+      "sha256": "5b746de9a68a56915afbc965b8fcfc7cbf661661b420b7f13de9cf6922825d36",
+      "uncompressed_sha256": "e4ab72cf0e46561cd755862c815a75baeb9af5e760f3253533ae2dfef5218d55",
+      "status": "verified"
+    },
+    {
+      "system_id": "5u0y__1__1.A__1.C",
+      "path": "5u0y_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/u0/pdb_00005u0y/pdb_00005u0y_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 126917,
+      "sha256": "1589cebe13432dbadf8bca672ac9b0c2264820754d1c6df8c2bab96f20d4ce5f",
+      "uncompressed_sha256": "ac5f64ed5c8f1f844773433add4803de0a62093115eed3fa40b7fdcb419094fd",
+      "status": "verified"
+    },
+    {
+      "system_id": "7ka0__1__1.A__1.G",
+      "path": "7ka0_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ka/pdb_00007ka0/pdb_00007ka0_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 1090691,
+      "sha256": "53b33ffc93c9cfb24b93a8ad9b39a5df3926eb883a6ca064d972f97ab6dfcce2",
+      "uncompressed_sha256": "a0b3b149e36f8851a69cf7a2d32ee976467244faf0edab63cf48bce1b8a05e2a",
+      "status": "verified"
+    },
+    {
+      "system_id": "4ucc__2__1.B__1.D",
+      "path": "4ucc_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/uc/pdb_00004ucc/pdb_00004ucc_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 205171,
+      "sha256": "75cb8ee160ea575ecf44bd74570d07db61cd1e2c60f3850bd5840480ed4c04a5",
+      "uncompressed_sha256": "c8f05f0669e42925a0fab62c7e66b0447769f17180e301c15d0cf28cddece73d",
+      "status": "verified"
+    },
+    {
+      "system_id": "3g35__1__1.A__1.C",
+      "path": "3g35_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/g3/pdb_00003g35/pdb_00003g35_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 237113,
+      "sha256": "12a14a3f6a1ff21613ec4557bdbd632e875d916beee47a5ac16ac0f47af96cb7",
+      "uncompressed_sha256": "e91dd03bb1596b1e5572f75af8fbfd8cdbe55df8a40b8fb4bf0275976c4b552f",
+      "status": "verified"
+    },
+    {
+      "system_id": "5h47__10__1.J__1.PB",
+      "path": "5h47_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/h4/pdb_00005h47/pdb_00005h47_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 782267,
+      "sha256": "df5c6cbd8f314ddef622775515a6d92b06fbe3a3eba203f0dbaace38ee4ca31d",
+      "uncompressed_sha256": "c10c32055f410819079439725f7bf238267f490203c2a21999ebc14420f697a6",
+      "status": "verified"
+    },
+    {
+      "system_id": "4y3g__1__1.A__1.B",
+      "path": "4y3g_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/y3/pdb_00004y3g/pdb_00004y3g_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 196148,
+      "sha256": "8df8483027547333edef17c0f6f729f3901541ce8028e71f09b84fca2d550e50",
+      "uncompressed_sha256": "291d5f12f4ffca0a7e6212af66c1afc2e25c74b4ad6b6e779901bb334199d4e8",
+      "status": "verified"
+    },
+    {
+      "system_id": "1gaw__1__1.A__1.C",
+      "path": "1gaw_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ga/pdb_00001gaw/pdb_00001gaw_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 139276,
+      "sha256": "3b9483c943aad83de7e2dddea27ef405a27df5172906ae3182e5b3a796e6f54c",
+      "uncompressed_sha256": "1cbcc3bda3d0cdd5fa643680f75e644650d3f7f071ff6378e22c57f49926bbdc",
+      "status": "verified"
+    },
+    {
+      "system_id": "3brn__1__1.A__1.C",
+      "path": "3brn_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/br/pdb_00003brn/pdb_00003brn_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 73805,
+      "sha256": "ea9f4f72a0380488836a6579f5916498d8a115a044ee7c0f7ded46254e5a17dd",
+      "uncompressed_sha256": "9299965ae093f2c8b9383c4d43ea6bae2678044728c2eb7c3d8647263f2df782",
+      "status": "verified"
+    },
+    {
+      "system_id": "3cib__1__1.A__1.C",
+      "path": "3cib_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ci/pdb_00003cib/pdb_00003cib_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 193952,
+      "sha256": "b8cd38c8c4f555b90d63c32172a96ee8650f60df821d070b4292d20c00460619",
+      "uncompressed_sha256": "072d8d076991fa6e9eb2f4a996464614d4ea6a97202e827cfb923029ee3056d4",
+      "status": "verified"
+    },
+    {
+      "system_id": "7sqm__1__1.A__1.B",
+      "path": "7sqm_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/sq/pdb_00007sqm/pdb_00007sqm_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 202804,
+      "sha256": "b243ed0ee2a66e1e621512c44b69eb00dafdede5140cf3693f8f7f4fb0c68808",
+      "uncompressed_sha256": "64e8864ffd54ea01254c376bdca62ccfc8153acf7ef62f0fd8e2f34636f2d5df",
+      "status": "verified"
+    },
+    {
+      "system_id": "3ea2__1__1.A__1.C",
+      "path": "3ea2_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ea/pdb_00003ea2/pdb_00003ea2_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 148721,
+      "sha256": "d47176a9346295d05c516e3672036ec1d77d5a6ae29b4822153d313e46df32d8",
+      "uncompressed_sha256": "b4c0e19f7f2c8a74a6cedc3471cd926c109e319bcf3d1136915b5d05ec905df9",
+      "status": "verified"
+    },
+    {
+      "system_id": "3r4s__2__1.B__1.E",
+      "path": "3r4s_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/r4/pdb_00003r4s/pdb_00003r4s_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 210142,
+      "sha256": "32e5919dba8d13bb34feacdeafe3a454e828b3aa878fe7435ca720bdb6213a3a",
+      "uncompressed_sha256": "17a9b4ef39b68ed1b151cce2430c90aa8164729946f099b7df58ad414602317d",
+      "status": "verified"
+    },
+    {
+      "system_id": "4glx__1__1.D__1.G",
+      "path": "4glx_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/gl/pdb_00004glx/pdb_00004glx_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 161378,
+      "sha256": "683eca59de931174ade87b3ed1160d08938da2c105aa5acba2fd70eade71f093",
+      "uncompressed_sha256": "644e9418eba9646ad6e19ca2d7140db8b95b9ed533126835aaf6af011d525b38",
+      "status": "verified"
+    },
+    {
+      "system_id": "8gem__1__1.A__1.B",
+      "path": "8gem_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ge/pdb_00008gem/pdb_00008gem_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 87577,
+      "sha256": "75e5e9cc7f5d6902a8cea35fc0b2d5b179c62f0144b820a8c3d25e6d2c6ffe94",
+      "uncompressed_sha256": "8476b45ad50fe0169169d15132dcb54e9e90d9fc81d72b35577ad3540c897bd1",
+      "status": "verified"
+    },
+    {
+      "system_id": "2bwm__1__1.A__1.G",
+      "path": "2bwm_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/bw/pdb_00002bwm/pdb_00002bwm_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 102741,
+      "sha256": "3c89c55ce8389e5770b09068d49b7922a8a1678e89d7988a49e7a608ce875f5d",
+      "uncompressed_sha256": "4d213ca54affc2bcf6e8421f908055b13743a1f7cacba8f403146a22d88d13e9",
+      "status": "verified"
+    },
+    {
+      "system_id": "9rjp__1__1.C__1.G",
+      "path": "9rjp_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/rj/pdb_00009rjp/pdb_00009rjp_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 421307,
+      "sha256": "9ca1b943a3fc2ac3d43ea471469aee64582f3d02a55f6329bd05449710824c05",
+      "uncompressed_sha256": "043044821ad79a4a8e2292b587453dfe685044077e047bfe7b69e74a2888383c",
+      "status": "verified"
+    },
+    {
+      "system_id": "6hnw__1__1.A__1.B",
+      "path": "6hnw_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/hn/pdb_00006hnw/pdb_00006hnw_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 159000,
+      "sha256": "2ae9c4eb0c5f552fc80d843d0ca250c28f1543a8874311f68d0e6e4f5b671294",
+      "uncompressed_sha256": "738074ae1c227912489f7929f5449697e0b442b5ac8fc1f1ae5255ea02146b15",
+      "status": "verified"
+    },
+    {
+      "system_id": "3r5z__1__1.A__1.C",
+      "path": "3r5z_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/r5/pdb_00003r5z/pdb_00003r5z_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 143916,
+      "sha256": "fb8e0a85f4844c997917a874bc32c9ea3c511fa53ab097884ded7fb8975958d5",
+      "uncompressed_sha256": "f05b43e9125a84472979733eedb7e7216f70007e57320969ab10b6f5f98dce66",
+      "status": "verified"
+    },
+    {
+      "system_id": "2pyy__1__1.B__1.E",
+      "path": "2pyy_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/py/pdb_00002pyy/pdb_00002pyy_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 140741,
+      "sha256": "dcf7201cfd793b5a100198859516aec744183a02630b2d2c101205908ba7d6d9",
+      "uncompressed_sha256": "34f6d4892b063d7fd3583937e6c2ecae9d308501de5e0eade00ec4703b0a43e8",
+      "status": "verified"
+    },
+    {
+      "system_id": "8ujy__1__1.B__1.D",
+      "path": "8ujy_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/uj/pdb_00008ujy/pdb_00008ujy_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 258275,
+      "sha256": "2c92a9a15f263a6b90e378ea93ba6dfeb2fd408d5fb7d3d058d1b6252fd9bdce",
+      "uncompressed_sha256": "f50d86e71b0045dcffcb7402b981f5124f9fe28928b6f036159d8eed65bef9dc",
+      "status": "verified"
+    },
+    {
+      "system_id": "7u31__1__1.A__1.D",
+      "path": "7u31_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/u3/pdb_00007u31/pdb_00007u31_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 156503,
+      "sha256": "6e6b0b262ff398916cfddfbb56bfd2eb7d15c4b61e81ac352a6e0c1752b8781f",
+      "uncompressed_sha256": "1cd895e78d461975e007eb56f51a802405ebe445247f5ccd5597b74484a46008",
+      "status": "verified"
+    },
+    {
+      "system_id": "4c4z__1__1.A__1.C",
+      "path": "4c4z_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/c4/pdb_00004c4z/pdb_00004c4z_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 155103,
+      "sha256": "8c0a9a638f6b2c9fdba6f7e0bc7f3c64bad23e78aec20357b499a535f74d8074",
+      "uncompressed_sha256": "0986e7017508d220db1ccd53582b6529a9723e15f19d208acf3b758c0f537b0f",
+      "status": "verified"
+    },
+    {
+      "system_id": "8huu__1__1.A__1.C",
+      "path": "8huu_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/hu/pdb_00008huu/pdb_00008huu_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 158833,
+      "sha256": "b0ab42a7821be9b506e3f774f5f9c99ee3503ada57d34d72a7325f45d9c5aeb0",
+      "uncompressed_sha256": "9b3103a804ee8dcf90f709fdac8ddc8d231734df5bd1c5853a09757fd9d822ea",
+      "status": "verified"
+    },
+    {
+      "system_id": "7r00__1__1.A__1.D",
+      "path": "7r00_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/r0/pdb_00007r00/pdb_00007r00_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 79361,
+      "sha256": "dece312616228d3f6e085eb983ae2654a89bbc39a7440b13e6c08e6724a4feb4",
+      "uncompressed_sha256": "4ce52ef11b7f2943706bf95df9d6a1e61365cccfbc63444998a744298af596f9",
+      "status": "verified"
+    },
+    {
+      "system_id": "9cly__1__1.A__1.C",
+      "path": "9cly_v1-0.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/cl/pdb_00009cly/pdb_00009cly_xyz_v1-0.cif.gz",
+      "revision": "v1-0",
+      "bytes": 251282,
+      "sha256": "cafdabfeaae1d16a2d8a430fd615d982522f4d2e30b0f4c9a6ba881b6ffe6b03",
+      "uncompressed_sha256": "57a2ab4213207fb434d2043934c98b75bd71c08f4d9ea779604b30dffe2578ed",
+      "status": "verified"
+    },
+    {
+      "system_id": "5h85__1__1.A__1.B",
+      "path": "5h85_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/h8/pdb_00005h85/pdb_00005h85_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 46368,
+      "sha256": "c094d31715a1284eb99989ad3077452609532511d61f87ad18d53640f2960373",
+      "uncompressed_sha256": "f0ac3bc8267ed09d269e035dc9309a1ee90bc9cdccb69bc4f22c4d7c3dbf3714",
+      "status": "verified"
+    },
+    {
+      "system_id": "4qgh__1__1.B__1.D",
+      "path": "4qgh_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/qg/pdb_00004qgh/pdb_00004qgh_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 99802,
+      "sha256": "67e0e6bb1bc2b50cc4710d4f76b4c79e8e2a15568b48e9bde7c7fb98cd817ab6",
+      "uncompressed_sha256": "a0b553d47ddd167c4f4fe975eb4b51fec5b6ba34afc82fd3a0c5dcb5c9b1082f",
+      "status": "verified"
+    },
+    {
+      "system_id": "8zul__1__1.A__1.B",
+      "path": "8zul_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/zu/pdb_00008zul/pdb_00008zul_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 155661,
+      "sha256": "e779e71cc2f7233454c0cb6ded87e74066d4cd129a8778020e2426bd91bf5a34",
+      "uncompressed_sha256": "8b72f03e4cfa0f387fcb1ec7cceeb95cd60f5b19b0f65398650fd6f4b24f4882",
+      "status": "verified"
+    },
+    {
+      "system_id": "4qo3__1__1.A__1.C",
+      "path": "4qo3_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/qo/pdb_00004qo3/pdb_00004qo3_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 77810,
+      "sha256": "5ed235e7de7f66fc1abefa5aac88df7cd18f9edf0edd10dd683929f1cee4ea63",
+      "uncompressed_sha256": "7daaa280cfaa3600ee766eca0b2d7b5c4edc7eb81a2df21fad6389031657a181",
+      "status": "verified"
+    },
+    {
+      "system_id": "5dw1__3__1.C__1.G",
+      "path": "5dw1_v1-2.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/dw/pdb_00005dw1/pdb_00005dw1_xyz_v1-2.cif.gz",
+      "revision": "v1-2",
+      "bytes": 126193,
+      "sha256": "cd501801ec5d01045dd9da2ec0fa9333029b831feb4e22ca494c849751e43a1d",
+      "uncompressed_sha256": "365bca3ded29fb7b1a7f357151662ec82edb39b577ee299da96674cdcb38288f",
+      "status": "verified"
+    },
+    {
+      "system_id": "3hoh__1__1.A__1.E",
+      "path": "3hoh_v1-5.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ho/pdb_00003hoh/pdb_00003hoh_xyz_v1-5.cif.gz",
+      "revision": "v1-5",
+      "bytes": 100147,
+      "sha256": "932e94181f0216d632ec89d56e1a3f1d26ee672588e324dc70cb9d302f7cb4a4",
+      "uncompressed_sha256": "cd41992cb1adecaeac3b7abfc1432b221cb3d7b19df935ff3b1f4ac7de099aa8",
+      "status": "verified"
+    },
+    {
+      "system_id": "5uvz__1__1.A__1.B",
+      "path": "5uvz_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/uv/pdb_00005uvz/pdb_00005uvz_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 41207,
+      "sha256": "7bb1c1baa893dba0a0737c38b78b7ab6463cff301f5ab5544a16feac8bd8006c",
+      "uncompressed_sha256": "e9ff5ea8f56ecca499ae6c008ebb4613c0e768495a28328ce8a9f44813292ffc",
+      "status": "verified"
+    },
+    {
+      "system_id": "3aq7__1__1.A__1.C",
+      "path": "3aq7_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/aq/pdb_00003aq7/pdb_00003aq7_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 124098,
+      "sha256": "dd56480065ee19483c501ae846f169616eb80f672a6c3796c44f0547e5961dbf",
+      "uncompressed_sha256": "cdbeda7d55ffae917bd2a452106219df78425fcbb7c79523b48acb7626980890",
+      "status": "verified"
+    },
+    {
+      "system_id": "7fwn__1__1.A__1.D",
+      "path": "7fwn_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/fw/pdb_00007fwn/pdb_00007fwn_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 80032,
+      "sha256": "b27d224604a23410e17f7e7197c6d66b82b74eaff4ceaac1f731c458cd83a983",
+      "uncompressed_sha256": "466f48534843c6798d04c9cfab05b3d0e73ed7caa356cc36af9aec6f4aaffd06",
+      "status": "verified"
+    },
+    {
+      "system_id": "9f77__1__1.A__1.D",
+      "status": "failed",
+      "errors": [
+        {
+          "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/f7/pdb_00009f77/pdb_00009f77_xyz_v1-0.cif.gz",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://files.rcsb.org/download/9F77.cif.gz",
+          "error": "Source structure revision differs from the pinned release"
+        }
+      ]
+    },
+    {
+      "system_id": "9odr__1__1.A__1.E",
+      "path": "9odr_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/od/pdb_00009odr/pdb_00009odr_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 104632,
+      "sha256": "4c841cf62ad1f90ca6fcc8d1c3d5c0d9550be7ed0cde79918478e212620c943d",
+      "uncompressed_sha256": "3cb2430a4f24ec7cdde525da9d64bbce7c09e9515882ea29a951ec108375dbdc",
+      "status": "verified"
+    },
+    {
+      "system_id": "9e31__1__1.A__1.D",
+      "path": "9e31_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/e3/pdb_00009e31/pdb_00009e31_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 95082,
+      "sha256": "9e75574210ae627da53ca34ecbc7b20e7948e415b03acaca6626b1e3b710aa2a",
+      "uncompressed_sha256": "dfe5c7fbe046d1d30b911f03b74dcf1e78f6270a9c731ac7c8a9c99ebbecca38",
+      "status": "verified"
+    },
+    {
+      "system_id": "5ov8__2__1.B__1.E",
+      "path": "5ov8_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/ov/pdb_00005ov8/pdb_00005ov8_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 116484,
+      "sha256": "7af4a749ce653ab43e1aaaa6e419e03dfbbb8ebc622377e889a930c223101731",
+      "uncompressed_sha256": "9f075302c6b2026ef544b995035243517fe607e4f402b85577d9e5b2d4070571",
+      "status": "verified"
+    },
+    {
+      "system_id": "4g0q__1__1.A__1.B",
+      "path": "4g0q_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/g0/pdb_00004g0q/pdb_00004g0q_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 78254,
+      "sha256": "469c0039ff53b4f6f47d54232b4eab46b2dff10e429ba5472f5c30f56d2e21fa",
+      "uncompressed_sha256": "10b269d06cba3bcc4dc4ca9fa212c695c93744affdab69eeb65d6ea2a87511c6",
+      "status": "verified"
+    },
+    {
+      "system_id": "6npi__1__1.B__1.C",
+      "path": "6npi_v1-1.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/np/pdb_00006npi/pdb_00006npi_xyz_v1-1.cif.gz",
+      "revision": "v1-1",
+      "bytes": 187230,
+      "sha256": "1915f03b8ed70b495119a68b94ab53e3300740e558351dd5a2fe531be9398ef0",
+      "uncompressed_sha256": "9b5681e43061d3bd85285f94c6796a835d6592b22ee0da566a8512810ce749bb",
+      "status": "verified"
+    },
+    {
+      "system_id": "4z1q__1__1.A__1.C",
+      "path": "4z1q_v1-3.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/z1/pdb_00004z1q/pdb_00004z1q_xyz_v1-3.cif.gz",
+      "revision": "v1-3",
+      "bytes": 126889,
+      "sha256": "5bb3a5266f87fadb0f6b1567a39a2562baeb25c45cabb5dc147c4fcc059ab266",
+      "uncompressed_sha256": "0e7731451c8074fcb541f8c13f5576dcfdf1fd615cc8b2703ed8e0c6a3765cf4",
+      "status": "verified"
+    },
+    {
+      "system_id": "2wcu__1__1.A__1.C",
+      "path": "2wcu_v1-4.cif.gz",
+      "source_url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/wc/pdb_00002wcu/pdb_00002wcu_xyz_v1-4.cif.gz",
+      "revision": "v1-4",
+      "bytes": 71621,
+      "sha256": "d575edd479b3c048e6a07f2cc14d52533214a0d2d5fde186d417617091bedd9c",
+      "uncompressed_sha256": "059c415c80d640b62bbca94faf1f3e822c8d2d6ca7116314faa3854cb916bfc4",
+      "status": "verified"
+    }
+  ],
+  "verified": 59,
+  "requested": 60
+}

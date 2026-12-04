@@ -18,6 +18,8 @@ Use calibration targets to propose a rule, then freeze the rule before scoring v
 
 The study captures actual model predictions. Its persistent-session times include diagnostic work and use different serialization from the competitor protocol; they must not be presented as competition speed scores.
 
+The [partial calibration report](CALIBRATION-PARTIAL.md) records same-seed and fresh-process behavior. The [perturbation report](PERTURBATIONS.md) measures all structure/confidence endpoints under registered alterations of actual calibration predictions, with complete per-target data and invariance checks.
+
 The [input-similarity audit](INPUT-DIVERSITY.md) found substantial sequence overlap across the nominal cluster split, including an identical 319-residue region. It did not inspect validation predictions. Treat this as a diagnostic panel; independent family-level validation remains outstanding.
 
 Sources: [PLINDER release documentation](https://plinder-org.github.io/plinder/dataset.html), [2026-09 release](https://cameo3d.org/plinder/PLINDER-2026-09/), and the versioned wwPDB URLs in `source-provenance.json`. The release tables and individual upstream structures are pinned separately. No binding-affinity data are used.

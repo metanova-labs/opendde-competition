@@ -2,7 +2,7 @@
 
 The coordinator uses the separate [competition API](https://github.com/metanova-labs/opendde-competition-api) for its queue, immutable run records, measurements and incumbent history. PostgreSQL and object-store credentials stay with that service. A scoped evaluation key belongs to the trusted coordinator and is never passed to a submission container.
 
-The local SQLite controller remains a development fixture. Use `ApiEvaluator` for the persistent service workflow. The supplied `opendde-worker` command currently exposes the Docker development adapter; it deliberately refuses production mode until a disposable execution adapter has been configured and accepted.
+The local SQLite controller remains a development fixture. Use `ApiEvaluator` for the persistent service workflow. `opendde-worker` supports the Docker development adapter and an EC2 adapter that destroys a separate machine after each execution. Follow the [disposable-worker guide](disposable-workers.md) to configure its image, network, independent expiry and provider credentials. The CLI refuses Docker outside explicit development mode.
 
 ## Configure a development worker
 
@@ -38,7 +38,7 @@ opendde-worker once --config /srv/opendde/worker.json --development
 opendde-worker serve --config /srv/opendde/worker.json --development
 ```
 
-The trusted publication executable receives the prepared commitment as JSON on stdin. It must publish the exact commitment bytes in the fixed publication window and return `{"anchor":{"height":123,"hash":"0x..."},"extrinsic":0}`. The API independently verifies inclusion and finality with its configured RPC providers. The signer stays outside the execution sandbox. Test fixtures supply a simulated chain publisher; there is no automatic funded transaction or live submission-service connection.
+The trusted publication executable receives the prepared commitment as JSON on stdin. It must publish the exact commitment bytes in the fixed publication window and return `{"anchor":{"height":123,"hash":"0x..."},"extrinsic":0}`. The API independently verifies inclusion and finality with its configured RPC providers. The API repository supplies an [optional durable publisher](https://github.com/metanova-labs/opendde-competition-api/blob/main/docs/publication.md), tested against a private development chain. The signer stays outside execution machines. No public-chain signer or live submission-service connection has been configured.
 
 ## Execution and recovery
 
@@ -58,4 +58,4 @@ After host loss, an administrator must reconcile provider resources before relea
 
 ## Current acceptance boundary
 
-The integration suite exercises the actual API/database/object-store path, plus synthetic container predictions. Real OpenDDE studies are recorded separately in the scientific evidence. The current `fixed-thresholds-v1` adapter is a development contract: no scientifically approved production thresholds exist yet. A production adapter must provide a disposable machine boundary, independently verified destruction, cross-run GPU isolation and equivalent runtime provenance. Local Docker alone does not meet that acceptance condition.
+The completed [A100 model lifecycle](../benchmarks/protocol-acceptance-20261204/README.md) saved nine actual OpenDDE executions, 135 scored structures, all 19 model endpoints and cleanup receipts through verified HTTPS, PostgreSQL and object storage. Its reference failed the unapproved fidelity rule and no champion was promoted. Its containers do not establish a disposable-machine security boundary. The [L4 disposable-model acceptance](../benchmarks/ec2-model-acceptance-20261204/README.md) remains a separate pending test. The current `fixed-thresholds-v1` adapter is a development contract: no scientifically approved production thresholds exist yet.

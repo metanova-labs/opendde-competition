@@ -1,6 +1,8 @@
 # Architecture
 
-The initial controller serializes evaluations on one dedicated worker. An inbox adapter accepts completed upload events, verifies and freezes each archive, and puts a job in SQLite. A running evaluation snapshots the incumbent generation. All roles receive the same freshly selected challenge, including seeds, sample count, input order, and output schema.
+The authenticated API serializes evaluations in PostgreSQL. A trusted intake adapter authenticates participants, uploads a checksummed package and submits an immutable event. The coordinator claims a job and snapshots its incumbent generation and scoring contract. All roles receive the same freshly selected challenge, including seeds, sample count, input order and output schema. The original inbox/SQLite controller remains a development fixture.
+
+Before revelation, the API freezes the pool, packages, submission cutoff and future-block rule. A separate signer publishes the commitment in its fixed window. Finalized block verification derives the selected complexes and seeds reproducibly, without discretionary redraws. The [dataset guide](dataset-registration.md) and API's publication protocol define the recorded proof.
 
 ```mermaid
 flowchart LR
@@ -54,14 +56,14 @@ Operational watchdogs bound preparation and prediction separately. They stop hun
 
 Every output is validated against the trusted case definition. Comparisons align the receptor using a proper rotation and preserve ligand position relative to it. Explicit organizer-vetted chemical and identical-chain permutations are considered; per-atom and per-chain confidence tensors are permuted consistently. A one-to-one assignment matches complete prediction ensembles without reusing a reference sample.
 
-The gate checks protein, complex, ligand, interface distances, contact agreement, ligand ensemble diversity, required model metrics, and available bond/chirality/clash constraints. Chemistry constraints and legal symmetry mappings belong to the trusted case construction, not participant assertions. The stock adapter captures the summary confidence metrics and atom-level pLDDT used by the configured panel; other output tensors must be explicitly added to a new contract.
+The gate checks protein, complex, ligand, interface distances, contact agreement, ligand ensemble diversity, required model metrics, and available bond/chirality/clash constraints. Chemistry constraints and legal symmetry mappings belong to the trusted case construction, not participant assertions. The stock adapter captures the panel's 19 model endpoints, including full confidence arrays. Protocol version 2 encodes arrays compactly with declared dtype, shape and byte bounds. Additional outputs require a new immutable contract.
 
 Reference repetitions must first pass against the first default ensemble. Reference instability invalidates the entire evaluation. Incumbent ineligibility also freezes promotion. Passing fidelity means agreement with the specified default model; it does not establish biological accuracy or binding affinity.
 
 ## Durable state
 
-SQLite uses WAL and full synchronous commits. Event redelivery is idempotent; one owner submitting the same archive again does not create another job. Different owners remain distinct. Evaluation claiming and promotion use transactions, a worker lock, and incumbent-generation checks. A daemon-wide Docker lock additionally prevents another controller from cleaning a live container.
+PostgreSQL is authoritative for participants, immutable submissions, attempts, execution starts, measurements, cleanup, decisions and incumbent history. Checksummed packages, predictions and logs live in one S3-compatible object store. Validators use scoped API keys; only the API accesses the database and object store directly. Submission machines receive neither service credentials nor reference outputs.
 
-Before a decision commits, it is written as `decision.prepared.json`. The database atomically records the result and any incumbent change; only then is `result.json` published. Recovery reconstructs result files from committed database state and marks unfinished work interrupted. Explicit retry creates a new attempt without rewriting history. A changed incumbent generation requires reevaluation.
+The coordinator saves an execution identity before provisioning, renews its claim and persists each run before assessment. An expired lease never releases an execution that lacks verified cleanup. A private durable spool recovers uploads and lost replies. Explicit retries preserve the original revealed challenge and history; a changed incumbent or contract makes a retry stale.
 
-The contract digest covers the reference package, runtime specification, case pool, thresholds, batch bounds, sample count, and timing policy. Promotion additionally requires a local organizer approval record matching that digest. Calibration generates proposals and evidence, never approval.
+The coordinator saves its prepared decision before delivery. The API rechecks required endpoints, paired timing and generation, then records the outcome and any promotion atomically. Replaying an identical request returns the original receipt. The versioned contract binds reference, runtime, dataset, output schema, thresholds, batch, sampling and timing. Competitive promotion additionally requires an approved contract with validation evidence. Calibration produces evidence, never automatic approval.

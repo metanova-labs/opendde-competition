@@ -1,0 +1,9 @@
+{
+  "files": {
+    "checkpoint/opendde_v2.pt": {"bytes": 2043703343, "sha256": "7befb64c6007abc3c76bad105e9bb9ab44130eab937e82b85d4f65d4662fe492"},
+    "common/components.cif": {"bytes": 490777362, "sha256": "bb31ae5cf6c8bc669924313077cb4231ee5ffefd3a20118cd14f3ec89f8bb6a5"},
+    "common/components.cif.rdkit_mol.pkl": {"bytes": 142498117, "sha256": "d1cfb71f5993a3ebea7c47877022d7f597bbfbaf86e28a4770e957da6c50cd35"},
+    "common/obsolete_to_successor.json": {"bytes": 86882, "sha256": "2bc08348d0efba438c109bb27be6fa25b611d371c60b8a8da3de387a4a0698ad"},
+    "common/release_date_cache.json": {"bytes": 12754898, "sha256": "8b1ef12ddc01a0d5eb2d388c77ded91aa906eebce7440726c57b6f8d1a3ec142"}
+  }
+}

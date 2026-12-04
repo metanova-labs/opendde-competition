@@ -14,7 +14,9 @@ Start with the [measured validation report](docs/validation.md), then the [archi
 
 The [API-backed coordinator](docs/api-worker.md) connects to the separate PostgreSQL/object-store service and persists each run before assessment. The original local SQLite controller remains a development fixture.
 
-The expanded work has prepared a [4,091-case complex pool](benchmarks/pool-20261204/README.md). [Partial calibration evidence](benchmarks/study-20261204/CALIBRATION-PARTIAL.md) shows exact deterministic same-seed repeats on 29 targets; across-process and independent validation remain in progress, and the stock reference has not been changed.
+The expanded work prepared a [4,091-case complex pool](benchmarks/pool-20261204/README.md) and completed [held-out and independent validation](benchmarks/validation-20261204/README.md). The primary study contains 6,200 structures across 68 targets. Deterministic same-seed runs were exact on the tested A100, but changing that setting alters the reference and did not establish biological noninferiority. Stock remains the judge. A separate [API/model acceptance run](benchmarks/protocol-acceptance-20261204/README.md) persisted all nine real executions and correctly withheld promotion under the unapproved fidelity rule.
+
+The [disposable-worker guide](docs/disposable-workers.md) covers the EC2 execution boundary and independent expiry. CPU infrastructure acceptance is recorded; the real L4 model test and timing campaign are still in progress.
 
 ```sh
 uv sync --frozen --group dev

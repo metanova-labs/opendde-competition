@@ -1,0 +1,531 @@
+import fcntl
+import secrets
+import subprocess
+import tempfile
+import threading
+import time
+import uuid
+from dataclasses import asdict
+from pathlib import Path
+
+import httpx
+
+from .api import ApiError, ApiUnavailable
+from .challenge import Case, Challenge
+from .codec import atomic_json, digest, dumps, loads
+from .engine import Policy, speed_decision
+from .fidelity import Thresholds, compare, validate_output
+from .runner import Quarantined, RunFailure
+
+
+class LeaseGuard:
+    def __init__(self, api, job, stopping=None):
+        self.api, self.job = api, job
+        self.stopping = threading.Event()
+        self.lost = threading.Event()
+        self.deadline = 0
+        self.interval = 5
+        self.thread = None
+        self.external_stop = stopping
+
+    def renew(self):
+        start = time.monotonic()
+        result = self.api.request(
+            "POST",
+            f"/v1/attempts/{self.job['attempt']}/heartbeat",
+            {"token": self.job["token"]},
+            retry=False,
+            timeout=5,
+        )
+        duration = float(result["lease_seconds"])
+        if not 5 <= duration <= 3600:
+            raise ValueError("Unsupported worker lease duration")
+        self.deadline = start + duration - 2
+        self.interval = min(20, duration / 3)
+
+    def is_set(self):
+        return (
+            self.lost.is_set()
+            or time.monotonic() >= self.deadline
+            or (self.external_stop is not None and self.external_stop.is_set())
+        )
+
+    def require(self):
+        if self.is_set():
+            raise RunFailure("Coordinator lease was lost")
+
+    def __enter__(self):
+        self.renew()
+
+        def heartbeat():
+            while not self.stopping.wait(self.interval):
+                try:
+                    self.renew()
+                except (ApiError, ApiUnavailable, httpx.TransportError, ValueError):
+                    self.lost.set()
+                    return
+
+        self.thread = threading.Thread(target=heartbeat, daemon=True, name="competition-lease")
+        self.thread.start()
+        return self
+
+    def __exit__(self, *_):
+        self.stopping.set()
+        self.thread.join(timeout=6)
+
+
+class CommandPublisher:
+    def __init__(self, command, timeout=180):
+        if not command or not Path(command[0]).is_absolute():
+            raise ValueError("The trusted publication command needs an absolute executable")
+        self.command, self.timeout = command, timeout
+
+    def __call__(self, prepared):
+        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+            subprocess.run(
+                self.command,
+                input=dumps(prepared),
+                stdout=output,
+                stderr=errors,
+                check=True,
+                timeout=self.timeout,
+            )
+            output.seek(0)
+            raw = output.read(65537)
+            if len(raw) > 65536:
+                raise ValueError("Publication receipt exceeds limit")
+            receipt = loads(raw)
+        if set(receipt) != {"anchor", "extrinsic"}:
+            raise ValueError(
+                "Publication command must return its inclusion block and extrinsic index"
+            )
+        return receipt
+
+
+def measurements(check, thresholds):
+    rows = []
+    for case, details in check["cases"].items():
+        rows.append(
+            {
+                "case_id": case,
+                "endpoint": "diversity_error",
+                "value": details["diversity_error"],
+                "limit": thresholds.diversity_error,
+                "passed": details["diversity_error"] <= thresholds.diversity_error,
+                "unit": "angstrom",
+            }
+        )
+        for sample, errors in enumerate(details["geometry_errors"]):
+            rows.append(
+                {
+                    "case_id": case,
+                    "endpoint": "chemical_errors",
+                    "sample": sample,
+                    "value": len(errors),
+                    "limit": 0,
+                    "passed": not errors,
+                    "unit": "count",
+                }
+            )
+        for match in details["matches"]:
+            common = {
+                "case_id": case,
+                "sample": match["candidate"],
+                "reference_sample": match["reference"],
+            }
+            for endpoint in (
+                "complex_rmsd",
+                "protein_rmsd",
+                "ligand_rmsd",
+                "interface_rmse",
+                "contact_disagreement",
+            ):
+                limit = getattr(thresholds, endpoint)
+                rows.append(
+                    common
+                    | {
+                        "endpoint": endpoint,
+                        "value": match[endpoint],
+                        "limit": limit,
+                        "passed": match[endpoint] <= limit,
+                        "unit": "fraction" if endpoint == "contact_disagreement" else "angstrom",
+                    }
+                )
+            for endpoint, value in match["metric_absolute"].items():
+                limit = thresholds.metric_absolute[endpoint]
+                rows.append(
+                    common
+                    | {
+                        "endpoint": "model:" + endpoint,
+                        "value": value,
+                        "limit": limit,
+                        "passed": value <= limit,
+                    }
+                )
+    return rows
+
+
+class ApiEvaluator:
+    def __init__(self, api, runner, artifacts, spool, resource, publisher, *, development=False):
+        if not development and runner.profile.get("isolation") != "disposable-instance":
+            raise ValueError("Production evaluations require a disposable execution boundary")
+        self.api, self.runner, self.artifacts = api, runner, artifacts
+        self.spool, self.resource, self.publisher = Path(spool), resource, publisher
+        self.spool.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.current = self.spool / "current.private.json"
+        self.stopping = threading.Event()
+
+    def call(self, job, suffix, value=None, method="POST"):
+        return self.api.request(
+            method,
+            f"/v1/attempts/{job['attempt']}/{suffix}",
+            {"token": job["token"]} | (value or {}),
+        )
+
+    def serve_once(self):
+        with (self.spool / "worker.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if self.current.exists():
+                return self.recover()
+            claim = {"request_id": str(uuid.uuid4()), "token": secrets.token_urlsafe(32)}
+            atomic_json(self.current, {"claim": claim})
+            job = self.api.request("POST", "/v1/claims", claim)["job"]
+            if job is None:
+                self.current.unlink()
+                return None
+            atomic_json(self.current, {"claim": claim, "job": job})
+            directory = self.spool / str(uuid.UUID(job["attempt"]))
+            directory.mkdir(mode=0o700, exist_ok=True)
+            return self.evaluate(job, directory)
+
+    def recover(self):
+        saved = loads(self.current.read_bytes())
+        job = saved.get("job")
+        if job is None:
+            job = self.api.request("POST", "/v1/claims", saved["claim"])["job"]
+            if job is None:
+                self.current.unlink()
+                return None
+            atomic_json(self.current, saved | {"job": job})
+        directory = self.spool / str(uuid.UUID(job["attempt"]))
+        directory.mkdir(mode=0o700, exist_ok=True)
+        decision_path = directory / "decision.json"
+        if decision_path.exists():
+            try:
+                result = self.call(job, "decision", loads(decision_path.read_bytes()))
+                self.current.unlink()
+                return result
+            except ApiError as error:
+                if error.status != 409:
+                    raise
+        context = self.api.request(
+            "GET", f"/v1/attempts/{job['attempt']}", headers={"X-Lease-Token": job["token"]}
+        )
+        for execution in context["executions"]:
+            local = directory / f"{execution['repeat']}-{execution['role']}"
+            local.mkdir(mode=0o700, exist_ok=True)
+            if execution["cleaned_at"] is None:
+                receipt = self.runner.reconcile(execution["id"])
+                self.save_cleanup(job, execution["id"], local, receipt)
+            if (
+                not any(r["execution"] == execution["id"] for r in context["runs"])
+                and (local / "run.json").exists()
+            ):
+                self.save_run(job, execution, local, interrupted=True)
+        if context["state"] == "finished":
+            self.current.unlink()
+            return context["decision"]
+        interruption = directory / "interruption.json"
+        if not interruption.exists():
+            atomic_json(
+                interruption,
+                {
+                    "request_id": str(uuid.uuid4()),
+                    "reason": "coordinator_restart; original challenge retained",
+                },
+            )
+        result = self.call(job, "interrupt", loads(interruption.read_bytes()))
+        self.current.unlink()
+        return result
+
+    def draw(self, job, directory, guard):
+        prepared = self.call(job, "draw/prepare")
+        atomic_json(directory / "commitment.json", prepared)
+        if prepared["anchor"] is None:
+            path = directory / "publication.json"
+            if not path.exists():
+                atomic_json(path, self.publisher(prepared))
+            self.call(job, "draw/anchor", loads(path.read_bytes()))
+        while True:
+            guard.require()
+            try:
+                drawn = self.call(job, "draw/reveal")
+                break
+            except ApiError as error:
+                if error.code != "beacon_pending":
+                    raise
+                time.sleep(1)
+        atomic_json(directory / "draw.json", drawn)
+        selected = drawn["selection"]
+        cases = []
+        for row in selected["jobs"]:
+            path = directory / "cases" / (row["artifact"] + ".json")
+            self.api.download(row["artifact"], path, job)
+            data = loads(path.read_bytes())
+            if (
+                digest(data) != row["definition_digest"]
+                or digest(data["model_input"]) != row["input_digest"]
+                or data["id"] != row["id"]
+            ):
+                raise ValueError("Case artifact differs from the committed draw")
+            cases.append(Case.from_dict(data))
+        challenge = Challenge(
+            tuple(cases),
+            selected["samples"],
+            tuple(j["seed"] for j in selected["jobs"]),
+            selected["nonce"],
+        )
+        manifest = {
+            "challenge": {
+                "nonce": challenge.nonce,
+                "samples": challenge.samples,
+                "jobs": [
+                    {"id": c.id, "seed": seed, "input": c.model_input}
+                    for c, seed in zip(cases, challenge.seeds, strict=True)
+                ],
+            },
+            "case_refs": [
+                {
+                    "id": j["id"],
+                    "artifact": j["artifact"],
+                    "definition_digest": j["definition_digest"],
+                }
+                for j in selected["jobs"]
+            ],
+        }
+        self.call(job, "challenge", {"manifest": manifest, "proof": drawn["proof"]}, method="PUT")
+        return challenge, selected
+
+    def save_cleanup(self, job, execution, directory, receipt):
+        identity = str(uuid.uuid4())
+        evidence = directory / "cleanup" / (identity + ".evidence.json")
+        atomic_json(evidence, receipt)
+        sha = self.api.upload(evidence, "report", job)
+        path = directory / "cleanup" / (identity + ".request.json")
+        atomic_json(
+            path,
+            {
+                "id": identity,
+                "evidence": sha,
+                "cleaned": receipt.get("absence_verified") is True,
+                "method": receipt.get("method", "sandbox_destroyed"),
+                "reason": "coordinator verified resource cleanup",
+            },
+        )
+        return self.api.request(
+            "POST",
+            f"/v1/executions/{execution}/cleanup",
+            {"token": job["token"]} | loads(path.read_bytes()),
+        )
+
+    def save_run(self, job, execution, directory, interrupted=False):
+        raw = loads((directory / "run.json").read_bytes())
+        record = {
+            "execution": execution["id"],
+            "role": execution["role"],
+            "repeat": execution["repeat"],
+            "status": "interrupted" if interrupted else raw["status"],
+            "reason": raw.get("reason"),
+        }
+        if "run" in raw:
+            run = raw["run"]
+            output_path, log_path = directory / "output.json", directory / "stderr.json"
+            atomic_json(output_path, run["output"])
+            atomic_json(log_path, {"stderr": run["stderr"]})
+            record |= {
+                "output": self.api.upload(output_path, "prediction", job),
+                "log": self.api.upload(log_path, "log", job),
+                "setup_seconds": run["setup_seconds"],
+                "prediction_seconds": run["prediction_seconds"],
+                "provenance": run["provenance"],
+            }
+        elif "failure" in raw:
+            path = directory / "failure.json"
+            atomic_json(path, raw["failure"])
+            record |= {
+                "log": self.api.upload(path, "log", job),
+                "provenance": execution.get("provenance", {}),
+            }
+        return self.call(job, "runs", record)
+
+    def execute(self, job, role, repeat, artifact_sha, challenge, directory, guard):
+        local = directory / f"{repeat}-{role}"
+        local.mkdir(mode=0o700, exist_ok=False)
+        execution = {
+            "id": str(uuid.uuid4()),
+            "role": role,
+            "repeat": repeat,
+            "resource": self.resource,
+            "provenance": {
+                "executor": self.runner.profile,
+                "package": artifact_sha,
+                "challenge": challenge.sha256,
+            },
+        }
+        atomic_json(local / "execution.json", execution)
+        self.call(job, "executions", execution)
+        failure = None
+        self.runner.last_cleanup = None
+        raw = {"status": "failed"}
+        try:
+            guard.require()
+            with tempfile.TemporaryDirectory(dir=self.spool) as temporary:
+                artifact = self.artifacts.materialize(artifact_sha, Path(temporary) / "source")
+                run = self.runner.run(
+                    artifact, challenge.payload(), execution_id=execution["id"], cancelled=guard
+                )
+            raw["run"] = asdict(run)
+            atomic_json(local / "run.json", raw)
+            validate_output(run.output, challenge)
+            raw["status"] = "succeeded"
+            atomic_json(local / "run.json", raw)
+        except Exception as error:
+            failure = error
+            raw["reason"] = f"{type(error).__name__}: {error}"[:1024]
+            raw["failure"] = {
+                "error_type": type(error).__name__,
+                "message": str(error)[:4096],
+                "stderr": getattr(error, "stderr", "")[: 2 * 1024**2],
+            }
+            atomic_json(local / "run.json", raw)
+        finally:
+            cleanup = self.runner.last_cleanup or {
+                "absence_verified": False,
+                "method": "sandbox_destroyed",
+            }
+            self.save_cleanup(job, execution["id"], local, cleanup)
+        saved = self.save_run(job, execution, local, interrupted=guard.is_set())
+        if not cleanup.get("absence_verified"):
+            raise Quarantined("Execution cleanup remains unconfirmed")
+        if failure:
+            raise failure
+        return run, saved["id"], local
+
+    def evaluate(self, job, directory):
+        specification = job["contract"]["specification"]
+        if digest(specification) != job["contract"]["digest"]:
+            raise ValueError("Competition contract checksum mismatch")
+        if specification.get("executor_profile") != self.runner.profile:
+            raise ValueError("Worker runtime differs from the frozen competition contract")
+        scoring = specification.get("evaluator", {})
+        if scoring.get("name") != "fixed-thresholds-v1":
+            raise ValueError("Unsupported evaluator contract")
+        thresholds = Thresholds(**scoring["thresholds"])
+        timing = specification["timing"]
+        policy = Policy(
+            timing["repeats"],
+            timing["relative_margin"],
+            timing["absolute_margin"],
+            timing["maximum_cv"],
+        )
+        roles = {
+            "reference": job["contract"]["reference"],
+            "incumbent": job["incumbent"],
+            "challenger": job["artifact"],
+        }
+        with LeaseGuard(self.api, job, self.stopping) as guard:
+            for sha in set(roles.values()):
+                packed = directory / (sha + ".tar.gz")
+                self.api.download(sha, packed, job)
+                try:
+                    self.artifacts.ingest(packed, sha)
+                except ValueError:
+                    return self.finish(
+                        job,
+                        directory,
+                        {
+                            "outcome": "package_preparation_failed",
+                            "promoted": False,
+                            "competitive": False,
+                            "package": sha,
+                        },
+                    )
+            challenge, selected = self.draw(job, directory, guard)
+            runs = {role: [] for role in roles}
+            order = []
+            role = "reference"
+            result = {"competitive": job["contract"]["approved"], "promoted": False, "order": order}
+            try:
+                for repeat in range(policy.repeats):
+                    pair = ["incumbent", "challenger"]
+                    if (repeat + selected["initial_timing_reverse"]) % 2:
+                        pair.reverse()
+                    for role in ["reference", *pair] if repeat % 2 == 0 else [*pair, "reference"]:
+                        guard.require()
+                        order.append({"role": role, "repeat": repeat})
+                        runs[role].append(
+                            self.execute(
+                                job, role, repeat, roles[role], challenge, directory, guard
+                            )
+                        )
+                reference = runs["reference"][0][0].output
+                passes = {}
+                for role, values in runs.items():
+                    passes[role] = True
+                    for run, run_id, local in values:
+                        guard.require()
+                        check = compare(run.output, reference, challenge, thresholds)
+                        atomic_json(local / "assessment.json", check)
+                        report = self.api.upload(local / "assessment.json", "report", job)
+                        self.api.request(
+                            "POST",
+                            f"/v1/runs/{run_id}/assessment",
+                            {
+                                "token": job["token"],
+                                "report": report,
+                                "measurements": measurements(check, thresholds),
+                            },
+                        )
+                        passes[role] &= check["passed"]
+                speed = speed_decision(
+                    [r[0] for r in runs["challenger"]], [r[0] for r in runs["incumbent"]], policy
+                )
+                result |= {"fidelity_passed": passes, "speed": speed}
+                if not passes["reference"]:
+                    outcome = "reference_unstable_or_invalid"
+                elif not passes["incumbent"]:
+                    outcome = "incumbent_ineligible"
+                elif not passes["challenger"]:
+                    outcome = "challenger_fidelity_failed"
+                elif not speed["stable"]:
+                    outcome = "timing_inconclusive"
+                elif not speed["faster"]:
+                    outcome = "not_faster"
+                elif not result["competitive"]:
+                    outcome = "provisional_win"
+                else:
+                    outcome = "promoted"
+                result.update(outcome=outcome, promoted=outcome == "promoted")
+            except (ApiError, ApiUnavailable, httpx.TransportError):
+                raise
+            except Exception as error:
+                result.update(
+                    outcome="worker_quarantined"
+                    if isinstance(error, Quarantined)
+                    else f"{role}_failed",
+                    error_type=type(error).__name__,
+                )
+            guard.require()
+            return self.finish(job, directory, result)
+
+    def finish(self, job, directory, result):
+        decision = {
+            "outcome": result["outcome"],
+            "promote": result["promoted"],
+            "result": result,
+            "speedup": result.get("speed", {}).get("speedup"),
+        }
+        atomic_json(directory / "decision.json", decision)
+        receipt = self.call(job, "decision", decision)
+        self.current.unlink()
+        return receipt

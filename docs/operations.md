@@ -2,6 +2,8 @@
 
 This guide operates a dedicated test worker. It does not connect the running Nova Services API or deploy a public competition.
 
+This page describes the original local SQLite fixture. For the persistent API/PostgreSQL workflow and its recovery contract, use the [API-backed coordinator](api-worker.md).
+
 ## Reproduce checks
 
 ```sh

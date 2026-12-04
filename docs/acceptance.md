@@ -4,13 +4,14 @@ The development scaffold has executed evidence for queueing, restricted Docker e
 
 | Area | Executed evidence | Remaining launch work |
 |---|---|---|
-| Immutable ingestion and queue | Archive attack/size/quota tests, duplicate events, persisted jobs, retry history, worker locks and generation checks | Authenticated API event adapter and sustained-load/retention testing |
+| Immutable ingestion and queue | Archive attack/size/quota tests, duplicate events, persisted jobs, authenticated API ingestion, PostgreSQL history, worker locks and generation checks | Sustained-load/retention testing; future live submission adapter remains excluded |
 | Promotion state machine | Faster valid synthetic promotion, fidelity failure, tie/slower/noisy outcomes, reference instability, incumbent failure, stale generation, commit failure | Approved scientific fidelity/timing policy |
 | Actual container isolation | Linux Docker identity/capabilities/network/mount/resource tests; watchdog and descendant cleanup | Production coordinator separation and provider isolation review |
 | GPU isolation | Real CUDA backlog, detached child and OOM failures; zero remaining device memory/processes; before/after controls | Larger timing campaign; real disposable-worker implementation and tests |
 | Model fidelity | Real two-case protein-ligand repeatability and full nine-execution evaluator; symmetry/chemistry/metric unit tests | Broader private panel, independent targets, graded degradation controls, accepted false-rejection behavior |
 | Continuous trigger | Actual CLI daemon consumed a newly published mock upload | Nova Services integration, deliberately untouched in this phase |
-| Operations | CLI, evidence persistence, interrupted-job recovery, example Linux service, pinned CI template | CI activation requires workflow scope; production install, backup/restore drills, monitoring and feedback policy |
+| Persistent API | 52 passing real PostgreSQL/S3 checks; complete verified-TLS and six-container fixture lifecycle; raw runs saved before assessments; lost-response and coordinator-crash recovery | Production disposable-worker adapter, independent object-store backup/restore and retention |
+| Operations | CLI, evidence persistence, interrupted-job recovery, database backup/restore drill, example Linux service, pinned CI template | CI activation requires workflow scope; independent object backups, monitoring and feedback policy; deployment remains excluded |
 
 ## Functional scaffold
 

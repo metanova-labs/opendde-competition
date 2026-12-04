@@ -1,5 +1,6 @@
 """Protocol adapter for the unchanged upstream prediction model and stock dumper."""
 
+import base64
 import hashlib
 import json
 import os
@@ -17,10 +18,19 @@ from runner.batch_inference import build_predict_config
 from runner.inference import InferenceRunner, opendde_kernel_inference_context
 
 
-def plain(value):
+def plain(value, compact=False):
     if isinstance(value, torch.Tensor):
-        return value.detach().float().cpu().numpy().tolist()
-    return np.asarray(value, dtype=float).tolist()
+        value = value.detach().float().cpu().numpy()
+    data = np.asarray(value)
+    if compact and data.size >= 64:
+        data = np.ascontiguousarray(data, dtype="<f8" if data.dtype.itemsize > 4 else "<f4")
+        return {
+            "encoding": "base64",
+            "dtype": data.dtype.str,
+            "shape": list(data.shape),
+            "data": base64.b64encode(data.tobytes()).decode("ascii"),
+        }
+    return np.asarray(data, dtype=float).tolist()
 
 
 def identities(atoms):
@@ -79,12 +89,15 @@ def main():
             samples = []
             for index, coordinates in enumerate(prediction["coordinate"]):
                 summary = dict(prediction["summary_confidence"][index])
-                summary["atom_plddt"] = prediction["full_data"][index]["atom_plddt"]
+                summary.update(prediction["full_data"][index])
                 samples.append(
                     {
                         "atoms": names,
-                        "coordinates": plain(coordinates),
-                        "metrics": {key: plain(summary[key]) for key in job["metric_shapes"]},
+                        "coordinates": plain(coordinates, challenge["schema"] == 2),
+                        "metrics": {
+                            key: plain(summary[key], challenge["schema"] == 2)
+                            for key in job["metric_shapes"]
+                        },
                     }
                 )
             collected[job["id"]] = samples
@@ -94,7 +107,11 @@ def main():
             model_input = dict(job["input"]) | {"name": job["id"], "modelSeeds": [job["seed"]]}
             runner.run_jobs([model_input])
         torch.cuda.synchronize()
-        output = {"schema": 1, "nonce": challenge["nonce"], "predictions": collected}
+        output = {
+            "schema": challenge["schema"],
+            "nonce": challenge["nonce"],
+            "predictions": collected,
+        }
         print(
             json.dumps({"type": "result", "output": output}, allow_nan=False),
             file=protocol,

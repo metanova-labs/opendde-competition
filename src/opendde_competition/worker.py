@@ -284,9 +284,11 @@ class ApiEvaluator:
             selected["samples"],
             tuple(j["seed"] for j in selected["jobs"]),
             selected["nonce"],
+            schema=job["contract"]["specification"].get("output_schema", 1),
         )
         manifest = {
             "challenge": {
+                "schema": challenge.schema,
                 "nonce": challenge.nonce,
                 "samples": challenge.samples,
                 "jobs": [

@@ -80,7 +80,9 @@ def prepare(row, native, featurizer):
             {"ligand": {"ligand": "CCD_" + row["ligand_ccd_code"], "count": 1, "id": ["L"]}},
         ],
     }
-    _, atoms = featurizer.featurize(job)
+    data, atoms = featurizer.featurize(job)
+    atom_to_token = np.asarray(data["input_feature_dict"]["atom_to_token_idx"]).tolist()
+    token_count = max(atom_to_token) + 1
     names = [
         f"{c}:{int(r)}:{a}"
         for c, r, a in zip(atoms.chain_id, atoms.res_id, atoms.atom_name, strict=True)
@@ -131,6 +133,8 @@ def prepare(row, native, featurizer):
     shapes.update({key: [2] for key in chain_metrics})
     shapes.update({key: [2, 2] for key in pair_metrics})
     shapes["atom_plddt"] = [len(atoms)]
+    token_metrics = ("token_pair_pae", "token_pair_pde", "contact_probs")
+    shapes.update({key: [token_count, token_count] for key in token_metrics})
     case = {
         "id": row["system_id"],
         "stratum": row["stratum"],
@@ -150,6 +154,8 @@ def prepare(row, native, featurizer):
             **{key: [0] for key in chain_metrics},
             **{key: [0, 1] for key in pair_metrics},
         },
+        "atom_to_token": atom_to_token,
+        "metric_token_axes": {key: [0, 1] for key in token_metrics},
     }
     truth = {
         "id": row["system_id"],

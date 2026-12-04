@@ -162,7 +162,7 @@ def pair_metrics(candidate, reference, case, thresholds):
         contacts = float(
             np.count_nonzero(contacts_a ^ contacts_b) / max(np.count_nonzero(union), 1)
         )
-        metrics = {}
+        metrics, metric_rmse, metric_mean_absolute = {}, {}, {}
         chain_permutation = []
         for chain in case.chain_order:
             mapped = {
@@ -181,7 +181,10 @@ def pair_metrics(candidate, reference, case, thresholds):
                 value = np.take(value, chain_permutation, axis=axis)
             for axis in case.metric_token_axes.get(key, ()):
                 value = np.take(value, case.token_permutation(permutation), axis=axis)
-            metrics[key] = float(np.max(np.abs(value - target_metrics[key]), initial=0))
+            difference = value - target_metrics[key]
+            metrics[key] = float(np.max(np.abs(difference), initial=0))
+            metric_rmse[key] = float(np.sqrt(np.mean(difference**2)))
+            metric_mean_absolute[key] = float(np.mean(np.abs(difference)))
         values = {
             "complex_rmsd": rmsd(x, target),
             "protein_rmsd": protein,
@@ -193,7 +196,27 @@ def pair_metrics(candidate, reference, case, thresholds):
         ratios.extend(metrics[k] / thresholds.metric_absolute[k] for k in metrics)
         cost = max(ratios)
         if best is None or cost < best[0]:
-            best = cost, values | {"metric_absolute": metrics, "permutation": list(permutation)}
+            best = (
+                cost,
+                values
+                | {
+                    "metric_absolute": metrics,
+                    "metric_rmse": metric_rmse,
+                    "metric_mean_absolute": metric_mean_absolute,
+                    "permutation": list(permutation),
+                },
+            )
+    details = best[1]
+    original = candidate[0][details["permutation"]]
+    x = aligned(original, target, case.receptor)
+    details["pocket_rmsd"] = rmsd(x[list(case.pocket)], target[list(case.pocket)])
+    try:
+        local = aligned(original, target, case.pocket)
+        details["pocket_aligned_ligand_rmsd"] = rmsd(
+            local[list(case.ligand)], target[list(case.ligand)]
+        )
+    except ValueError:
+        details["pocket_aligned_ligand_rmsd"] = None
     return best
 
 

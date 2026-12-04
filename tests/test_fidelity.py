@@ -5,7 +5,8 @@ import numpy as np
 import pytest
 
 from opendde_competition.challenge import Case, Challenge
-from opendde_competition.fidelity import Thresholds, compare, validate_output
+from opendde_competition.fidelity import Thresholds, compare, pair_metrics, validate_output
+from opendde_competition.worker import measurements
 
 
 def test_rigid_alignment_symmetry_and_sample_order(output, challenge):
@@ -160,3 +161,38 @@ def test_chirality_constraint_rejects_reflection(case, challenge, output):
     candidate["predictions"]["case-a"][0]["coordinates"][3][2] = -2
     report = compare(candidate, output, challenge, Thresholds())
     assert "chirality" in report["cases"]["case-a"]["geometry_errors"][0]
+
+
+def test_pocket_diagnostics_preserve_pose_error_without_becoming_new_gates(case, challenge, output):
+    reference = validate_output(output, challenge)[case.id][0]
+    moving = reference[0].copy()
+    moving[list(case.ligand)] += [3, 4, 0]
+    _, pair = pair_metrics((moving, reference[1]), reference, case, Thresholds())
+    assert pair["pocket_rmsd"] < 1e-12
+    assert pair["pocket_aligned_ligand_rmsd"] == pytest.approx(5)
+    report = compare(output, output, challenge, Thresholds())
+    rows = measurements(report, Thresholds())
+    diagnostics = [
+        r
+        for r in rows
+        if r["endpoint"]
+        in {
+            "pocket_rmsd",
+            "pocket_aligned_ligand_rmsd",
+            "model_rmse:confidence",
+            "model_mae:confidence",
+        }
+    ]
+    assert len(diagnostics) == 12
+    assert all("limit" not in r and "passed" not in r for r in diagnostics)
+
+
+def test_underdetermined_pocket_alignment_is_explicitly_unavailable(case, challenge, output):
+    case = replace(case, pocket=(0,))
+    challenge = replace(challenge, cases=(case,))
+    report = compare(output, output, challenge, Thresholds())
+    assert report["passed"]
+    assert all(m["pocket_aligned_ligand_rmsd"] is None for m in report["cases"][case.id]["matches"])
+    assert not any(
+        r["endpoint"] == "pocket_aligned_ligand_rmsd" for r in measurements(report, Thresholds())
+    )

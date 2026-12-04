@@ -84,3 +84,19 @@ def test_token_pair_metrics_follow_both_axes_of_chemical_symmetry(case, challeng
 def test_token_topology_cannot_split_under_an_allowed_symmetry(case):
     with pytest.raises(ValueError, match="splits"):
         replace(case, atom_to_token=(0, 0, 1, 1, 2, 2, 3))
+
+
+def test_sparse_pair_error_preserves_maximum_rmse_and_mean_absolute(case, challenge, output):
+    case = replace(case, metric_shapes={"pae": (7, 7)})
+    challenge = replace(challenge, cases=(case,))
+    reference = deepcopy(output)
+    for sample in reference["predictions"][case.id]:
+        sample["metrics"] = {"pae": np.zeros((7, 7)).tolist()}
+    candidate = deepcopy(reference)
+    candidate["predictions"][case.id][0]["metrics"]["pae"][0][0] = 0.1
+    report = compare(candidate, reference, challenge, Thresholds(metric_absolute={"pae": 0.5}))
+    assert report["passed"]
+    match = next(m for m in report["cases"][case.id]["matches"] if m["candidate"] == 0)
+    assert match["metric_absolute"]["pae"] == pytest.approx(0.1)
+    assert match["metric_rmse"]["pae"] == pytest.approx(0.1 / 7)
+    assert match["metric_mean_absolute"]["pae"] == pytest.approx(0.1 / 49)

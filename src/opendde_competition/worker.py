@@ -163,6 +163,20 @@ def measurements(check, thresholds):
                         "passed": value <= limit,
                     }
                 )
+            for endpoint in ("pocket_rmsd", "pocket_aligned_ligand_rmsd"):
+                if match[endpoint] is not None:
+                    rows.append(
+                        common
+                        | {"endpoint": endpoint, "value": match[endpoint], "unit": "angstrom"}
+                    )
+            for group, prefix in (
+                ("metric_rmse", "model_rmse:"),
+                ("metric_mean_absolute", "model_mae:"),
+            ):
+                rows.extend(
+                    common | {"endpoint": prefix + endpoint, "value": value}
+                    for endpoint, value in match[group].items()
+                )
     return rows
 
 

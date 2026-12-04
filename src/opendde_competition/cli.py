@@ -2,6 +2,7 @@ import argparse
 import gzip
 import hashlib
 import io
+import os
 import signal
 import tarfile
 import time
@@ -74,6 +75,16 @@ def main():
     package = commands.add_parser("pack")
     package.add_argument("source", type=Path)
     package.add_argument("destination", type=Path)
+    pool = commands.add_parser("register-pool")
+    pool.add_argument("--definitions", type=Path, required=True)
+    pool.add_argument("--sha256", required=True)
+    pool.add_argument("--provenance", type=Path, required=True)
+    pool.add_argument("--release", required=True)
+    pool.add_argument("--receipt", type=Path, required=True)
+    pool.add_argument("--api-url", required=True)
+    pool.add_argument("--key-env", default="OPENDDE_API_KEY")
+    pool.add_argument("--ca-file")
+    pool.add_argument("--loopback-http", action="store_true")
     for name in ("ingest", "once", "serve", "status", "contract", "retry"):
         command = commands.add_parser(name)
         command.add_argument("--config", type=Path, required=True)
@@ -84,6 +95,38 @@ def main():
     args = parser.parse_args()
     if args.command == "pack":
         print(pack(args.source, args.destination))
+        return
+    if args.command == "register-pool":
+        from .api import ApiClient
+        from .codec import dumps
+        from .pool import register_pool
+
+        api = ApiClient(
+            args.api_url,
+            os.environ[args.key_env],
+            ca_file=args.ca_file,
+            loopback_http=args.loopback_http,
+        )
+        try:
+            result = register_pool(
+                api,
+                args.definitions,
+                args.sha256,
+                loads(args.provenance.read_bytes()),
+                args.release,
+                args.receipt,
+                progress=lambda done, total: (
+                    print(
+                        dumps({"event": "pool_upload", "completed": done, "cases": total}).decode(),
+                        flush=True,
+                    )
+                    if done % 100 == 0 or done == total
+                    else None
+                ),
+            )
+            print(dumps(result).decode())
+        finally:
+            api.close()
         return
     evaluator, inbox = build_evaluator(args.config)
     try:

@@ -19,6 +19,57 @@ def read_json(path):
     return json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
 
 
+def selected_receipts(root):
+    sessions = {}
+    for path in sorted(root.glob("runs/*/attempt-*/*.result.json")):
+        sessions.setdefault(path.parent.parent.name, {}).setdefault(path.parent, []).append(path)
+    selected, decisions = [], []
+    for session, attempts in sorted(sessions.items()):
+        ordered = sorted(attempts, key=lambda p: int(p.name.removeprefix("attempt-")))
+        if len(ordered) == 1:
+            chosen = ordered[0]
+        else:
+            plan = read_json(root / "prepared/protocol.json")
+            cases = read_json(root / "prepared/cases.json")
+            specification = next(row for row in plan["sessions"] if row["id"] == session)
+            expected = {
+                (case["id"], i, seed)
+                for case in cases
+                for i, seed in enumerate(specification["seeds"])
+            }
+            completed = []
+            for attempt in ordered:
+                metadata = read_json(attempt / "session.json")
+                inventory = [
+                    (row["case"], row["round"], row["seed"])
+                    for path in attempts[attempt]
+                    if (row := read_json(path))
+                ]
+                if (
+                    metadata["status"] == "complete"
+                    and len(inventory) == len(expected)
+                    and set(inventory) == expected
+                ):
+                    completed.append(attempt)
+            if not completed:
+                raise ValueError(
+                    "Repeated session has no complete primary attempt; do not mix partial attempts"
+                )
+            chosen = completed[0]
+        selected.extend(attempts[chosen])
+        decisions.append(
+            {
+                "session": session,
+                "selected_attempt": chosen.name,
+                "selected_jobs": len(attempts[chosen]),
+                "excluded_partial_or_later_jobs": sum(
+                    len(paths) for attempt, paths in attempts.items() if attempt != chosen
+                ),
+            }
+        )
+    return selected, decisions
+
+
 def load_prediction(receipt, path):
     artifact = path.with_name(receipt["artifact"])
     if hashlib.sha256(artifact.read_bytes()).hexdigest() != receipt["artifact_sha256"]:
@@ -223,7 +274,8 @@ def main():
         if r["partition"] == args.partition
     }
     records = {}
-    for path in sorted(args.root.rglob("*.result.json")):
+    paths, adjudication = selected_receipts(args.root)
+    for path in paths:
         row = read_json(path)
         if row["case"] not in truths:
             continue
@@ -238,6 +290,7 @@ def main():
         "schema": 1,
         "partition": args.partition,
         "thresholds_approved": False,
+        "attempt_selection": adjudication,
         "planned_targets": len(truths),
         "completed_jobs": len(records),
         "completed_structures": sum(

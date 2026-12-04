@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "141b7682559cdef9c9b34eb0e75e2c73a61f6247ad3cd8617e0d052f788961f1",
+  "archive_bytes": 58511360,
+  "verified_and_validated_cases": 4091,
+  "maximum_tokens": 648,
+  "unchanged_cases": 4091,
+  "unchanged_experimental_sha256": "c7a72275df5950748c8015c0bfef7a86f1ac8353a72a298ced6472fd5f746b22",
+  "additional_endpoints": [
+    "token_pair_pae",
+    "token_pair_pde",
+    "contact_probs"
+  ],
+  "production_gate_approved": false
+}

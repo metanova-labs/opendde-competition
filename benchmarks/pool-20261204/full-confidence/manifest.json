@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "base_pool_archive_sha256": "a158668fff150e9e1b06933a52169bd69c10d685d385954b5c6a1b723f36d63a",
+  "unchanged_cases": 4091,
+  "unchanged_experimental_sha256": "c7a72275df5950748c8015c0bfef7a86f1ac8353a72a298ced6472fd5f746b22",
+  "files": {
+    "cases.json.gz": {
+      "sha256": "7bd8f928b9da0cf0263dcb0b2454bd3cd784320f93469f1c462f4a51bdf7151f",
+      "bytes": 58460494
+    },
+    "prepare_study_panel.py": {
+      "sha256": "97ceb985cf66f94aad5f50c8d76454e125293721ae457a078af76a495ba541ee",
+      "bytes": 9519
+    },
+    "preparation.json": {
+      "sha256": "05342387794508be30efc680f6d72ca9c146ddd59e5e42361da56cc74d1c9c88",
+      "bytes": 32073
+    }
+  }
+}

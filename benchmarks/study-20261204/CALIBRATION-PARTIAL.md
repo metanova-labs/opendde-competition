@@ -16,3 +16,9 @@ Stock changed-seed comparisons also vary widely: 58 completed target/seed pairs 
 These findings justify continuing the deterministic investigation. They do not approve a new reference profile or a tolerance. Across-process repeats, additional seeds, all reduced-step controls, degradation sensitivity, experimental comparisons and independent validation remain outstanding. Even if these 29 targets were treated as independent draws, zero failures gives a one-sided 95% upper bound of approximately 9.8% on the population failure probability; five structures per job do not multiply the number of independent targets.
 
 Stock `deterministic=false` remains the current reference. Both configurations use the fixed study's no-MSA/no-template inputs. Research timings include instrumentation and persistent model reuse and are not competition speed scores. Provisional chemical diagnostics are preserved in the data and are not approved acceptance thresholds.
+
+## 11:11:42 UTC checkpoint
+
+The next verified archive preserves 509 completed jobs. Calibration-only analysis now includes **265 jobs and 1,325 structures**. All 29 same-seed stock comparisons across fresh processes have identical prepared features but different output arrays; their median target-level complex RMSD is 6.948 Å and ligand RMSD is 4.960 Å. Fifty-eight deterministic changed-seed comparisons have medians of 7.768 Å and 6.157 Å. This confirms meaningful seed-dependent variation despite exact same-seed deterministic repeats within a process. Deterministic repeats across fresh processes have not yet been analyzed.
+
+`calibration-111142.json.gz` and its manifest preserve the measurements and source/checkpoint hashes. The separate [input-similarity audit](INPUT-DIVERSITY.md) found related sequences across the split. No validation prediction output has been examined, and no gate has been approved.

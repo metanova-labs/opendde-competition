@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "3b01824d8fafdd241783a47cfdaddbc1837fa1465288f53f496555ef9ada39fe",
+  "checkpoint_bytes": 2657536000,
+  "completed_jobs_preserved": 509,
+  "analysis_partition": "calibration",
+  "analyzed_jobs": 265,
+  "analyzed_structures": 1325,
+  "report_sha256": "b39771b962b13394fd9e0aa4f1b9f94c362cfa4e5523669764bbc75c8b9e6b79",
+  "source": {
+    "scripts/analyze_study.py": "8e5d7788196aae16feedfc4bbc9de7e32105d3b0c8ac55d240dd6afe9cfadec7",
+    "src/opendde_competition/fidelity.py": "31891dafc3d265496d35a509c662e804de72b563850695c387745861426cbac6",
+    "src/opendde_competition/challenge.py": "7175187ef0e5aea275b3faf8b515e03e93eca7eaed3410829b7fbd182c80a7b6"
+  }
+}

@@ -6,7 +6,7 @@ The frozen PLINDER 2026-09 metadata filters produced 4,333 candidates. Pinned so
 
 `eligible.json.gz` preserves all 4,333 metadata candidates. `source-provenance.json.gz` records upstream revision URLs and hashes. `manifest.json` records hashes of the original prepared files and exact preparation scripts. `verification.json` identifies the independently downloaded and checksum-verified 170,035,200-byte archive, which includes the complete case definitions and mapped experimental coordinates. Large coordinates remain outside Git; their durable object-store registration is a separate acceptance item.
 
-This first archive covers atom confidence plus summary and chain confidence fields. A separate extension adds explicit atom-to-token mappings and full token-pair confidence matrices. It does not overwrite the frozen 56-case inference study or this archive.
+This first archive covers atom confidence plus summary and chain confidence fields. The [verified full-confidence extension](full-confidence/README.md) adds explicit atom-to-token mappings and full token-pair confidence matrices for all 4,091 cases. It does not overwrite the frozen 56-case inference study or this archive.
 
 The pool is diverse enough to broaden validation, but pool size alone cannot prevent precomputation. The competition also requires packages and selection rules frozen before the future block, fresh derived seeds, no discretionary redraws, input isolation until readiness and a fidelity rule that is sensitive to meaningful changes. Published cluster labels are retained; a particular pairwise sequence-identity bound is not inferred from their names.
 

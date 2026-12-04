@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "measured_constructed_output_bytes": 47899526,
+  "values": "zero-filled float32 arrays; actual molecule topology; no model predictions",
+  "small_scalar_serialization_headroom_bytes": 65536,
+  "largest_by_stratum": {
+    "medium": {
+      "id": "8eac__1__1.A__1.C",
+      "tokens": 349,
+      "atoms": 2387,
+      "numeric_elements_per_sample": 374982
+    },
+    "small": {
+      "id": "3r5y__3__1.C__1.G",
+      "tokens": 200,
+      "atoms": 1205,
+      "numeric_elements_per_sample": 124851
+    },
+    "large": {
+      "id": "7eij__1__1.A__1.C",
+      "tokens": 648,
+      "atoms": 4892,
+      "numeric_elements_per_sample": 1279311
+    }
+  },
+  "samples_per_case": 5,
+  "cases": 3,
+  "default_stdout_limit_bytes": 67108864,
+  "arbitrary_larger_batches_fit": false
+}

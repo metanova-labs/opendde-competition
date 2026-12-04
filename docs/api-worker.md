@@ -50,7 +50,9 @@ Outputs, logs, setup time, inference time and runtime provenance are uploaded af
 
 On restart, the coordinator reconciles outstanding executions, uploads surviving forensic evidence and interrupts the attempt. It does not repeat an already revealed challenge automatically. A lost final response is replayed from the saved decision. An explicit API retry retains the original draw. Failed cleanup keeps the queue fenced until verified recovery; never remove a quarantine marker merely to resume the queue.
 
-The private local spool holds in-flight delivery receipts, not the competition's authoritative history. Keep it on durable private storage for coordinator restart recovery. After host loss, an administrator must reconcile provider resources before releasing the API fence. Retention and object-store backup policies also need to cover uploaded evidence.
+The private local spool holds in-flight delivery receipts, not the competition's authoritative history. Keep it on durable private storage for coordinator restart recovery. A terminal API acknowledgement is saved before the current-attempt marker is removed. Before claiming another job, the worker removes those acknowledged local copies and its package cache; every next attempt downloads immutable packages again. Unacknowledged attempts are preserved and block a new claim. Each coordinator needs its own state directory. Cache exhaustion is an infrastructure interruption, never an invalid-package decision.
+
+After host loss, an administrator must reconcile provider resources before releasing the API fence. Retention and object-store backup policies also need to cover uploaded evidence.
 
 ## Current acceptance boundary
 

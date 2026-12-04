@@ -15,6 +15,10 @@ from .codec import dumps, loads
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 
+class StorageUnavailable(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class ArchiveLimits:
     compressed_bytes: int = 256 * 1024**2
@@ -66,6 +70,18 @@ class ArtifactStore:
             fcntl.flock(lock, fcntl.LOCK_EX)
             return self._ingest(source, expected_sha256)
 
+    def clear(self):
+        with (self.root / "ingest.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            for path in self.root.iterdir():
+                if not (HEX.fullmatch(path.name) or path.name.startswith("stage-")):
+                    continue
+                if path.is_symlink() or not path.is_dir():
+                    raise StorageUnavailable("Unexpected package cache entry")
+                for directory, _, _ in os.walk(path, followlinks=False):
+                    Path(directory).chmod(0o700)
+                shutil.rmtree(path)
+
     def _ingest(self, source: Path, expected_sha256: str) -> Artifact:
         if not HEX.fullmatch(expected_sha256):
             raise ValueError("Invalid archive digest")
@@ -77,8 +93,8 @@ class ArtifactStore:
             used + reserve > self.limits.storage_bytes
             or shutil.disk_usage(self.root).free < reserve + 64 * 1024**2
         ):
-            raise ValueError("Artifact storage quota or free-space reserve exceeded")
-        with tempfile.TemporaryDirectory(dir=self.root) as temporary:
+            raise StorageUnavailable("Artifact storage quota or free-space reserve exceeded")
+        with tempfile.TemporaryDirectory(dir=self.root, prefix="stage-") as temporary:
             stage = Path(temporary)
             packed = stage / "archive.tar"
             hasher = hashlib.sha256()
@@ -144,6 +160,8 @@ class ArtifactStore:
             raise ValueError("Archive parser exceeded wall-time limit") from error
         if result.returncode:
             message = result.stderr[:512].decode("utf-8", errors="replace")
+            if result.returncode == 75:
+                raise StorageUnavailable(message or "Archive storage is unavailable")
             raise ValueError(message or "Archive parser exceeded resource limits")
 
     def _extract_bounded(self, packed: Path, destination: Path):

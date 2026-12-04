@@ -4,7 +4,7 @@ import signal
 from pathlib import Path
 
 from .api import ApiClient, ApiError, ApiUnavailable
-from .artifacts import ArchiveLimits, ArtifactStore
+from .artifacts import ArchiveLimits, ArtifactStore, StorageUnavailable
 from .codec import dumps, loads
 from .runner import DockerConfig, DockerRunner, Limits, Quarantined, RunFailure
 from .worker import ApiEvaluator, CommandPublisher
@@ -70,7 +70,7 @@ def main():
             except Quarantined:
                 print(dumps({"event": "worker_quarantined"}).decode(), flush=True)
                 raise
-            except (ApiUnavailable, RunFailure):
+            except (ApiUnavailable, RunFailure, StorageUnavailable):
                 print(
                     dumps({"event": "evaluation_interrupted", "recovery_pending": True}).decode(),
                     flush=True,

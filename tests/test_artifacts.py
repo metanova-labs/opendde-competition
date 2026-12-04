@@ -3,7 +3,7 @@ import tarfile
 
 import pytest
 
-from opendde_competition.artifacts import ArchiveLimits, ArtifactStore
+from opendde_competition.artifacts import ArchiveLimits, ArtifactStore, StorageUnavailable
 from opendde_competition.cli import pack
 
 
@@ -90,8 +90,33 @@ def test_missing_manifest_is_an_invalid_package(tmp_path, archive_factory):
 def test_storage_quota_is_enforced_before_expansion(tmp_path, archive_factory):
     path, digest = archive_factory()
     limits = ArchiveLimits(expanded_bytes=1024, storage_bytes=100)
-    with pytest.raises(ValueError, match="storage quota"):
+    with pytest.raises(StorageUnavailable, match="storage quota"):
         ArtifactStore(tmp_path / "bounded", limits).ingest(path, digest)
+
+
+def test_previous_packages_can_be_removed_and_downloaded_again(tmp_path, archive_factory):
+    path, digest = archive_factory()
+    store = ArtifactStore(tmp_path / "cache")
+    store.ingest(path, digest)
+    stale = store.root / "stage-interrupted"
+    stale.mkdir()
+    (stale / "partial").write_bytes(b"interrupted extraction")
+    store.clear()
+    assert {p.name for p in store.root.iterdir()} == {"ingest.lock"}
+    store.ingest(path, digest)
+    materialized = store.materialize(digest, tmp_path / "execution")
+    assert (materialized.directory / "main.py").read_text() == "print('fixture')\n"
+
+
+def test_cache_cleanup_does_not_follow_a_link(tmp_path):
+    protected = tmp_path / "protected"
+    protected.mkdir()
+    (protected / "keep").write_bytes(b"preserve")
+    store = ArtifactStore(tmp_path / "cache")
+    (store.root / ("a" * 64)).symlink_to(protected, target_is_directory=True)
+    with pytest.raises(StorageUnavailable):
+        store.clear()
+    assert (protected / "keep").read_bytes() == b"preserve"
 
 
 def test_pack_preserves_executable_and_is_reproducible(tmp_path):

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "reason": "The original driver retains its 13:45 UTC preservation cutoff even after the rental was extended. The sequential continuation may restart an incomplete session under a longer bounded execution window.",
+  "fixed_inputs": "Preserve the original cases, seeds, sample counts, settings and order. Do not redraw cases or alter the scientific protocol.",
+  "primary_attempt": "For any session with multiple attempts, use the lowest numbered attempt whose session receipt says complete and whose completed job inventory matches the frozen protocol. Choose by completion metadata only, before analyzing its predictions. If no attempt is complete, do not use a mixture of attempts for primary analysis.",
+  "preservation": "Retain all prior partial attempts and their completed outputs. Report their additional inference jobs, structures, time and cost separately. Never erase an inconvenient result or choose an attempt by quality.",
+  "validation": "Validation prediction outputs remain sealed until the candidate analysis policy is frozen. Infrastructure completion metadata does not constitute a fidelity result.",
+  "reference": "Stock deterministic=false remains the reference. No threshold, model configuration or scientific acceptance decision is changed by this recovery rule."
+}

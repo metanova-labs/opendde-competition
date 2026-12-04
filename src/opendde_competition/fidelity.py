@@ -1,3 +1,6 @@
+import base64
+import binascii
+import math
 from dataclasses import asdict, dataclass, field
 
 import numpy as np
@@ -31,8 +34,30 @@ class Thresholds:
                 raise ValueError("Tolerances must be positive")
 
 
-def array(value, shape):
-    a = np.asarray(value)
+def array(value, shape, compact=False):
+    if isinstance(value, dict):
+        if (
+            not compact
+            or set(value) != {"encoding", "dtype", "shape", "data"}
+            or value["encoding"] != "base64"
+            or value["dtype"] not in ("<f4", "<f8")
+            or value["shape"] != list(shape)
+            or not isinstance(value["data"], str)
+        ):
+            raise ValueError("Invalid compact numeric array")
+        dtype = np.dtype(value["dtype"])
+        size = math.prod(shape) * dtype.itemsize
+        if len(value["data"]) != 4 * ((size + 2) // 3):
+            raise ValueError("Compact array size differs from required shape")
+        try:
+            raw = base64.b64decode(value["data"], validate=True)
+        except (ValueError, binascii.Error) as error:
+            raise ValueError("Invalid numeric array encoding") from error
+        if len(raw) != size:
+            raise ValueError("Compact array byte count differs from required shape")
+        a = np.frombuffer(raw, dtype=dtype).reshape(shape)
+    else:
+        a = np.asarray(value)
     if a.dtype.kind not in "fiu" or a.shape != shape or not np.isfinite(a).all():
         raise ValueError("Wrong numeric shape or nonfinite values")
     a = a.astype(np.float64)
@@ -44,7 +69,11 @@ def array(value, shape):
 def validate_output(output: dict, challenge: Challenge):
     if not isinstance(output, dict) or set(output) != {"schema", "nonce", "predictions"}:
         raise ValueError("Invalid output envelope")
-    if output["schema"] != 1 or output["nonce"] != challenge.nonce:
+    if (
+        type(output["schema"]) is not int
+        or output["schema"] != challenge.schema
+        or output["nonce"] != challenge.nonce
+    ):
         raise ValueError("Output belongs to another challenge")
     predictions = output["predictions"]
     if not isinstance(predictions, dict) or set(predictions) != {
@@ -66,7 +95,7 @@ def validate_output(output: dict, challenge: Challenge):
                 case.metric_shapes
             ):
                 raise ValueError("Missing or unexpected model metrics")
-            coordinates = array(sample["coordinates"], (len(case.atoms), 3))
+            coordinates = array(sample["coordinates"], (len(case.atoms), 3), challenge.schema == 2)
             receptor = coordinates[list(case.receptor)]
             if np.linalg.matrix_rank(receptor - receptor.mean(axis=0)) < 2:
                 raise ValueError("Degenerate receptor coordinates")
@@ -74,7 +103,7 @@ def validate_output(output: dict, challenge: Challenge):
                 (
                     coordinates,
                     {
-                        k: array(sample["metrics"][k], shape)
+                        k: array(sample["metrics"][k], shape, challenge.schema == 2)
                         for k, shape in case.metric_shapes.items()
                     },
                 )
@@ -84,6 +113,7 @@ def validate_output(output: dict, challenge: Challenge):
 
 
 def aligned(moving, target, receptor):
+    moving, target = np.asarray(moving, dtype=float), np.asarray(target, dtype=float)
     x, y = moving[list(receptor)], target[list(receptor)]
     x0, y0 = x.mean(axis=0), y.mean(axis=0)
     if np.linalg.matrix_rank(x - x0) < 2 or np.linalg.matrix_rank(y - y0) < 2:
@@ -149,6 +179,8 @@ def pair_metrics(candidate, reference, case, thresholds):
                 value = np.take(value, permutation, axis=axis)
             for axis in case.metric_chain_axes.get(key, ()):
                 value = np.take(value, chain_permutation, axis=axis)
+            for axis in case.metric_token_axes.get(key, ()):
+                value = np.take(value, case.token_permutation(permutation), axis=axis)
             metrics[key] = float(np.max(np.abs(value - target_metrics[key]), initial=0))
         values = {
             "complex_rmsd": rmsd(x, target),

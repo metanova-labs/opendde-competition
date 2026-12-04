@@ -1,0 +1,977 @@
+{
+  "prepared": 4091,
+  "failures": [
+    {
+      "system_id": "24uh__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "24wc__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "24xi__1__1.B__1.M",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "29mo__1__1.A__1.D",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "31hp__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "4gnv__1__1.A__1.C",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "6i0w__1__1.A__1.J",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "6u6a__1__1.A__1.D",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "7jiw__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "7u35__1__1.A__1.D",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "8riu__1__1.B__1.EA",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "8rja__1__1.K__1.TB",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "8uzn__1__1.A__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "8vc5__1__1.A__1.C",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9d64__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9d71__1__1.A__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9f77__1__1.A__1.D",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9f78__1__1.A__1.C",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9ny7__1__1.B__1.H",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9nze__3__1.C__1.S",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9pg0__1__1.B__1.F",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9t54__1__1.A__1.F",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9w11__1__1.B__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9w12__1__1.B__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9w13__1__1.B__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9x2k__1__1.A__1.B",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "9zpb__1__1.A__1.E",
+      "reason": "Pinned source revision unavailable"
+    },
+    {
+      "system_id": "10aj__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1C4J could not be parsed"
+    },
+    {
+      "system_id": "11tu__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1DAR could not be parsed"
+    },
+    {
+      "system_id": "11tv__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1E2O could not be parsed"
+    },
+    {
+      "system_id": "13lw__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1DG6 could not be parsed"
+    },
+    {
+      "system_id": "1g2l__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1iyb__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "1j1f__1__1.A__1.B",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "1j1g__1__1.A__1.B",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "1ktt__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1tx7__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1tx8__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1u6q__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1v3e__1__1.A__1.H",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1w7x__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1wun__1__1.B__1.O",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1ygc__1__1.A__1.K",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1yni__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1ypj__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "1z6j__1__1.B__1.G",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "27gz__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1MHI could not be parsed"
+    },
+    {
+      "system_id": "28wf__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1J0V could not be parsed"
+    },
+    {
+      "system_id": "2a2x__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2b11__2__1.C__1.G",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "2ec9__1__1.B__1.P",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2ekt__1__1.A__1.F",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "2fxv__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "2h7s__1__1.A__1.C",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "2hvc__1__1.A__1.B",
+      "reason": "ValueError: Complete ligand symmetry group exceeds the explicit bound"
+    },
+    {
+      "system_id": "2r2m__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2r2w__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2xvn__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2ya7__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2zcs__1__1.A__1.B",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "2zsu__1__1.A__1.G",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "2zy1__1__1.A__1.B",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "31wa__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1KCT could not be parsed"
+    },
+    {
+      "system_id": "31wb__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1KCQ could not be parsed"
+    },
+    {
+      "system_id": "31wc__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1KCR could not be parsed"
+    },
+    {
+      "system_id": "3a82__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3a8a__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3c27__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3h8b__5__1.E__1.K",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3kmx__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3ldx__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3o35__2__1.B__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "3pcw__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3pen__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "3pws__1__1.B__1.G",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "3rxb__1__1.A__1.G",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3up9__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3vfe__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3vqs__4__1.D__1.J",
+      "reason": "ValueError: Complete ligand symmetry group exceeds the explicit bound"
+    },
+    {
+      "system_id": "3wd1__1__1.A__1.O",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3wd3__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "3wtn__11__1.I__1.OB",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4b0q__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4dkr__1__1.A__1.O",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4g0z__1__1.A__1.B",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "4ish__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4isi__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4n73__1__1.A__1.B",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "4p86__1__1.C__1.J",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "4pow__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4pp0__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4q9f__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "4xqg__1__1.B__1.M",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4xx3__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4xx4__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4y4z__1__1.A__1.H",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4y5m__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "4z2l__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5c9m__4__1.D__1.L",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "5cig__1__1.A__1.E",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "5gyr__1__1.B__1.J",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "5ijr__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5ise__2__1.C__1.O",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5ito__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5itp__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5iyy__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5j1x__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5j9o__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5jgq__2__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5jhk__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5jvy__1__1.A__1.E",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "5ovz__2__1.B__1.N",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5za8__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5zaf__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5zag__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5zaj__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "5zc5__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6ag7__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6e23__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6epx__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6gd8__2__1.B__1.I",
+      "reason": "ValueError: Complete ligand symmetry group exceeds the explicit bound"
+    },
+    {
+      "system_id": "6haj__2__1.B__1.D",
+      "reason": "ValueError: Complete ligand symmetry group exceeds the explicit bound"
+    },
+    {
+      "system_id": "6hia__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6jig__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "6l04__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6nwt__1__1.A__1.C",
+      "reason": "ValueError: Complete ligand symmetry group exceeds the explicit bound"
+    },
+    {
+      "system_id": "6oi1__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6qfe__1__1.A__1.G",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6qfg__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6qfh__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6r4k__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6s3x__1__1.A__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6s49__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6s70__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6s71__2__1.B__1.H",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "6yka__1__1.B__1.M",
+      "reason": "ValueError: Missing coordinates for some atoms"
+    },
+    {
+      "system_id": "6ykb__1__1.A__1.C",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "7aba__1__1.A__1.C",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "7aba__2__1.B__1.D",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "7ant__2__1.B__1.J",
+      "reason": "ValueError: CCD stereocenter is nearly planar"
+    },
+    {
+      "system_id": "7i85__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1B0C could not be parsed"
+    },
+    {
+      "system_id": "7jwx__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7lr9__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7nlp__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7ppq__1__1.B__1.H",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7pu8__1__1.B__1.H",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7puq__1__1.A__1.E",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7qhz__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7qi0__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7vlo__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7vlp__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7vlq__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7vm7__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7wa2__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7wb6__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "7yrz__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8bz9__1__1.A__1.F",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hvk__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hvl__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hvm__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hvn__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hvo__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8hzr__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "8ujy__1__1.B__1.D",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9dn9__1__1.B__1.H",
+      "reason": "ValueError: CCD component A1BED could not be parsed"
+    },
+    {
+      "system_id": "9hg1__1__1.D__1.X",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "9i0a__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1IZI could not be parsed"
+    },
+    {
+      "system_id": "9i1t__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1IZ2 could not be parsed"
+    },
+    {
+      "system_id": "9i9e__2__1.B__1.F",
+      "reason": "ValueError: CCD component A1I1S could not be parsed"
+    },
+    {
+      "system_id": "9i9g__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1I1L could not be parsed"
+    },
+    {
+      "system_id": "9i9u__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1I1H could not be parsed"
+    },
+    {
+      "system_id": "9ih5__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1I4E could not be parsed"
+    },
+    {
+      "system_id": "9jaf__1__1.B__1.O",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "9jem__2__1.B__1.F",
+      "reason": "ValueError: CCD component A1EBJ could not be parsed"
+    },
+    {
+      "system_id": "9jep__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1EBQ could not be parsed"
+    },
+    {
+      "system_id": "9jgt__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9jgu__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9jgv__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9jgw__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9jgy__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9jvl__2__1.B__1.F",
+      "reason": "ValueError: CCD component A1EDB could not be parsed"
+    },
+    {
+      "system_id": "9jvy__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1EDC could not be parsed"
+    },
+    {
+      "system_id": "9lh1__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1EJ5 could not be parsed"
+    },
+    {
+      "system_id": "9lmj__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1L7E could not be parsed"
+    },
+    {
+      "system_id": "9lmz__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1EY1 could not be parsed"
+    },
+    {
+      "system_id": "9lsn__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1EL7 could not be parsed"
+    },
+    {
+      "system_id": "9lzo__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9lzr__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9m6v__1__1.A__1.C",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9mci__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1EN0 could not be parsed"
+    },
+    {
+      "system_id": "9mcl__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1EN0 could not be parsed"
+    },
+    {
+      "system_id": "9n23__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1BVC could not be parsed"
+    },
+    {
+      "system_id": "9nhg__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1BX8 could not be parsed"
+    },
+    {
+      "system_id": "9o37__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1B7X could not be parsed"
+    },
+    {
+      "system_id": "9oml__2__1.B__1.M",
+      "reason": "ValueError: Experimental ligand has missing model atoms"
+    },
+    {
+      "system_id": "9prf__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1CQW could not be parsed"
+    },
+    {
+      "system_id": "9prg__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1CJK could not be parsed"
+    },
+    {
+      "system_id": "9prh__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1CJL could not be parsed"
+    },
+    {
+      "system_id": "9prj__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1CJN could not be parsed"
+    },
+    {
+      "system_id": "9prk__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1CJO could not be parsed"
+    },
+    {
+      "system_id": "9prl__2__1.B__1.D",
+      "reason": "ValueError: CCD component A1CJP could not be parsed"
+    },
+    {
+      "system_id": "9prm__2__1.B__1.E",
+      "reason": "ValueError: CCD component A1CJQ could not be parsed"
+    },
+    {
+      "system_id": "9psq__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1CLC could not be parsed"
+    },
+    {
+      "system_id": "9q3z__1__1.A__1.B",
+      "reason": "ValueError: Model ligand atoms differ from the complete chemical template"
+    },
+    {
+      "system_id": "9q89__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1I4J could not be parsed"
+    },
+    {
+      "system_id": "9qdy__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1I6B could not be parsed"
+    },
+    {
+      "system_id": "9qg0__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1I6U could not be parsed"
+    },
+    {
+      "system_id": "9qsd__1__1.A__1.F",
+      "reason": "ValueError: CCD component A1I94 could not be parsed"
+    },
+    {
+      "system_id": "9rgc__1__1.A__1.Q",
+      "reason": "ValueError: CCD component A1JF0 could not be parsed"
+    },
+    {
+      "system_id": "9rhn__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1JF9 could not be parsed"
+    },
+    {
+      "system_id": "9rho__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1JGA could not be parsed"
+    },
+    {
+      "system_id": "9rjh__1__1.B__1.H",
+      "reason": "ValueError: CCD component A1JGW could not be parsed"
+    },
+    {
+      "system_id": "9rjj__1__1.A__1.G",
+      "reason": "ValueError: CCD component A1JG0 could not be parsed"
+    },
+    {
+      "system_id": "9rjm__1__1.A__1.G",
+      "reason": "ValueError: CCD component A1JGX could not be parsed"
+    },
+    {
+      "system_id": "9rjn__1__1.C__1.G",
+      "reason": "ValueError: CCD component A1JGZ could not be parsed"
+    },
+    {
+      "system_id": "9rjp__1__1.C__1.G",
+      "reason": "ValueError: CCD component A1JG2 could not be parsed"
+    },
+    {
+      "system_id": "9rqq__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1JIF could not be parsed"
+    },
+    {
+      "system_id": "9rrp__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1JI1 could not be parsed"
+    },
+    {
+      "system_id": "9rue__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1JJL could not be parsed"
+    },
+    {
+      "system_id": "9snd__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1JOW could not be parsed"
+    },
+    {
+      "system_id": "9t0b__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1JSO could not be parsed"
+    },
+    {
+      "system_id": "9t2v__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1JS8 could not be parsed"
+    },
+    {
+      "system_id": "9t9e__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1JUQ could not be parsed"
+    },
+    {
+      "system_id": "9t9g__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1JUO could not be parsed"
+    },
+    {
+      "system_id": "9tdq__2__1.B__1.F",
+      "reason": "ValueError: CCD component A1JVJ could not be parsed"
+    },
+    {
+      "system_id": "9tl4__1__1.A__1.E",
+      "reason": "ValueError: CCD component A1JWE could not be parsed"
+    },
+    {
+      "system_id": "9tm1__1__1.A__1.D",
+      "reason": "ValueError: CCD component A1JWP could not be parsed"
+    },
+    {
+      "system_id": "9u7g__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1EOH could not be parsed"
+    },
+    {
+      "system_id": "9u7s__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1EOJ could not be parsed"
+    },
+    {
+      "system_id": "9uau__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1EOM could not be parsed"
+    },
+    {
+      "system_id": "9v9f__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1EQ7 could not be parsed"
+    },
+    {
+      "system_id": "9vgr__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1ER9 could not be parsed"
+    },
+    {
+      "system_id": "9vld__2__1.B__1.E",
+      "reason": "ValueError: CCD component A1ESL could not be parsed"
+    },
+    {
+      "system_id": "9vmu__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1ESU could not be parsed"
+    },
+    {
+      "system_id": "9w1a__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1EUM could not be parsed"
+    },
+    {
+      "system_id": "9y56__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1CSI could not be parsed"
+    },
+    {
+      "system_id": "9y57__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1CSJ could not be parsed"
+    },
+    {
+      "system_id": "9y5b__1__1.A__1.B",
+      "reason": "ValueError: CCD component A1CSL could not be parsed"
+    },
+    {
+      "system_id": "9yr9__1__1.A__1.C",
+      "reason": "ValueError: CCD component A1CZY could not be parsed"
+    },
+    {
+      "system_id": "9z0d__1__1.A__1.F",
+      "reason": "ValueError: CCD component A1CZW could not be parsed"
+    },
+    {
+      "system_id": "9z2a__1__1.B__1.E",
+      "reason": "ValueError: CCD component A1C0K could not be parsed"
+    },
+    {
+      "system_id": "9z2c__1__1.B__1.E",
+      "reason": "ValueError: CCD component A1C0H could not be parsed"
+    }
+  ],
+  "rdkit_version": "2025.09.6",
+  "case_sha256": "b1369ac37612960993be63be1209646e92833834d8567a0dc8beabdf83d8fec7",
+  "experimental_sha256": "c7a72275df5950748c8015c0bfef7a86f1ac8353a72a298ced6472fd5f746b22",
+  "chemical_bounds_status": "covalent radius bounds are provisional diagnostics, not approved fidelity limits"
+}

@@ -1,0 +1,30 @@
+{
+  "cases.json.gz": {
+    "bytes": 53581111,
+    "sha256": "f55314f932790eae8342e6755cbfd4ffccbe22f4f8fa39fccf42ed1c951ac1ef"
+  },
+  "extract_study_native.py": {
+    "bytes": 3918,
+    "sha256": "af2eeaabc13817664c9852bfb551ad4968cb6fa22e0104c9f6f4b26208a0d8ab"
+  },
+  "source-provenance.json": {
+    "bytes": 2048278,
+    "sha256": "64146c2d1d975a240d732a17fad3ebea8bf6b74e7033fb1a7a9b3c08b0e15bff"
+  },
+  "prepare_study_panel.py": {
+    "bytes": 9125,
+    "sha256": "559bd8ed2449046837f9513d23ae81d5a5b68619b326b459d106e81b9cf19b58"
+  },
+  "experimental.json.gz": {
+    "bytes": 110002794,
+    "sha256": "25aa32232b5073e92f18cae55f394b4862ec838b8e5a51df3c861f5a8fac6c81"
+  },
+  "preparation.json": {
+    "bytes": 32073,
+    "sha256": "97979457cf78bfc756f05d002e97ae684a99f2494ebd4ce522a0252e0a2ab690"
+  },
+  "eligible.json": {
+    "bytes": 4340508,
+    "sha256": "a1a1ea283e8b2b70c0bb6894f36bb0844ef01845c7777d48f0d9063d3f97e0d8"
+  }
+}

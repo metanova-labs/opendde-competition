@@ -8,9 +8,13 @@ The scaffold runs: immutable package ingestion, a durable queue, fresh hidden ba
 
 Participants may change any implementation detail, weights, precision, sampling, or model, provided complete outputs satisfy the independently evaluated fidelity contract. Each challenger competes against the current incumbent on a fresh hidden batch. Fidelity is always measured against default OpenDDE, never against the incumbent.
 
+The [submission protocol](docs/submission-protocol.md) defines the entrypoint, readiness handshake, externally timed interval and complete prediction outputs. Version 2 supports bounded compact arrays for full confidence matrices.
+
 Start with the [measured validation report](docs/validation.md), then the [architecture](docs/architecture.md), [security boundaries](docs/security.md), and [operating guide](docs/operations.md). The [requirements](docs/requirements.md) and [acceptance evidence](docs/acceptance.md) preserve scope and remaining work.
 
 The [API-backed coordinator](docs/api-worker.md) connects to the separate PostgreSQL/object-store service and persists each run before assessment. The original local SQLite controller remains a development fixture.
+
+The expanded work has prepared a [4,091-case complex pool](benchmarks/pool-20261204/README.md). [Partial calibration evidence](benchmarks/study-20261204/CALIBRATION-PARTIAL.md) shows exact deterministic same-seed repeats on 29 targets; across-process and independent validation remain in progress, and the stock reference has not been changed.
 
 ```sh
 uv sync --frozen --group dev

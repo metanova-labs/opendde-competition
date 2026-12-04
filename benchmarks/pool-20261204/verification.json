@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "release": "PLINDER-2026-09",
+  "artifact": {
+    "filename": "prepared-pool.tar",
+    "sha256": "a158668fff150e9e1b06933a52169bd69c10d685d385954b5c6a1b723f36d63a",
+    "bytes": 170035200
+  },
+  "validated_cases": 4091,
+  "strata": {
+    "medium": 1622,
+    "small": 644,
+    "large": 1825
+  },
+  "case_sha256": "b1369ac37612960993be63be1209646e92833834d8567a0dc8beabdf83d8fec7",
+  "full_confidence_topology": "separate extension in progress; original archive is unchanged",
+  "outputs_used_for_filtering": false
+}

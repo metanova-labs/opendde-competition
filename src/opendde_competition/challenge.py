@@ -21,6 +21,8 @@ class Case:
     metric_atom_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
     chain_order: tuple[str, ...] = ()
     metric_chain_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
+    atom_to_token: tuple[int, ...] = ()
+    metric_token_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.atoms)
@@ -66,6 +68,31 @@ class Case:
                 raise ValueError("Invalid chirality constraint")
         if not self.metric_shapes:
             raise ValueError("At least one default output metric is required")
+        if self.atom_to_token:
+            if len(self.atom_to_token) != n or any(
+                type(i) is not int or not 0 <= i < n for i in self.atom_to_token
+            ):
+                raise ValueError("Invalid atom-to-token topology")
+            tokens = max(self.atom_to_token) + 1
+            if set(self.atom_to_token) != set(range(tokens)):
+                raise ValueError("Token identities must be contiguous")
+            for permutation in self.permutations:
+                self.token_permutation(permutation)
+        elif self.metric_token_axes:
+            raise ValueError("Token metric axes require explicit atom-to-token topology")
+        for key, axes in self.metric_token_axes.items():
+            if (
+                key not in self.metric_shapes
+                or len(set(axes)) != len(axes)
+                or any(
+                    not 0 <= axis < len(self.metric_shapes[key])
+                    or self.metric_shapes[key][axis] != tokens
+                    or axis in self.metric_atom_axes.get(key, ())
+                    or axis in self.metric_chain_axes.get(key, ())
+                    for axis in axes
+                )
+            ):
+                raise ValueError("Invalid metric token axes")
         for key, axes in self.metric_atom_axes.items():
             if key not in self.metric_shapes or any(
                 not 0 <= axis < len(self.metric_shapes[key]) or self.metric_shapes[key][axis] != n
@@ -83,6 +110,19 @@ class Case:
                 ):
                     raise ValueError("Invalid metric chain axes")
 
+    def token_permutation(self, permutation):
+        if not self.atom_to_token:
+            return ()
+        result = [-1] * (max(self.atom_to_token) + 1)
+        for atom, mapped in enumerate(permutation):
+            source, target = self.atom_to_token[atom], self.atom_to_token[mapped]
+            if result[source] not in (-1, target):
+                raise ValueError("Atom symmetry splits an output token")
+            result[source] = target
+        if sorted(result) != list(range(len(result))):
+            raise ValueError("Invalid token symmetry")
+        return tuple(result)
+
     @classmethod
     def from_dict(cls, data):
         data = dict(data)
@@ -98,6 +138,10 @@ class Case:
         data["metric_chain_axes"] = {
             k: tuple(v) for k, v in data.get("metric_chain_axes", {}).items()
         }
+        data["atom_to_token"] = tuple(data.get("atom_to_token", ()))
+        data["metric_token_axes"] = {
+            k: tuple(v) for k, v in data.get("metric_token_axes", {}).items()
+        }
         return cls(**data)
 
 
@@ -107,8 +151,11 @@ class Challenge:
     samples: int
     seeds: tuple[int, ...]
     nonce: str = field(default_factory=lambda: secrets.token_hex(16))
+    schema: int = 1
 
     def __post_init__(self):
+        if type(self.schema) is not int or self.schema not in (1, 2):
+            raise ValueError("Unsupported output protocol version")
         if not self.cases or len({c.id for c in self.cases}) != len(self.cases):
             raise ValueError("Challenge cases must be nonempty and unique")
         if not 2 <= self.samples <= 20 or len(self.seeds) != len(self.cases):
@@ -116,7 +163,7 @@ class Challenge:
 
     def payload(self):
         return {
-            "schema": 1,
+            "schema": self.schema,
             "nonce": self.nonce,
             "samples": self.samples,
             "jobs": [

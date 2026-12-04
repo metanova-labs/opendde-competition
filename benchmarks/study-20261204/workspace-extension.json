@@ -1,0 +1,11 @@
+{
+  "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
+  "previous_termination": "2026-12-04T14:34:58.751987",
+  "verified_termination": "2026-12-04T18:34:58+00:00",
+  "hourly_rate": 0.87,
+  "projected_rental_charge": 10.441913463481267,
+  "prior_closed_rental_charge": 1.0056146243916668,
+  "projected_cumulative_charge": 11.447528087872934,
+  "authorized_cap": 100,
+  "estimate_not_final_billing": true
+}

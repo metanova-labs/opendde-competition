@@ -7,7 +7,7 @@ import tarfile
 import time
 from pathlib import Path
 
-from .artifacts import ArtifactStore
+from .artifacts import ArchiveLimits, ArtifactStore
 from .challenge import Case
 from .codec import atomic_json, loads
 from .engine import Evaluator, Policy, ingest_inbox
@@ -27,7 +27,7 @@ def build_evaluator(config_path: Path):
     runtime = DockerConfig(**docker)
     cases = [Case.from_dict(case) for case in loads(Path(config["cases"]).read_bytes())]
     store = Store(root)
-    artifacts = ArtifactStore(root / "artifacts")
+    artifacts = ArtifactStore(root / "artifacts", ArchiveLimits(**config.get("archive_limits", {})))
     approval = loads(Path(config["approval"]).read_bytes()) if config.get("approval") else None
     policy = Policy(**config.get("policy", {}), approval=approval)
     evaluator = Evaluator(
@@ -63,7 +63,7 @@ def pack(source: Path, destination: Path):
                 raw = path.read_bytes()
                 member = tarfile.TarInfo(str(path.relative_to(source)))
                 member.size = len(raw)
-                member.mode = 0o444
+                member.mode = 0o555 if path.stat().st_mode & 0o111 else 0o444
                 archive.addfile(member, io.BytesIO(raw))
     return hashlib.sha256(destination.read_bytes()).hexdigest()
 

@@ -1,0 +1,14 @@
+{
+  "provider": "Lium",
+  "authorized_cap_usd": 100,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_count": 1,
+  "price_per_hour_usd": 0.87,
+  "provider_reported_charge_usd": 1.0056146243916668,
+  "billed_seconds": 4161.163963,
+  "created_at_provider": "2026-12-04T05:04:17.231432",
+  "removed_at_provider": "2026-12-04T06:14:20.894913",
+  "removed": true,
+  "dedicated_key_removed": true,
+  "original_pods_still_present": true
+}

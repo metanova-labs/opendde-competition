@@ -1,3 +1,4 @@
+import fcntl
 import hashlib
 import os
 import re
@@ -20,6 +21,11 @@ class ArchiveLimits:
     expanded_bytes: int = 1024**3
     file_bytes: int = 256 * 1024**2
     members: int = 10000
+    storage_bytes: int = 32 * 1024**3
+
+    def __post_init__(self):
+        if any(type(value) is not int or value <= 0 for value in self.__dict__.values()):
+            raise ValueError("Archive limits must be positive integers")
 
 
 @dataclass(frozen=True)
@@ -53,8 +59,22 @@ class ArtifactStore:
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
 
     def ingest(self, source: Path, expected_sha256: str) -> Artifact:
+        with (self.root / "ingest.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return self._ingest(source, expected_sha256)
+
+    def _ingest(self, source: Path, expected_sha256: str) -> Artifact:
         if not HEX.fullmatch(expected_sha256):
             raise ValueError("Invalid archive digest")
+        reserve = (
+            min(source.stat().st_size, self.limits.compressed_bytes) + self.limits.expanded_bytes
+        )
+        used = sum(path.stat().st_size for path in self.root.rglob("*") if path.is_file())
+        if (
+            used + reserve > self.limits.storage_bytes
+            or shutil.disk_usage(self.root).free < reserve + 64 * 1024**2
+        ):
+            raise ValueError("Artifact storage quota or free-space reserve exceeded")
         with tempfile.TemporaryDirectory(dir=self.root) as temporary:
             stage = Path(temporary)
             packed = stage / "archive.tar"

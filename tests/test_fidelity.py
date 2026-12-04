@@ -4,6 +4,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from opendde_competition.challenge import Case, Challenge
 from opendde_competition.fidelity import Thresholds, compare, validate_output
 
 
@@ -45,7 +46,8 @@ def test_ensemble_collapse(output, challenge):
 
 
 @pytest.mark.parametrize(
-    "mutation", ["nan", "atoms", "missing", "duplicate-job", "shape", "boolean", "nonce"]
+    "mutation",
+    ["nan", "atoms", "missing", "duplicate-job", "shape", "boolean", "nonce", "degenerate"],
 )
 def test_malformed_outputs(output, challenge, mutation):
     bad = copy.deepcopy(output)
@@ -62,6 +64,8 @@ def test_malformed_outputs(output, challenge, mutation):
         sample["coordinates"].pop()
     elif mutation == "boolean":
         sample["metrics"]["confidence"] = True
+    elif mutation == "degenerate":
+        sample["coordinates"][:4] = [[0, 0, 0]] * 4
     else:
         bad["nonce"] = "old-batch"
     with pytest.raises(ValueError):
@@ -79,3 +83,80 @@ def test_clash_and_chemistry(output, challenge):
 def test_chemically_invalid_symmetry_rejected(case):
     with pytest.raises(ValueError, match="chemistry"):
         replace(case, permutations=(tuple(range(7)), (0, 1, 2, 3, 5, 4, 6)))
+
+
+def test_atom_confidence_tracks_ligand_symmetry(case, challenge, output):
+    case = replace(
+        case,
+        metric_shapes={"confidence": (), "atom_plddt": (7,)},
+        metric_atom_axes={"atom_plddt": (0,)},
+    )
+    challenge = replace(challenge, cases=(case,))
+    reference = copy.deepcopy(output)
+    for sample in reference["predictions"]["case-a"]:
+        sample["metrics"]["atom_plddt"] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.9]
+    candidate = copy.deepcopy(reference)
+    permutation = [0, 1, 2, 3, 4, 6, 5]
+    for sample in candidate["predictions"]["case-a"]:
+        sample["coordinates"] = np.asarray(sample["coordinates"])[permutation].tolist()
+        sample["metrics"]["atom_plddt"] = np.asarray(sample["metrics"]["atom_plddt"])[
+            permutation
+        ].tolist()
+    thresholds = replace(Thresholds(), metric_absolute={"confidence": 0.01, "atom_plddt": 0.01})
+    assert compare(candidate, reference, challenge, thresholds)["passed"]
+
+
+def test_identical_chain_swap_permutes_pair_confidence():
+    permutation = (4, 5, 6, 7, 0, 1, 2, 3, 8)
+    case = Case(
+        "chains",
+        "fixture",
+        {},
+        tuple([f"{chain}:{i}:C" for chain in ("A", "B") for i in range(4)] + ["L:1:C"]),
+        ("C",) * 9,
+        tuple(range(8)),
+        (8,),
+        tuple(range(8)),
+        (tuple(range(9)), permutation),
+        {"chain_confidence": (3, 3)},
+        chain_order=("A", "B", "L"),
+        metric_chain_axes={"chain_confidence": (0, 1)},
+    )
+    challenge = Challenge((case,), 2, (1,), nonce="chains")
+    xyz = np.array(
+        [
+            [0, 0, 0],
+            [2, 0, 0],
+            [0, 2, 0],
+            [0, 0, 2],
+            [10, 0, 0],
+            [12, 0, 0],
+            [10, 2, 0],
+            [10, 0, 2],
+            [5, 5, 5],
+        ]
+    )
+    confidence = np.arange(9).reshape(3, 3) / 10
+    sample = {
+        "atoms": list(case.atoms),
+        "coordinates": xyz.tolist(),
+        "metrics": {"chain_confidence": confidence.tolist()},
+    }
+    reference = {"schema": 1, "nonce": challenge.nonce, "predictions": {"chains": [sample, sample]}}
+    candidate = copy.deepcopy(reference)
+    for sample in candidate["predictions"]["chains"]:
+        sample["coordinates"] = xyz[list(permutation)].tolist()
+        sample["metrics"]["chain_confidence"] = confidence[np.ix_([1, 0, 2], [1, 0, 2])].tolist()
+    limits = replace(Thresholds(), metric_absolute={"chain_confidence": 0.001})
+    assert compare(candidate, reference, challenge, limits)["passed"]
+    candidate["predictions"]["chains"][0]["metrics"]["chain_confidence"] = confidence.tolist()
+    assert not compare(candidate, reference, challenge, limits)["passed"]
+
+
+def test_chirality_constraint_rejects_reflection(case, challenge, output):
+    case = replace(case, chirality=((0, 1, 2, 3, 1),))
+    challenge = replace(challenge, cases=(case,))
+    candidate = copy.deepcopy(output)
+    candidate["predictions"]["case-a"][0]["coordinates"][3][2] = -2
+    report = compare(candidate, output, challenge, Thresholds())
+    assert "chirality" in report["cases"]["case-a"]["geometry_errors"][0]

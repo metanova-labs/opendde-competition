@@ -1,4 +1,5 @@
 set -euo pipefail
+rm -f /workspace/contest-evidence/VALIDATION_COMPLETE
 tar -xzf /workspace/competition-source.tar.gz -C /workspace/competition
 cd /workspace/competition
 export UV_CACHE_DIR=/workspace/uv-cache

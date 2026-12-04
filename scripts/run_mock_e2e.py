@@ -3,7 +3,9 @@
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -115,9 +117,48 @@ def main():
             "batch": {"minimum": 1, "maximum": 1, "samples": 3},
         },
     )
+    process = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "opendde_competition.cli",
+            "serve",
+            "--config",
+            str(root / "config.json"),
+            "--poll-seconds",
+            "0.1",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        atomic_json(
+            inbox / "daemon.event.json",
+            {
+                "schema": 1,
+                "event_id": "daemon-event",
+                "owner": "daemon-fixture",
+                "archive": "fast.tar.gz",
+                "sha256": shas["fast"],
+            },
+        )
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            jobs = store.jobs()
+            if len(jobs) == 4 and jobs[-1]["state"] == "finished":
+                break
+            if process.poll() is not None:
+                raise RuntimeError(process.stderr.read().decode()[-2000:])
+            time.sleep(0.1)
+        else:
+            raise TimeoutError("Daemon did not evaluate the new upload")
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+        process.stderr.close()
     atomic_json(
         Path("/workspace/contest-evidence/mock-e2e.json"),
-        {"synthetic": True, "root": str(root), "reports": reports},
+        {"synthetic": True, "root": str(root), "reports": reports, "daemon_upload_evaluated": True},
     )
     print(json.dumps({"passed": True, "outcomes": [r["outcome"] for r in reports]}))
 

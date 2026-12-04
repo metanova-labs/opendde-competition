@@ -1,0 +1,53 @@
+--- tag/runner/batch_inference.py
++++ image/runner/batch_inference.py
+@@ -232,7 +232,7 @@
+     cycle: int = 10,
+     step: int = 200,
+     sample: int = 5,
+-    dtype: str = "bf16",
++    dtype: str = "fp32",
+     device: str = "auto",
+     model_name: str = DEFAULT_MODEL_NAME,
+     load_checkpoint_path: str = "",
+@@ -347,8 +347,8 @@
+     "-d",
+     "--dtype",
+     type=click.Choice(INFERENCE_DTYPE_CHOICES, case_sensitive=False),
+-    default="bf16",
+-    help="Inference dtype. Defaults to bf16; pass fp32 for full precision.",
++    default="fp32",
++    help="Inference dtype. Defaults to fp32; pass bf16 to opt in.",
+ )
+ @click.option(
+     "--device",
+
+--- tag/opendde/config/model_base.py
++++ image/opendde/config/model_base.py
+@@ -36,8 +36,8 @@
+     "enable_diffusion_shared_vars_cache": False,
+     "enable_efficient_fusion": False,
+     "enable_tf32": True,
+-    # Inference defaults to bf16; pass --dtype fp32 for full precision.
+-    "dtype": "bf16",
++    # Inference defaults to fp32; bf16 is opt-in via --dtype.
++    "dtype": "fp32",
+     "skip_amp": {
+         "sample_diffusion": True,
+         "confidence_head": False,
+
+--- tag/opendde/utils/environment.py
++++ image/opendde/utils/environment.py
+@@ -381,9 +381,9 @@
+         )
+     if selected_device is not None and selected_device.type == "mps":
+         return (
+-            "Apple Metal (MPS) inference is available. OpenDDE defaults to BF16 "
+-            "(FP32 before macOS 14) and torch triangle kernels; the GPU extra "
+-            "is CUDA-only."
++            "Apple Metal (MPS) inference is available. OpenDDE defaults to FP32 "
++            "(pass --dtype bf16 on macOS 14+ to opt into BF16) and torch triangle "
++            "kernels; the cuEquivariance extra is CUDA-only."
+         )
+     if selected_device is not None and selected_device.type == "cuda":
+         if platform.system() == "Windows":
+

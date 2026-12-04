@@ -1,0 +1,26 @@
+[Unit]
+Description=OpenDDE competition development worker
+After=docker.service
+Requires=docker.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=contest-controller
+Group=contest-controller
+SupplementaryGroups=docker
+WorkingDirectory=/srv/opendde/repository
+ExecStart=/srv/opendde/repository/.venv/bin/opendde-contest serve --config /srv/opendde/config.json
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=6h
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/opendde/state /srv/opendde/inbox
+PrivateTmp=no
+
+[Install]
+WantedBy=multi-user.target

@@ -5,7 +5,7 @@ import time
 import uuid
 from pathlib import Path
 
-from .codec import dumps, loads
+from .codec import atomic_json, dumps, loads
 
 
 class Busy(Exception):
@@ -158,6 +158,11 @@ class Store:
                 "UPDATE jobs SET state='interrupted',result=? WHERE state='running'",
                 (dumps({"outcome": "interrupted", "promoted": False}).decode(),),
             )
+        for row in self.db.execute("SELECT id,result FROM jobs WHERE result IS NOT NULL"):
+            path = self.root / "evaluations" / row["id"] / "result.json"
+            result = loads(row["result"])
+            if not path.exists() or loads(path.read_bytes()) != result:
+                atomic_json(path, result)
 
     def retry(self, job_id: str):
         with self.transaction():

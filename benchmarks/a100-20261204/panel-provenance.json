@@ -1,0 +1,28 @@
+[
+  {
+    "pdb": "1AZM",
+    "ligand": "AZM",
+    "ions": [
+      "ZN"
+    ],
+    "sequence_length": 260,
+    "atoms": 2048,
+    "ligand_atoms": 13,
+    "symmetries": 2,
+    "polymer_record_sha256": "6d6417d1b00337ea21e0f18d39aece1330b1cbf14a4f6bd468c31d9060efe25f",
+    "entry_record_sha256": "545d670eb6573ae92775bb3633838687b9978de51bea029951066542aa18944b",
+    "description": "CARBONIC ANHYDRASE I"
+  },
+  {
+    "pdb": "1FKJ",
+    "ligand": "FK5",
+    "ions": [],
+    "sequence_length": 107,
+    "atoms": 889,
+    "ligand_atoms": 57,
+    "symmetries": 1,
+    "polymer_record_sha256": "de4c4c9ff0b4238812ab3f4a5d3f4ea86c805738d9819993a26974fb53d1697c",
+    "entry_record_sha256": "8c195a5643fc35c7ac95c9810d48b74d4c30d596e70418f8adc11e1061f644b8",
+    "description": "FK506 BINDING PROTEIN"
+  }
+]

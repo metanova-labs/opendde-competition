@@ -3,7 +3,6 @@ import fcntl
 import os
 import selectors
 import subprocess
-import tempfile
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -235,7 +234,7 @@ class DockerRunner:
 
     @contextlib.contextmanager
     def exclusive(self):
-        path = Path(tempfile.gettempdir()) / "opendde-contest-docker.lock"
+        path = Path("/tmp/opendde-contest-docker.lock")
         fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         try:
             try:
@@ -248,6 +247,18 @@ class DockerRunner:
 
     def _gpu_idle(self):
         if self.config.gpu_uuid:
+            profile = self._command(
+                "nvidia-smi",
+                "-i",
+                self.config.gpu_uuid,
+                "--query-gpu=name,uuid,driver_version,memory.total,compute_mode,power.limit,clocks.applications.graphics,clocks.applications.memory",
+                "--format=csv,noheader,nounits",
+            ).stdout.strip()
+            profile_path = self.state / "gpu-profile.json"
+            if profile_path.exists() and loads(profile_path.read_bytes())["profile"] != profile:
+                raise Quarantined("GPU configuration changed between runs")
+            if not profile_path.exists():
+                atomic_json(profile_path, {"profile": profile})
             result = self._command(
                 "nvidia-smi",
                 "-i",

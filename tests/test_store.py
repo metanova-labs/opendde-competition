@@ -1,5 +1,6 @@
 import pytest
 
+from opendde_competition.codec import loads
 from opendde_competition.store import Busy, Store
 
 
@@ -42,3 +43,24 @@ def test_stale_promotion_rejected(tmp_path):
     with pytest.raises(Busy):
         store.finish(job, {"promoted": True}, True)
     assert store.champion()["artifact"] is None
+
+
+def test_recovery_exports_committed_result_and_preserves_retry_history(tmp_path):
+    store = Store(tmp_path)
+    store.enqueue("event", "owner", "a" * 64)
+    job = store.claim()
+    result = {"outcome": "promoted", "promoted": True}
+    store.finish(job, result, True)
+    store.close()
+    store = Store(tmp_path)
+    store.recover()
+    assert loads((tmp_path / "evaluations" / job["id"] / "result.json").read_bytes()) == result
+    retry_id = store.retry(job["id"])
+    with pytest.raises(Busy):
+        store.retry(job["id"])
+    assert store.claim()["id"] == retry_id
+    store.recover()
+    jobs = store.jobs()
+    assert jobs[0]["result"] == result
+    assert jobs[1]["state"] == "interrupted"
+    assert store.champion()["generation"] == 1

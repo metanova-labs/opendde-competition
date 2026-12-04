@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "calibration": [
+    {
+      "run": "run-0",
+      "prediction_seconds": 28.781391388969496,
+      "setup_seconds": 40.680749516002834
+    },
+    {
+      "run": "run-1",
+      "prediction_seconds": 29.36484447901603,
+      "setup_seconds": 41.10160000901669
+    },
+    {
+      "run": "run-2",
+      "prediction_seconds": 29.54370917903725,
+      "setup_seconds": 42.092682710965164
+    },
+    {
+      "run": "run-3",
+      "prediction_seconds": 28.81272394093685,
+      "setup_seconds": 40.83880051795859
+    },
+    {
+      "run": "run-4",
+      "prediction_seconds": 30.48984404595103,
+      "setup_seconds": 42.040556297055446
+    },
+    {
+      "run": "run-5",
+      "prediction_seconds": 32.003887964063324,
+      "setup_seconds": 44.05386335798539
+    },
+    {
+      "run": "run-6",
+      "prediction_seconds": 31.663281971006654,
+      "setup_seconds": 43.149118556058966
+    }
+  ],
+  "real_e2e": [
+    {
+      "run": "challenger-0.private",
+      "prediction_seconds": 31.268785921973176,
+      "setup_seconds": 41.98954569909256
+    },
+    {
+      "run": "challenger-1.private",
+      "prediction_seconds": 30.405502148903906,
+      "setup_seconds": 43.587063918006606
+    },
+    {
+      "run": "challenger-2.private",
+      "prediction_seconds": 32.357853343943134,
+      "setup_seconds": 45.69079788902309
+    },
+    {
+      "run": "incumbent-0.private",
+      "prediction_seconds": 30.660989873926155,
+      "setup_seconds": 44.783903572009876
+    },
+    {
+      "run": "incumbent-1.private",
+      "prediction_seconds": 31.737742053926922,
+      "setup_seconds": 46.07369608001318
+    },
+    {
+      "run": "incumbent-2.private",
+      "prediction_seconds": 33.03937435592525,
+      "setup_seconds": 42.35637450800277
+    },
+    {
+      "run": "reference-0.private",
+      "prediction_seconds": 32.885257006040774,
+      "setup_seconds": 44.6286079660058
+    },
+    {
+      "run": "reference-1.private",
+      "prediction_seconds": 31.79105293098837,
+      "setup_seconds": 43.056745007052086
+    },
+    {
+      "run": "reference-2.private",
+      "prediction_seconds": 34.26494923699647,
+      "setup_seconds": 45.103618019027635
+    }
+  ],
+  "target_structures": 160,
+  "public_warmup_structures": 80,
+  "real_e2e_outcome": "reference_unstable_or_invalid",
+  "gpu_isolation": {
+    "after_before_ratio": 1.0196756465387533,
+    "broad_cleanup_check_passed": true,
+    "limitation": "Six controls detect large carryover; they do not calibrate competitive timing noise.",
+    "records": [
+      {
+        "gpu_after": "0 MiB",
+        "name": "before-0",
+        "run": {
+          "output": {
+            "nonce": "before-0",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.8524967610137537,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:53:52.245479274Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:53:47.787680323Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.719702809001319,
+          "stderr": ""
+        }
+      },
+      {
+        "gpu_after": "0 MiB",
+        "name": "before-1",
+        "run": {
+          "output": {
+            "nonce": "before-1",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.7689963290467858,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:53:56.762796917Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:53:52.559432283Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.547290130984038,
+          "stderr": ""
+        }
+      },
+      {
+        "gpu_after": "0 MiB",
+        "name": "before-2",
+        "run": {
+          "output": {
+            "nonce": "before-2",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.7545499749248847,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:54:01.084656001Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:53:57.056017739Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.3753240030491725,
+          "stderr": ""
+        }
+      },
+      {
+        "expected_failure": "Prediction watchdog",
+        "gpu_after": "0 MiB",
+        "name": "cuda-backlog"
+      },
+      {
+        "expected_failure": "Prediction watchdog",
+        "gpu_after": "0 MiB",
+        "name": "cuda-descendant"
+      },
+      {
+        "expected_failure": "Entrypoint failed or did not finish the protocol",
+        "gpu_after": "0 MiB",
+        "name": "cuda-oom"
+      },
+      {
+        "gpu_after": "0 MiB",
+        "name": "after-0",
+        "run": {
+          "output": {
+            "nonce": "after-0",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.7433847900247201,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:54:18.600836474Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:54:14.479632463Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.4765191129408777,
+          "stderr": ""
+        }
+      },
+      {
+        "gpu_after": "0 MiB",
+        "name": "after-1",
+        "run": {
+          "output": {
+            "nonce": "after-1",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.8027515219291672,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:54:23.112425481Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:54:18.906442895Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.501817868091166,
+          "stderr": ""
+        }
+      },
+      {
+        "gpu_after": "0 MiB",
+        "name": "after-2",
+        "run": {
+          "output": {
+            "nonce": "after-2",
+            "value": 4096.0
+          },
+          "prediction_seconds": 0.7841268290067092,
+          "provenance": {
+            "container_state": {
+              "Dead": false,
+              "Error": "",
+              "ExitCode": 0,
+              "FinishedAt": "2026-12-04T05:54:27.658023549Z",
+              "OOMKilled": false,
+              "Paused": false,
+              "Pid": 0,
+              "Restarting": false,
+              "Running": false,
+              "StartedAt": "2026-12-04T05:54:23.417451699Z",
+              "Status": "exited"
+            },
+            "gpu": "GPU-87b66423-3fe4-ffb6-4ba2-47fa94195485",
+            "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+            "runtime": "runc"
+          },
+          "setup_seconds": 3.5651366360252723,
+          "stderr": ""
+        }
+      }
+    ],
+    "root": "/workspace/contest-evidence/gpu-isolation-0kom9uty"
+  },
+  "mock_daemon_upload_evaluated": true,
+  "raw_evidence_sha256": "a1bc6f44bd5ba89af72ff3f9865e664fd2a4e522e4adf1e6af03a0a4c14ce199"
+}

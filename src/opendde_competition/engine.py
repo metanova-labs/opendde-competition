@@ -77,6 +77,7 @@ class Evaluator:
                 "thresholds": asdict(self.thresholds),
                 "pool": [asdict(c) for c in cases],
                 "samples": samples,
+                "batch": {"minimum": minimum, "maximum": maximum},
                 "timing": asdict(self.policy) | {"approval": None},
             }
         )
@@ -186,14 +187,17 @@ class Evaluator:
                     result.update(outcome="promoted", promoted=True)
         except Quarantined:
             result.update(outcome="worker_quarantined", failed_role=role)
-            atomic_json(directory / "result.json", result)
-            self.store.finish(job, result, False)
+            self._finish(job, result, directory)
             raise
         except Exception as error:
             result.update(outcome=f"{role}_failed", error_type=type(error).__name__)
-        atomic_json(directory / "result.json", result)
-        self.store.finish(job, result, result["promoted"])
+        self._finish(job, result, directory)
         return result
+
+    def _finish(self, job, result, directory):
+        atomic_json(directory / "decision.prepared.json", result)
+        self.store.finish(job, result, result["promoted"])
+        atomic_json(directory / "result.json", result)
 
 
 def ingest_inbox(inbox: Path, store: Store, artifacts: ArtifactStore):

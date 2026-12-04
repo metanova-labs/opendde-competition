@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from lium import Lium
@@ -24,7 +25,8 @@ def save(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "action", choices=["preview", "rent", "status", "exec", "upload", "download", "cleanup"]
+        "action",
+        choices=["preview", "rent", "status", "billing", "exec", "upload", "download", "cleanup"],
     )
     parser.add_argument("--gpu", default="A100-SXM4-80GB")
     parser.add_argument("--command-file", type=Path)
@@ -33,7 +35,7 @@ def main():
     parser.add_argument("--detach", action="store_true")
     args = parser.parse_args()
     ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
-    if not KEY.exists():
+    if args.action in {"preview", "rent"} and not KEY.exists():
         subprocess.run(
             [
                 "ssh-keygen",
@@ -114,13 +116,46 @@ def main():
         raise SystemExit("No recorded workspace")
     pods = client.ps()
     pod = next((p for p in pods if p.id == state["pod_id"]), None)
+    if pod and pod.name != state["name"]:
+        raise SystemExit("Recorded workspace identity changed; reconcile before acting")
+    if args.action == "billing":
+        statement = client.billing_statement(
+            start_day=datetime.fromtimestamp(state["started"], UTC).date().isoformat(),
+            end_day=datetime.fromtimestamp(state.get("removed_at", time.time()), UTC)
+            .date()
+            .isoformat(),
+        )
+        matches = [
+            row
+            for row in statement["pods"]
+            if row.get("pod_id", row.get("id")) == state["pod_id"]
+            or row.get("pod_name", row.get("name")) == state["name"]
+        ]
+        if len(matches) != 1:
+            print(
+                json.dumps(
+                    {
+                        "matched": False,
+                        "available_fields": sorted(statement["pods"][0])
+                        if statement["pods"]
+                        else [],
+                    }
+                )
+            )
+            return
+        state["billing"] = matches[0]
+        save(state)
+        print(json.dumps({"matched": True, "workspace_billing": matches[0]}))
+        return
     if args.action == "status":
         print(
             json.dumps(
                 {
                     "present": pod is not None,
                     "status": pod.status if pod else "absent",
-                    "estimated_compute_usd": (time.time() - state["started"])
+                    "estimated_compute_usd": (
+                        state.get("removed_at", time.time()) - state["started"]
+                    )
                     / 3600
                     * state["price_per_hour"],
                     "removal_scheduled_at": pod.removal_scheduled_at if pod else None,
@@ -131,13 +166,27 @@ def main():
     if args.action == "cleanup":
         if pod:
             client.rm(pod)
-        if any(p.id == state["pod_id"] for p in client.ps()):
+        remaining = client.ps()
+        if any(p.id == state["pod_id"] for p in remaining):
             raise SystemExit("Removal not confirmed")
-        public = KEY.with_suffix(".pub").read_text().strip()
-        for key in client.list_ssh_keys():
-            if key.public_key.strip() == public:
-                client._request("DELETE", f"/ssh-keys/{key.id}")
-        state.update(status="removed", removed_at=time.time())
+        public_path = KEY.with_suffix(".pub")
+        if public_path.exists():
+            public = public_path.read_text().strip()
+            for key in client.list_ssh_keys():
+                if key.public_key.strip() == public:
+                    client._request("DELETE", f"/ssh-keys/{key.id}")
+            if any(key.public_key.strip() == public for key in client.list_ssh_keys()):
+                raise SystemExit("Dedicated SSH key removal not confirmed")
+            KEY.unlink(missing_ok=True)
+            public_path.unlink()
+        state.update(
+            status="removed",
+            removed_at=state.get("removed_at", time.time()),
+            original_pods_still_present=all(
+                identifier in {p.id for p in remaining} for identifier in state["original_ids"]
+            ),
+            dedicated_key_removed=True,
+        )
         save(state)
         print("Workspace removed; dedicated public key removed")
         return

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "policy_approved": false,
+  "plan_sha256": "3197249791eea034cc311a82966f7eea583a60d1f4e245027439f9b72264bbcb",
+  "reports": {
+    "original": {
+      "raw_sha256": "de6a3f5b8a2b917ff26260f58a05cc2b10c7b3605ca60a5cb61949bdd4293088",
+      "compressed_sha256": "50a1453f6f4d159c7ca13992081775e7f59724b6e593376ea2e39c0ff7519fb9",
+      "compressed_bytes": 1283117,
+      "summary_sha256": "eaed603dc592340fde585bc9ea86bec673ed786d84d2a90372825569832a0fb2"
+    },
+    "independent": {
+      "raw_sha256": "3cf6bb3599b933f8a0ce05f3b4933d597819d5ff7b08fe37f5a5a466ec55474c",
+      "compressed_sha256": "831aec5ccae58533f31aa75cc6e13a2117642a074669420ec7d07f2f6ac00478",
+      "compressed_bytes": 310029,
+      "summary_sha256": "767e042eeea8d8e6e0619491d9da897e941ad7d7751afa0a46b511be3f8bd6fa"
+    }
+  },
+  "prediction_archives": {
+    "original": {
+      "sha256": "56c66fddb72bd33deeb5585f86ce9c66ae9b297e6a5f32a5d50501b932436b3d",
+      "bytes": 6242222080,
+      "primary_jobs": 1120,
+      "preserved_jobs": 1200
+    },
+    "independent": {
+      "sha256": "4b914c674998f0342beab109d9c36637f9df593775b9b5acbf27d9748e8ee9ff",
+      "bytes": 638003200,
+      "primary_jobs": 120,
+      "preserved_jobs": 120
+    }
+  }
+}

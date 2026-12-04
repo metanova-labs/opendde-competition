@@ -1,3 +1,4 @@
+import os
 import tarfile
 
 import pytest
@@ -15,6 +16,26 @@ def test_ingest_and_materialize(tmp_path, archive_factory):
     artifact.directory.joinpath("main.py").write_text("tampered")
     materialized = store.materialize(digest, tmp_path / "fresh")
     assert materialized.directory.joinpath("main.py").read_text() == "print('fixture')\n"
+
+
+def test_materialized_tree_is_readable_under_private_umask(tmp_path, archive_factory):
+    path, digest = archive_factory(
+        {
+            "submission.json": '{"schema":1,"entrypoint":["/bin/sh"]}',
+            "nested/module.py": "value = 1",
+        }
+    )
+    previous = os.umask(0o077)
+    try:
+        store = ArtifactStore(tmp_path / "artifacts")
+        store.ingest(path, digest)
+        artifact = store.materialize(digest, tmp_path / "execution")
+    finally:
+        os.umask(previous)
+    for directory in (artifact.directory, artifact.directory / "nested"):
+        assert directory.stat().st_mode & 0o777 == 0o755
+    assert (artifact.directory / "nested/module.py").stat().st_mode & 0o777 == 0o444
+    assert store.root.stat().st_mode & 0o077 == 0
 
 
 @pytest.mark.parametrize(
@@ -58,6 +79,12 @@ def test_reject_hash_and_manifest(tmp_path, archive_factory):
     )
     with pytest.raises(ValueError, match="Duplicate JSON"):
         ArtifactStore(tmp_path / "b").ingest(path, digest)
+
+
+def test_missing_manifest_is_an_invalid_package(tmp_path, archive_factory):
+    path, digest = archive_factory({"main.py": "print('missing manifest')"})
+    with pytest.raises(ValueError, match="manifest"):
+        ArtifactStore(tmp_path / "artifacts").ingest(path, digest)
 
 
 def test_storage_quota_is_enforced_before_expansion(tmp_path, archive_factory):

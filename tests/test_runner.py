@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import threading
 from dataclasses import replace
 from pathlib import Path
 
@@ -77,3 +78,25 @@ def test_sandbox_policy(tmp_path):
     assert all("readonly" in command[i + 1] for i, arg in enumerate(command) if arg == "--mount")
     with pytest.raises(ValueError, match="immutable"):
         DockerConfig("image:latest")
+
+
+def test_lost_lease_cancels_protocol_without_waiting_for_watchdog():
+    event = threading.Event()
+    process = subprocess.Popen(
+        [sys.executable, str(FIXTURE), "prediction-hang"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    timer = threading.Timer(0.05, event.set)
+    timer.start()
+    try:
+        with pytest.raises(RunFailure, match="cancelled"):
+            exchange(process, {"hidden": "value"}, Limits(prediction_seconds=100), event)
+    finally:
+        timer.cancel()
+        process.kill()
+        process.wait()
+        for stream in (process.stdin, process.stdout, process.stderr):
+            if not stream.closed:
+                stream.close()

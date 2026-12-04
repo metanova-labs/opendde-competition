@@ -10,6 +10,8 @@ Participants may change any implementation detail, weights, precision, sampling,
 
 Start with the [measured validation report](docs/validation.md), then the [architecture](docs/architecture.md), [security boundaries](docs/security.md), and [operating guide](docs/operations.md). The [requirements](docs/requirements.md) and [acceptance evidence](docs/acceptance.md) preserve scope and remaining work.
 
+The [API-backed coordinator](docs/api-worker.md) connects to the separate PostgreSQL/object-store service and persists each run before assessment. The original local SQLite controller remains a development fixture.
+
 ```sh
 uv sync --frozen --group dev
 uv run pytest -q

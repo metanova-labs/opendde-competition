@@ -7,13 +7,18 @@ name = "opendde-competition"
 version = "0.1.0"
 description = "Isolated, fidelity-gated OpenDDE inference competition"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2.2,<3", "scipy>=1.15,<2"]
+dependencies = [
+    "httpx>=0.29,<0.30",
+    "numpy>=2.2,<3",
+ "scipy>=1.15,<2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
 
 [project.scripts]
 opendde-contest = "opendde_competition.cli:main"
+opendde-worker = "opendde_competition.worker_cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

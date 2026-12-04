@@ -5,7 +5,8 @@ import selectors
 import subprocess
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
@@ -55,7 +56,7 @@ class Runner(Protocol):
     def recover(self) -> None: ...
 
 
-def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
+def exchange(process: subprocess.Popen, payload: dict, limits: Limits, cancelled=None) -> Run:
     wire = dumps(payload) + b"\n"
     if len(wire) > limits.input_bytes:
         raise RunFailure("Challenge exceeds input limit")
@@ -71,6 +72,8 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
             selector.register(stream, selectors.EVENT_READ, tag)
         os.set_blocking(process.stdin.fileno(), False)
         while selector.get_map() or process.poll() is None:
+            if cancelled is not None and cancelled.is_set():
+                raise RunFailure("Execution cancelled by its coordinator")
             now = time.monotonic()
             deadline = (
                 start + limits.setup_seconds
@@ -228,6 +231,18 @@ class DockerRunner:
         self.state = state
         self.state.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.marker = state / "QUARANTINED.json"
+        self.last_cleanup = None
+
+    @property
+    def profile(self):
+        return {
+            "image": self.config.image,
+            "gpu": self.config.gpu_uuid,
+            "runtime": self.config.runtime,
+            "limits": asdict(self.config.limits),
+            "assets": [[str(source), target] for source, target in self.config.assets],
+            "isolation": "local-container",
+        }
 
     def _command(self, *args):
         return subprocess.run(args, check=True, capture_output=True, text=True, timeout=30)
@@ -270,11 +285,28 @@ class DockerRunner:
                 raise Quarantined("GPU still has active compute processes")
 
     def _clean(self, name):
-        self._command("docker", "rm", "-f", "-v", name)
+        existing = self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$")
+        if existing.stdout.strip():
+            self._command("docker", "rm", "-f", "-v", name)
         remaining = self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$")
         if remaining.stdout.strip():
             raise Quarantined("Container removal could not be confirmed")
         self._gpu_idle()
+        self.last_cleanup = {
+            "schema": 1,
+            "container": name,
+            "removed_ids": existing.stdout.split(),
+            "absence_verified": True,
+            "gpu_idle_verified": self.config.gpu_uuid is not None,
+            "method": "sandbox_destroyed",
+            "checked_at": datetime.now(UTC).isoformat(),
+        }
+
+    def reconcile(self, execution_id):
+        name = "opendde-eval-" + uuid.UUID(execution_id).hex
+        with self.exclusive():
+            self._clean(name)
+        return self.last_cleanup
 
     def recover(self):
         with self.exclusive():
@@ -294,15 +326,18 @@ class DockerRunner:
             )
             raise Quarantined("Worker recovery failed") from error
 
-    def run(self, artifact: Artifact, payload: dict) -> Run:
+    def run(self, artifact: Artifact, payload: dict, *, execution_id=None, cancelled=None) -> Run:
         with self.exclusive():
-            return self._run(artifact, payload)
+            return self._run(artifact, payload, execution_id, cancelled)
 
-    def _run(self, artifact: Artifact, payload: dict) -> Run:
+    def _run(self, artifact: Artifact, payload: dict, execution_id=None, cancelled=None) -> Run:
+        self.last_cleanup = None
         if self.marker.exists():
             raise Quarantined("Worker is quarantined")
         self._gpu_idle()
-        name = "opendde-eval-" + uuid.uuid4().hex
+        name = "opendde-eval-" + (uuid.UUID(execution_id).hex if execution_id else uuid.uuid4().hex)
+        if self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$").stdout.strip():
+            raise Quarantined("Execution identity already exists; reconcile it before recovery")
         process = subprocess.Popen(
             docker_command(self.config, artifact, name),
             stdin=subprocess.PIPE,
@@ -310,8 +345,8 @@ class DockerRunner:
             stderr=subprocess.PIPE,
         )
         try:
-            measured = exchange(process, payload, self.config.limits)
-            inspection = loads(self._command("docker", "inspect", name).stdout)[0]
+            measured = exchange(process, payload, self.config.limits, cancelled)
+            inspection = loads(self._command("docker", "container", "inspect", name).stdout)[0]
             if inspection["State"].get("OOMKilled") or inspection["State"]["ExitCode"] != 0:
                 raise RunFailure("Container failed or exceeded memory limit")
             return Run(

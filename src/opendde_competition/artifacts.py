@@ -37,9 +37,12 @@ class Artifact:
 
 def manifest(directory: Path) -> tuple[str, ...]:
     path = directory / "submission.json"
-    if path.stat().st_size > 16384:
-        raise ValueError("Manifest too large")
-    data = loads(path.read_bytes())
+    try:
+        if path.stat().st_size > 16384:
+            raise ValueError("Manifest too large")
+        data = loads(path.read_bytes())
+    except OSError as error:
+        raise ValueError("Package manifest is missing or unreadable") from error
     if set(data) != {"schema", "entrypoint"} or data["schema"] != 1:
         raise ValueError("Unsupported submission manifest")
     argv = data["entrypoint"]
@@ -116,6 +119,10 @@ class ArtifactStore:
         self.get(sha256)
         destination.mkdir(mode=0o755, parents=False, exist_ok=False)
         self._extract(self.root / sha256 / "archive.tar", destination)
+        for path in destination.rglob("*"):
+            if path.is_dir():
+                path.chmod(0o755)
+        destination.chmod(0o755)
         return Artifact(sha256, destination, manifest(destination))
 
     def _extract(self, packed: Path, destination: Path):

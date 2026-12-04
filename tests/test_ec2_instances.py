@@ -7,7 +7,7 @@ import pytest
 
 from opendde_competition.codec import loads
 from opendde_competition.ec2_instances import HOST_KEY_BOOTSTRAP, EC2Instances, InstanceConfig
-from opendde_competition.runner import Quarantined, RunFailure
+from opendde_competition.runner import InfrastructureUnavailable, Quarantined, RunFailure
 
 
 class Cloud:
@@ -128,6 +128,26 @@ def test_lost_launch_response_reconciles_the_same_idempotent_request(manager):
     assert manager.client.requests[0] == manager.client.requests[1]
     assert manager.destroy(execution) == receipt
     assert len(manager.client.terminated) == 1
+
+
+def test_capacity_rejection_is_infrastructure_and_reconciles_without_launch(manager):
+    execution = str(uuid.uuid4())
+    manager.reserve(execution, HOST_KEY_BOOTSTRAP)
+
+    def unavailable(**request):
+        manager.client.requests.append(request)
+        error = RuntimeError("Provider capacity unavailable")
+        error.response = {"Error": {"Code": "InsufficientInstanceCapacity"}}
+        raise error
+
+    manager.client.run_instances = unavailable
+    with pytest.raises(InfrastructureUnavailable, match="capacity"):
+        manager.launch(execution)
+    assert loads(manager.path(execution).read_bytes())["phase"] == "rejected"
+    receipt = manager.destroy(execution)
+    assert receipt["instance"] is None and receipt["absence_verified"]
+    assert len(manager.client.requests) == 1 and not manager.client.instances
+    assert loads(manager.path(execution).read_bytes())["cost_bound"] == 0
 
 
 def test_instance_has_no_metadata_role_and_has_encrypted_ephemeral_disk(manager):

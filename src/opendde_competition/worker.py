@@ -16,7 +16,7 @@ from .challenge import Case, Challenge
 from .codec import atomic_json, digest, dumps, loads
 from .engine import Policy, speed_decision
 from .fidelity import Thresholds, compare, validate_output
-from .runner import Quarantined, RunFailure
+from .runner import InfrastructureUnavailable, Quarantined, RunFailure
 
 
 class LeaseGuard:
@@ -447,7 +447,12 @@ class ApiEvaluator:
                 "method": "sandbox_destroyed",
             }
             self.save_cleanup(job, execution["id"], local, cleanup)
-        saved = self.save_run(job, execution, local, interrupted=guard.is_set())
+        saved = self.save_run(
+            job,
+            execution,
+            local,
+            interrupted=guard.is_set() or isinstance(failure, InfrastructureUnavailable),
+        )
         if not cleanup.get("absence_verified"):
             raise Quarantined("Execution cleanup remains unconfirmed")
         if failure:
@@ -549,7 +554,7 @@ class ApiEvaluator:
                 else:
                     outcome = "promoted"
                 result.update(outcome=outcome, promoted=outcome == "promoted")
-            except (ApiError, ApiUnavailable, httpx.TransportError):
+            except (ApiError, ApiUnavailable, InfrastructureUnavailable, httpx.TransportError):
                 raise
             except Exception as error:
                 result.update(

@@ -83,4 +83,6 @@ Provisioning, asset verification, package transfer, model loading and public war
 
 If a launch reply is lost, recovery uses its persisted client token and campaign/execution tags. It never guesses ownership. Unconfirmed deletion quarantines the coordinator and the API resource fence stays closed. Reconciliation must confirm absence of the instance and every attached disk before clearing quarantine. Preserve failed-attempt logs and cleanup receipts. A new machine is required even when a previous container appeared to exit normally.
 
+Provider capacity refusals and preparation failures interrupt an attempt instead of counting against a submission. The worker preserves its journal, confirms cleanup, and recovers the attempt without a contestant decision. An authorized API retry retains the original draw. Capacity recovery never selects new molecules or seeds.
+
 Physical GPU reset and underlying hypervisor isolation are provider guarantees, not facts proven by a Docker inspection. The measured campaign tests observable leakage, residual processes and lifecycle behavior; it cannot prove the absence of every kernel, driver or hypervisor exploit.

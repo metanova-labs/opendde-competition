@@ -20,6 +20,10 @@ class RunFailure(Exception):
         self.stderr = stderr
 
 
+class InfrastructureUnavailable(RunFailure):
+    pass
+
+
 class Quarantined(RunFailure):
     pass
 

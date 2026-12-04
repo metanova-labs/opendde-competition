@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "rental active; final charge not yet known",
+  "currency": "USD",
+  "authorized_total_cap": 100,
+  "prior_closed_rental": {
+    "charge": 1.0056146243916668,
+    "receipt_sha256": "f2f3bf790d5a3e43df52b7ff548ae691176c3d81292f0abe20cc2ba8b04f24dd"
+  },
+  "active_rental": {
+    "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "created_at": "2026-12-04T06:34:50.775823",
+    "billed_until": "2026-12-04T10:55:08.831703",
+    "billed_seconds": 15610.082877000004,
+    "total": 3.7724366952749997,
+    "removed": false,
+    "price_segments": [
+      {
+        "price_per_hour": 0.87,
+        "billed_seconds": 15610.082877000004,
+        "amount": 3.7724366952749997
+      }
+    ]
+  },
+  "cumulative_reported_spend": 4.778051319666666,
+  "unspent_cap_at_reported_billing_time": 95.22194868033333,
+  "active_rental_hourly_rate": 0.87,
+  "active_rental_maximum_eight_hour_charge": 6.96
+}

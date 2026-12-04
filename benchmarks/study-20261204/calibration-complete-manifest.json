@@ -1,0 +1,12 @@
+{
+  "compressed_sha256": "5f3ac57aa3fb28985d061542137329bb9097b631a04d4178875c5dc32e6986cc",
+  "uncompressed_sha256": "0a3d091092f17bc1364b031d6b2bd6167626676f45ec147e4c0c930deb3501b4",
+  "source_archive_sha256": "56c66fddb72bd33deeb5585f86ce9c66ae9b297e6a5f32a5d50501b932436b3d",
+  "source_archive_bytes": 6242222080,
+  "preserved_jobs": 1200,
+  "primary_jobs": 1120,
+  "calibration_jobs": 580,
+  "calibration_structures": 2900,
+  "validation_outputs_analyzed": false,
+  "analysis_script_sha256": "6f24fadbd60c51319afc01797e09064d99b5a66f4ff59dacee0870eb07cd5bf9"
+}

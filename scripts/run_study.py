@@ -69,9 +69,15 @@ def run_session(root, session, cases, deadline):
         "--gpus",
         "all",
         "--tmpfs",
-        "/tmp:rw,nosuid,nodev,size=12g",
+        "/tmp:rw,nosuid,nodev,exec,size=12g",
         "-e",
         "HOME=/tmp",
+        "-e",
+        "USER=contest",
+        "-e",
+        "LOGNAME=contest",
+        "-e",
+        "TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor",
         "-e",
         "OMP_NUM_THREADS=4",
         "-v",
@@ -96,6 +102,13 @@ def run_session(root, session, cases, deadline):
         "started_utc": dt.datetime.now(dt.UTC).isoformat(),
         "status": "running",
         "jobs_completed": 0,
+        "script_sha256": {
+            filename: hashlib.sha256((root / filename).read_bytes()).hexdigest()
+            for filename in ("run_study.py", "study_inference.py")
+        },
+        "protocol_sha256": hashlib.sha256(
+            (root / "prepared/protocol.json").read_bytes()
+        ).hexdigest(),
     }
     save(attempt / "session.json", info)
     with (attempt / "container.log").open("wb") as log:
@@ -179,6 +192,8 @@ def run_session(root, session, cases, deadline):
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=30)
+            process.stdin.close()
+            process.stdout.close()
             info["finished_utc"] = dt.datetime.now(dt.UTC).isoformat()
             save(attempt / "session.json", info)
 

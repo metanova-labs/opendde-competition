@@ -153,7 +153,7 @@ def prepare(row, native, featurizer):
     }
     truth = {
         "id": row["system_id"],
-        "partition": row["partition"],
+        "partition": row.get("partition", "pool"),
         "indices": observed,
         "coordinates": [experimental[names[i]]["coordinates"] for i in observed],
         "source_sha256": native["source_sha256"],

@@ -37,6 +37,13 @@ def test_timing_boundary():
     assert setup.output == {"hidden": "sent-after-readiness"}
 
 
+@pytest.mark.parametrize("mode", ["slow-output", "delayed-exit"])
+def test_timing_includes_materialized_output_and_process_exit(mode):
+    measured = run(mode)
+    assert measured.prediction_seconds >= 0.15
+    assert measured.output == {"hidden": "sent-after-readiness"}
+
+
 @pytest.mark.parametrize(
     "mode,limits",
     [

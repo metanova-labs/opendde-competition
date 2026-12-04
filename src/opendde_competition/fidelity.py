@@ -66,9 +66,13 @@ def validate_output(output: dict, challenge: Challenge):
                 case.metric_shapes
             ):
                 raise ValueError("Missing or unexpected model metrics")
+            coordinates = array(sample["coordinates"], (len(case.atoms), 3))
+            receptor = coordinates[list(case.receptor)]
+            if np.linalg.matrix_rank(receptor - receptor.mean(axis=0)) < 2:
+                raise ValueError("Degenerate receptor coordinates")
             checked.append(
                 (
-                    array(sample["coordinates"], (len(case.atoms), 3)),
+                    coordinates,
                     {
                         k: array(sample["metrics"][k], shape)
                         for k, shape in case.metric_shapes.items()

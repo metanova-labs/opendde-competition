@@ -3,6 +3,7 @@ import tarfile
 import pytest
 
 from opendde_competition.artifacts import ArchiveLimits, ArtifactStore
+from opendde_competition.cli import pack
 
 
 def test_ingest_and_materialize(tmp_path, archive_factory):
@@ -57,3 +58,22 @@ def test_reject_hash_and_manifest(tmp_path, archive_factory):
     )
     with pytest.raises(ValueError, match="Duplicate JSON"):
         ArtifactStore(tmp_path / "b").ingest(path, digest)
+
+
+def test_storage_quota_is_enforced_before_expansion(tmp_path, archive_factory):
+    path, digest = archive_factory()
+    limits = ArchiveLimits(expanded_bytes=1024, storage_bytes=100)
+    with pytest.raises(ValueError, match="storage quota"):
+        ArtifactStore(tmp_path / "bounded", limits).ingest(path, digest)
+
+
+def test_pack_preserves_executable_and_is_reproducible(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "submission.json").write_text('{"schema":1,"entrypoint":["/submission/run"]}')
+    (source / "run").write_text("#!/bin/sh\nexit 0\n")
+    (source / "run").chmod(0o755)
+    first, second = tmp_path / "first.tar.gz", tmp_path / "second.tar.gz"
+    assert pack(source, first) == pack(source, second)
+    with tarfile.open(first) as archive:
+        assert archive.getmember("run").mode == 0o555

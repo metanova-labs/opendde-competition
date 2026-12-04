@@ -6,7 +6,8 @@ date -u
 python3 -m venv /workspace/tools
 /workspace/tools/bin/pip install uv
 docker pull python:3.12-slim
-docker pull aurekaresearch/opendde:v2
+docker pull aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc
+docker tag aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc aurekaresearch/opendde:v2
 docker image inspect python:3.12-slim aurekaresearch/opendde:v2 > /workspace/contest-evidence/images.json
 docker run --rm --gpus all --network none aurekaresearch/opendde:v2 nvidia-smi
 git clone --depth 1 --branch v2.0.0 https://github.com/aurekaresearch/OpenDDE.git /workspace/OpenDDE

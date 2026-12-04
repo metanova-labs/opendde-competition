@@ -4,7 +4,8 @@ from dataclasses import replace
 import pytest
 
 from opendde_competition.artifacts import ArtifactStore
-from opendde_competition.engine import Evaluator, Policy
+from opendde_competition.codec import loads
+from opendde_competition.engine import Evaluator, Policy, speed_decision
 from opendde_competition.runner import Quarantined, Run, RunFailure
 from opendde_competition.store import Store
 
@@ -118,3 +119,86 @@ def test_policy_validation():
     ):
         with pytest.raises(ValueError):
             Policy(**kwargs)
+
+
+def test_unstable_reference_freezes_promotion(tmp_path, archive_factory, case, output):
+    evaluator, runner = make(tmp_path, archive_factory, case, output, calibrated=True)
+    original = runner.run
+    reference_calls = 0
+
+    def changing(artifact, payload):
+        nonlocal reference_calls
+        run = original(artifact, payload)
+        if artifact.sha256 == runner.reference:
+            reference_calls += 1
+            for sample in run.output["predictions"]["case-a"]:
+                sample["metrics"]["confidence"] = reference_calls / 10
+        return run
+
+    runner.run = changing
+    assert evaluator.serve_once()["outcome"] == "reference_unstable_or_invalid"
+    assert evaluator.store.champion()["generation"] == 0
+
+
+@pytest.mark.parametrize(
+    "failure,outcome", [(True, "incumbent_failed"), (False, "incumbent_ineligible")]
+)
+def test_incumbent_failure_freezes_promotion(
+    tmp_path, archive_factory, case, output, failure, outcome
+):
+    evaluator, runner = make(tmp_path, archive_factory, case, output, calibrated=True)
+    archive, incumbent = archive_factory(
+        {"submission.json": '{"schema":1,"entrypoint":["/bin/true"]}'}
+    )
+    evaluator.artifacts.ingest(archive, incumbent)
+    evaluator.store.db.execute("UPDATE champion SET artifact=?,generation=1", (incumbent,))
+    original = runner.run
+
+    def invalid(artifact, payload):
+        run = original(artifact, payload)
+        if artifact.sha256 == incumbent:
+            if failure:
+                raise RunFailure("incumbent failed")
+            run.output["predictions"]["case-a"][0]["metrics"]["confidence"] = 10
+        return run
+
+    runner.run = invalid
+    assert evaluator.serve_once()["outcome"] == outcome
+    assert evaluator.store.champion() == {"artifact": incumbent, "generation": 1}
+
+
+def test_commit_failure_does_not_publish_promotion(
+    tmp_path, archive_factory, case, output, monkeypatch
+):
+    evaluator, _ = make(tmp_path, archive_factory, case, output, calibrated=True)
+
+    def fail_commit(*_args):
+        raise OSError("database unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(evaluator.store, "finish", fail_commit)
+        with pytest.raises(OSError):
+            evaluator.serve_once()
+    job = evaluator.store.jobs()[0]
+    directory = evaluator.store.root / "evaluations" / job["id"]
+    assert not (directory / "result.json").exists()
+    assert evaluator.store.champion()["generation"] == 0
+    evaluator.store.recover()
+    assert loads((directory / "result.json").read_bytes())["outcome"] == "interrupted"
+
+
+@pytest.mark.parametrize(
+    "challenger,incumbent,faster,stable",
+    [
+        ([1, 1, 1], [2, 2, 2], True, True),
+        ([1, 2.5, 1], [2, 2, 2], False, False),
+        ([1.95, 1.95, 1.95], [2, 2, 2], False, True),
+        ([2, 2, 2], [2, 2, 2], False, True),
+    ],
+)
+def test_timing_noise_margins_and_ties(challenger, incumbent, faster, stable):
+    result = speed_decision(
+        [Run({}, x, 0, "") for x in challenger], [Run({}, x, 0, "") for x in incumbent], Policy()
+    )
+    assert result["faster"] is faster
+    assert result["stable"] is stable

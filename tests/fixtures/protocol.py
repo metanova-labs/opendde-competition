@@ -22,4 +22,13 @@ if mode == "prediction-hang":
     time.sleep(10)
 if mode == "stderr":
     os.write(2, b"x" * 10000)
-print(json.dumps({"type": "result", "output": payload}), flush=True)
+message = json.dumps({"type": "result", "output": payload})
+if mode == "slow-output":
+    sys.stdout.write(message[:10])
+    sys.stdout.flush()
+    time.sleep(0.15)
+    print(message[10:], flush=True)
+else:
+    print(message, flush=True)
+if mode == "delayed-exit":
+    time.sleep(0.15)

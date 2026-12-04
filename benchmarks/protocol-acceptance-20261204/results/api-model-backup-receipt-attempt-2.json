@@ -1,0 +1,18 @@
+{
+  "backup": {
+    "manifest": {
+      "sha256": "75e2d25316c2e32a57b567f05afea29fc13a864a4343359f91bdb05806f2f47f",
+      "bytes": 8276
+    },
+    "objects": 43,
+    "object_bytes": 332256932,
+    "database": {
+      "sha256": "6ab89933abdf7648363e8497c478a153caaf24c4d6689ee49c75cdaff0284221",
+      "bytes": 155613
+    }
+  },
+  "archive": "/workspace/contest-evidence/api-model-backup-20261204-attempt-2.tar.gz",
+  "archive_bytes": 240886074,
+  "archive_sha256": "076ab3e0b06931d2d4c68d4dcef8786cea0aece48b3315a3c0bbb190eaf21aa1",
+  "created_at": "2026-12-04T15:12:01.466328+00:00"
+}

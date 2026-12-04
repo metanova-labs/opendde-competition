@@ -1,0 +1,66 @@
+{
+  "attempt": "81d11310-7064-4bbd-8ccd-5210808517d2",
+  "outcome": "reference_unstable_or_invalid",
+  "promoted": false,
+  "score": null,
+  "speedup": 1.011347856950814,
+  "result": {
+    "order": [
+      {
+        "role": "reference",
+        "repeat": 0
+      },
+      {
+        "role": "incumbent",
+        "repeat": 0
+      },
+      {
+        "role": "challenger",
+        "repeat": 0
+      },
+      {
+        "role": "challenger",
+        "repeat": 1
+      },
+      {
+        "role": "incumbent",
+        "repeat": 1
+      },
+      {
+        "role": "reference",
+        "repeat": 1
+      },
+      {
+        "role": "reference",
+        "repeat": 2
+      },
+      {
+        "role": "incumbent",
+        "repeat": 2
+      },
+      {
+        "role": "challenger",
+        "repeat": 2
+      }
+    ],
+    "speed": {
+      "faster": false,
+      "stable": true,
+      "speedup": 1.011347856950814,
+      "maximum_cv": 0.005246166555464466,
+      "incumbent_median_seconds": 84.52673088700976,
+      "challenger_median_seconds": 83.57829633599613,
+      "required_improvement_seconds": 4.226336544350488
+    },
+    "outcome": "reference_unstable_or_invalid",
+    "promoted": false,
+    "competitive": false,
+    "fidelity_passed": {
+      "incumbent": false,
+      "reference": false,
+      "challenger": false
+    }
+  },
+  "payload_hash": "fa1dd39a1db981e9ac305ed75274bb193d71d72662033cb2d2f3de6382d57ff7",
+  "created_at": "2026-12-04T15:11:43.834568+00:00"
+}

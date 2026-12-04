@@ -1,0 +1,1784 @@
+[
+  {
+    "role": "challenger",
+    "endpoint": "chemical_errors",
+    "measurements": 45,
+    "failed": 3,
+    "limits": [
+      0.0
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "complex_rmsd",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "contact_disagreement",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.2
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "diversity_error",
+    "measurements": 9,
+    "failed": 8,
+    "limits": [
+      0.5
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "interface_rmse",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "ligand_rmsd",
+    "measurements": 45,
+    "failed": 44,
+    "limits": [
+      1.0
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:atom_plddt",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_gpde",
+    "measurements": 45,
+    "failed": 26,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_iptm",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 39,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 11,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_plddt",
+    "measurements": 45,
+    "failed": 17,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:chain_ptm",
+    "measurements": 45,
+    "failed": 4,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:contact_probs",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:gpde",
+    "measurements": 45,
+    "failed": 26,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:iptm",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:plddt",
+    "measurements": 45,
+    "failed": 16,
+    "limits": [
+      2.0
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:ptm",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:ranking_score",
+    "measurements": 45,
+    "failed": 17,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:token_pair_pae",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model:token_pair_pde",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_mae:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "model_rmse:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "pocket_aligned_ligand_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "pocket_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "challenger",
+    "endpoint": "protein_rmsd",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.5
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "chemical_errors",
+    "measurements": 45,
+    "failed": 12,
+    "limits": [
+      0.0
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "complex_rmsd",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "contact_disagreement",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.2
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "diversity_error",
+    "measurements": 9,
+    "failed": 8,
+    "limits": [
+      0.5
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "interface_rmse",
+    "measurements": 45,
+    "failed": 44,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "ligand_rmsd",
+    "measurements": 45,
+    "failed": 41,
+    "limits": [
+      1.0
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:atom_plddt",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_gpde",
+    "measurements": 45,
+    "failed": 25,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_iptm",
+    "measurements": 45,
+    "failed": 13,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 41,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 13,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 13,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 3,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_plddt",
+    "measurements": 45,
+    "failed": 6,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:chain_ptm",
+    "measurements": 45,
+    "failed": 4,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:contact_probs",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:gpde",
+    "measurements": 45,
+    "failed": 23,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:iptm",
+    "measurements": 45,
+    "failed": 13,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:plddt",
+    "measurements": 45,
+    "failed": 13,
+    "limits": [
+      2.0
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:ptm",
+    "measurements": 45,
+    "failed": 5,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:ranking_score",
+    "measurements": 45,
+    "failed": 11,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:token_pair_pae",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model:token_pair_pde",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_mae:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "model_rmse:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "pocket_aligned_ligand_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "pocket_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "incumbent",
+    "endpoint": "protein_rmsd",
+    "measurements": 45,
+    "failed": 45,
+    "limits": [
+      0.5
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "chemical_errors",
+    "measurements": 45,
+    "failed": 4,
+    "limits": [
+      0.0
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "complex_rmsd",
+    "measurements": 45,
+    "failed": 29,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "contact_disagreement",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.2
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "diversity_error",
+    "measurements": 9,
+    "failed": 5,
+    "limits": [
+      0.5
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "interface_rmse",
+    "measurements": 45,
+    "failed": 27,
+    "limits": [
+      0.75
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "ligand_rmsd",
+    "measurements": 45,
+    "failed": 27,
+    "limits": [
+      1.0
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:atom_plddt",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_gpde",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_iptm",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 26,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 1,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_plddt",
+    "measurements": 45,
+    "failed": 5,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:contact_probs",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:gpde",
+    "measurements": 45,
+    "failed": 21,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:iptm",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:plddt",
+    "measurements": 45,
+    "failed": 10,
+    "limits": [
+      2.0
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:ranking_score",
+    "measurements": 45,
+    "failed": 9,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:token_pair_pae",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model:token_pair_pde",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.05
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_mae:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:atom_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_pair_gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_pair_iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_pair_iptm_global",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_pair_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:chain_ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:contact_probs",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:disorder",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:gpde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:has_clash",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:iptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:plddt",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:ptm",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:ranking_score",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:token_pair_pae",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "model_rmse:token_pair_pde",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "pocket_aligned_ligand_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "pocket_rmsd",
+    "measurements": 45,
+    "failed": 0,
+    "limits": [
+      null
+    ]
+  },
+  {
+    "role": "reference",
+    "endpoint": "protein_rmsd",
+    "measurements": 45,
+    "failed": 30,
+    "limits": [
+      0.5
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import fcntl
 import secrets
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -187,6 +188,7 @@ class ApiEvaluator:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if self.current.exists():
                 return self.recover()
+            self.prune_workspace()
             claim = {"request_id": str(uuid.uuid4()), "token": secrets.token_urlsafe(32)}
             atomic_json(self.current, {"claim": claim})
             job = self.api.request("POST", "/v1/claims", claim)["job"]
@@ -197,6 +199,30 @@ class ApiEvaluator:
             directory = self.spool / str(uuid.UUID(job["attempt"]))
             directory.mkdir(mode=0o700, exist_ok=True)
             return self.evaluate(job, directory)
+
+    def prune_workspace(self):
+        for path in self.spool.iterdir():
+            if not path.is_dir() or path.is_symlink():
+                continue
+            if path.name.startswith("execution-stage-"):
+                shutil.rmtree(path)
+                continue
+            try:
+                uuid.UUID(path.name)
+            except ValueError:
+                continue
+            marker = path / "acknowledged.json"
+            if not marker.exists() or loads(marker.read_bytes()).get("attempt") != path.name:
+                raise RunFailure("Unacknowledged local attempt requires recovery")
+            shutil.rmtree(path)
+        self.artifacts.clear()
+
+    def acknowledge(self, job, directory, receipt):
+        atomic_json(
+            directory / "acknowledged.json", {"attempt": job["attempt"], "receipt": receipt}
+        )
+        self.current.unlink()
+        return receipt
 
     def recover(self):
         saved = loads(self.current.read_bytes())
@@ -213,8 +239,7 @@ class ApiEvaluator:
         if decision_path.exists():
             try:
                 result = self.call(job, "decision", loads(decision_path.read_bytes()))
-                self.current.unlink()
-                return result
+                return self.acknowledge(job, directory, result)
             except ApiError as error:
                 if error.status != 409:
                     raise
@@ -233,8 +258,7 @@ class ApiEvaluator:
             ):
                 self.save_run(job, execution, local, interrupted=True)
         if context["state"] == "finished":
-            self.current.unlink()
-            return context["decision"]
+            return self.acknowledge(job, directory, context["decision"])
         interruption = directory / "interruption.json"
         if not interruption.exists():
             atomic_json(
@@ -245,8 +269,7 @@ class ApiEvaluator:
                 },
             )
         result = self.call(job, "interrupt", loads(interruption.read_bytes()))
-        self.current.unlink()
-        return result
+        return self.acknowledge(job, directory, result)
 
     def draw(self, job, directory, guard):
         prepared = self.call(job, "draw/prepare")
@@ -381,7 +404,9 @@ class ApiEvaluator:
         raw = {"status": "failed"}
         try:
             guard.require()
-            with tempfile.TemporaryDirectory(dir=self.spool) as temporary:
+            with tempfile.TemporaryDirectory(
+                dir=self.spool, prefix="execution-stage-"
+            ) as temporary:
                 artifact = self.artifacts.materialize(artifact_sha, Path(temporary) / "source")
                 run = self.runner.run(
                     artifact, challenge.payload(), execution_id=execution["id"], cancelled=guard
@@ -529,5 +554,4 @@ class ApiEvaluator:
         }
         atomic_json(directory / "decision.json", decision)
         receipt = self.call(job, "decision", decision)
-        self.current.unlink()
-        return receipt
+        return self.acknowledge(job, directory, receipt)

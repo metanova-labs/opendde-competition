@@ -1,5 +1,6 @@
 """Resource-bounded archive parser. Never executes submission contents."""
 
+import errno
 import resource
 import sys
 from pathlib import Path
@@ -20,6 +21,8 @@ def main():
         store._extract_bounded(Path(sys.argv[1]), Path(sys.argv[2]))
     except Exception as error:
         print(f"{type(error).__name__}: {str(error)[:256]}", file=sys.stderr)
+        if isinstance(error, OSError) and error.errno in {errno.ENOSPC, errno.EDQUOT, errno.EIO}:
+            raise SystemExit(75) from None
         raise SystemExit(1) from None
 
 

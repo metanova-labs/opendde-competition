@@ -1,0 +1,171 @@
+"""Bounded Lium test workspace. Run with the installed lium.io Python environment."""
+
+import argparse
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+from lium import Lium
+from lium.sdk.config import Config
+
+ROOT = Path(__file__).resolve().parents[1] / "artifacts" / "gpu-workspace"
+STATE = ROOT / "state.json"
+KEY = ROOT / "id_ed25519"
+
+
+def save(value):
+    temporary = STATE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(STATE)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "action", choices=["preview", "rent", "status", "exec", "upload", "download", "cleanup"]
+    )
+    parser.add_argument("--gpu", default="A100-SXM4-80GB")
+    parser.add_argument("--command-file", type=Path)
+    parser.add_argument("--local", type=Path)
+    parser.add_argument("--remote")
+    parser.add_argument("--detach", action="store_true")
+    args = parser.parse_args()
+    ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if not KEY.exists():
+        subprocess.run(
+            [
+                "ssh-keygen",
+                "-q",
+                "-t",
+                "ed25519",
+                "-N",
+                "",
+                "-C",
+                "opendde-contest-test-workspace",
+                "-f",
+                str(KEY),
+            ],
+            check=True,
+        )
+    client = Lium(
+        Config(
+            api_key=os.environ["LIUM_API_KEY"],
+            api_key_source="env:LIUM_API_KEY",
+            ssh_key_path=KEY,
+            ssh_key_source="dedicated-test-workspace",
+        )
+    )
+    if os.environ.get("LIUM_SSH_INSECURE"):
+        raise SystemExit("Host-key verification must remain enabled")
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if args.action in {"preview", "rent"}:
+        if state:
+            raise SystemExit(
+                "Existing workspace ledger; reuse it or review cleanup before another rental"
+            )
+        pods = client.ps()
+        if any(p.name.startswith("opendde-contest-workspace-") for p in pods):
+            raise SystemExit("An existing competition workspace needs reconciliation")
+        spec = dict(
+            gpu_type=args.gpu,
+            gpu_count=1,
+            min_vram_gb=79,
+            min_ram_gb=48,
+            min_disk_gb=120,
+            docker_in_docker=True,
+            max_price_per_gpu_hour=3.0,
+            termination_hours=8,
+            enable_backups=False,
+            enable_jupyter=False,
+        )
+        preview = client.rent(**spec, dry_run=True)
+        if not 0 < preview.price_per_hour <= 3 or preview.price_per_hour * 8 > 24:
+            raise SystemExit("Rental price is outside the bounded envelope")
+        print(
+            json.dumps(
+                {
+                    "gpu": args.gpu,
+                    "price_per_hour": preview.price_per_hour,
+                    "maximum_8h_exposure": preview.price_per_hour * 8,
+                    "total_authorized_cap": 100,
+                }
+            )
+        )
+        if args.action == "preview":
+            return
+        name = "opendde-contest-workspace-" + str(int(time.time()))
+        state = {
+            "name": name,
+            "started": time.time(),
+            "original_ids": [p.id for p in pods],
+            "spec": spec,
+            "price_per_hour": preview.price_per_hour,
+            "status": "renting",
+        }
+        save(state)
+        result = client.rent(**spec, name=name)
+        state.update(pod_id=result.pod["id"], price_per_hour=result.price_per_hour, status="rented")
+        save(state)
+        print(json.dumps({"rented": True, "name": name, "price_per_hour": result.price_per_hour}))
+        return
+    if not state.get("pod_id"):
+        raise SystemExit("No recorded workspace")
+    pods = client.ps()
+    pod = next((p for p in pods if p.id == state["pod_id"]), None)
+    if args.action == "status":
+        print(
+            json.dumps(
+                {
+                    "present": pod is not None,
+                    "status": pod.status if pod else "absent",
+                    "estimated_compute_usd": (time.time() - state["started"])
+                    / 3600
+                    * state["price_per_hour"],
+                    "removal_scheduled_at": pod.removal_scheduled_at if pod else None,
+                }
+            )
+        )
+        return
+    if args.action == "cleanup":
+        if pod:
+            client.rm(pod.id)
+        if any(p.id == state["pod_id"] for p in client.ps()):
+            raise SystemExit("Removal not confirmed")
+        public = KEY.with_suffix(".pub").read_text().strip()
+        for key in client.list_ssh_keys():
+            if key.public_key.strip() == public:
+                client._request("DELETE", f"/ssh-keys/{key.id}")
+        state.update(status="removed", removed_at=time.time())
+        save(state)
+        print("Workspace removed; dedicated public key removed")
+        return
+    if not pod or pod.status != "RUNNING":
+        raise SystemExit("Workspace not ready")
+    if time.time() - state["started"] > 7.5 * 3600:
+        raise SystemExit("Workspace nearing expiry; collect results and clean up")
+    if args.action == "exec":
+        if not args.command_file:
+            raise SystemExit("--command-file required")
+        print(
+            json.dumps(
+                client.exec(
+                    pod,
+                    command=args.command_file.read_text(),
+                    timeout=45,
+                    detach=args.detach,
+                    output_tail_bytes=12000,
+                )
+            )
+        )
+    elif args.action == "upload":
+        client.upload(pod, local=str(args.local), remote=args.remote, timeout=120)
+        print("Uploaded test artifact")
+    elif args.action == "download":
+        client.download(pod, remote=args.remote, local=str(args.local))
+        print("Downloaded test evidence")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,138 @@
+import hashlib
+import os
+import re
+import shutil
+import tarfile
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+
+from .codec import loads
+
+HEX = re.compile(r"[0-9a-f]{64}\Z")
+
+
+@dataclass(frozen=True)
+class ArchiveLimits:
+    compressed_bytes: int = 256 * 1024**2
+    expanded_bytes: int = 1024**3
+    file_bytes: int = 256 * 1024**2
+    members: int = 10000
+
+
+@dataclass(frozen=True)
+class Artifact:
+    sha256: str
+    directory: Path
+    entrypoint: tuple[str, ...]
+
+
+def manifest(directory: Path) -> tuple[str, ...]:
+    path = directory / "submission.json"
+    if path.stat().st_size > 16384:
+        raise ValueError("Manifest too large")
+    data = loads(path.read_bytes())
+    if set(data) != {"schema", "entrypoint"} or data["schema"] != 1:
+        raise ValueError("Unsupported submission manifest")
+    argv = data["entrypoint"]
+    if not isinstance(argv, list) or not 1 <= len(argv) <= 64:
+        raise ValueError("Entrypoint must be a bounded argument list")
+    if any(not isinstance(arg, str) or not arg or len(arg) > 4096 or "\x00" in arg for arg in argv):
+        raise ValueError("Invalid entrypoint argument")
+    if not argv[0].startswith("/"):
+        raise ValueError("Executable must be absolute in the organizer-approved image")
+    return tuple(argv)
+
+
+class ArtifactStore:
+    def __init__(self, root: Path, limits=ArchiveLimits()):
+        self.root = root.resolve()
+        self.limits = limits
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+
+    def ingest(self, source: Path, expected_sha256: str) -> Artifact:
+        if not HEX.fullmatch(expected_sha256):
+            raise ValueError("Invalid archive digest")
+        with tempfile.TemporaryDirectory(dir=self.root) as temporary:
+            stage = Path(temporary)
+            packed = stage / "archive.tar"
+            hasher = hashlib.sha256()
+            total = 0
+            with source.open("rb") as reader, packed.open("xb") as writer:
+                while chunk := reader.read(1024**2):
+                    total += len(chunk)
+                    if total > self.limits.compressed_bytes:
+                        raise ValueError("Compressed archive limit exceeded")
+                    hasher.update(chunk)
+                    writer.write(chunk)
+            if hasher.hexdigest() != expected_sha256:
+                raise ValueError("Archive digest mismatch")
+            unpacked = stage / "source"
+            unpacked.mkdir(mode=0o755)
+            self._extract(packed, unpacked)
+            argv = manifest(unpacked)
+            destination = self.root / expected_sha256
+            if destination.exists():
+                return self.get(expected_sha256)
+            for path in unpacked.rglob("*"):
+                path.chmod(0o555 if path.is_dir() or path.stat().st_mode & 0o111 else 0o444)
+            unpacked.chmod(0o555)
+            os.rename(stage, destination)
+            return Artifact(expected_sha256, destination / "source", argv)
+
+    def get(self, sha256: str) -> Artifact:
+        if not HEX.fullmatch(sha256):
+            raise ValueError("Invalid artifact digest")
+        root = self.root / sha256
+        with (root / "archive.tar").open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != sha256:
+                raise ValueError("Stored artifact was modified")
+        # Re-extract the verified archive for execution, rather than trusting an old work tree.
+        return Artifact(sha256, root / "source", manifest(root / "source"))
+
+    def materialize(self, sha256: str, destination: Path) -> Artifact:
+        self.get(sha256)
+        destination.mkdir(mode=0o755, parents=False, exist_ok=False)
+        self._extract(self.root / sha256 / "archive.tar", destination)
+        return Artifact(sha256, destination, manifest(destination))
+
+    def _extract(self, packed: Path, destination: Path):
+        total = 0
+        seen = set()
+        with tarfile.open(packed, mode="r|*") as archive:
+            for count, member in enumerate(archive, 1):
+                if count > self.limits.members:
+                    raise ValueError("Archive member limit exceeded")
+                name = member.name
+                path = PurePosixPath(name)
+                if (
+                    not name
+                    or name.startswith("/")
+                    or "\\" in name
+                    or "\x00" in name
+                    or any(part in {"..", ".", ""} for part in name.rstrip("/").split("/"))
+                    or len(name) > 240
+                    or len(path.parts) > 16
+                ):
+                    raise ValueError("Unsafe archive path")
+                normalized = str(path)
+                if normalized in seen:
+                    raise ValueError("Duplicate archive member")
+                seen.add(normalized)
+                if not (member.isfile() or member.isdir()) or member.issparse():
+                    raise ValueError("Only regular files and directories are allowed")
+                total += member.size
+                if (
+                    member.size < 0
+                    or member.size > self.limits.file_bytes
+                    or total > self.limits.expanded_bytes
+                ):
+                    raise ValueError("Expanded archive limit exceeded")
+                target = destination.joinpath(*path.parts)
+                if member.isdir():
+                    target.mkdir(parents=True, exist_ok=True, mode=0o755)
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
+                with archive.extractfile(member) as reader, target.open("xb") as writer:
+                    shutil.copyfileobj(reader, writer, length=1024**2)
+                target.chmod(0o555 if member.mode & 0o111 else 0o444)

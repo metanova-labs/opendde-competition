@@ -1,0 +1,310 @@
+import contextlib
+import os
+import selectors
+import subprocess
+import time
+import uuid
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Protocol
+
+from .artifacts import Artifact
+from .codec import atomic_json, dumps, loads
+
+
+class RunFailure(Exception):
+    pass
+
+
+class Quarantined(RunFailure):
+    pass
+
+
+@dataclass(frozen=True)
+class Limits:
+    setup_seconds: float = 600
+    prediction_seconds: float = 1800
+    stdout_bytes: int = 64 * 1024**2
+    stderr_bytes: int = 2 * 1024**2
+    input_bytes: int = 8 * 1024**2
+    memory_bytes: int = 16 * 1024**3
+    tmp_bytes: int = 4 * 1024**3
+    cpus: int = 4
+    pids: int = 256
+
+    def __post_init__(self):
+        if any(
+            not isinstance(v, int | float) or isinstance(v, bool) or v <= 0
+            for v in self.__dict__.values()
+        ):
+            raise ValueError("Resource limits must be positive")
+
+
+@dataclass(frozen=True)
+class Run:
+    output: dict
+    prediction_seconds: float
+    setup_seconds: float
+    stderr: str
+    provenance: dict = field(default_factory=dict)
+
+
+class Runner(Protocol):
+    def run(self, artifact: Artifact, payload: dict) -> Run: ...
+    def recover(self) -> None: ...
+
+
+def exchange(process: subprocess.Popen, payload: dict, limits: Limits) -> Run:
+    wire = dumps(payload) + b"\n"
+    if len(wire) > limits.input_bytes:
+        raise RunFailure("Challenge exceeds input limit")
+    start = time.monotonic()
+    revealed = None
+    end = None
+    stdout, stderr = bytearray(), bytearray()
+    sent = 0
+    ready = False
+    assert process.stdin and process.stdout and process.stderr
+    with selectors.DefaultSelector() as selector:
+        for stream, tag in ((process.stdout, "out"), (process.stderr, "err")):
+            os.set_blocking(stream.fileno(), False)
+            selector.register(stream, selectors.EVENT_READ, tag)
+        os.set_blocking(process.stdin.fileno(), False)
+        while selector.get_map() or process.poll() is None:
+            now = time.monotonic()
+            if process.poll() is not None and end is None:
+                end = now
+            deadline = (
+                start + limits.setup_seconds
+                if revealed is None
+                else revealed + limits.prediction_seconds
+            )
+            if now > deadline:
+                raise RunFailure(
+                    "Preparation watchdog" if revealed is None else "Prediction watchdog"
+                )
+            for key, _ in selector.select(timeout=min(0.01, max(0, deadline - now))):
+                if key.data == "in":
+                    try:
+                        sent += os.write(key.fd, wire[sent : sent + 65536])
+                    except BrokenPipeError as error:
+                        raise RunFailure("Input pipe closed before challenge delivery") from error
+                    if sent == len(wire):
+                        selector.unregister(key.fileobj)
+                        process.stdin.close()
+                    continue
+                chunk = os.read(key.fd, 65536)
+                if not chunk:
+                    selector.unregister(key.fileobj)
+                    continue
+                target, cap = (
+                    (stdout, limits.stdout_bytes)
+                    if key.data == "out"
+                    else (stderr, limits.stderr_bytes)
+                )
+                target.extend(chunk)
+                if len(target) > cap:
+                    raise RunFailure("Output limit exceeded")
+                if key.data == "out" and not ready:
+                    if len(stdout) > 1024:
+                        raise RunFailure("Readiness message exceeds protocol limit")
+                    if b"\n" not in stdout:
+                        continue
+                    line, rest = bytes(stdout).split(b"\n", 1)
+                    if loads(line) != {"type": "ready", "schema": 1} or rest:
+                        raise RunFailure("Invalid readiness handshake")
+                    stdout.clear()
+                    if process.poll() is not None:
+                        raise RunFailure("Process exited before receiving challenge")
+                    ready = True
+                    revealed = time.monotonic()
+                    selector.register(process.stdin, selectors.EVENT_WRITE, "in")
+        code = process.wait(timeout=5)
+    if not ready or sent != len(wire) or code != 0:
+        raise RunFailure("Entrypoint failed or did not finish the protocol")
+    try:
+        message = loads(stdout)
+        if (
+            not isinstance(message, dict)
+            or set(message) != {"type", "output"}
+            or message["type"] != "result"
+        ):
+            raise ValueError("Invalid result message")
+    except (ValueError, RecursionError) as error:
+        raise RunFailure("Invalid bounded result JSON") from error
+    return Run(
+        message["output"],
+        (end or time.monotonic()) - revealed,
+        revealed - start,
+        stderr.decode("utf-8", errors="replace"),
+    )
+
+
+@dataclass(frozen=True)
+class DockerConfig:
+    image: str
+    limits: Limits = Limits()
+    gpu_uuid: str | None = None
+    runtime: str = "runc"
+    assets: tuple[tuple[Path, str], ...] = ()
+
+    def __post_init__(self):
+        import re
+
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", self.image):
+            raise ValueError("Pin an inspected local image by immutable image ID")
+        if self.gpu_uuid is not None and not re.fullmatch(r"GPU-[0-9a-fA-F-]+", self.gpu_uuid):
+            raise ValueError("Select a single GPU UUID")
+        if self.runtime not in {"runc", "nvidia", "runsc"}:
+            raise ValueError("Unsupported runtime")
+        for source, target in self.assets:
+            if (
+                not source.is_absolute()
+                or not target.startswith("/assets/")
+                or ".." in Path(target).parts
+                or "," in str(source) + target
+            ):
+                raise ValueError("Invalid organizer-controlled read-only asset mount")
+
+
+def docker_command(config: DockerConfig, artifact: Artifact, name: str):
+    if not artifact.directory.is_absolute() or "," in str(artifact.directory):
+        raise ValueError("Invalid artifact mount")
+    limits = config.limits
+    argv = [
+        "docker",
+        "run",
+        "--pull=never",
+        "--name",
+        name,
+        "--label",
+        "opendde.contest=worker",
+        "--hostname",
+        "contest",
+        "--runtime",
+        config.runtime,
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user=10001:10001",
+        f"--memory={limits.memory_bytes}",
+        f"--memory-swap={limits.memory_bytes}",
+        f"--cpus={limits.cpus}",
+        f"--pids-limit={limits.pids}",
+        "--ulimit=nofile=1024:1024",
+        "--ulimit=core=0:0",
+        "--ipc=private",
+        "--shm-size=64m",
+        "--log-driver=none",
+        "--tmpfs",
+        f"/tmp:rw,nosuid,nodev,size={limits.tmp_bytes},mode=1777",
+        "--workdir=/submission",
+        "--env=HOME=/tmp",
+        "--env=XDG_CACHE_HOME=/tmp/cache",
+        "--env=PYTHONDONTWRITEBYTECODE=1",
+        "--env=PYTHONUNBUFFERED=1",
+        "--env=NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "--mount",
+        f"type=bind,src={artifact.directory},dst=/submission,readonly",
+        "--interactive",
+    ]
+    if config.gpu_uuid:
+        argv += ["--gpus", f"device={config.gpu_uuid}"]
+    for source, target in config.assets:
+        argv += ["--mount", f"type=bind,src={source},dst={target},readonly"]
+    return argv + ["--entrypoint", artifact.entrypoint[0], config.image, *artifact.entrypoint[1:]]
+
+
+class DockerRunner:
+    def __init__(self, config: DockerConfig, state: Path):
+        self.config = config
+        self.state = state
+        self.state.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.marker = state / "QUARANTINED.json"
+
+    def _command(self, *args):
+        return subprocess.run(args, check=True, capture_output=True, text=True, timeout=30)
+
+    def _gpu_idle(self):
+        if self.config.gpu_uuid:
+            result = self._command(
+                "nvidia-smi",
+                "-i",
+                self.config.gpu_uuid,
+                "--query-compute-apps=pid",
+                "--format=csv,noheader",
+            )
+            if result.stdout.strip():
+                raise Quarantined("GPU still has active compute processes")
+
+    def _clean(self, name):
+        self._command("docker", "rm", "-f", "-v", name)
+        remaining = self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$")
+        if remaining.stdout.strip():
+            raise Quarantined("Container removal could not be confirmed")
+        self._gpu_idle()
+
+    def recover(self):
+        if self.marker.exists():
+            raise Quarantined("Worker is quarantined; investigate or replace it")
+        try:
+            stale = self._command("docker", "ps", "-aq", "--filter", "label=opendde.contest=worker")
+            for name in stale.stdout.split():
+                self._clean(name)
+            self._gpu_idle()
+        except Exception as error:
+            atomic_json(
+                self.marker, {"reason": "recovery_failed", "error_type": type(error).__name__}
+            )
+            raise Quarantined("Worker recovery failed") from error
+
+    def run(self, artifact: Artifact, payload: dict) -> Run:
+        if self.marker.exists():
+            raise Quarantined("Worker is quarantined")
+        self._gpu_idle()
+        name = "opendde-eval-" + uuid.uuid4().hex
+        process = subprocess.Popen(
+            docker_command(self.config, artifact, name),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        try:
+            measured = exchange(process, payload, self.config.limits)
+            inspection = loads(self._command("docker", "inspect", name).stdout)[0]
+            if inspection["State"].get("OOMKilled") or inspection["State"]["ExitCode"] != 0:
+                raise RunFailure("Container failed or exceeded memory limit")
+            return Run(
+                measured.output,
+                measured.prediction_seconds,
+                measured.setup_seconds,
+                measured.stderr,
+                {
+                    "image": inspection["Image"],
+                    "gpu": self.config.gpu_uuid,
+                    "runtime": self.config.runtime,
+                    "container_state": inspection["State"],
+                },
+            )
+        finally:
+            try:
+                self._clean(name)
+            except Exception as error:
+                atomic_json(
+                    self.marker,
+                    {
+                        "reason": "cleanup_failed",
+                        "container": name,
+                        "error_type": type(error).__name__,
+                    },
+                )
+                raise Quarantined("Cleanup uncertain; worker quarantined") from error
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    process.wait(timeout=5)
+                for stream in (process.stdin, process.stdout, process.stderr):
+                    if stream and not stream.closed:
+                        stream.close()

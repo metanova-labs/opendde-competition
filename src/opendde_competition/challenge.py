@@ -1,0 +1,129 @@
+import secrets
+from dataclasses import asdict, dataclass, field
+
+from .codec import digest
+
+
+@dataclass(frozen=True)
+class Case:
+    id: str
+    stratum: str
+    model_input: dict
+    atoms: tuple[str, ...]
+    elements: tuple[str, ...]
+    receptor: tuple[int, ...]
+    ligand: tuple[int, ...]
+    pocket: tuple[int, ...]
+    permutations: tuple[tuple[int, ...], ...]
+    metric_shapes: dict[str, tuple[int, ...]]
+    bonds: tuple[tuple[int, int, float, float], ...] = ()
+    chirality: tuple[tuple[int, int, int, int, int], ...] = ()
+
+    def __post_init__(self):
+        n = len(self.atoms)
+        if not 4 <= n <= 16000 or len(set(self.atoms)) != n or len(self.elements) != n:
+            raise ValueError("Invalid atom topology")
+        if len(self.receptor) < 3 or not self.ligand or not self.pocket:
+            raise ValueError("Protein-ligand cases need receptor, ligand, and pocket atoms")
+        for group in (self.receptor, self.ligand, self.pocket):
+            if len(set(group)) != len(group) or any(
+                type(i) is not int or not 0 <= i < n for i in group
+            ):
+                raise ValueError("Invalid atom indices")
+        if set(self.receptor) & set(self.ligand) or not set(self.pocket) <= set(self.receptor):
+            raise ValueError("Invalid receptor/ligand partition")
+        if len(self.pocket) > 512 or len(self.ligand) > 512:
+            raise ValueError("Interface metric resource limit exceeded")
+        if not 1 <= len(self.permutations) <= 256:
+            raise ValueError("Bound the explicit chemical symmetry group")
+        if tuple(range(n)) not in self.permutations:
+            raise ValueError("Identity symmetry required")
+        bonds = {(min(a, b), max(a, b), lo, hi) for a, b, lo, hi in self.bonds}
+        for a, b, lo, hi in self.bonds:
+            if not (0 <= a < n and 0 <= b < n and a != b and 0 < lo <= hi):
+                raise ValueError("Invalid bond constraint")
+        for permutation in self.permutations:
+            if sorted(permutation) != list(range(n)):
+                raise ValueError("Symmetry must be a complete atom permutation")
+            if any(self.elements[i] != self.elements[j] for i, j in enumerate(permutation)):
+                raise ValueError("Symmetry changes chemistry")
+            if any(
+                {permutation[i] for i in group} != set(group)
+                for group in (self.receptor, self.ligand, self.pocket)
+            ):
+                raise ValueError("Symmetry changes atom roles")
+            mapped = {
+                (min(permutation[a], permutation[b]), max(permutation[a], permutation[b]), lo, hi)
+                for a, b, lo, hi in self.bonds
+            }
+            if mapped != bonds:
+                raise ValueError("Symmetry changes bonds")
+        for a, b, c, d, sign in self.chirality:
+            if any(not 0 <= i < n for i in (a, b, c, d)) or sign not in {-1, 1}:
+                raise ValueError("Invalid chirality constraint")
+        if not self.metric_shapes:
+            raise ValueError("At least one default output metric is required")
+
+    @classmethod
+    def from_dict(cls, data):
+        data = dict(data)
+        for name in ("atoms", "elements", "receptor", "ligand", "pocket"):
+            data[name] = tuple(data[name])
+        for name in ("permutations", "bonds", "chirality"):
+            data[name] = tuple(tuple(row) for row in data.get(name, ()))
+        data["metric_shapes"] = {k: tuple(v) for k, v in data["metric_shapes"].items()}
+        return cls(**data)
+
+
+@dataclass(frozen=True)
+class Challenge:
+    cases: tuple[Case, ...]
+    samples: int
+    seeds: tuple[int, ...]
+    nonce: str = field(default_factory=lambda: secrets.token_hex(16))
+
+    def __post_init__(self):
+        if not self.cases or len({c.id for c in self.cases}) != len(self.cases):
+            raise ValueError("Challenge cases must be nonempty and unique")
+        if not 2 <= self.samples <= 20 or len(self.seeds) != len(self.cases):
+            raise ValueError("Invalid sampling contract")
+
+    def payload(self):
+        return {
+            "schema": 1,
+            "nonce": self.nonce,
+            "samples": self.samples,
+            "jobs": [
+                {
+                    "id": case.id,
+                    "seed": seed,
+                    "input": case.model_input,
+                    "atoms": case.atoms,
+                    "metric_shapes": case.metric_shapes,
+                }
+                for case, seed in zip(self.cases, self.seeds, strict=True)
+            ],
+        }
+
+    def evidence(self):
+        return {"challenge": self.payload(), "case_definitions": [asdict(c) for c in self.cases]}
+
+    @property
+    def sha256(self):
+        return digest(self.evidence())
+
+
+def draw(cases: list[Case], minimum: int, maximum: int, samples: int = 5) -> Challenge:
+    if len({c.id for c in cases}) != len(cases) or not 1 <= minimum <= maximum <= len(cases):
+        raise ValueError("Invalid hidden challenge pool or batch bounds")
+    rng = secrets.SystemRandom()
+    groups = {}
+    for case in cases:
+        groups.setdefault(case.stratum, []).append(case)
+    if minimum < len(groups):
+        raise ValueError("Minimum batch must cover every workload stratum")
+    chosen = [rng.choice(group) for group in groups.values()]
+    remaining = [case for case in cases if case not in chosen]
+    chosen.extend(rng.sample(remaining, rng.randint(minimum, maximum) - len(chosen)))
+    rng.shuffle(chosen)
+    return Challenge(tuple(chosen), samples, tuple(rng.randrange(2**31) for _ in chosen))

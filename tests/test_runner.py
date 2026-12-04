@@ -1,0 +1,72 @@
+import subprocess
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from opendde_competition.artifacts import Artifact
+from opendde_competition.runner import DockerConfig, Limits, RunFailure, docker_command, exchange
+
+FIXTURE = Path(__file__).parent / "fixtures" / "protocol.py"
+
+
+def run(mode, limits=None):
+    process = subprocess.Popen(
+        [sys.executable, str(FIXTURE), mode],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        return exchange(process, {"hidden": "sent-after-readiness"}, limits or Limits())
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+        for stream in (process.stdin, process.stdout, process.stderr):
+            if not stream.closed:
+                stream.close()
+
+
+def test_timing_boundary():
+    setup, prediction = run("setup"), run("prediction")
+    assert setup.setup_seconds >= 0.15
+    assert setup.prediction_seconds < 0.12
+    assert prediction.prediction_seconds >= 0.15
+    assert setup.output == {"hidden": "sent-after-readiness"}
+
+
+@pytest.mark.parametrize(
+    "mode,limits",
+    [
+        ("setup-hang", replace(Limits(), setup_seconds=0.1)),
+        ("prediction-hang", replace(Limits(), prediction_seconds=0.1)),
+        ("oversize", Limits()),
+        ("ready-exit", Limits()),
+        ("stderr", replace(Limits(), stderr_bytes=100)),
+    ],
+)
+def test_protocol_limits(mode, limits):
+    with pytest.raises(RunFailure):
+        run(mode, limits)
+
+
+def test_sandbox_policy(tmp_path):
+    artifact = Artifact("a" * 64, tmp_path, ("/usr/local/bin/python", "main.py"))
+    config = DockerConfig("sha256:" + "b" * 64)
+    command = docker_command(config, artifact, "test")
+    for argument in (
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--user=10001:10001",
+        "--security-opt=no-new-privileges:true",
+        "--ipc=private",
+        "--pull=never",
+    ):
+        assert argument in command
+    assert not any("docker.sock" in arg for arg in command)
+    assert all("readonly" in command[i + 1] for i, arg in enumerate(command) if arg == "--mount")
+    with pytest.raises(ValueError, match="immutable"):
+        DockerConfig("image:latest")

@@ -1,0 +1,19 @@
+{
+  "backup": {
+    "manifest": {
+      "sha256": "445e332e0447ccb9863b2a7c9cdcb105856ab462c05548e8f740447c73593113",
+      "bytes": 770629
+    },
+    "objects": 4092,
+    "object_bytes": 366996352,
+    "database": {
+      "sha256": "0d6712a5fa69a99b03f83fb6d3ae879936b803c269c593e62c23198bf7665aa1",
+      "bytes": 674204
+    }
+  },
+  "archive": "/workspace/competition-development/backup-20261204T120322Z.tar.gz",
+  "archive_sha256": "226447a19fd5c93f209a016910c725491a4655a6020034f4129041367f0254ce",
+  "archive_bytes": 62658277,
+  "private": true,
+  "created_at": "2026-12-04T12:04:12.701634+00:00"
+}

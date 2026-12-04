@@ -1,0 +1,164 @@
+{
+  "kind": "CPU preprocessing only; no model inference",
+  "fresh_processes": 2,
+  "seed_passes": [
+    101,
+    101,
+    203,
+    101
+  ],
+  "comparisons": [
+    {
+      "case": "1azm",
+      "process": 1,
+      "record": 0,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 1,
+      "record": 2,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 1,
+      "record": 4,
+      "seed": 203,
+      "different_feature_paths": [
+        "/input_feature_dict/ref_pos"
+      ],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 1,
+      "record": 6,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 2,
+      "record": 0,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 2,
+      "record": 2,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 2,
+      "record": 4,
+      "seed": 203,
+      "different_feature_paths": [
+        "/input_feature_dict/ref_pos"
+      ],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1azm",
+      "process": 2,
+      "record": 6,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 79
+    },
+    {
+      "case": "1fkj",
+      "process": 1,
+      "record": 1,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 1,
+      "record": 3,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 1,
+      "record": 5,
+      "seed": 203,
+      "different_feature_paths": [
+        "/input_feature_dict/ref_pos"
+      ],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 1,
+      "record": 7,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 2,
+      "record": 1,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 2,
+      "record": 3,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 2,
+      "record": 5,
+      "seed": 203,
+      "different_feature_paths": [
+        "/input_feature_dict/ref_pos"
+      ],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    },
+    {
+      "case": "1fkj",
+      "process": 2,
+      "record": 7,
+      "seed": 101,
+      "different_feature_paths": [],
+      "atom_identity_match": true,
+      "feature_leaf_count": 78
+    }
+  ]
+}

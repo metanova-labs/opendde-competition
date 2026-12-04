@@ -192,7 +192,7 @@ def main():
         return
     if not pod or pod.status != "RUNNING":
         raise SystemExit("Workspace not ready")
-    if time.time() - state["started"] > 7.5 * 3600:
+    if time.time() - state["started"] > 7.5 * 3600 and args.action != "download":
         raise SystemExit("Workspace nearing expiry; collect results and clean up")
     if args.action == "exec":
         if not args.command_file:

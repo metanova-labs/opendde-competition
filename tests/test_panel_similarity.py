@@ -1,4 +1,6 @@
+import importlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -39,3 +41,20 @@ def test_empty_scaffolds_do_not_assert_shared_ring_systems():
     _, acyclic = panel.molecule("CCC")
     _, ring = panel.molecule("c1ccccc1")
     assert acyclic is None and ring is not None
+
+
+def test_additional_panel_rejects_a_shared_domain_despite_low_global_identity(monkeypatch):
+    root = Path(__file__).parents[1]
+    monkeypatch.syspath_prepend(str(root / "scripts"))
+    screen = importlib.import_module("select_independent_panel")
+    plan = json.loads((root / "benchmarks/independent-20261204/selection-plan.json").read_text())
+    sequence = "ACDEFGHIKLMNPQRSTVY" * 6
+    extended = "W" * 200 + sequence + "W" * 200
+    comparison = {
+        "global": panel.sequence_metrics(sequence, extended, panel.aligner("global")),
+        "local": panel.sequence_metrics(sequence, extended, panel.aligner("local")),
+        "ligand_tanimoto": [0.1, 0.1],
+        "same_nonempty_scaffold": False,
+    }
+    assert comparison["global"]["identity"] < 0.3
+    assert screen.rejection(comparison, plan) == "shared_protein_region"

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "purpose": "Prospective confirmation of repeatability, endpoint behavior, chemical diagnostics and experimental error; this is not approval of a production fidelity gate",
+  "frozen_after": "Complete calibration analysis of 29 targets only",
+  "calibration_sha256": "5f3ac57aa3fb28985d061542137329bb9097b631a04d4178875c5dc32e6986cc",
+  "validation_cohorts": {
+    "original": {
+      "targets": 27,
+      "related_to_calibration": true
+    },
+    "independent": {
+      "targets": 12,
+      "screen": "Previously frozen protein-sequence and ligand-fingerprint exclusions; report this cohort separately"
+    }
+  },
+  "primary_checks": [
+    "Same-seed within-process equality of every captured output array for stock and deterministic configurations",
+    "Same-seed across-process equality of every captured output array for stock and deterministic configurations",
+    "Identical prepared features and RNG state for intended repeated inputs; report any exceptions",
+    "All nineteen confidence endpoints, coordinate matching and chemical flags are retained independently"
+  ],
+  "structural_analysis": "Use the committed analyze_study.py matching: receptor Kabsch, chirality-preserving symmetries and Hungarian assignment chosen without confidence outputs. Report every pair and per-pair median matched errors. Include pocket-aligned ligand diagnostics. No target removal or changed alignment after viewing results.",
+  "native_analysis": "Describe protein, receptor-aligned ligand and pocket-aligned ligand errors against experimental coordinates. Original cohort comparisons use shared seeds 101/203; independent cohort uses shared seed 101. Choose earliest occurrence of each case/seed, never by quality. Report paired target changes and chemistry flags. Reduced-step configurations are changed-computation controls, not assumed biological degradation.",
+  "uncertainty": "Report sample, job, distinct-target and cohort counts. Repeated poses and seeds are not independent targets. Any binomial target failure interval must state its independence assumption and the panel relatedness limitation. Do not infer distributional or biological equivalence from failure to detect a difference.",
+  "reference_policy": "Stock deterministic=false remains pinned. Deterministic=true is an experimental alternative whose acceptance requires an explicit recorded reference-profile decision and matched-hardware testing.",
+  "threshold_policy": "Calibration did not establish an adequate stock fidelity gate. Do not tune thresholds using these validation outputs, revive placeholder cutoffs, multiply observed maxima by an arbitrary factor, or mark a production contract approved. Any new acceptance method needs an explicitly frozen calibration recipe and new independent validation.",
+  "production_approval": false,
+  "analysis_script_sha256": "6f24fadbd60c51319afc01797e09064d99b5a66f4ff59dacee0870eb07cd5bf9",
+  "summary_script_sha256": "0259fa9bee4265f701b77a1e8491b7428a9f70f56adc4f8af9844e23030de12c"
+}

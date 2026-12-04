@@ -65,7 +65,7 @@ def fetch(row, root, previous=None):
                 "uncompressed_sha256": content_sha,
                 "status": "verified",
             }
-        except (OSError, ValueError, RuntimeError) as error:
+        except (OSError, ValueError, RuntimeError, EOFError) as error:
             errors.append({"cache": filename, "error": str(error)})
     for url in sources:
         try:
@@ -85,7 +85,7 @@ def fetch(row, root, previous=None):
                 "uncompressed_sha256": content_sha,
                 "status": "verified",
             }
-        except (OSError, ValueError, RuntimeError, urllib.error.URLError) as error:
+        except (OSError, ValueError, RuntimeError, EOFError, urllib.error.URLError) as error:
             errors.append({"url": url, "error": str(error)})
     return {"system_id": row["system_id"], "status": "failed", "errors": errors}
 
@@ -99,19 +99,43 @@ def main():
     rows = json.loads(args.candidates.read_text())
     report_path = args.output / "source-provenance.json"
     previous = (
-        {row["system_id"]: row for row in json.loads(report_path.read_text())["sources"]}
+        {
+            row["path"]: row
+            for row in json.loads(report_path.read_text())["sources"]
+            if row["status"] == "verified"
+        }
         if report_path.exists()
         else {}
     )
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(
-            pool.map(lambda row: fetch(row, args.output, previous.get(row["system_id"])), rows)
+    groups = {}
+    for row in rows:
+        key = (
+            row["entry_pdb_id"],
+            row["source_mmcif_major_revision"],
+            row["source_mmcif_minor_revision"],
         )
+        groups.setdefault(key, []).append(row)
+
+    def cached(row):
+        filename = f"{row['entry_pdb_id'].lower()}_v{row['source_mmcif_major_revision']}-{row['source_mmcif_minor_revision']}.cif.gz"
+        return previous.get(filename)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        unique = list(
+            pool.map(lambda group: fetch(group[0], args.output, cached(group[0])), groups.values())
+        )
+    by_system = {
+        row["system_id"]: result | {"system_id": row["system_id"]}
+        for group, result in zip(groups.values(), unique, strict=True)
+        for row in group
+    }
+    results = [by_system[row["system_id"]] for row in rows]
     report = {
         "gemmi_version": gemmi.__version__,
         "sources": results,
         "verified": sum(row["status"] == "verified" for row in results),
         "requested": len(rows),
+        "unique_source_files": len(groups),
     }
     atomic_write(report_path, (json.dumps(report, indent=2) + "\n").encode())
     print(

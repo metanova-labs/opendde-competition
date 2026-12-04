@@ -1,0 +1,30 @@
+{
+  "attempt": "8c5eb544-e08a-4a35-9198-0e0c2c357aab",
+  "outcome": "worker_quarantined",
+  "promoted": false,
+  "score": null,
+  "speedup": null,
+  "result": {
+    "order": [
+      {
+        "role": "reference",
+        "repeat": 0
+      }
+    ],
+    "outcome": "worker_quarantined",
+    "promoted": false,
+    "error_type": "Quarantined",
+    "competitive": false
+  },
+  "payload_hash": "9e0098a97a6fd1ab6c505704c469133688d2e9335a8703c24e54107d665cc9dd",
+  "created_at": "2026-12-04T17:00:42.485701+00:00",
+  "history_sha256": "1894ff08f11236c16f54a97b7746d340244a3e5a377fe7ac9aa003cc13ffbe01",
+  "captured_model_outputs": 0,
+  "acceptance_passed": false,
+  "notes": [
+    "One of nine planned executions reached a terminal quarantine result. No complete L4 model cycle was captured.",
+    "Cleanup confirmation failed within the runner wait window and masked the underlying execution failure.",
+    "Provider later confirmed instance and disks removed; the API retained the original failure and a later reconciliation receipt.",
+    "The separate nine-instance GPU failure-isolation campaign was not run before the user stopped work."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "us-east-1": {
+    "instances": [
+      {
+        "id": "i-064b69d317ba62152",
+        "state": "terminated"
+      }
+    ],
+    "volumes": [],
+    "images": []
+  },
+  "us-west-2": {
+    "instances": [
+      {
+        "id": "i-0d6054f8c0dc9d17f",
+        "state": "terminated"
+      },
+      {
+        "id": "i-001b87a6c3f781dba",
+        "state": "terminated"
+      }
+    ],
+    "volumes": [],
+    "images": [],
+    "reservation": "cancelled"
+  }
+}

@@ -1,43 +1,24 @@
 {
   "schema": 1,
-  "status": "rental active; final charge not yet known",
+  "status": "All test resources stopped at user request; provider-reported Lium charges recorded; AWS charges not settled",
   "currency": "USD",
   "authorized_total_cap": 100,
   "prior_closed_rental": {
     "charge": 1.0056146243916668,
     "receipt_sha256": "f2f3bf790d5a3e43df52b7ff548ae691176c3d81292f0abe20cc2ba8b04f24dd"
   },
-  "active_rental": {
-    "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
-    "gpu_name": "NVIDIA A100-SXM4-80GB",
-    "created_at": "2026-12-04T06:34:50.775823",
-    "billed_until": "2026-12-04T16:35:12.936602",
-    "billed_seconds": 36014.187776,
-    "total": 8.703428712533334,
-    "removed": false,
-    "price_segments": [
-      {
-        "price_per_hour": 0.87,
-        "billed_seconds": 36014.187776,
-        "amount": 8.703428712533334
-      }
-    ]
-  },
-  "cumulative_reported_spend": 9.709043336925001,
-  "active_rental_hourly_rate": 0.87,
-  "active_rental_scheduled_charge_estimate": 10.441913463481267,
-  "scheduled_termination": "2026-12-04T18:34:58+00:00",
+  "cumulative_reported_spend": 10.666075847133333,
   "additional_cloud_envelope": {
     "provider": "AWS EC2",
     "maximum_usd": 35,
-    "status": "active isolated development campaign; east-region CPU service and sealed image; west-region targeted L4 reservation and image copy",
+    "status": "Campaigns cleaned; instances terminated; reservation cancelled; no retained campaign volumes or images found",
     "includes": "GPU and CPU instances, encrypted disks, temporary images, public IPv4, transfer and watchdog operations",
     "instance_price_quote": {
       "region": "us-west-2",
       "type": "g6.4xlarge",
       "usd_per_hour": 1.3232
     },
-    "global_maximum_projected_usd": 46.44752808787293,
+    "global_maximum_projected_usd": 45.666075847133335,
     "east_lease_compute_bound_including_active_reservation": 2.924542557640208,
     "west_capacity_reservation": {
       "campaign": "opendde-b7ccac9755df4249-west",
@@ -53,13 +34,29 @@
       "quoted_hourly_usd": 1.3232,
       "region": "us-west-2",
       "reservation_id": "cr-03b6b911d13875323",
-      "state": "active",
+      "state": "cancelled",
       "within_existing_aws_envelope_usd": 35,
       "zone": "us-west-2c"
     },
-    "note": "Instance use consumes the reservation instead of adding a second GPU hourly charge. Idle reservation time is billable. The $35 envelope also covers disks, images, IPv4, transfer and watchdogs."
+    "note": "The USD 35 AWS amount is a campaign envelope, not a settled charge. The Lium billing timestamp precedes removal by about 41 seconds; final provider settlement may differ slightly. No ongoing workload is authorized."
   },
   "reported_spend_scope": "Provider-reported Lium charges only; AWS billing has not settled and is separately bounded",
-  "unallocated_cap_after_lium_scheduled_maximum_and_aws_envelope": 53.55247191212707,
-  "updated_at": "2026-12-04T16:43:59.463882+00:00"
+  "updated_at": "2026-12-04T17:55:39.076845+00:00",
+  "closed_latest_rental": {
+    "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "created_at": "2026-12-04T06:34:50.802443",
+    "removed_at": "2026-12-04T17:41:53.801895",
+    "billed_until": "2026-12-04T17:41:13.071127",
+    "billed_seconds": 39974.322301,
+    "total": 9.660461222741667,
+    "removed": true,
+    "price_segments": [
+      {
+        "price_per_hour": 0.87,
+        "billed_seconds": 39974.322301,
+        "amount": 9.660461222741667
+      }
+    ]
+  }
 }

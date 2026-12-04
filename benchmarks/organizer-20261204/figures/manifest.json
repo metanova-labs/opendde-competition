@@ -1,0 +1,28 @@
+{
+  "inference_runs_added": 0,
+  "input_sha256": {
+    "benchmarks/study-20261204/calibration-complete.json.gz": "5f3ac57aa3fb28985d061542137329bb9097b631a04d4178875c5dc32e6986cc",
+    "benchmarks/study-20261204/calibration-summary.json": "c3db55413141f307f02429a1b41e811e0738bd471426cfa851402b047d752507",
+    "benchmarks/study-20261204/perturbation-analysis.json": "1c0ef35f91010d5ea9d737fd68af4d6160f316c509ccef81ff9b53f52d224abd",
+    "benchmarks/validation-20261204/independent-summary.json": "767e042eeea8d8e6e0619491d9da897e941ad7d7751afa0a46b511be3f8bd6fa",
+    "benchmarks/validation-20261204/independent.json.gz": "831aec5ccae58533f31aa75cc6e13a2117642a074669420ec7d07f2f6ac00478",
+    "benchmarks/validation-20261204/original-summary.json": "eaed603dc592340fde585bc9ea86bec673ed786d84d2a90372825569832a0fb2",
+    "benchmarks/validation-20261204/original.json.gz": "50a1453f6f4d159c7ca13992081775e7f59724b6e593376ea2e39c0ff7519fb9",
+    "scripts/plot_validation.py": "fdae5c1d609322f7339b68c9756a38c2f2a23f281fac6484c2e08052fec4d728"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "output_sha256": {
+    "model-endpoints.csv": "beb186292cda9175f9434481be82f2ed89ad13dd693fc157b3b0265cd3fc1003",
+    "model-endpoints.png": "070091ed1cd1007f525d73a560dcafb4b870dda8ae074f9c74a52d831712b3ff",
+    "model-endpoints.svg": "4cfce501b1ae1e6da3045d53c8fc038b79985fc5317dd0eabc9a03d5d600c18f",
+    "native-changes.csv": "99b7864ef9e57e46b199c7d16a572b645c5758cfbcd27049836bbde4e4f72a8e",
+    "native-changes.png": "829c6d56cd64a7ed353cadea4c784eb8343b1ccd357384664be2da4991ca01d7",
+    "native-changes.svg": "f83627f49a4f28e1e7c529f16552dc8241a7f2b1945ccbc1d1a165c5e318ea68",
+    "repeatability.csv": "a12d181137f7dbfb984ba724b2be0d67ce3eaf6bd40a19a4c6f2ef22bdfed461",
+    "repeatability.png": "802e6dd66273b2ff9c4d5b57a5f81646bfafbbfde0f049d3eac136589fbd97bf",
+    "repeatability.svg": "6877933a74fb9b9b67f729b70a78d52390879fc3530b920bb07b958814e8e76f"
+  },
+  "schema": 1,
+  "thresholds_fitted": false
+}

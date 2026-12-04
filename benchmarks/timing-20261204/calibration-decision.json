@@ -1,0 +1,27 @@
+{
+  "calibration_trials": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "decision": "Retain the complete predeclared timing rule unchanged for validation; no production approval",
+  "policy": {
+    "absolute_margin_seconds": 0.01,
+    "approval": null,
+    "maximum_timing_cv": 0.1,
+    "relative_margin": 0.05,
+    "repeats": 3
+  },
+  "recorded_at": "2026-12-04T16:57:37.500609+00:00",
+  "source_sha256": {
+    "calibration/receipts.json.gz": "5ec4a809dad659ac4b5fc868c3f98495dc553f5df2a505a4cbb7e24c8fed78bb",
+    "calibration/summary.json": "8ab39b9569d968f6ea3eb65ee68b5edc240408c50a06cb81dfac21cf48ac1fe2",
+    "protocol.json": "b422ac1aaaa6eb4af2c3f8f7ec66399effbe8b849f3fdadd42a565208e368793"
+  },
+  "validation_timing_values_opened": false,
+  "validation_trials": [
+    4,
+    5
+  ]
+}

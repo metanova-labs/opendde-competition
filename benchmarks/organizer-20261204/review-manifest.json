@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-04T17:57:04.440265+00:00",
+  "inference_runs_added": 0,
+  "thresholds_fitted": false,
+  "input_sha256": {
+    "benchmarks/study-20261204/calibration-complete.json.gz": "5f3ac57aa3fb28985d061542137329bb9097b631a04d4178875c5dc32e6986cc",
+    "benchmarks/validation-20261204/original.json.gz": "50a1453f6f4d159c7ca13992081775e7f59724b6e593376ea2e39c0ff7519fb9",
+    "benchmarks/validation-20261204/independent.json.gz": "831aec5ccae58533f31aa75cc6e13a2117642a074669420ec7d07f2f6ac00478",
+    "benchmarks/timing-20261204/complete/summary.json": "478f2d39ebfb547d3250f26c206ae53f4424feef7375c5beca810e2f4fc8c5cc",
+    "benchmarks/organizer-20261204/render_review.py": "66986e6a363636c413b88d123e825c2ddd098b80eb1fd922cabc1a234d997796"
+  },
+  "output_sha256": {
+    "all-endpoint-errors-summary.csv": "b0471f1cd80e6608b751437bab37eaba0910e5708c244a34d16f25d3dfed7af7",
+    "all-endpoint-errors.csv": "72f47df00b60da028370410bf1f8e7ddf76c6d49b87313ff459b6d575a7cdafb",
+    "all-endpoint-spread.csv": "f9d07025d9979aacf02f252375e3829eda93706d22a4d6d903a2f750dedac373",
+    "figures/model-endpoints.csv": "beb186292cda9175f9434481be82f2ed89ad13dd693fc157b3b0265cd3fc1003",
+    "figures/model-endpoints.png": "070091ed1cd1007f525d73a560dcafb4b870dda8ae074f9c74a52d831712b3ff",
+    "figures/model-endpoints.svg": "4cfce501b1ae1e6da3045d53c8fc038b79985fc5317dd0eabc9a03d5d600c18f",
+    "figures/native-changes.csv": "99b7864ef9e57e46b199c7d16a572b645c5758cfbcd27049836bbde4e4f72a8e",
+    "figures/native-changes.png": "829c6d56cd64a7ed353cadea4c784eb8343b1ccd357384664be2da4991ca01d7",
+    "figures/native-changes.svg": "f83627f49a4f28e1e7c529f16552dc8241a7f2b1945ccbc1d1a165c5e318ea68",
+    "figures/repeatability.csv": "a12d181137f7dbfb984ba724b2be0d67ce3eaf6bd40a19a4c6f2ef22bdfed461",
+    "figures/repeatability.png": "802e6dd66273b2ff9c4d5b57a5f81646bfafbbfde0f049d3eac136589fbd97bf",
+    "figures/repeatability.svg": "6877933a74fb9b9b67f729b70a78d52390879fc3530b920bb07b958814e8e76f",
+    "figures/structure-spread.png": "349ada2584fc263d307b43a19508b5a87a100c021abf082a6f837efee5d4c23c",
+    "figures/structure-spread.svg": "d890765bde2d56a1d62a4f7c3bf8e1471a9db70dbeb86b1ffb0fbe0cacde3b83",
+    "figures/timing-controls.png": "0a4fbb94a093c4ea636c25e9a27662e5a8a5de8cbe2fe632768dd9a0d5224736",
+    "figures/timing-controls.svg": "d42d01e451b570fa416315b99d5276c3ce3b6997aba9996148f1eda448316572",
+    "structure-spread.csv": "27f3baf223387f813907e2db04753e98012dbee5a6b5e697814e851f666d62e5"
+  }
+}

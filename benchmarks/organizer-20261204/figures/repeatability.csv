@@ -1,0 +1,273 @@
+partition,group,case,median_ligand_rmsd_angstrom,all_arrays_exact
+Calibration,stock_same_seed_within_process,1kht__1__1.B__1.D,10.36730368581745,False
+Calibration,stock_same_seed_within_process,1q36__1__1.A__1.B,0.7773842199840072,False
+Calibration,stock_same_seed_within_process,3ca5__1__1.A__1.F,6.025165474084708,False
+Calibration,stock_same_seed_within_process,3hoh__1__1.A__1.E,4.658638493245089,False
+Calibration,stock_same_seed_within_process,3n0t__1__1.A__1.E,6.910389132123704,False
+Calibration,stock_same_seed_within_process,3qxm__1__1.A__1.C,6.07426057192617,False
+Calibration,stock_same_seed_within_process,3r5z__1__1.A__1.C,3.282722992705608,False
+Calibration,stock_same_seed_within_process,3suw__1__1.A__1.C,2.712062689211769,False
+Calibration,stock_same_seed_within_process,4qo3__1__1.A__1.C,3.8270579981507753,False
+Calibration,stock_same_seed_within_process,4y3g__1__1.A__1.B,7.978079685138238,False
+Calibration,stock_same_seed_within_process,4ymb__1__1.B__1.I,5.56844479394349,False
+Calibration,stock_same_seed_within_process,5ai6__1__1.A__1.F,15.984470907845665,False
+Calibration,stock_same_seed_within_process,5dw1__3__1.C__1.G,6.888102729223456,False
+Calibration,stock_same_seed_within_process,5h47__10__1.J__1.PB,0.07074356795541041,False
+Calibration,stock_same_seed_within_process,5h85__1__1.A__1.B,5.7250911437016,False
+Calibration,stock_same_seed_within_process,5u0y__1__1.A__1.C,3.800124221592649,False
+Calibration,stock_same_seed_within_process,5uvz__1__1.A__1.B,6.714087363785036,False
+Calibration,stock_same_seed_within_process,6p5x__1__1.B__1.F,4.597588980061474,False
+Calibration,stock_same_seed_within_process,6q60__1__1.A__1.C,8.35044464178427,False
+Calibration,stock_same_seed_within_process,6sd7__1__1.A__1.F,6.431828391679724,False
+Calibration,stock_same_seed_within_process,6xhg__2__1.B__1.E,6.058040722456622,False
+Calibration,stock_same_seed_within_process,7ftz__1__1.A__1.D,7.11279519599291,False
+Calibration,stock_same_seed_within_process,7gzx__1__1.A__1.B,6.634424308844779,False
+Calibration,stock_same_seed_within_process,7i4l__1__1.A__1.B,8.135672161341617,False
+Calibration,stock_same_seed_within_process,7ka0__1__1.A__1.G,1.069900153566591,False
+Calibration,stock_same_seed_within_process,7r00__1__1.A__1.D,0.10196886656603901,False
+Calibration,stock_same_seed_within_process,7raf__1__1.A__1.C,8.113455821222427,False
+Calibration,stock_same_seed_within_process,7rdp__1__1.A__1.B,0.2649175866919705,False
+Calibration,stock_same_seed_within_process,8gem__1__1.A__1.B,0.44974006307901077,False
+Calibration,stock_same_seed_across_process,1kht__1__1.B__1.D,4.5289423394384505,False
+Calibration,stock_same_seed_across_process,1q36__1__1.A__1.B,1.4096266433257163,False
+Calibration,stock_same_seed_across_process,3ca5__1__1.A__1.F,17.188948777803528,False
+Calibration,stock_same_seed_across_process,3hoh__1__1.A__1.E,4.237521688528673,False
+Calibration,stock_same_seed_across_process,3n0t__1__1.A__1.E,5.5033436565252964,False
+Calibration,stock_same_seed_across_process,3qxm__1__1.A__1.C,7.141644998504732,False
+Calibration,stock_same_seed_across_process,3r5z__1__1.A__1.C,3.713772178611701,False
+Calibration,stock_same_seed_across_process,3suw__1__1.A__1.C,3.0030544206232204,False
+Calibration,stock_same_seed_across_process,4qo3__1__1.A__1.C,1.8785303468023091,False
+Calibration,stock_same_seed_across_process,4y3g__1__1.A__1.B,9.06682684978813,False
+Calibration,stock_same_seed_across_process,4ymb__1__1.B__1.I,7.719946743210025,False
+Calibration,stock_same_seed_across_process,5ai6__1__1.A__1.F,10.736382933161087,False
+Calibration,stock_same_seed_across_process,5dw1__3__1.C__1.G,3.9313773342637504,False
+Calibration,stock_same_seed_across_process,5h47__10__1.J__1.PB,0.05698637171632906,False
+Calibration,stock_same_seed_across_process,5h85__1__1.A__1.B,5.648684588153581,False
+Calibration,stock_same_seed_across_process,5u0y__1__1.A__1.C,3.928637090292358,False
+Calibration,stock_same_seed_across_process,5uvz__1__1.A__1.B,6.763083932214236,False
+Calibration,stock_same_seed_across_process,6p5x__1__1.B__1.F,8.861995586460166,False
+Calibration,stock_same_seed_across_process,6q60__1__1.A__1.C,4.313539695601592,False
+Calibration,stock_same_seed_across_process,6sd7__1__1.A__1.F,11.574040272701746,False
+Calibration,stock_same_seed_across_process,6xhg__2__1.B__1.E,4.960492646071907,False
+Calibration,stock_same_seed_across_process,7ftz__1__1.A__1.D,6.183713454435971,False
+Calibration,stock_same_seed_across_process,7gzx__1__1.A__1.B,6.6146623784616345,False
+Calibration,stock_same_seed_across_process,7i4l__1__1.A__1.B,11.54975983171031,False
+Calibration,stock_same_seed_across_process,7ka0__1__1.A__1.G,12.786800366159621,False
+Calibration,stock_same_seed_across_process,7r00__1__1.A__1.D,0.14853502655582748,False
+Calibration,stock_same_seed_across_process,7raf__1__1.A__1.C,4.430986476132058,False
+Calibration,stock_same_seed_across_process,7rdp__1__1.A__1.B,3.168086525948687,False
+Calibration,stock_same_seed_across_process,8gem__1__1.A__1.B,4.262383037618593,False
+Calibration,deterministic_same_seed_within_process,1kht__1__1.B__1.D,8.178122366573576e-15,True
+Calibration,deterministic_same_seed_within_process,1q36__1__1.A__1.B,2.4203606252746372e-15,True
+Calibration,deterministic_same_seed_within_process,3ca5__1__1.A__1.F,3.4083679946584688e-15,True
+Calibration,deterministic_same_seed_within_process,3hoh__1__1.A__1.E,4.4818164786145715e-15,True
+Calibration,deterministic_same_seed_within_process,3n0t__1__1.A__1.E,4.185934946299592e-15,True
+Calibration,deterministic_same_seed_within_process,3qxm__1__1.A__1.C,3.2310398975171563e-15,True
+Calibration,deterministic_same_seed_within_process,3r5z__1__1.A__1.C,5.365191819607136e-15,True
+Calibration,deterministic_same_seed_within_process,3suw__1__1.A__1.C,3.988409578849797e-15,True
+Calibration,deterministic_same_seed_within_process,4qo3__1__1.A__1.C,7.90390508120478e-15,True
+Calibration,deterministic_same_seed_within_process,4y3g__1__1.A__1.B,5.714503876603066e-15,True
+Calibration,deterministic_same_seed_within_process,4ymb__1__1.B__1.I,1.0448645331999175e-14,True
+Calibration,deterministic_same_seed_within_process,5ai6__1__1.A__1.F,2.6563352724235915e-15,True
+Calibration,deterministic_same_seed_within_process,5dw1__3__1.C__1.G,5.320296413008155e-15,True
+Calibration,deterministic_same_seed_within_process,5h47__10__1.J__1.PB,8.464873031089706e-15,True
+Calibration,deterministic_same_seed_within_process,5h85__1__1.A__1.B,2.6611688202840992e-15,True
+Calibration,deterministic_same_seed_within_process,5u0y__1__1.A__1.C,7.452992263315007e-15,True
+Calibration,deterministic_same_seed_within_process,5uvz__1__1.A__1.B,2.7147004338384517e-15,True
+Calibration,deterministic_same_seed_within_process,6p5x__1__1.B__1.F,7.25951474992532e-15,True
+Calibration,deterministic_same_seed_within_process,6q60__1__1.A__1.C,3.745001558171662e-15,True
+Calibration,deterministic_same_seed_within_process,6sd7__1__1.A__1.F,4.475170140819937e-15,True
+Calibration,deterministic_same_seed_within_process,6xhg__2__1.B__1.E,4.644619854187664e-15,True
+Calibration,deterministic_same_seed_within_process,7ftz__1__1.A__1.D,3.794647914581242e-15,True
+Calibration,deterministic_same_seed_within_process,7gzx__1__1.A__1.B,7.868405492617117e-15,True
+Calibration,deterministic_same_seed_within_process,7i4l__1__1.A__1.B,6.6344313882927825e-15,True
+Calibration,deterministic_same_seed_within_process,7ka0__1__1.A__1.G,1.0191500667423806e-14,True
+Calibration,deterministic_same_seed_within_process,7r00__1__1.A__1.D,7.906160002014247e-15,True
+Calibration,deterministic_same_seed_within_process,7raf__1__1.A__1.C,5.7564729841936994e-15,True
+Calibration,deterministic_same_seed_within_process,7rdp__1__1.A__1.B,1.1744386504321227e-14,True
+Calibration,deterministic_same_seed_within_process,8gem__1__1.A__1.B,2.1243443802001996e-15,True
+Calibration,deterministic_same_seed_across_process,1kht__1__1.B__1.D,8.178122366573576e-15,True
+Calibration,deterministic_same_seed_across_process,1q36__1__1.A__1.B,2.4203606252746372e-15,True
+Calibration,deterministic_same_seed_across_process,3ca5__1__1.A__1.F,3.4083679946584688e-15,True
+Calibration,deterministic_same_seed_across_process,3hoh__1__1.A__1.E,4.4818164786145715e-15,True
+Calibration,deterministic_same_seed_across_process,3n0t__1__1.A__1.E,4.185934946299592e-15,True
+Calibration,deterministic_same_seed_across_process,3qxm__1__1.A__1.C,3.2310398975171563e-15,True
+Calibration,deterministic_same_seed_across_process,3r5z__1__1.A__1.C,5.365191819607136e-15,True
+Calibration,deterministic_same_seed_across_process,3suw__1__1.A__1.C,3.988409578849797e-15,True
+Calibration,deterministic_same_seed_across_process,4qo3__1__1.A__1.C,7.90390508120478e-15,True
+Calibration,deterministic_same_seed_across_process,4y3g__1__1.A__1.B,5.714503876603066e-15,True
+Calibration,deterministic_same_seed_across_process,4ymb__1__1.B__1.I,1.0448645331999175e-14,True
+Calibration,deterministic_same_seed_across_process,5ai6__1__1.A__1.F,2.6563352724235915e-15,True
+Calibration,deterministic_same_seed_across_process,5dw1__3__1.C__1.G,5.320296413008155e-15,True
+Calibration,deterministic_same_seed_across_process,5h47__10__1.J__1.PB,8.464873031089706e-15,True
+Calibration,deterministic_same_seed_across_process,5h85__1__1.A__1.B,2.6611688202840992e-15,True
+Calibration,deterministic_same_seed_across_process,5u0y__1__1.A__1.C,7.452992263315007e-15,True
+Calibration,deterministic_same_seed_across_process,5uvz__1__1.A__1.B,2.7147004338384517e-15,True
+Calibration,deterministic_same_seed_across_process,6p5x__1__1.B__1.F,7.25951474992532e-15,True
+Calibration,deterministic_same_seed_across_process,6q60__1__1.A__1.C,3.745001558171662e-15,True
+Calibration,deterministic_same_seed_across_process,6sd7__1__1.A__1.F,4.475170140819937e-15,True
+Calibration,deterministic_same_seed_across_process,6xhg__2__1.B__1.E,4.644619854187664e-15,True
+Calibration,deterministic_same_seed_across_process,7ftz__1__1.A__1.D,3.794647914581242e-15,True
+Calibration,deterministic_same_seed_across_process,7gzx__1__1.A__1.B,7.868405492617117e-15,True
+Calibration,deterministic_same_seed_across_process,7i4l__1__1.A__1.B,6.6344313882927825e-15,True
+Calibration,deterministic_same_seed_across_process,7ka0__1__1.A__1.G,1.0191500667423806e-14,True
+Calibration,deterministic_same_seed_across_process,7r00__1__1.A__1.D,7.906160002014247e-15,True
+Calibration,deterministic_same_seed_across_process,7raf__1__1.A__1.C,5.7564729841936994e-15,True
+Calibration,deterministic_same_seed_across_process,7rdp__1__1.A__1.B,1.1744386504321227e-14,True
+Calibration,deterministic_same_seed_across_process,8gem__1__1.A__1.B,2.1243443802001996e-15,True
+Original holdout,stock_same_seed_within_process,1gaw__1__1.A__1.C,4.368488422069368,False
+Original holdout,stock_same_seed_within_process,2bwm__1__1.A__1.G,20.06441563643788,False
+Original holdout,stock_same_seed_within_process,2pyy__1__1.B__1.E,6.7866410908033,False
+Original holdout,stock_same_seed_within_process,2wcu__1__1.A__1.C,2.6180248397871164,False
+Original holdout,stock_same_seed_within_process,3aq7__1__1.A__1.C,0.07412433614889573,False
+Original holdout,stock_same_seed_within_process,3brn__1__1.A__1.C,4.79880163695343,False
+Original holdout,stock_same_seed_within_process,3cib__1__1.A__1.C,12.79585601478862,False
+Original holdout,stock_same_seed_within_process,3ea2__1__1.A__1.C,9.123541007120338,False
+Original holdout,stock_same_seed_within_process,3g35__1__1.A__1.C,8.341433090522806,False
+Original holdout,stock_same_seed_within_process,3r4s__2__1.B__1.E,4.581158455687389,False
+Original holdout,stock_same_seed_within_process,4c4z__1__1.A__1.C,12.91196654904484,False
+Original holdout,stock_same_seed_within_process,4g0q__1__1.A__1.B,15.299203254659835,False
+Original holdout,stock_same_seed_within_process,4glx__1__1.D__1.G,10.320873582896617,False
+Original holdout,stock_same_seed_within_process,4qgh__1__1.B__1.D,5.328897174887339,False
+Original holdout,stock_same_seed_within_process,4ucc__2__1.B__1.D,4.626811657550396,False
+Original holdout,stock_same_seed_within_process,4z1q__1__1.A__1.C,5.086654373261051,False
+Original holdout,stock_same_seed_within_process,5ov8__2__1.B__1.E,0.8029615527973836,False
+Original holdout,stock_same_seed_within_process,6hnw__1__1.A__1.B,8.112414510863314,False
+Original holdout,stock_same_seed_within_process,6npi__1__1.B__1.C,4.075110266683085,False
+Original holdout,stock_same_seed_within_process,7fwn__1__1.A__1.D,0.20431514477438595,False
+Original holdout,stock_same_seed_within_process,7sqm__1__1.A__1.B,4.754477298808089,False
+Original holdout,stock_same_seed_within_process,7u31__1__1.A__1.D,6.022614584027526,False
+Original holdout,stock_same_seed_within_process,8huu__1__1.A__1.C,8.619515007569133,False
+Original holdout,stock_same_seed_within_process,8zul__1__1.A__1.B,8.427967687695785,False
+Original holdout,stock_same_seed_within_process,9cly__1__1.A__1.C,5.221638383162055,False
+Original holdout,stock_same_seed_within_process,9e31__1__1.A__1.D,0.8086307557142451,False
+Original holdout,stock_same_seed_within_process,9odr__1__1.A__1.E,2.447381888170438,False
+Original holdout,stock_same_seed_across_process,1gaw__1__1.A__1.C,8.600230914647794,False
+Original holdout,stock_same_seed_across_process,2bwm__1__1.A__1.G,20.3538121374328,False
+Original holdout,stock_same_seed_across_process,2pyy__1__1.B__1.E,21.13270141350777,False
+Original holdout,stock_same_seed_across_process,2wcu__1__1.A__1.C,4.081685381530176,False
+Original holdout,stock_same_seed_across_process,3aq7__1__1.A__1.C,0.08561549781302004,False
+Original holdout,stock_same_seed_across_process,3brn__1__1.A__1.C,8.726007134214102,False
+Original holdout,stock_same_seed_across_process,3cib__1__1.A__1.C,13.15802302286823,False
+Original holdout,stock_same_seed_across_process,3ea2__1__1.A__1.C,8.760456962144117,False
+Original holdout,stock_same_seed_across_process,3g35__1__1.A__1.C,12.59150952194516,False
+Original holdout,stock_same_seed_across_process,3r4s__2__1.B__1.E,8.877511171375112,False
+Original holdout,stock_same_seed_across_process,4c4z__1__1.A__1.C,7.751952355549748,False
+Original holdout,stock_same_seed_across_process,4g0q__1__1.A__1.B,15.082669686036837,False
+Original holdout,stock_same_seed_across_process,4glx__1__1.D__1.G,12.602904738813416,False
+Original holdout,stock_same_seed_across_process,4qgh__1__1.B__1.D,4.066488909948987,False
+Original holdout,stock_same_seed_across_process,4ucc__2__1.B__1.D,10.02049441017755,False
+Original holdout,stock_same_seed_across_process,4z1q__1__1.A__1.C,10.353291029349169,False
+Original holdout,stock_same_seed_across_process,5ov8__2__1.B__1.E,0.4136696350651877,False
+Original holdout,stock_same_seed_across_process,6hnw__1__1.A__1.B,9.360731582869846,False
+Original holdout,stock_same_seed_across_process,6npi__1__1.B__1.C,1.4204692089374504,False
+Original holdout,stock_same_seed_across_process,7fwn__1__1.A__1.D,0.1793773083400183,False
+Original holdout,stock_same_seed_across_process,7sqm__1__1.A__1.B,6.83277835001884,False
+Original holdout,stock_same_seed_across_process,7u31__1__1.A__1.D,9.550197200730487,False
+Original holdout,stock_same_seed_across_process,8huu__1__1.A__1.C,6.948505281080559,False
+Original holdout,stock_same_seed_across_process,8zul__1__1.A__1.B,6.876697643829766,False
+Original holdout,stock_same_seed_across_process,9cly__1__1.A__1.C,6.49410059716489,False
+Original holdout,stock_same_seed_across_process,9e31__1__1.A__1.D,1.3612350131672235,False
+Original holdout,stock_same_seed_across_process,9odr__1__1.A__1.E,2.469927380448491,False
+Original holdout,deterministic_same_seed_within_process,1gaw__1__1.A__1.C,6.780442776224864e-15,True
+Original holdout,deterministic_same_seed_within_process,2bwm__1__1.A__1.G,8.103582425556162e-15,True
+Original holdout,deterministic_same_seed_within_process,2pyy__1__1.B__1.E,1.2644070673812026e-14,True
+Original holdout,deterministic_same_seed_within_process,2wcu__1__1.A__1.C,8.869664403959097e-15,True
+Original holdout,deterministic_same_seed_within_process,3aq7__1__1.A__1.C,4.66359606304573e-15,True
+Original holdout,deterministic_same_seed_within_process,3brn__1__1.A__1.C,7.281261049540815e-15,True
+Original holdout,deterministic_same_seed_within_process,3cib__1__1.A__1.C,4.283965630651858e-15,True
+Original holdout,deterministic_same_seed_within_process,3ea2__1__1.A__1.C,1.4024596929505875e-14,True
+Original holdout,deterministic_same_seed_within_process,3g35__1__1.A__1.C,5.142131277676712e-15,True
+Original holdout,deterministic_same_seed_within_process,3r4s__2__1.B__1.E,1.2901536768991261e-14,True
+Original holdout,deterministic_same_seed_within_process,4c4z__1__1.A__1.C,6.7289957173802445e-15,True
+Original holdout,deterministic_same_seed_within_process,4g0q__1__1.A__1.B,7.827400396821748e-15,True
+Original holdout,deterministic_same_seed_within_process,4glx__1__1.D__1.G,2.84399324507336e-15,True
+Original holdout,deterministic_same_seed_within_process,4qgh__1__1.B__1.D,2.9843341236995484e-15,True
+Original holdout,deterministic_same_seed_within_process,4ucc__2__1.B__1.D,9.80472141687338e-15,True
+Original holdout,deterministic_same_seed_within_process,4z1q__1__1.A__1.C,4.6950752837701815e-15,True
+Original holdout,deterministic_same_seed_within_process,5ov8__2__1.B__1.E,2.4200801593727562e-15,True
+Original holdout,deterministic_same_seed_within_process,6hnw__1__1.A__1.B,4.56614650152056e-15,True
+Original holdout,deterministic_same_seed_within_process,6npi__1__1.B__1.C,4.2786305597478956e-15,True
+Original holdout,deterministic_same_seed_within_process,7fwn__1__1.A__1.D,3.742816092444134e-15,True
+Original holdout,deterministic_same_seed_within_process,7sqm__1__1.A__1.B,3.109414287340235e-15,True
+Original holdout,deterministic_same_seed_within_process,7u31__1__1.A__1.D,5.495731406485043e-15,True
+Original holdout,deterministic_same_seed_within_process,8huu__1__1.A__1.C,3.767558796695141e-15,True
+Original holdout,deterministic_same_seed_within_process,8zul__1__1.A__1.B,7.682863915868821e-15,True
+Original holdout,deterministic_same_seed_within_process,9cly__1__1.A__1.C,5.797556936088365e-15,True
+Original holdout,deterministic_same_seed_within_process,9e31__1__1.A__1.D,1.8449421526194868e-15,True
+Original holdout,deterministic_same_seed_within_process,9odr__1__1.A__1.E,4.95517605641487e-15,True
+Original holdout,deterministic_same_seed_across_process,1gaw__1__1.A__1.C,6.780442776224864e-15,True
+Original holdout,deterministic_same_seed_across_process,2bwm__1__1.A__1.G,8.103582425556162e-15,True
+Original holdout,deterministic_same_seed_across_process,2pyy__1__1.B__1.E,1.2644070673812026e-14,True
+Original holdout,deterministic_same_seed_across_process,2wcu__1__1.A__1.C,8.869664403959097e-15,True
+Original holdout,deterministic_same_seed_across_process,3aq7__1__1.A__1.C,4.66359606304573e-15,True
+Original holdout,deterministic_same_seed_across_process,3brn__1__1.A__1.C,7.281261049540815e-15,True
+Original holdout,deterministic_same_seed_across_process,3cib__1__1.A__1.C,4.283965630651858e-15,True
+Original holdout,deterministic_same_seed_across_process,3ea2__1__1.A__1.C,1.4024596929505875e-14,True
+Original holdout,deterministic_same_seed_across_process,3g35__1__1.A__1.C,5.142131277676712e-15,True
+Original holdout,deterministic_same_seed_across_process,3r4s__2__1.B__1.E,1.2901536768991261e-14,True
+Original holdout,deterministic_same_seed_across_process,4c4z__1__1.A__1.C,6.7289957173802445e-15,True
+Original holdout,deterministic_same_seed_across_process,4g0q__1__1.A__1.B,7.827400396821748e-15,True
+Original holdout,deterministic_same_seed_across_process,4glx__1__1.D__1.G,2.84399324507336e-15,True
+Original holdout,deterministic_same_seed_across_process,4qgh__1__1.B__1.D,2.9843341236995484e-15,True
+Original holdout,deterministic_same_seed_across_process,4ucc__2__1.B__1.D,9.80472141687338e-15,True
+Original holdout,deterministic_same_seed_across_process,4z1q__1__1.A__1.C,4.6950752837701815e-15,True
+Original holdout,deterministic_same_seed_across_process,5ov8__2__1.B__1.E,2.4200801593727562e-15,True
+Original holdout,deterministic_same_seed_across_process,6hnw__1__1.A__1.B,4.56614650152056e-15,True
+Original holdout,deterministic_same_seed_across_process,6npi__1__1.B__1.C,4.2786305597478956e-15,True
+Original holdout,deterministic_same_seed_across_process,7fwn__1__1.A__1.D,3.742816092444134e-15,True
+Original holdout,deterministic_same_seed_across_process,7sqm__1__1.A__1.B,3.109414287340235e-15,True
+Original holdout,deterministic_same_seed_across_process,7u31__1__1.A__1.D,5.495731406485043e-15,True
+Original holdout,deterministic_same_seed_across_process,8huu__1__1.A__1.C,3.767558796695141e-15,True
+Original holdout,deterministic_same_seed_across_process,8zul__1__1.A__1.B,7.682863915868821e-15,True
+Original holdout,deterministic_same_seed_across_process,9cly__1__1.A__1.C,5.797556936088365e-15,True
+Original holdout,deterministic_same_seed_across_process,9e31__1__1.A__1.D,1.8449421526194868e-15,True
+Original holdout,deterministic_same_seed_across_process,9odr__1__1.A__1.E,4.95517605641487e-15,True
+Independent panel,stock_same_seed_within_process,3zuo__3__1.C__1.G,6.089282672721727,False
+Independent panel,stock_same_seed_within_process,4hvs__1__1.A__1.B,11.762673054833037,False
+Independent panel,stock_same_seed_within_process,4jy0__1__1.A__1.C,8.171235287382748,False
+Independent panel,stock_same_seed_within_process,5pac__1__1.B__1.E,0.07967641001496087,False
+Independent panel,stock_same_seed_within_process,6cqa__1__1.A__1.D,6.884482943503037,False
+Independent panel,stock_same_seed_within_process,6n0z__1__1.A__1.G,6.125924465022412,False
+Independent panel,stock_same_seed_within_process,8qc4__1__1.A__1.C,6.38084072803944,False
+Independent panel,stock_same_seed_within_process,9ey4__1__1.A__1.B,7.530046214865642,False
+Independent panel,stock_same_seed_within_process,9g96__2__1.B__1.G,10.4826162203927,False
+Independent panel,stock_same_seed_within_process,9qeu__1__1.A__1.B,11.158501922189748,False
+Independent panel,stock_same_seed_within_process,9rlo__1__1.B__1.D,16.338525567683266,False
+Independent panel,stock_same_seed_within_process,9von__1__1.E__1.O,0.6119115023285391,False
+Independent panel,stock_same_seed_across_process,3zuo__3__1.C__1.G,8.027909353495657,False
+Independent panel,stock_same_seed_across_process,4hvs__1__1.A__1.B,12.108312900942908,False
+Independent panel,stock_same_seed_across_process,4jy0__1__1.A__1.C,7.465153058912788,False
+Independent panel,stock_same_seed_across_process,5pac__1__1.B__1.E,0.07452447012693739,False
+Independent panel,stock_same_seed_across_process,6cqa__1__1.A__1.D,7.001556055442505,False
+Independent panel,stock_same_seed_across_process,6n0z__1__1.A__1.G,5.180292769692471,False
+Independent panel,stock_same_seed_across_process,8qc4__1__1.A__1.C,6.37393841122468,False
+Independent panel,stock_same_seed_across_process,9ey4__1__1.A__1.B,20.84132360312489,False
+Independent panel,stock_same_seed_across_process,9g96__2__1.B__1.G,6.03027835949136,False
+Independent panel,stock_same_seed_across_process,9qeu__1__1.A__1.B,7.522942473154262,False
+Independent panel,stock_same_seed_across_process,9rlo__1__1.B__1.D,3.8979002871348074,False
+Independent panel,stock_same_seed_across_process,9von__1__1.E__1.O,3.7625190677753353,False
+Independent panel,deterministic_same_seed_within_process,3zuo__3__1.C__1.G,5.263030954892341e-15,True
+Independent panel,deterministic_same_seed_within_process,4hvs__1__1.A__1.B,7.107355427015375e-15,True
+Independent panel,deterministic_same_seed_within_process,4jy0__1__1.A__1.C,4.0948270194260864e-15,True
+Independent panel,deterministic_same_seed_within_process,5pac__1__1.B__1.E,3.976413462223835e-15,True
+Independent panel,deterministic_same_seed_within_process,6cqa__1__1.A__1.D,3.6073707112293955e-15,True
+Independent panel,deterministic_same_seed_within_process,6n0z__1__1.A__1.G,4.390121426506555e-15,True
+Independent panel,deterministic_same_seed_within_process,8qc4__1__1.A__1.C,3.1861432426786907e-15,True
+Independent panel,deterministic_same_seed_within_process,9ey4__1__1.A__1.B,3.2580837245043658e-15,True
+Independent panel,deterministic_same_seed_within_process,9g96__2__1.B__1.G,5.3105345645849226e-15,True
+Independent panel,deterministic_same_seed_within_process,9qeu__1__1.A__1.B,2.5297327908709932e-15,True
+Independent panel,deterministic_same_seed_within_process,9rlo__1__1.B__1.D,7.46489429995173e-15,True
+Independent panel,deterministic_same_seed_within_process,9von__1__1.E__1.O,3.979288782193698e-15,True
+Independent panel,deterministic_same_seed_across_process,3zuo__3__1.C__1.G,5.263030954892341e-15,True
+Independent panel,deterministic_same_seed_across_process,4hvs__1__1.A__1.B,7.107355427015375e-15,True
+Independent panel,deterministic_same_seed_across_process,4jy0__1__1.A__1.C,4.0948270194260864e-15,True
+Independent panel,deterministic_same_seed_across_process,5pac__1__1.B__1.E,3.976413462223835e-15,True
+Independent panel,deterministic_same_seed_across_process,6cqa__1__1.A__1.D,3.6073707112293955e-15,True
+Independent panel,deterministic_same_seed_across_process,6n0z__1__1.A__1.G,4.390121426506555e-15,True
+Independent panel,deterministic_same_seed_across_process,8qc4__1__1.A__1.C,3.1861432426786907e-15,True
+Independent panel,deterministic_same_seed_across_process,9ey4__1__1.A__1.B,3.2580837245043658e-15,True
+Independent panel,deterministic_same_seed_across_process,9g96__2__1.B__1.G,5.3105345645849226e-15,True
+Independent panel,deterministic_same_seed_across_process,9qeu__1__1.A__1.B,2.5297327908709932e-15,True
+Independent panel,deterministic_same_seed_across_process,9rlo__1__1.B__1.D,7.46489429995173e-15,True
+Independent panel,deterministic_same_seed_across_process,9von__1__1.E__1.O,3.979288782193698e-15,True

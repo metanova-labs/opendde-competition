@@ -1,0 +1,263 @@
+{
+  "analysis_source_sha256": "6db6fd1b2087aa5c63f156a423d291fea40965085ab175157b939f90ef2777f2",
+  "groups": {
+    "calibration": {
+      "executions": 36,
+      "maximum_challenger_incumbent_ratio": 1.01008140593052,
+      "maximum_role_cv": 0.014205115419795893,
+      "minimum_challenger_incumbent_ratio": 0.9988439043775986,
+      "speed_only_qualifications_for_unchanged_code": 0,
+      "trials": 4,
+      "unstable_trials": 0
+    }
+  },
+  "limitations": [
+    "Trials share one GPU host and three targets; they are not independent hardware replications.",
+    "Zero speed-only qualifications in this small control study do not certify a low false-promotion rate.",
+    "Local Docker transport does not calibrate disposable-machine SSH timing.",
+    "No fidelity decision or production promotion is inferred from timing controls."
+  ],
+  "policy": {
+    "absolute_margin_seconds": 0.01,
+    "approval": null,
+    "maximum_timing_cv": 0.1,
+    "relative_margin": 0.05,
+    "repeats": 3
+  },
+  "policy_approved": false,
+  "receipts_sha256": "5ec4a809dad659ac4b5fc868c3f98495dc553f5df2a505a4cbb7e24c8fed78bb",
+  "schema": 1,
+  "scope": "One A100 host, three selected complexes, unchanged stock code in every role",
+  "thresholds_fitted": false,
+  "timing_boundary": "Coordinator monotonic timing from hidden-input write readiness through complete output and process exit. Preparation, weights verification and public warmup are separate. Output encoding and transfer are included. Local Docker transport; not a disposable AWS GPU result.",
+  "trials": [
+    {
+      "challenger_incumbent_median_ratio": 1.01008140593052,
+      "decision": {
+        "challenger_median_seconds": 84.74009106995072,
+        "faster": false,
+        "incumbent_median_seconds": 83.89431839098688,
+        "maximum_cv": 0.014205115419795893,
+        "required_improvement_seconds": 4.194715919549345,
+        "speedup": 0.9900192144204132,
+        "stable": true
+      },
+      "partition": "calibration",
+      "role_order": [
+        "reference",
+        "incumbent",
+        "challenger",
+        "challenger",
+        "incumbent",
+        "reference",
+        "reference",
+        "incumbent",
+        "challenger"
+      ],
+      "roles": {
+        "challenger": {
+          "median_prediction_seconds": 84.74009106995072,
+          "median_setup_seconds": 41.06115460291039,
+          "prediction_cv": 0.007516874624947663,
+          "prediction_seconds": [
+            85.02779527904931,
+            84.74009106995072,
+            83.812015880947
+          ]
+        },
+        "incumbent": {
+          "median_prediction_seconds": 83.89431839098688,
+          "median_setup_seconds": 40.96926402801182,
+          "prediction_cv": 0.014205115419795893,
+          "prediction_seconds": [
+            83.89431839098688,
+            83.60292272293009,
+            85.81069762597326
+          ]
+        },
+        "reference": {
+          "median_prediction_seconds": 83.77750439196825,
+          "median_setup_seconds": 40.7894726509694,
+          "prediction_cv": 0.0002326330347973531,
+          "prediction_seconds": [
+            83.77750439196825,
+            83.76766462891828,
+            83.80525037297048
+          ]
+        }
+      },
+      "trial": 0
+    },
+    {
+      "challenger_incumbent_median_ratio": 1.001602281169243,
+      "decision": {
+        "challenger_median_seconds": 83.92871957202442,
+        "faster": false,
+        "incumbent_median_seconds": 83.79445729102008,
+        "maximum_cv": 0.0011080768052966583,
+        "required_improvement_seconds": 4.189722864551004,
+        "speedup": 0.9984002820287384,
+        "stable": true
+      },
+      "partition": "calibration",
+      "role_order": [
+        "reference",
+        "challenger",
+        "incumbent",
+        "incumbent",
+        "challenger",
+        "reference",
+        "reference",
+        "challenger",
+        "incumbent"
+      ],
+      "roles": {
+        "challenger": {
+          "median_prediction_seconds": 83.92871957202442,
+          "median_setup_seconds": 41.52344508294482,
+          "prediction_cv": 0.0011080768052966583,
+          "prediction_seconds": [
+            84.08547345502302,
+            83.92871957202442,
+            83.92021480505355
+          ]
+        },
+        "incumbent": {
+          "median_prediction_seconds": 83.79445729102008,
+          "median_setup_seconds": 40.35159564297646,
+          "prediction_cv": 0.0006896142279732292,
+          "prediction_seconds": [
+            83.83356923202518,
+            83.71984598308336,
+            83.79445729102008
+          ]
+        },
+        "reference": {
+          "median_prediction_seconds": 84.41927399009,
+          "median_setup_seconds": 41.521626361995004,
+          "prediction_cv": 0.009294435321289901,
+          "prediction_seconds": [
+            85.4736421800917,
+            83.93576690100599,
+            84.41927399009
+          ]
+        }
+      },
+      "trial": 1
+    },
+    {
+      "challenger_incumbent_median_ratio": 0.9988439043775986,
+      "decision": {
+        "challenger_median_seconds": 84.25977900298312,
+        "faster": false,
+        "incumbent_median_seconds": 84.35730411298573,
+        "maximum_cv": 0.009602827039142748,
+        "required_improvement_seconds": 4.217865205649287,
+        "speedup": 1.0011574337264657,
+        "stable": true
+      },
+      "partition": "calibration",
+      "role_order": [
+        "reference",
+        "incumbent",
+        "challenger",
+        "challenger",
+        "incumbent",
+        "reference",
+        "reference",
+        "incumbent",
+        "challenger"
+      ],
+      "roles": {
+        "challenger": {
+          "median_prediction_seconds": 84.25977900298312,
+          "median_setup_seconds": 41.617593589937314,
+          "prediction_cv": 0.006459635358477645,
+          "prediction_seconds": [
+            85.13235488103237,
+            84.12780610506888,
+            84.25977900298312
+          ]
+        },
+        "incumbent": {
+          "median_prediction_seconds": 84.35730411298573,
+          "median_setup_seconds": 41.262749384040944,
+          "prediction_cv": 0.009602827039142748,
+          "prediction_seconds": [
+            84.35730411298573,
+            85.27715349302161,
+            83.66071840596851
+          ]
+        },
+        "reference": {
+          "median_prediction_seconds": 84.91091049090028,
+          "median_setup_seconds": 42.35650321596768,
+          "prediction_cv": 0.000969183998351347,
+          "prediction_seconds": [
+            84.9158189400332,
+            84.77096580795478,
+            84.91091049090028
+          ]
+        }
+      },
+      "trial": 2
+    },
+    {
+      "challenger_incumbent_median_ratio": 1.0066517255701426,
+      "decision": {
+        "challenger_median_seconds": 84.36224698298611,
+        "faster": false,
+        "incumbent_median_seconds": 83.8048004489392,
+        "maximum_cv": 0.009560591399472636,
+        "required_improvement_seconds": 4.19024002244696,
+        "speedup": 0.9933922275190308,
+        "stable": true
+      },
+      "partition": "calibration",
+      "role_order": [
+        "reference",
+        "challenger",
+        "incumbent",
+        "incumbent",
+        "challenger",
+        "reference",
+        "reference",
+        "challenger",
+        "incumbent"
+      ],
+      "roles": {
+        "challenger": {
+          "median_prediction_seconds": 84.36224698298611,
+          "median_setup_seconds": 40.75734371703584,
+          "prediction_cv": 0.009560591399472636,
+          "prediction_seconds": [
+            84.36224698298611,
+            85.41247915197164,
+            83.82329752400983
+          ]
+        },
+        "incumbent": {
+          "median_prediction_seconds": 83.8048004489392,
+          "median_setup_seconds": 40.83620739390608,
+          "prediction_cv": 0.0035472790236816213,
+          "prediction_seconds": [
+            84.31225563609041,
+            83.8048004489392,
+            83.78829147398937
+          ]
+        },
+        "reference": {
+          "median_prediction_seconds": 84.58675882895477,
+          "median_setup_seconds": 40.77101239003241,
+          "prediction_cv": 0.005956984720028949,
+          "prediction_seconds": [
+            83.8483632709831,
+            84.8088936280692,
+            84.58675882895477
+          ]
+        }
+      },
+      "trial": 3
+    }
+  ]
+}

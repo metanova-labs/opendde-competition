@@ -1,0 +1,205 @@
+partition,mode,case,common_seeds,ligand_rmsd_change_angstrom
+Calibration,deterministic,1kht__1__1.B__1.D,"101,203",-4.22317470779654
+Calibration,deterministic,1q36__1__1.A__1.B,"101,203",-0.24974574396800575
+Calibration,deterministic,3ca5__1__1.A__1.F,"101,203",0.8314551738564049
+Calibration,deterministic,3hoh__1__1.A__1.E,"101,203",-0.3915309540142742
+Calibration,deterministic,3n0t__1__1.A__1.E,"101,203",0.10216965102560671
+Calibration,deterministic,3qxm__1__1.A__1.C,"101,203",0.7068546299301106
+Calibration,deterministic,3r5z__1__1.A__1.C,"101,203",0.7036247860324032
+Calibration,deterministic,3suw__1__1.A__1.C,"101,203",-0.7838927033032945
+Calibration,deterministic,4qo3__1__1.A__1.C,"101,203",-2.705571543631338
+Calibration,deterministic,4y3g__1__1.A__1.B,"101,203",0.36866656818530785
+Calibration,deterministic,4ymb__1__1.B__1.I,"101,203",1.9393844932967266
+Calibration,deterministic,5ai6__1__1.A__1.F,"101,203",5.568396489984515
+Calibration,deterministic,5dw1__3__1.C__1.G,"101,203",-1.1614765878282363
+Calibration,deterministic,5h47__10__1.J__1.PB,"101,203",-0.022582777746919858
+Calibration,deterministic,5h85__1__1.A__1.B,"101,203",0.31762170093682585
+Calibration,deterministic,5u0y__1__1.A__1.C,"101,203",-0.23888308614540676
+Calibration,deterministic,5uvz__1__1.A__1.B,"101,203",-0.04406477644383244
+Calibration,deterministic,6p5x__1__1.B__1.F,"101,203",1.826778248473282
+Calibration,deterministic,6q60__1__1.A__1.C,"101,203",-1.9919626363787462
+Calibration,deterministic,6sd7__1__1.A__1.F,"101,203",-1.7122996417402803
+Calibration,deterministic,6xhg__2__1.B__1.E,"101,203",-2.23072529249443
+Calibration,deterministic,7ftz__1__1.A__1.D,"101,203",-1.8085051583732596
+Calibration,deterministic,7gzx__1__1.A__1.B,"101,203",0.5293310546507701
+Calibration,deterministic,7i4l__1__1.A__1.B,"101,203",-0.25906663755317005
+Calibration,deterministic,7ka0__1__1.A__1.G,"101,203",2.9495129947454757
+Calibration,deterministic,7r00__1__1.A__1.D,"101,203",-3.2496971598987088
+Calibration,deterministic,7raf__1__1.A__1.C,"101,203",0.009454834986424743
+Calibration,deterministic,7rdp__1__1.A__1.B,"101,203",-0.035517329290664534
+Calibration,deterministic,8gem__1__1.A__1.B,"101,203",-0.0053446742052851715
+Calibration,steps-100,1kht__1__1.B__1.D,"101,203",-5.421212659771303
+Calibration,steps-100,1q36__1__1.A__1.B,"101,203",-0.2573412177952421
+Calibration,steps-100,3ca5__1__1.A__1.F,"101,203",-7.412659417143836
+Calibration,steps-100,3hoh__1__1.A__1.E,"101,203",-1.6540311302474189
+Calibration,steps-100,3n0t__1__1.A__1.E,"101,203",1.379124373825782
+Calibration,steps-100,3qxm__1__1.A__1.C,"101,203",-0.394991236105672
+Calibration,steps-100,3r5z__1__1.A__1.C,"101,203",-1.0453168845080265
+Calibration,steps-100,3suw__1__1.A__1.C,"101,203",-1.3580974525335918
+Calibration,steps-100,4qo3__1__1.A__1.C,"101,203",-3.4198856823498236
+Calibration,steps-100,4y3g__1__1.A__1.B,"101,203",1.7792750668455248
+Calibration,steps-100,4ymb__1__1.B__1.I,"101,203",2.0694343919539833
+Calibration,steps-100,5ai6__1__1.A__1.F,"101,203",3.6212146989574876
+Calibration,steps-100,5dw1__3__1.C__1.G,"101,203",2.7070318663175783
+Calibration,steps-100,5h47__10__1.J__1.PB,"101,203",-0.023314396547917893
+Calibration,steps-100,5h85__1__1.A__1.B,"101,203",0.6903079674314512
+Calibration,steps-100,5u0y__1__1.A__1.C,"101,203",-0.3101319385769452
+Calibration,steps-100,5uvz__1__1.A__1.B,"101,203",0.37886543096865566
+Calibration,steps-100,6p5x__1__1.B__1.F,"101,203",-2.356386388278338
+Calibration,steps-100,6q60__1__1.A__1.C,"101,203",-1.3694516134473638
+Calibration,steps-100,6sd7__1__1.A__1.F,"101,203",-4.103928332837821
+Calibration,steps-100,6xhg__2__1.B__1.E,"101,203",-3.146928109132407
+Calibration,steps-100,7ftz__1__1.A__1.D,"101,203",0.0975265688019018
+Calibration,steps-100,7gzx__1__1.A__1.B,"101,203",3.7663277750845268
+Calibration,steps-100,7i4l__1__1.A__1.B,"101,203",-1.1515394288149654
+Calibration,steps-100,7ka0__1__1.A__1.G,"101,203",3.2798332535145676
+Calibration,steps-100,7r00__1__1.A__1.D,"101,203",-0.21203050758488828
+Calibration,steps-100,7raf__1__1.A__1.C,"101,203",-1.6666710737950456
+Calibration,steps-100,7rdp__1__1.A__1.B,"101,203",0.40452779293107266
+Calibration,steps-100,8gem__1__1.A__1.B,"101,203",0.1797928808619711
+Calibration,steps-20,1kht__1__1.B__1.D,"101,203",-5.497853627499879
+Calibration,steps-20,1q36__1__1.A__1.B,"101,203",-0.2036612686672079
+Calibration,steps-20,3ca5__1__1.A__1.F,"101,203",-7.165213386861666
+Calibration,steps-20,3hoh__1__1.A__1.E,"101,203",-0.6972471676362044
+Calibration,steps-20,3n0t__1__1.A__1.E,"101,203",-0.5664079453137587
+Calibration,steps-20,3qxm__1__1.A__1.C,"101,203",0.14003072991178822
+Calibration,steps-20,3r5z__1__1.A__1.C,"101,203",-0.28993353191486904
+Calibration,steps-20,3suw__1__1.A__1.C,"101,203",-1.8206895697796561
+Calibration,steps-20,4qo3__1__1.A__1.C,"101,203",-5.676856918443974
+Calibration,steps-20,4y3g__1__1.A__1.B,"101,203",1.299533589853457
+Calibration,steps-20,4ymb__1__1.B__1.I,"101,203",1.7408951550309233
+Calibration,steps-20,5ai6__1__1.A__1.F,"101,203",2.730856015983278
+Calibration,steps-20,5dw1__3__1.C__1.G,"101,203",2.167851904117313
+Calibration,steps-20,5h47__10__1.J__1.PB,"101,203",0.0012369532436721231
+Calibration,steps-20,5h85__1__1.A__1.B,"101,203",-1.349032670381078
+Calibration,steps-20,5u0y__1__1.A__1.C,"101,203",-0.3463725178204591
+Calibration,steps-20,5uvz__1__1.A__1.B,"101,203",0.7519386364708911
+Calibration,steps-20,6p5x__1__1.B__1.F,"101,203",-2.7765537469973367
+Calibration,steps-20,6q60__1__1.A__1.C,"101,203",-0.8192200597231416
+Calibration,steps-20,6sd7__1__1.A__1.F,"101,203",-3.9856776420531332
+Calibration,steps-20,6xhg__2__1.B__1.E,"101,203",-2.1590528847675774
+Calibration,steps-20,7ftz__1__1.A__1.D,"101,203",-2.0940434613594725
+Calibration,steps-20,7gzx__1__1.A__1.B,"101,203",1.5227620141236358
+Calibration,steps-20,7i4l__1__1.A__1.B,"101,203",-2.4643028516351144
+Calibration,steps-20,7ka0__1__1.A__1.G,"101,203",-0.19265255645024837
+Calibration,steps-20,7r00__1__1.A__1.D,"101,203",-3.3252813676429973
+Calibration,steps-20,7raf__1__1.A__1.C,"101,203",-2.2490129671354744
+Calibration,steps-20,7rdp__1__1.A__1.B,"101,203",0.24270494215805094
+Calibration,steps-20,8gem__1__1.A__1.B,"101,203",-0.061516990282773354
+Original holdout,deterministic,1gaw__1__1.A__1.C,"101,203",1.2485985908886867
+Original holdout,deterministic,2bwm__1__1.A__1.G,"101,203",-8.745992201483467
+Original holdout,deterministic,2pyy__1__1.B__1.E,"101,203",-2.8312876168764163
+Original holdout,deterministic,2wcu__1__1.A__1.C,"101,203",-0.6162933132320667
+Original holdout,deterministic,3aq7__1__1.A__1.C,"101,203",0.02057778650855102
+Original holdout,deterministic,3brn__1__1.A__1.C,"101,203",-0.8116124626259946
+Original holdout,deterministic,3cib__1__1.A__1.C,"101,203",-4.344414909449654
+Original holdout,deterministic,3ea2__1__1.A__1.C,"101,203",1.1995204764081642
+Original holdout,deterministic,3g35__1__1.A__1.C,"101,203",-1.683420890169673
+Original holdout,deterministic,3r4s__2__1.B__1.E,"101,203",-1.467629607102225
+Original holdout,deterministic,4c4z__1__1.A__1.C,"101,203",5.186499162552037
+Original holdout,deterministic,4g0q__1__1.A__1.B,"101,203",-1.2867154710441966
+Original holdout,deterministic,4glx__1__1.D__1.G,"101,203",-3.570321642847187
+Original holdout,deterministic,4qgh__1__1.B__1.D,"101,203",0.1246366727156838
+Original holdout,deterministic,4ucc__2__1.B__1.D,"101,203",0.08552683116642257
+Original holdout,deterministic,4z1q__1__1.A__1.C,"101,203",-0.44186107806590513
+Original holdout,deterministic,5ov8__2__1.B__1.E,"101,203",-0.17900847375948992
+Original holdout,deterministic,6hnw__1__1.A__1.B,"101,203",-0.4040719918786486
+Original holdout,deterministic,6npi__1__1.B__1.C,"101,203",0.10663732821784677
+Original holdout,deterministic,7fwn__1__1.A__1.D,"101,203",0.6495458208431244
+Original holdout,deterministic,7sqm__1__1.A__1.B,"101,203",-1.1709912463344558
+Original holdout,deterministic,7u31__1__1.A__1.D,"101,203",-2.838834637537232
+Original holdout,deterministic,8huu__1__1.A__1.C,"101,203",3.2869759460252332
+Original holdout,deterministic,8zul__1__1.A__1.B,"101,203",0.04973526816788265
+Original holdout,deterministic,9cly__1__1.A__1.C,"101,203",0.7925502323492424
+Original holdout,deterministic,9e31__1__1.A__1.D,"101,203",-0.3984353237507996
+Original holdout,deterministic,9odr__1__1.A__1.E,"101,203",1.0232626887772849
+Original holdout,steps-100,1gaw__1__1.A__1.C,"101,203",2.0702364457644755
+Original holdout,steps-100,2bwm__1__1.A__1.G,"101,203",-7.8037309054899
+Original holdout,steps-100,2pyy__1__1.B__1.E,"101,203",0.9418092283444324
+Original holdout,steps-100,2wcu__1__1.A__1.C,"101,203",-4.5592819926329256
+Original holdout,steps-100,3aq7__1__1.A__1.C,"101,203",-0.33089430094081784
+Original holdout,steps-100,3brn__1__1.A__1.C,"101,203",-0.11023462750137725
+Original holdout,steps-100,3cib__1__1.A__1.C,"101,203",-4.227064618841416
+Original holdout,steps-100,3ea2__1__1.A__1.C,"101,203",-0.4547265681942001
+Original holdout,steps-100,3g35__1__1.A__1.C,"101,203",-2.3347801657751344
+Original holdout,steps-100,3r4s__2__1.B__1.E,"101,203",5.513628346825762
+Original holdout,steps-100,4c4z__1__1.A__1.C,"101,203",2.704648166219231
+Original holdout,steps-100,4g0q__1__1.A__1.B,"101,203",2.0359979385148073
+Original holdout,steps-100,4glx__1__1.D__1.G,"101,203",-4.2610322480767415
+Original holdout,steps-100,4qgh__1__1.B__1.D,"101,203",0.5844845575372828
+Original holdout,steps-100,4ucc__2__1.B__1.D,"101,203",-0.1582699820993625
+Original holdout,steps-100,4z1q__1__1.A__1.C,"101,203",0.005127538301795909
+Original holdout,steps-100,5ov8__2__1.B__1.E,"101,203",0.10382868944258128
+Original holdout,steps-100,6hnw__1__1.A__1.B,"101,203",-2.084777028609274
+Original holdout,steps-100,6npi__1__1.B__1.C,"101,203",-0.11931772684122777
+Original holdout,steps-100,7fwn__1__1.A__1.D,"101,203",0.8461184970521249
+Original holdout,steps-100,7sqm__1__1.A__1.B,"101,203",-1.1096200261070397
+Original holdout,steps-100,7u31__1__1.A__1.D,"101,203",0.5321402217650615
+Original holdout,steps-100,8huu__1__1.A__1.C,"101,203",4.501629728044225
+Original holdout,steps-100,8zul__1__1.A__1.B,"101,203",-0.9655358782056496
+Original holdout,steps-100,9cly__1__1.A__1.C,"101,203",-0.2785274815288652
+Original holdout,steps-100,9e31__1__1.A__1.D,"101,203",0.7014255737162092
+Original holdout,steps-100,9odr__1__1.A__1.E,"101,203",-0.8815459739383975
+Original holdout,steps-20,1gaw__1__1.A__1.C,"101,203",0.008664191427282475
+Original holdout,steps-20,2bwm__1__1.A__1.G,"101,203",-13.969030514923737
+Original holdout,steps-20,2pyy__1__1.B__1.E,"101,203",-7.3779973582954135
+Original holdout,steps-20,2wcu__1__1.A__1.C,"101,203",-7.10058742907049
+Original holdout,steps-20,3aq7__1__1.A__1.C,"101,203",-0.1914355532424521
+Original holdout,steps-20,3brn__1__1.A__1.C,"101,203",-0.5487446404232603
+Original holdout,steps-20,3cib__1__1.A__1.C,"101,203",-5.257568668911519
+Original holdout,steps-20,3ea2__1__1.A__1.C,"101,203",0.13328114568695426
+Original holdout,steps-20,3g35__1__1.A__1.C,"101,203",-1.990048046868207
+Original holdout,steps-20,3r4s__2__1.B__1.E,"101,203",1.5478195583950516
+Original holdout,steps-20,4c4z__1__1.A__1.C,"101,203",-0.10096240704078241
+Original holdout,steps-20,4g0q__1__1.A__1.B,"101,203",-0.4348919093250423
+Original holdout,steps-20,4glx__1__1.D__1.G,"101,203",-6.008500941828231
+Original holdout,steps-20,4qgh__1__1.B__1.D,"101,203",0.6939459069269365
+Original holdout,steps-20,4ucc__2__1.B__1.D,"101,203",1.3347771083854525
+Original holdout,steps-20,4z1q__1__1.A__1.C,"101,203",-0.9774210992659729
+Original holdout,steps-20,5ov8__2__1.B__1.E,"101,203",0.010967461922234634
+Original holdout,steps-20,6hnw__1__1.A__1.B,"101,203",-0.8908301137899031
+Original holdout,steps-20,6npi__1__1.B__1.C,"101,203",1.065307261154146
+Original holdout,steps-20,7fwn__1__1.A__1.D,"101,203",1.0407854302302693
+Original holdout,steps-20,7sqm__1__1.A__1.B,"101,203",-1.5296153789748228
+Original holdout,steps-20,7u31__1__1.A__1.D,"101,203",-0.43548094680748406
+Original holdout,steps-20,8huu__1__1.A__1.C,"101,203",4.551591651682013
+Original holdout,steps-20,8zul__1__1.A__1.B,"101,203",-1.6077666145525225
+Original holdout,steps-20,9cly__1__1.A__1.C,"101,203",1.219440091442113
+Original holdout,steps-20,9e31__1__1.A__1.D,"101,203",1.0665720918382018
+Original holdout,steps-20,9odr__1__1.A__1.E,"101,203",-0.13737307804028376
+Independent panel,deterministic,3zuo__3__1.C__1.G,101,1.5369109865784498
+Independent panel,deterministic,4hvs__1__1.A__1.B,101,6.6728201809203895
+Independent panel,deterministic,4jy0__1__1.A__1.C,101,0.2771515623254359
+Independent panel,deterministic,5pac__1__1.B__1.E,101,0.009832924171928381
+Independent panel,deterministic,6cqa__1__1.A__1.D,101,-0.08713888898340638
+Independent panel,deterministic,6n0z__1__1.A__1.G,101,0.2175983604445193
+Independent panel,deterministic,8qc4__1__1.A__1.C,101,0.9511528850218021
+Independent panel,deterministic,9ey4__1__1.A__1.B,101,1.6907089702059608
+Independent panel,deterministic,9g96__2__1.B__1.G,101,-1.4976845824305816
+Independent panel,deterministic,9qeu__1__1.A__1.B,101,2.5126581208904835
+Independent panel,deterministic,9rlo__1__1.B__1.D,101,7.500044293463635
+Independent panel,deterministic,9von__1__1.E__1.O,101,-0.35404350532993334
+Independent panel,steps-100,3zuo__3__1.C__1.G,101,0.4796712503227223
+Independent panel,steps-100,4hvs__1__1.A__1.B,101,3.8982871817314972
+Independent panel,steps-100,4jy0__1__1.A__1.C,101,-0.9869623600575395
+Independent panel,steps-100,5pac__1__1.B__1.E,101,0.5249497283377861
+Independent panel,steps-100,6cqa__1__1.A__1.D,101,1.9955476107371455
+Independent panel,steps-100,6n0z__1__1.A__1.G,101,2.8181732250262588
+Independent panel,steps-100,8qc4__1__1.A__1.C,101,0.3556982707693983
+Independent panel,steps-100,9ey4__1__1.A__1.B,101,3.430025341518446
+Independent panel,steps-100,9g96__2__1.B__1.G,101,-1.2404536782883806
+Independent panel,steps-100,9qeu__1__1.A__1.B,101,3.1136597487875886
+Independent panel,steps-100,9rlo__1__1.B__1.D,101,4.379327069962077
+Independent panel,steps-100,9von__1__1.E__1.O,101,-0.803646957204359
+Independent panel,steps-20,3zuo__3__1.C__1.G,101,0.8796227113666539
+Independent panel,steps-20,4hvs__1__1.A__1.B,101,6.724721424971136
+Independent panel,steps-20,4jy0__1__1.A__1.C,101,-3.4482875642917623
+Independent panel,steps-20,5pac__1__1.B__1.E,101,0.20306172771246078
+Independent panel,steps-20,6cqa__1__1.A__1.D,101,3.2134844217105574
+Independent panel,steps-20,6n0z__1__1.A__1.G,101,1.8869431719203522
+Independent panel,steps-20,8qc4__1__1.A__1.C,101,1.060229509906618
+Independent panel,steps-20,9ey4__1__1.A__1.B,101,2.4233393839138238
+Independent panel,steps-20,9g96__2__1.B__1.G,101,-2.6266707618703222
+Independent panel,steps-20,9qeu__1__1.A__1.B,101,2.9349029775039597
+Independent panel,steps-20,9rlo__1__1.B__1.D,101,2.1993687822649175
+Independent panel,steps-20,9von__1__1.E__1.O,101,-3.222242582164691

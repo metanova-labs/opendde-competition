@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "purpose": "Actual unchanged stock model timing controls; no scientific policy approval or promotion",
+  "trials": 6,
+  "repeats": 3,
+  "samples_per_target": 5,
+  "scored_structures": 810,
+  "planned_warmup_structures": 270,
+  "panel_protocol_sha256": "dbc2d40db96aec276848bf64623155887b85405f3c11a7e12cb9eb7a3e0ef388",
+  "limits": {
+    "setup_seconds": 600,
+    "prediction_seconds": 1200,
+    "stdout_bytes": 67108864,
+    "stderr_bytes": 2097152,
+    "input_bytes": 8388608,
+    "memory_bytes": 34359738368,
+    "tmp_bytes": 8589934592,
+    "cpus": 6,
+    "pids": 256
+  },
+  "provisional_policy": {
+    "repeats": 3,
+    "relative_margin": 0.05,
+    "absolute_margin_seconds": 0.01,
+    "maximum_timing_cv": 0.1,
+    "approval": null
+  },
+  "partition": {
+    "calibration_trials": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "validation_trials": [
+      4,
+      5
+    ]
+  },
+  "analysis": "Report each external prediction and setup interval, matched-role ratios, role order, within-role CV, and provisional speed-only false promotions. Default all roles use identical stock code and weights. If a margin is revised, freeze it using only trials 0-3 before opening trial 4-5 timing results. Do not count runs or predictions as independent hardware replications. Six trials are a limited noise characterization, not a low false-promotion-rate certification.",
+  "seeds": "First four bytes, big endian, of SHA256(opendde-timing-v1:TRIAL:CASE_ID); fixed before running. Nonce SHA256(timing:TRIAL). This is a published research control, not a competition randomness proof.",
+  "ordering": "Three repetitions per trial. Swap incumbent/challenger order when (trial+repeat) is odd. Reference first for even repetitions and last for odd repetitions.",
+  "interruption": "Preserve all completed run receipts, outputs and failure metadata; do not selectively rerun trials. A deadline interruption leaves the study incomplete.",
+  "timing_scope": "Coordinator monotonic timing from hidden-input write readiness through complete output and process exit. Preparation, weights verification and public warmup are separate. Output encoding and transfer are included. Local Docker transport; not a disposable AWS GPU result.",
+  "approval": false
+}

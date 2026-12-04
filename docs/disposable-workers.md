@@ -85,4 +85,6 @@ If a launch reply is lost, recovery uses its persisted client token and campaign
 
 Provider capacity refusals and preparation failures interrupt an attempt instead of counting against a submission. The worker preserves its journal, confirms cleanup, and recovers the attempt without a contestant decision. An authorized API retry retains the original draw. Capacity recovery never selects new molecules or seeds.
 
+An optional `instance.capacity_reservation` pins a targeted EC2 reservation in the execution profile and launch journal. Provision and bound that reservation separately; unused reserved capacity is billable. Use a fixed expiry and cancel it during campaign cleanup. It must match the selected region, zone, instance type and platform.
+
 Physical GPU reset and underlying hypervisor isolation are provider guarantees, not facts proven by a Docker inspection. The measured campaign tests observable leakage, residual processes and lifecycle behavior; it cannot prove the absence of every kernel, driver or hypervisor exploit.

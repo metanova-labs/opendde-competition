@@ -34,6 +34,7 @@ class InstanceConfig:
     lifetime_seconds: int = 4500
     disk_gib: int = 150
     user: str = "ubuntu"
+    capacity_reservation: str | None = None
 
     def __post_init__(self):
         for value, pattern in (
@@ -46,6 +47,10 @@ class InstanceConfig:
                 raise ValueError("Invalid controlled EC2 configuration")
         if self.subnet is not None and not re.fullmatch(r"subnet-[0-9a-f]+", self.subnet):
             raise ValueError("Invalid controlled subnet")
+        if self.capacity_reservation is not None and not re.fullmatch(
+            r"cr-[0-9a-f]+", self.capacity_reservation
+        ):
+            raise ValueError("Invalid controlled capacity reservation")
         if not self.private_key.is_absolute() or not 300 <= self.lifetime_seconds <= 14400:
             raise ValueError("A private key and bounded instance lifetime are required")
         if not 1 <= self.disk_gib <= 300:
@@ -146,6 +151,12 @@ class EC2Instances:
             }
             if self.config.subnet is None:
                 request["NetworkInterfaces"][0].pop("SubnetId")
+            if self.config.capacity_reservation is not None:
+                request["CapacityReservationSpecification"] = {
+                    "CapacityReservationTarget": {
+                        "CapacityReservationId": self.config.capacity_reservation
+                    }
+                }
             atomic_json(
                 path,
                 {

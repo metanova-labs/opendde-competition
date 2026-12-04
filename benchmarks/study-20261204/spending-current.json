@@ -11,33 +11,55 @@
     "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
     "gpu_name": "NVIDIA A100-SXM4-80GB",
     "created_at": "2026-12-04T06:34:50.775823",
-    "billed_until": "2026-12-04T13:20:13.739937",
-    "billed_seconds": 24314.991111,
-    "total": 5.876122851825,
+    "billed_until": "2026-12-04T16:35:12.936602",
+    "billed_seconds": 36014.187776,
+    "total": 8.703428712533334,
     "removed": false,
     "price_segments": [
       {
         "price_per_hour": 0.87,
-        "billed_seconds": 24314.991111,
-        "amount": 5.876122851825
+        "billed_seconds": 36014.187776,
+        "amount": 8.703428712533334
       }
     ]
   },
-  "cumulative_reported_spend": 6.881737476216667,
-  "unspent_cap_at_reported_billing_time": 93.11826252378333,
+  "cumulative_reported_spend": 9.709043336925001,
   "active_rental_hourly_rate": 0.87,
   "active_rental_scheduled_charge_estimate": 10.441913463481267,
   "scheduled_termination": "2026-12-04T18:34:58+00:00",
   "additional_cloud_envelope": {
     "provider": "AWS EC2",
     "maximum_usd": 35,
-    "status": "reserved; no instances launched yet",
+    "status": "active isolated development campaign; east-region CPU service and sealed image; west-region targeted L4 reservation and image copy",
     "includes": "GPU and CPU instances, encrypted disks, temporary images, public IPv4, transfer and watchdog operations",
     "instance_price_quote": {
-      "region": "us-east-1",
-      "type": "g6e.2xlarge",
-      "usd_per_hour": 2.24208
+      "region": "us-west-2",
+      "type": "g6.4xlarge",
+      "usd_per_hour": 1.3232
     },
-    "global_maximum_projected_usd": 46.44752808787293
-  }
+    "global_maximum_projected_usd": 46.44752808787293,
+    "east_lease_compute_bound_including_active_reservation": 2.924542557640208,
+    "west_capacity_reservation": {
+      "campaign": "opendde-b7ccac9755df4249-west",
+      "client_token": "e8f074c1-1d54-41e4-a8fd-e2f1314fdd55",
+      "count": 1,
+      "created_at": "2026-12-04T16:38:45.661242+00:00",
+      "end_at": "2026-12-04T20:30:00+00:00",
+      "instance": "g6.4xlarge",
+      "maximum_instance_or_unused_reservation_usd": 5.099590290162666,
+      "price_sku": [
+        "DBQ2X32B5NAFT77G"
+      ],
+      "quoted_hourly_usd": 1.3232,
+      "region": "us-west-2",
+      "reservation_id": "cr-03b6b911d13875323",
+      "state": "active",
+      "within_existing_aws_envelope_usd": 35,
+      "zone": "us-west-2c"
+    },
+    "note": "Instance use consumes the reservation instead of adding a second GPU hourly charge. Idle reservation time is billable. The $35 envelope also covers disks, images, IPv4, transfer and watchdogs."
+  },
+  "reported_spend_scope": "Provider-reported Lium charges only; AWS billing has not settled and is separately bounded",
+  "unallocated_cap_after_lium_scheduled_maximum_and_aws_envelope": 53.55247191212707,
+  "updated_at": "2026-12-04T16:43:59.463882+00:00"
 }

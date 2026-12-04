@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cases": 12,
+  "accepted_comparisons": 738,
+  "rejected_inputs": 43,
+  "prediction_outputs_examined": false,
+  "files": {
+    "cases.json.gz": {
+      "sha256": "0f7da27c4da314307090666f08ec7fb0b4c304b392b17f30229374798177e56d",
+      "bytes": 141141
+    },
+    "experimental.json.gz": {
+      "sha256": "c32602d8fe762c5b621a27276341eb76b0f269cb3e4cb641ef48c03c7be2b0c0",
+      "bytes": 260471
+    },
+    "preparation.json": {
+      "sha256": "6ceb2d99a87b03c9969f0dffd9f1371439e84e10d92ada620a53f91aabea103e",
+      "bytes": 394
+    },
+    "protocol.json": {
+      "sha256": "f4fd4d8338a17fd8ef00636dd2a4faad590170d579c90e1cd1054597865a9f03",
+      "bytes": 1628
+    },
+    "selection-plan.json": {
+      "sha256": "b409ddb672dd5c7105ec261c89c9a158c029832e79911e48b3a2cc81e2109444",
+      "bytes": 2422
+    },
+    "selection.json.gz": {
+      "sha256": "30d09462e1a559efd2fce8a45fa317851da676955e0174f30c24c3ac9a519d8b",
+      "bytes": 55233
+    }
+  },
+  "selector_sha256": "5ca5b35c0cc2fc8c7388e2b2e69d09b4ec537ad8a5d77b89701d7ee9ea5ac7da"
+}

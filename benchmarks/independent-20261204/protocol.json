@@ -1,0 +1,70 @@
+{
+  "samples_per_job": 5,
+  "sessions": [
+    {
+      "id": "stock-0",
+      "mode": "stock",
+      "deterministic": false,
+      "steps": 200,
+      "seeds": [
+        101,
+        101,
+        203
+      ]
+    },
+    {
+      "id": "deterministic-0",
+      "mode": "deterministic",
+      "deterministic": true,
+      "steps": 200,
+      "seeds": [
+        101,
+        101,
+        203
+      ]
+    },
+    {
+      "id": "stock-1",
+      "mode": "stock",
+      "deterministic": false,
+      "steps": 200,
+      "seeds": [
+        101
+      ]
+    },
+    {
+      "id": "deterministic-1",
+      "mode": "deterministic",
+      "deterministic": true,
+      "steps": 200,
+      "seeds": [
+        101
+      ]
+    },
+    {
+      "id": "steps-100",
+      "mode": "degradation",
+      "deterministic": true,
+      "steps": 100,
+      "seeds": [
+        101
+      ]
+    },
+    {
+      "id": "steps-20",
+      "mode": "degradation",
+      "deterministic": true,
+      "steps": 20,
+      "seeds": [
+        101
+      ]
+    }
+  ],
+  "schema": 1,
+  "cases_sha256": "5ce408cd8de0abd343d61f4d34d85f02d60fe25cb85aee3b0efb2dd330c2886f",
+  "status": "frozen additional validation; prediction results remain sealed until a policy is frozen",
+  "selection_plan_sha256": "b409ddb672dd5c7105ec261c89c9a158c029832e79911e48b3a2cc81e2109444",
+  "reference_policy": "stock deterministic=false",
+  "timing_policy": "instrumented persistent-model research only; not competition timings",
+  "failure_policy": "Record exclusions without replacement based on predictions; no outcome-driven redraw. Insufficient eligible cases is a reported selection failure."
+}

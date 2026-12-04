@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "plan": "b409ddb672dd5c7105ec261c89c9a158c029832e79911e48b3a2cc81e2109444",
+    "cases": "7bd8f928b9da0cf0263dcb0b2454bd3cd784320f93469f1c462f4a51bdf7151f",
+    "experimental": "25aa32232b5073e92f18cae55f394b4862ec838b8e5a51df3c861f5a8fac6c81",
+    "existing": "e7edfe772a7c0ccf9d058b7c48693a4887ba6c365529add8a538f26e15ac3b77"
+  },
+  "cases": 12,
+  "rejected_inputs": 43
+}

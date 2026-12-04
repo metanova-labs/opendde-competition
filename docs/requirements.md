@@ -1,0 +1,44 @@
+# Requirements and decisions
+
+## Scope and authorization
+
+- Work in this private repository and retain the current conversation as the project context.
+- Build the competition scaffold, not an optimized OpenDDE submission.
+- Do not access or change the running Nova Services submission API yet. Develop the future integration against fixtures and a mock service.
+- Do not deploy into existing Blueprint competitions or alter their state.
+- GPU rental through Lium is authorized for later inference, sandbox, evaluator, and mock-submission testing. No new monetary cap was specified; the historical benchmark cap must not be silently reused. Resolve a bounded spend policy before rental.
+- Rewards and payouts are excluded.
+- No claim that cheating is impossible: define a threat model, enforce boundaries, and document residual risks.
+
+## Evaluation lifecycle
+
+1. Receive a submission event through an adapter; freeze package digest and enqueue durably. Support duplicate delivery safely.
+2. Serialize evaluations initially. Snapshot the incumbent version for an evaluation and use atomic promotion to prevent stale results overwriting newer incumbents.
+3. Build and prepare isolated environments with resource limits. Treat builds, dependencies, model files, and outputs as untrusted.
+4. Select a fresh hidden protein-ligand batch after freezing the challenger. Randomize batch size within configured bounds and stratify workload complexity. Give default, incumbent, and challenger identical jobs, seeds, and required sample counts.
+5. Run a pinned default OpenDDE reference under organizer control. Record release, checkpoint digest, packages, backend, settings, hardware, and input provenance. Keep reference outputs inaccessible to entrants.
+6. Entrants load models and warm up using public examples, then signal readiness while remaining alive. Actual test inputs must not be available before the measurement boundary.
+7. The trusted worker starts an external monotonic timer at hidden-input delivery. Include input-dependent work, complete output writing, and successful process exit. Do not trust entrant timestamps. Record setup and warm-up separately.
+8. Independently validate outputs and evaluate structural and output-metric fidelity to default. Validate required sample count, identity, atom mapping, finite values, and completeness.
+9. Promote a fidelity-qualified challenger only if it beats an eligible incumbent's measured prediction time under the configured speed rule. Reference failure invalidates the evaluation. Incumbent failure, ties, first-incumbent bootstrap, and retry policy must be specified and tested before live use; avoid accidental promotion on infrastructure failure.
+10. Persist evidence and clean all processes, queues, GPU work, mounts, and temporary credentials before another evaluation uses the worker.
+
+## Timing and isolation
+
+There is no fixed optimization/search time allowance: entrants naturally exit after prediction. A separate operational watchdog bounds hung or runaway jobs. GPU access is exclusive during measurements; resource allocation and cache/reset policy must be identical and documented. No prior or future job may access or mutate another job's data or leave compute that affects its timing. Validate this behavior experimentally; container exit alone is insufficient evidence.
+
+The primary metric is externally observed prediction latency, not an implementation-specific forward-pass timer. Optional profiling is diagnostic. Establish repeated paired timing and a noise-aware promotion margin before competitive use.
+
+## Fidelity calibration
+
+Benchmark repeated default inference on actual protein-ligand cases, including fixed and varied seeds, before setting tolerances. The existing protein-only benchmark contains 400 primary structures from 80 successful jobs; it cannot calibrate ligand fidelity.
+
+Compare complete ensembles with one-to-one sample assignment, valid ligand atom symmetries, and identical-chain permutations. Preserve the relative ligand pose when aligning the receptor. Assess protein structure, ligand pose, interface contacts/local geometry, chemical validity, diversity, and the default model's output metrics. Entrant confidence is not evidence of correctness; compare it independently if required by the output contract.
+
+Separate calibration and held-out validation. Measure default-versus-default false rejection and sensitivity to deliberately degraded or malformed outputs. A small global RMSD or a nearest-reference match alone is insufficient. Keep thresholds versioned and configurable; fail closed or label results noncompetitive until calibration is approved. Fidelity is agreement with the reference, not proven biological accuracy.
+
+## Future integration
+
+Reuse Blueprint upload/archive handling, restricted entry-point execution, output collection, result persistence, and cleanup where verified. The saved implementation currently uses epoch-based submission retrieval; do not assume a webhook or contest namespace exists. Define a mock adapter now and investigate polling/webhook/contest separation later without touching the live API in this phase.
+
+Submission-triggered evaluation means queue promptly and run when resources are free, not unlimited parallel execution. Persist job state, retries, failure classification, and evidence across restarts. Limit feedback and rotate hidden challenges to mitigate adaptive leakage and memorization; random selection alone cannot prove inputs were unseen in training.

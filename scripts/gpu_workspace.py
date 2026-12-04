@@ -26,12 +26,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=["preview", "rent", "status", "billing", "exec", "upload", "download", "cleanup"],
+        choices=[
+            "preview",
+            "rent",
+            "status",
+            "billing",
+            "extend",
+            "exec",
+            "upload",
+            "download",
+            "cleanup",
+        ],
     )
     parser.add_argument("--gpu", default="A100-SXM4-80GB")
     parser.add_argument("--command-file", type=Path)
     parser.add_argument("--local", type=Path)
     parser.add_argument("--remote")
+    parser.add_argument("--until")
     parser.add_argument("--detach", action="store_true")
     args = parser.parse_args()
     ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -163,6 +174,57 @@ def main():
             )
         )
         return
+    if args.action == "extend":
+        if not pod or not args.until:
+            raise SystemExit("A present workspace and explicit UTC deadline are required")
+        deadline = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
+        if deadline.tzinfo is None:
+            raise SystemExit("The extension deadline needs a timezone")
+        lifetime = deadline.timestamp() - state["started"]
+        if not time.time() + 1800 < deadline.timestamp() <= state["started"] + 16 * 3600:
+            raise SystemExit(
+                "Keep this workspace within a sixteen-hour lifetime and reserve preservation time"
+            )
+        ledger_path = (
+            Path(__file__).resolve().parents[1] / "benchmarks/study-20261204/spending-current.json"
+        )
+        ledger = json.loads(ledger_path.read_text())
+        billing = state.get("billing", {})
+        if ledger["active_rental"]["pod_id"] != pod.id or billing.get("pod_id") != pod.id:
+            raise SystemExit("Reconcile the active rental ledger before extending")
+        reported = datetime.fromisoformat(billing["billed_until"]).replace(tzinfo=UTC).timestamp()
+        if time.time() - reported > 3600:
+            raise SystemExit("Read a recent billing statement before extending")
+        rate = state["price_per_hour"]
+        if any(segment["price_per_hour"] != rate for segment in billing["price_segments"]):
+            raise SystemExit("The billing rate changed; reconcile it before extending")
+        projected = lifetime / 3600 * rate
+        prior = ledger["prior_closed_rental"]["charge"]
+        if prior + projected > min(100, ledger["authorized_total_cap"]):
+            raise SystemExit("Extension would exceed the authorized cumulative cap")
+        previous = pod.removal_scheduled_at
+        client.schedule_termination(pod, termination_time=deadline.astimezone(UTC).isoformat())
+        current = next(p for p in client.ps() if p.id == pod.id)
+        verified = datetime.fromisoformat(str(current.removal_scheduled_at).replace("Z", "+00:00"))
+        if verified.tzinfo is None:
+            verified = verified.replace(tzinfo=UTC)
+        if abs(verified.timestamp() - deadline.timestamp()) > 1:
+            raise SystemExit("The requested automatic termination was not confirmed")
+        receipt = {
+            "pod_id": pod.id,
+            "previous_termination": str(previous),
+            "verified_termination": verified.isoformat(),
+            "hourly_rate": rate,
+            "projected_rental_charge": projected,
+            "prior_closed_rental_charge": prior,
+            "projected_cumulative_charge": prior + projected,
+            "authorized_cap": 100,
+            "estimate_not_final_billing": True,
+        }
+        state.update(operation_deadline=deadline.timestamp() - 1800, extension=receipt)
+        save(state)
+        print(json.dumps(receipt))
+        return
     if args.action == "cleanup":
         if pod:
             client.rm(pod)
@@ -192,7 +254,10 @@ def main():
         return
     if not pod or pod.status != "RUNNING":
         raise SystemExit("Workspace not ready")
-    if time.time() - state["started"] > 7.5 * 3600 and args.action != "download":
+    if (
+        time.time() > state.get("operation_deadline", state["started"] + 7.5 * 3600)
+        and args.action != "download"
+    ):
         raise SystemExit("Workspace nearing expiry; collect results and clean up")
     if args.action == "exec":
         if not args.command_file:

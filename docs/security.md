@@ -27,6 +27,8 @@ A future service also needs authenticated/size-limited upload ingestion, build i
 
 ## Hidden data and feedback
 
-Freeze packages before selecting a challenge. Use a private, diverse pool and fresh secret randomness; do not return reference structures or detailed per-case distances. Public development cases in this repository are not a production hidden set. Random sampling does not prove that inputs were absent from model training, and repeated score feedback can leak information. Define submission/rate limits and coarse feedback before connecting a public API.
+Freeze packages, a versioned diverse pool, the sampling algorithm and the future-block rule before selecting a challenge. Derive the draw and seeds from the committed future block, with no discretionary redraw. The pool may be public: selected cases become reproducible when the block is known, and the committed package must then run without external access. A large pool reduces guessing but cannot prevent a participant from precomputing public cases; do not describe it as a proof against caching or training overlap. Runtime resource limits and an adequate workload distribution remain necessary.
+
+Do not return reference structures or detailed per-case distances as live participant feedback. Public development cases in this repository are not unseen validation cases. Repeated score feedback can leak information, so define submission/rate limits and coarse feedback before connecting a public API.
 
 The running Nova Services API and existing competitions are outside this phase. The adapter currently reads organizer-owned fixture files only.

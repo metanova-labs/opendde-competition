@@ -4,6 +4,7 @@ import argparse
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -19,7 +20,9 @@ from opendde_competition.codec import atomic_json, loads
 from opendde_competition.ec2_instances import HOST_KEY_BOOTSTRAP, EC2Instances, InstanceConfig
 
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / "artifacts/aws-validation"
+STATE = Path(os.environ.get("OPENDDE_VALIDATION_STATE", ROOT / "artifacts/aws-validation"))
+if not STATE.is_absolute():
+    raise ValueError("Validation state must use an absolute path")
 
 
 def save(value):
@@ -45,6 +48,7 @@ def manager(state, role="builder", lifetime=10800):
             spending_limit=25,
             coordinator_cidr=state["coordinator_cidr"],
             lifetime_seconds=lifetime,
+            capacity_reservation=state.get("capacity_reservation") if role == "worker" else None,
         ),
         STATE / "leases",
     )
@@ -63,7 +67,9 @@ def setup(config):
         or ledger["additional_cloud_envelope"]["global_maximum_projected_usd"] > 100
     ):
         raise SystemExit("The cumulative rental budget has not been reconciled")
-    name = "opendde-" + uuid.uuid4().hex[:16]
+    name = config.get("name", "opendde-" + uuid.uuid4().hex[:16])
+    if not re.fullmatch(r"opendde-[a-zA-Z0-9-]{1,40}", name):
+        raise ValueError("Invalid owned campaign name")
     state = config | {"name": name, "created_at": time.time(), "phase": "preparing"}
     save(state)
     tags = [{"Key": "opendde:campaign", "Value": name}]

@@ -150,6 +150,22 @@ def test_capacity_rejection_is_infrastructure_and_reconciles_without_launch(mana
     assert loads(manager.path(execution).read_bytes())["cost_bound"] == 0
 
 
+def test_targeted_capacity_is_frozen_in_the_launch_journal(manager):
+    execution = str(uuid.uuid4())
+    manager.config = replace(manager.config, capacity_reservation="cr-0123")
+    manager.reserve(execution, HOST_KEY_BOOTSTRAP)
+    manager.config = replace(manager.config, capacity_reservation="cr-4567")
+    manager.launch(execution)
+    target = manager.client.requests[0]["CapacityReservationSpecification"]
+    assert target == {"CapacityReservationTarget": {"CapacityReservationId": "cr-0123"}}
+
+
+@pytest.mark.parametrize("identifier", ["", "cr-", "cr-nothex", "arn:aws:ec2:reservation"])
+def test_invalid_capacity_target_is_rejected(manager, identifier):
+    with pytest.raises(ValueError, match="capacity reservation"):
+        replace(manager.config, capacity_reservation=identifier)
+
+
 def test_instance_has_no_metadata_role_and_has_encrypted_ephemeral_disk(manager):
     execution = str(uuid.uuid4())
     manager.reserve(execution, HOST_KEY_BOOTSTRAP)

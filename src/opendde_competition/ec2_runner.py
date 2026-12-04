@@ -85,7 +85,7 @@ class EC2Runner:
     @property
     def profile(self):
         config = self.instances.config
-        return {
+        profile = {
             "isolation": "disposable-instance",
             "provider": "ec2",
             "region": config.region,
@@ -101,6 +101,9 @@ class EC2Runner:
             "limits": asdict(self.limits),
             "timing": "coordinator-monotonic-including-transport",
         }
+        if config.capacity_reservation is not None:
+            profile["capacity_reservation"] = config.capacity_reservation
+        return profile
 
     @contextlib.contextmanager
     def exclusive(self):

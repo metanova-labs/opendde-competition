@@ -1,0 +1,66 @@
+[
+  {
+    "execution": "21d7b221-762f-42fb-935e-b909b633ec63",
+    "instance_type": "g6e.2xlarge",
+    "subnet": "subnet-03282ec55050068b8",
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "234126f5-d363-40b8-a67f-5d692c280881",
+    "instance_type": "g5.4xlarge",
+    "subnet": null,
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "6cf6f4d1-df0b-48f8-971f-ab4ae78e43ef",
+    "instance_type": "p5.4xlarge",
+    "subnet": null,
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "50b1ce68-d2df-4758-b0a1-db09b6c2ea9b",
+    "instance_type": "g6e.2xlarge",
+    "subnet": "subnet-0711a555250fe9708",
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "d8017c2e-eb67-4f98-a0d6-fbaab77e1117",
+    "instance_type": "g5.4xlarge",
+    "subnet": "subnet-0711a555250fe9708",
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "2f2906eb-e21b-480f-a779-3fb6667345fc",
+    "instance_type": "g6e.2xlarge",
+    "subnet": "subnet-0a4b65da33e44c97d",
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "73430e21-4e12-44d6-ba19-68366fc2381c",
+    "instance_type": "p5.4xlarge",
+    "subnet": null,
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  },
+  {
+    "execution": "3476f3a0-d2ea-4e61-9c7f-3c9d59d1fdda",
+    "instance_type": "g6e.2xlarge",
+    "subnet": "subnet-0fa0696db28156e1d",
+    "reason": "InsufficientInstanceCapacity",
+    "phase": "destroyed",
+    "cost_bound": 0.0
+  }
+]

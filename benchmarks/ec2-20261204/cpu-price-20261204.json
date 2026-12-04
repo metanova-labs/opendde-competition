@@ -1,0 +1,1 @@
+{"hourly_instance_disk_ip_bound":0.15,"instance_type":"m7i.large","on_demand_usd_per_hour":0.1008,"purpose":"CPU-only isolation and independent watchdog probe; not inference validation","region":"us-east-1","source":"AWS Pricing GetProducts"}

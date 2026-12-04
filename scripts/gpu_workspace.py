@@ -200,7 +200,8 @@ def main():
             raise SystemExit("The billing rate changed; reconcile it before extending")
         projected = lifetime / 3600 * rate
         prior = ledger["prior_closed_rental"]["charge"]
-        if prior + projected > min(100, ledger["authorized_total_cap"]):
+        other_cloud = ledger.get("additional_cloud_envelope", {}).get("maximum_usd", 0)
+        if prior + projected + other_cloud > min(100, ledger["authorized_total_cap"]):
             raise SystemExit("Extension would exceed the authorized cumulative cap")
         previous = pod.removal_scheduled_at
         client.schedule_termination(pod, termination_time=deadline.astimezone(UTC).isoformat())
@@ -217,7 +218,7 @@ def main():
             "hourly_rate": rate,
             "projected_rental_charge": projected,
             "prior_closed_rental_charge": prior,
-            "projected_cumulative_charge": prior + projected,
+            "projected_cumulative_charge": prior + projected + other_cloud,
             "authorized_cap": 100,
             "estimate_not_final_billing": True,
         }

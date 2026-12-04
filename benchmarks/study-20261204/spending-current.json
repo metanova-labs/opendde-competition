@@ -11,21 +11,33 @@
     "pod_id": "877a172b-da03-4ec0-940d-bfb758d697bf",
     "gpu_name": "NVIDIA A100-SXM4-80GB",
     "created_at": "2026-12-04T06:34:50.775823",
-    "billed_until": "2026-12-04T12:40:11.968506",
-    "billed_seconds": 21913.21968,
-    "total": 5.295694756,
+    "billed_until": "2026-12-04T13:20:13.739937",
+    "billed_seconds": 24314.991111,
+    "total": 5.876122851825,
     "removed": false,
     "price_segments": [
       {
         "price_per_hour": 0.87,
-        "billed_seconds": 21913.21968,
-        "amount": 5.295694756
+        "billed_seconds": 24314.991111,
+        "amount": 5.876122851825
       }
     ]
   },
-  "cumulative_reported_spend": 6.301309380391666,
-  "unspent_cap_at_reported_billing_time": 93.69869061960833,
+  "cumulative_reported_spend": 6.881737476216667,
+  "unspent_cap_at_reported_billing_time": 93.11826252378333,
   "active_rental_hourly_rate": 0.87,
   "active_rental_scheduled_charge_estimate": 10.441913463481267,
-  "scheduled_termination": "2026-12-04T18:34:58+00:00"
+  "scheduled_termination": "2026-12-04T18:34:58+00:00",
+  "additional_cloud_envelope": {
+    "provider": "AWS EC2",
+    "maximum_usd": 35,
+    "status": "reserved; no instances launched yet",
+    "includes": "GPU and CPU instances, encrypted disks, temporary images, public IPv4, transfer and watchdog operations",
+    "instance_price_quote": {
+      "region": "us-east-1",
+      "type": "g6e.2xlarge",
+      "usd_per_hour": 2.24208
+    },
+    "global_maximum_projected_usd": 46.44752808787293
+  }
 }

@@ -132,16 +132,7 @@ def main():
                     )
                     runs[role].append(run)
                     sequence += 1
-                    print(
-                        json.dumps(
-                            {
-                                "trial": trial,
-                                "completed": sequence,
-                                "prediction_seconds": run.prediction_seconds,
-                            }
-                        ),
-                        flush=True,
-                    )
+                    print(json.dumps({"trial": trial, "completed": sequence}), flush=True)
             decision = speed_decision(
                 runs["challenger"], runs["incumbent"], Policy(**plan["provisional_policy"])
             )

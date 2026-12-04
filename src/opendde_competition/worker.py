@@ -412,6 +412,8 @@ class ApiEvaluator:
             },
         }
         atomic_json(local / "execution.json", execution)
+        if prepare := getattr(self.runner, "prepare_execution", None):
+            prepare(execution["id"])
         self.call(job, "executions", execution)
         failure = None
         self.runner.last_cleanup = None

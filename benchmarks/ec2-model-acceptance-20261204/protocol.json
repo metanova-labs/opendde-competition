@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "Actual unchanged stock OpenDDE through verified HTTPS, PostgreSQL, object storage and nine fresh disposable EC2 L4 instances; simulated chain and unapproved scientific policy; no production activation",
+  "cases_compressed_sha256": "97bbd67c86d85ea306060e755de35780616717d446523a66098a6923b375001d",
+  "source_pool_compressed_sha256": "7bd8f928b9da0cf0263dcb0b2454bd3cd784320f93469f1c462f4a51bdf7151f",
+  "selection": "Largest model atom count among the original calibration targets in each protein-length stratum; ties resolved by case ID. Input-size selection only; no validation outputs opened.",
+  "image_id": "sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "image_manifest": "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "reference_source_sha256": {
+    "main.py": "d9121a2944520b037878df44eaa057952a7624c08174a08dc25be03fdee79eed",
+    "settings.json": "b96d1605d1081d91a290f841f4a97dc50163b8582d7ffc0a5543041b94ef29d1",
+    "submission.json": "15e2f588829408b491d2b775ba207f786bbb69d001397e480dad3bb84dedc286"
+  },
+  "repeats": 3,
+  "roles": [
+    "reference",
+    "incumbent",
+    "challenger"
+  ],
+  "samples_per_target": 5,
+  "planned_scored_structures": 135,
+  "planned_warmup_structures": 45,
+  "promotion_allowed": false,
+  "cases": [
+    {
+      "id": "5ai6__1__1.A__1.F",
+      "stratum": "large",
+      "atoms": 4355,
+      "tokens": 560,
+      "ligand_atoms": 11
+    },
+    {
+      "id": "5u0y__1__1.A__1.C",
+      "stratum": "medium",
+      "atoms": 2173,
+      "tokens": 300,
+      "ligand_atoms": 16
+    },
+    {
+      "id": "3r5z__1__1.A__1.C",
+      "stratum": "small",
+      "atoms": 1206,
+      "tokens": 198,
+      "ligand_atoms": 53
+    }
+  ],
+  "image_id_note": "Docker containerd image store reports the pinned OCI manifest digest as the image ID; the OCI reference is unchanged from the A100 acceptance test.",
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "driver": "595.112.07",
+    "instance_type": "g6.4xlarge",
+    "isolation": "one fresh instance per execution",
+    "timing": "coordinator monotonic including SSH transport"
+  },
+  "frozen_at": "2026-12-04T15:04:24.840109+00:00"
+}

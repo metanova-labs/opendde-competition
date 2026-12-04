@@ -23,7 +23,10 @@ root=Path('/assets/opendde')
 for name,expected in manifest['assets'].items():
  path=(root/name).resolve()
  if not path.is_relative_to(root) or path.stat().st_size!=expected['bytes']:raise ValueError('Asset identity differs')
- with path.open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
+ digest=hashlib.sha256()
+ with path.open('rb') as stream:
+  for chunk in iter(lambda:stream.read(1024**2),b''):digest.update(chunk)
+ actual=digest.hexdigest()
  if actual!=expected['sha256']:raise ValueError('Asset checksum differs')
 image=subprocess.check_output(['docker','image','inspect',manifest['image'],'--format','{{.Id}}'],text=True).strip()
 gpu=subprocess.check_output(['nvidia-smi','--query-gpu=name,uuid,driver_version,memory.total','--format=csv,noheader,nounits'],text=True).strip().splitlines()

@@ -13,6 +13,9 @@ from typing import Protocol
 from .artifacts import Artifact
 from .codec import atomic_json, dumps, finite, loads
 
+GPU_MAX_START_C = 65
+GPU_COOLDOWN_SECONDS = 120
+
 
 class RunFailure(Exception):
     def __init__(self, message, stderr=""):
@@ -246,6 +249,12 @@ class DockerRunner:
             "limits": asdict(self.config.limits),
             "assets": [[str(source), target] for source, target in self.config.assets],
             "isolation": "local-container",
+            "gpu_readiness": {
+                "maximum_temperature_c": GPU_MAX_START_C,
+                "watchdog_seconds": GPU_COOLDOWN_SECONDS,
+            }
+            if self.config.gpu_uuid
+            else None,
         }
 
     def _command(self, *args):
@@ -287,6 +296,25 @@ class DockerRunner:
             )
             if result.stdout.strip():
                 raise Quarantined("GPU still has active compute processes")
+            start = time.monotonic()
+            while True:
+                value = self._command(
+                    "nvidia-smi",
+                    "-i",
+                    self.config.gpu_uuid,
+                    "--query-gpu=temperature.gpu",
+                    "--format=csv,noheader,nounits",
+                ).stdout.strip()
+                try:
+                    temperature = finite(float(value), minimum=0)
+                except ValueError as error:
+                    raise Quarantined("GPU temperature could not be verified") from error
+                elapsed = time.monotonic() - start
+                if temperature <= GPU_MAX_START_C:
+                    return {"temperature_c": temperature, "cooldown_seconds": elapsed}
+                if elapsed >= GPU_COOLDOWN_SECONDS:
+                    raise Quarantined("GPU did not cool to its frozen readiness limit")
+                time.sleep(1)
 
     def _clean(self, name):
         existing = self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$")
@@ -295,13 +323,14 @@ class DockerRunner:
         remaining = self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$")
         if remaining.stdout.strip():
             raise Quarantined("Container removal could not be confirmed")
-        self._gpu_idle()
+        readiness = self._gpu_idle()
         self.last_cleanup = {
             "schema": 1,
             "container": name,
             "removed_ids": existing.stdout.split(),
             "absence_verified": True,
             "gpu_idle_verified": self.config.gpu_uuid is not None,
+            "gpu_readiness": readiness,
             "method": "sandbox_destroyed",
             "checked_at": datetime.now(UTC).isoformat(),
         }
@@ -338,7 +367,7 @@ class DockerRunner:
         self.last_cleanup = None
         if self.marker.exists():
             raise Quarantined("Worker is quarantined")
-        self._gpu_idle()
+        readiness = self._gpu_idle()
         name = "opendde-eval-" + (uuid.UUID(execution_id).hex if execution_id else uuid.uuid4().hex)
         if self._command("docker", "ps", "-aq", "--filter", f"name=^/{name}$").stdout.strip():
             raise Quarantined("Execution identity already exists; reconcile it before recovery")
@@ -363,6 +392,7 @@ class DockerRunner:
                     "gpu": self.config.gpu_uuid,
                     "runtime": self.config.runtime,
                     "container_state": inspection["State"],
+                    "gpu_readiness": readiness,
                 },
             )
         except RunFailure as error:

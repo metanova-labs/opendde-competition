@@ -3,6 +3,7 @@ import sys
 import threading
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -78,6 +79,37 @@ def test_sandbox_policy(tmp_path):
     assert all("readonly" in command[i + 1] for i, arg in enumerate(command) if arg == "--mount")
     with pytest.raises(ValueError, match="immutable"):
         DockerConfig("image:latest")
+
+
+def test_gpu_readiness_waits_for_cooldown_and_rejects_hot_or_unknown_state(tmp_path, monkeypatch):
+    from opendde_competition import runner as module
+
+    runner = module.DockerRunner(DockerConfig("sha256:" + "b" * 64, gpu_uuid="GPU-a1"), tmp_path)
+    values = iter((80, 64))
+    sleeps = []
+
+    def command(*args):
+        if "--query-gpu=temperature.gpu" in args:
+            value = str(next(values))
+        elif "--query-compute-apps=pid" in args:
+            value = ""
+        else:
+            value = "fixed GPU configuration"
+        return SimpleNamespace(stdout=value)
+
+    monkeypatch.setattr(runner, "_command", command)
+    monkeypatch.setattr(module.time, "sleep", sleeps.append)
+    assert runner._gpu_idle()["temperature_c"] == 64
+    assert sleeps == [1]
+    values = iter((80,))
+    clock = iter((0, 121))
+    monkeypatch.setattr(module.time, "monotonic", lambda: next(clock))
+    with pytest.raises(module.Quarantined, match="did not cool"):
+        runner._gpu_idle()
+    values = iter(("N/A",))
+    monkeypatch.setattr(module.time, "monotonic", lambda: 0)
+    with pytest.raises(module.Quarantined, match="could not be verified"):
+        runner._gpu_idle()
 
 
 def test_lost_lease_cancels_protocol_without_waiting_for_watchdog():

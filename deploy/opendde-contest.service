@@ -20,7 +20,7 @@ UMask=0077
 NoNewPrivileges=yes
 ProtectHome=yes
 ProtectSystem=strict
-ReadWritePaths=/srv/opendde/state
+ReadWritePaths=/srv/opendde/state /tmp
 PrivateTmp=no
 
 [Install]

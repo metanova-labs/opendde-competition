@@ -21,7 +21,7 @@ Use a dedicated persistent Docker-capable GPU host with fresh containers for eac
 ```sh
 uv sync --frozen --group dev
 uv run pytest -q
-uv run ruff check .
+uv run ruff check src tests scripts examples
 ```
 
 Docker tests require an explicitly enabled isolated Linux worker. The ordinary test command skips them if `CONTEST_DOCKER_IMAGE` is unset. Real inference uses the pinned adapter in `examples/default_opendde`; `examples/mock_submission` is synthetic and only tests orchestration.

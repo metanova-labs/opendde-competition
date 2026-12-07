@@ -146,7 +146,7 @@ def main():
             )
         atomic_json(
             args.root / "complete.json",
-            {"trials": plan["trials"], "executions": plan["trials"] * 9},
+            {"trials": plan["trials"], "executions": plan["trials"] * plan["repeats"] * 3},
         )
     except BaseException as error:
         atomic_json(

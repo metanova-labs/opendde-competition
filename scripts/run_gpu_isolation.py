@@ -6,6 +6,8 @@ import tempfile
 from dataclasses import asdict, replace
 from pathlib import Path
 
+from run_study import IMAGE
+
 from opendde_competition.artifacts import Artifact
 from opendde_competition.codec import atomic_json
 from opendde_competition.runner import DockerConfig, DockerRunner, Limits, RunFailure
@@ -92,7 +94,7 @@ print(json.dumps({'type':'result','output':{'nonce':payload['nonce'],'value':409
 def main():
     root = Path(tempfile.mkdtemp(prefix="gpu-isolation-", dir="/workspace/contest-evidence"))
     image = subprocess.check_output(
-        ["docker", "image", "inspect", "aurekaresearch/opendde:v2", "--format", "{{.Id}}"],
+        ["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"],
         text=True,
     ).strip()
     gpu = subprocess.check_output(

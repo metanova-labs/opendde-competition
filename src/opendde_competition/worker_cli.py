@@ -14,10 +14,6 @@ def build(config, development):
     backend = config.get("executor", "docker")
     if backend not in {"docker", "ec2"}:
         raise ValueError("Unsupported execution provider")
-    if backend == "docker" and not development:
-        raise ValueError(
-            "The local Docker adapter is for development; select a disposable execution provider"
-        )
     api = ApiClient(
         config["api_url"],
         os.environ[config.get("api_key_env", "OPENDDE_API_KEY")],
@@ -56,7 +52,9 @@ def build(config, development):
         artifacts,
         root / "spool",
         config["resource_id"],
-        CommandPublisher(config["publication_command"]),
+        CommandPublisher(config["publication_command"])
+        if config.get("publication_command")
+        else None,
         development=development,
     )
 

@@ -181,9 +181,16 @@ def measurements(check, thresholds):
 
 
 class ApiEvaluator:
-    def __init__(self, api, runner, artifacts, spool, resource, publisher, *, development=False):
-        if not development and runner.profile.get("isolation") != "disposable-instance":
-            raise ValueError("Production evaluations require a disposable execution boundary")
+    def __init__(
+        self, api, runner, artifacts, spool, resource, publisher=None, *, development=False
+    ):
+        if not development and runner.profile.get("isolation") not in {
+            "disposable-instance",
+            "local-container",
+        }:
+            raise ValueError(
+                "Production evaluations require a supported isolated execution boundary"
+            )
         self.api, self.runner, self.artifacts = api, runner, artifacts
         self.spool, self.resource, self.publisher = Path(spool), resource, publisher
         self.spool.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -288,7 +295,9 @@ class ApiEvaluator:
     def draw(self, job, directory, guard):
         prepared = self.call(job, "draw/prepare")
         atomic_json(directory / "commitment.json", prepared)
-        if prepared["anchor"] is None:
+        if prepared["commitment"].get("schema_version", 1) == 1 and prepared["anchor"] is None:
+            if self.publisher is None:
+                raise ValueError("Legacy anchored draw requires a publisher")
             path = directory / "publication.json"
             if not path.exists():
                 atomic_json(path, self.publisher(prepared))

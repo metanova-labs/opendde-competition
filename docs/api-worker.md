@@ -2,11 +2,11 @@
 
 The coordinator uses the separate [competition API](https://github.com/metanova-labs/opendde-competition-api) for its queue, immutable run records, measurements and incumbent history. PostgreSQL and object-store credentials stay with that service. A scoped evaluation key belongs to the trusted coordinator and is never passed to a submission container.
 
-The local SQLite controller remains a development fixture. Use `ApiEvaluator` for the persistent service workflow. `opendde-worker` supports the Docker development adapter and an EC2 adapter that destroys a separate machine after each execution. Follow the [disposable-worker guide](disposable-workers.md) to configure its image, network, independent expiry and provider credentials. The CLI refuses Docker outside explicit development mode.
+The local SQLite controller remains a development fixture. Use `ApiEvaluator` for the persistent service workflow. `opendde-worker` runs on a dedicated persistent Docker-capable GPU host. Each execution gets a fresh restricted container; package processes, scratch state and GPU contexts must be cleaned before another run. An optional EC2 adapter remains available, but a disposable machine per run is not required.
 
-## Configure a development worker
+## Configure a persistent worker
 
-Use a dedicated disposable Linux machine and an organizer-owned JSON configuration:
+Use a dedicated Linux GPU machine and an organizer-owned JSON configuration:
 
 ```json
 {
@@ -14,7 +14,6 @@ Use a dedicated disposable Linux machine and an organizer-owned JSON configurati
   "api_key_env": "OPENDDE_API_KEY",
   "state": "/srv/opendde/worker",
   "resource_id": "isolated-development-worker",
-  "publication_command": ["/srv/opendde/bin/publish-commitment"],
   "docker": {
     "image": "sha256:INSPECTED_IMAGE_ID",
     "gpu_uuid": "GPU-DEVICE_UUID",
@@ -33,12 +32,12 @@ Use a dedicated disposable Linux machine and an organizer-owned JSON configurati
 Replace placeholders with the actual immutable runtime and GPU. Supply the API key through the coordinator's secret mechanism. HTTPS certificate verification is mandatory; `ca_file` can name a private CA bundle. An explicit `loopback_http: true` permits only loopback HTTP for isolated tests. Environment proxies and redirects are disabled. The API contract must match the complete profile printed by:
 
 ```sh
-opendde-worker profile --config /srv/opendde/worker.json --development
-opendde-worker once --config /srv/opendde/worker.json --development
-opendde-worker serve --config /srv/opendde/worker.json --development
+opendde-worker profile --config /srv/opendde/worker.json
+opendde-worker once --config /srv/opendde/worker.json
+opendde-worker serve --config /srv/opendde/worker.json
 ```
 
-The trusted publication executable receives the prepared commitment as JSON on stdin. It must publish the exact commitment bytes in the fixed publication window and return `{"anchor":{"height":123,"hash":"0x..."},"extrinsic":0}`. The API independently verifies inclusion and finality with its configured RPC providers. The API repository supplies an [optional durable publisher](https://github.com/metanova-labs/opendde-competition-api/blob/main/docs/publication.md), tested against a private development chain. The signer stays outside execution machines. No public-chain signer or live submission-service connection has been configured.
+Use the API's [`public-block-v2` selection contract](https://github.com/metanova-labs/opendde-competition-api/blob/codex/end-to-end/docs/public-block-draw.md). The worker prepares the fixed future block receipt, waits for finality, and replays the resulting selection. No publication executable or signer is needed. Legacy anchored contracts still accept an explicit `publication_command`.
 
 ## Execution and recovery
 

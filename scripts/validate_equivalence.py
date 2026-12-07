@@ -13,21 +13,35 @@ from analyze_equivalence import altered
 from analyze_study import read_json
 from run_study import IMAGE
 from scipy.stats import binomtest
-from validation_runs import LIMITS, case_calls, collect, inventory
+from validation_runs import LIMITS, case_calls, collect, inventory, timing_controls
 
 from opendde_competition.challenge import Case
 from opendde_competition.cli import pack
 from opendde_competition.codec import atomic_json, digest, dumps
+from opendde_competition.engine import Policy, speed_decision
 from opendde_competition.equivalence import EquivalencePolicy, compare_calls
 from opendde_competition.fidelity import Thresholds, validate_output
 from opendde_competition.runner import DockerRunner
 
 CONTROLS = ("stock", "ligand_20", "protein_noise_1", "confidence", "collapse", "cached_call")
-CRITERIA = {"minimum_stock_pass_fraction": 0.95, "minimum_damage_block_fraction": 0.95}
+CRITERIA = {
+    "minimum_stock_pass_fraction": 0.95,
+    "minimum_damage_block_fraction": 0.95,
+    "minimum_stable_timing_fraction": 0.95,
+    "maximum_unchanged_speed_qualifications": 0,
+}
 
 
 def sources():
-    functions = (compare_calls, Thresholds, altered, validate_output, collect, DockerRunner)
+    functions = (
+        compare_calls,
+        Thresholds,
+        altered,
+        validate_output,
+        collect,
+        DockerRunner,
+        speed_decision,
+    )
     paths = {Path(inspect.getfile(f)) for f in functions} | {Path(__file__)}
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
@@ -36,6 +50,8 @@ def prepare(args):
     gate = read_json(args.gate)
     policy = EquivalencePolicy(**gate["policy"])
     repeats = gate["timing"]["repeats"]
+    timing = gate["timing"]
+    Policy(repeats, timing["relative_margin"], timing["absolute_margin"], timing["maximum_cv"])
     if (
         not 8 <= policy.minimum_calls <= repeats <= 20
         or policy.feature_version != 2
@@ -157,6 +173,7 @@ def assess(args):
         raise ValueError("Validation cases changed")
     cases = [Case.from_dict(r) for r in json.loads(raw)]
     indexed = inventory(args.root, plan, cases)
+    timing = timing_controls(indexed, cases, gate["timing"])
     args.output.mkdir(parents=True, exist_ok=False)
     outcomes = []
     for case in cases:
@@ -193,7 +210,9 @@ def assess(args):
         kind: dict(Counter(row["controls"][kind] for row in outcomes)) for kind in plan["controls"]
     }
     fractions = {kind: counts[kind].get("pass", 0) / len(cases) for kind in counts}
-    accepted = fractions["stock"] >= plan["criteria"]["minimum_stock_pass_fraction"] and all(
+    fidelity_accepted = fractions["stock"] >= plan["criteria"][
+        "minimum_stock_pass_fraction"
+    ] and all(
         1 - fractions[k] >= plan["criteria"]["minimum_damage_block_fraction"]
         for k in counts
         if k != "stock"
@@ -202,7 +221,12 @@ def assess(args):
         args.output / "validation.json",
         {
             "gate_sha256": digest(gate),
-            "accepted": accepted,
+            "accepted": fidelity_accepted
+            and timing["stable_fraction"] >= plan["criteria"]["minimum_stable_timing_fraction"]
+            and timing["unchanged_qualifications"]
+            <= plan["criteria"]["maximum_unchanged_speed_qualifications"],
+            "fidelity_accepted": fidelity_accepted,
+            "timing_controls": timing,
             "scope": plan["claim_scope"],
             "protocol_sha256": hashlib.sha256(
                 (args.root / "prepared/protocol.json").read_bytes()
@@ -219,7 +243,7 @@ def assess(args):
             ),
             "damage_blocking_includes_inconclusive": True,
             "perturbations_are_new_inference": False,
-            "runtime_isolation_and_timing_require_separate_acceptance": True,
+            "gpu_isolation_and_positive_speed_controls_require_separate_acceptance": True,
         },
     )
 

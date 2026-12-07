@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import math
 import subprocess
 import tempfile
 import threading
@@ -16,8 +17,9 @@ from analyze_study import read_json
 from opendde_competition.artifacts import ArtifactStore
 from opendde_competition.challenge import Case, Challenge
 from opendde_competition.codec import atomic_json, digest, dumps
+from opendde_competition.engine import Policy, speed_decision
 from opendde_competition.fidelity import validate_output
-from opendde_competition.runner import DockerConfig, DockerRunner, Limits
+from opendde_competition.runner import DockerConfig, DockerRunner, Limits, Run
 
 LIMITS = Limits(
     cpus=6, memory_bytes=32 * 1024**3, tmp_bytes=8 * 1024**3, stdout_bytes=192 * 1024**2
@@ -25,10 +27,20 @@ LIMITS = Limits(
 
 
 def jobs(plan, cases):
+    groups = {}
+    for case in sorted(cases, key=lambda c: digest([plan["gate_sha256"], c.id])):
+        groups.setdefault(case.stratum, []).append(case)
+    count = math.ceil(len(cases) / plan["batch_size"])
+    if len(groups) > plan["batch_size"] or any(len(group) < count for group in groups.values()):
+        raise ValueError("Validation batches must cover every workload stratum")
+    batches = [[group[i] for group in groups.values()] for i in range(count)]
+    remaining = [case for group in groups.values() for case in group[count:]]
+    for i, case in enumerate(remaining):
+        batches[i % count].append(case)
     for repeat in range(max(len(s["seeds"]) for s in plan["sessions"])):
-        ordered = sorted(cases, key=lambda c: digest([plan["gate_sha256"], repeat, c.id]))
-        for offset in range(0, len(ordered), plan["batch_size"]):
-            batch = tuple(ordered[offset : offset + plan["batch_size"]])
+        for batch_index, cases_in_batch in enumerate(batches):
+            offset = batch_index * plan["batch_size"]
+            batch = tuple(cases_in_batch)
             sessions = [s for s in plan["sessions"] if repeat < len(s["seeds"])]
             if (repeat + offset // plan["batch_size"]) % 2:
                 sessions.reverse()
@@ -205,3 +217,37 @@ def case_calls(indexed, plan, case):
             )
         calls[session["id"]] = values
     return calls, inputs
+
+
+def timing_controls(indexed, cases, timing):
+    policy = Policy(
+        timing["repeats"],
+        timing["relative_margin"],
+        timing["absolute_margin"],
+        timing["maximum_cv"],
+    )
+    results, seen = [], set()
+    for case in cases:
+        _, _, batch = indexed["stock-reference", case.id, 0]
+        identities = tuple(c.id for c in batch.cases)
+        if identities in seen:
+            continue
+        seen.add(identities)
+        roles = {}
+        for session in ("stock-reference", "stock-candidate"):
+            roles[session] = []
+            for repeat in range(policy.repeats):
+                row, _, current = indexed[session, case.id, repeat]
+                if tuple(c.id for c in current.cases) != identities:
+                    raise ValueError("Timing controls require the same workload across repeats")
+                roles[session].append(Run({}, row["prediction_seconds"], row["setup_seconds"], ""))
+        results.append(
+            {"cases": identities}
+            | speed_decision(roles["stock-candidate"], roles["stock-reference"], policy)
+        )
+    return {
+        "scope": "Unchanged stock packages in fresh containers; paired inference intervals, not setup time",
+        "controls": results,
+        "unchanged_qualifications": sum(r["faster"] for r in results),
+        "stable_fraction": sum(r["stable"] for r in results) / len(results),
+    }

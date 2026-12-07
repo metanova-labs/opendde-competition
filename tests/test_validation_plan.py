@@ -41,7 +41,12 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
             "feature_version": 2,
             "minimum_spread_ratio": 0.1,
         },
-        "timing": {"repeats": 8},
+        "timing": {
+            "repeats": 8,
+            "relative_margin": 0.05,
+            "absolute_margin": 0.01,
+            "maximum_cv": 0.1,
+        },
         "coordinates": "stock-serialized-before-cif-rounding",
     }
     args = SimpleNamespace(
@@ -65,6 +70,14 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     assert plan["collection"] == "fresh-stock-containers-v1"
     assert plan["batch_size"] == 4
     assert "metric:confidence" in plan["controls"]
+    collection = importlib.import_module("validation_runs")
+    assignments = {}
+    for _, _, _, challenge in collection.jobs(plan, [case.from_dict(row) for row in rows]):
+        assert len(challenge.cases) == 4
+        assert {c.stratum for c in challenge.cases} == {"small", "medium", "large"}
+        identities = tuple(c.id for c in challenge.cases)
+        for c in challenge.cases:
+            assert assignments.setdefault(c.id, identities) == identities
     with pytest.raises(ValueError, match="incomplete"):
         validation.assess(args)
     assert not args.output.exists()

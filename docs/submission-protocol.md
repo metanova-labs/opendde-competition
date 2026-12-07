@@ -6,7 +6,7 @@ Prepare dependencies, load weights and perform input-independent warm-up, then p
 
 The challenge includes `schema`, an unpredictable `nonce`, the required `samples` count and `jobs`. Every job includes its identity, seed, molecular input, canonical atom names and required metric shapes. All roles receive identical jobs and seeds. Preparation cannot depend on the unrevealed challenge.
 
-Return `{"type":"result","output":{"schema":2,"nonce":"CHALLENGE_NONCE","predictions":{"JOB_ID":[SAMPLE]}}}` with the exact challenge version and nonce. Each sample has `atoms`, `coordinates` and `metrics`. Atom names/order, sample count, job identities and metric keys must match the challenge exactly. Coordinates are angstroms; endpoint scales match the pinned default model.
+Return `{"type":"result","output":{"schema":2,"nonce":"CHALLENGE_NONCE","predictions":{"JOB_ID":[SAMPLE]}}}` with the exact challenge version and nonce. Each sample has `atoms`, `coordinates` and `metrics`. Atom names/order, sample count, job identities and metric keys must match the challenge exactly. Coordinates are angstroms and follow the pinned stock structure writer, including its terminal OXT repair, before CIF decimal rounding. The separate confidence tensors retain the stock model values. Endpoint scales match the pinned default model.
 
 Version 1 accepts ordinary finite numeric arrays. Version 2 additionally accepts compact arrays for coordinates or metric values:
 

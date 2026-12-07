@@ -14,6 +14,7 @@ os.environ["OPEN_DDE_KERNEL_CACHE_DIR"] = "/tmp/opendde-kernel"
 
 import numpy as np
 import torch
+from opendde.data.utils import _repair_terminal_oxt_coordinates
 from runner.batch_inference import build_predict_config
 from runner.inference import InferenceRunner, opendde_kernel_inference_context
 
@@ -88,12 +89,15 @@ def main():
                 raise ValueError("Reference atom topology differs from challenge contract")
             samples = []
             for index, coordinates in enumerate(prediction["coordinate"]):
+                structure = atoms.copy()
+                structure.coord = coordinates.detach().float().cpu().numpy().copy()
+                _repair_terminal_oxt_coordinates(structure)
                 summary = dict(prediction["summary_confidence"][index])
                 summary.update(prediction["full_data"][index])
                 samples.append(
                     {
                         "atoms": names,
-                        "coordinates": plain(coordinates, challenge["schema"] == 2),
+                        "coordinates": plain(structure.coord, challenge["schema"] == 2),
                         "metrics": {
                             key: plain(summary[key], challenge["schema"] == 2)
                             for key in job["metric_shapes"]

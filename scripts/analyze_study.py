@@ -70,7 +70,7 @@ def selected_receipts(root):
     return selected, decisions
 
 
-def load_prediction(receipt, path):
+def load_prediction(receipt, path, structure_dir=None):
     artifact = path.with_name(receipt["artifact"])
     if hashlib.sha256(artifact.read_bytes()).hexdigest() != receipt["artifact_sha256"]:
         raise ValueError("Prediction does not match its completion receipt")
@@ -84,6 +84,19 @@ def load_prediction(receipt, path):
         for name in ("token_has_frame", "token_asym_id", "atom_to_token_idx", "atom_is_polymer"):
             if not np.array_equal(values[f"full/{index}/{name}"], values[f"full/0/{name}"]):
                 raise ValueError("Input topology metadata changed between ensemble samples")
+    if structure_dir is not None:
+        metadata = read_json(structure_dir / (receipt["artifact_sha256"] + ".json"))
+        exported = structure_dir / (receipt["artifact_sha256"] + ".npz")
+        if (
+            metadata["raw_sha256"] != receipt["artifact_sha256"]
+            or hashlib.sha256(exported.read_bytes()).hexdigest() != metadata["sha256"]
+        ):
+            raise ValueError("Serialized structure differs from its derivation receipt")
+        with np.load(exported, allow_pickle=False) as archive:
+            coordinates = archive["coordinates"]
+        if coordinates.shape != values["coordinates"].shape or not np.isfinite(coordinates).all():
+            raise ValueError("Invalid serialized structure")
+        values["coordinates"] = coordinates
     return values
 
 

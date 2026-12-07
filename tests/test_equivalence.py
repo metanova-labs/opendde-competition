@@ -107,6 +107,20 @@ def test_metric_tampering_and_policy_completeness(output, challenge, case):
         )
 
 
+def test_excess_reference_variance_cannot_be_clipped_into_a_pass(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    calls = []
+    for displacement in (0, 30, 60, 90):
+        call = copy.deepcopy(baseline)
+        for coordinates, _ in call:
+            coordinates[list(case.ligand)] += [displacement, 0, 0]
+        calls.append(call)
+    report = compare_calls(calls, calls * 2, calls * 2, case, policy(1), Thresholds())
+    assert not report["reference_supported"]
+    assert report["endpoints"]["ligand"]["status"] == "inconclusive"
+    assert report["status"] != "pass"
+
+
 def test_replicate_seeds_match_contestants_and_keep_calibration_disjoint(challenge):
     p = policy()
     reference = [ApiEvaluator.replicate(challenge, "reference", i, 8, p).seeds for i in range(14)]
@@ -117,3 +131,33 @@ def test_replicate_seeds_match_contestants_and_keep_calibration_disjoint(challen
     assert len(set(challenger)) == 8
     assert reference[-2] == reference[-1]
     assert not set(reference[-2:]) & set(challenger)
+
+
+def test_different_chemical_defects_and_severity_cannot_cancel(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    stretched, clashing, more_stretched = (copy.deepcopy(baseline) for _ in range(3))
+    for call, displacement in ((stretched, 5), (more_stretched, 15)):
+        for coordinates, _ in call:
+            coordinates[5, 0] += displacement
+    for coordinates, _ in clashing:
+        coordinates[list(case.ligand)] -= [3, 3, 3]
+    for altered in (clashing, more_stretched):
+        result = compare_calls(
+            [stretched] * 4,
+            [stretched] * 8,
+            [altered] * 8,
+            case,
+            policy(),
+            Thresholds(),
+        )
+        assert result["endpoints"]["chemistry"]["status"] == "fail"
+
+
+@pytest.mark.parametrize(
+    "field,value", [("minimum_calls", True), ("calibration_calls", 8.0), ("bootstrap", 1999.0)]
+)
+def test_policy_rejects_ambiguous_repetition_counts(field, value):
+    from dataclasses import replace
+
+    with pytest.raises(ValueError, match="integers"):
+        replace(policy(), **{field: value})

@@ -1,0 +1,3 @@
+INFO:submission_api:api_startup ts_utc=1796680668
+INFO:submission_api:api_startup_config ts_utc=1796680668
+{"evidence": "/workspace/staging/evidence/fixture-2d2ac6243e6f", "outcomes": ["promoted", "challenger_fidelity_failed", "not_faster"]}

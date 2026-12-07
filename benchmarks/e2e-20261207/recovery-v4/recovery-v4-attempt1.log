@@ -1,0 +1,9 @@
+INFO:submission_api:api_startup ts_utc=1796680643
+INFO:submission_api:api_startup_config ts_utc=1796680643
+Traceback (most recent call last):
+  File "/workspace/staging/opendde-competition/scripts/staging_e2e.py", line 601, in <module>
+    main()
+  File "/workspace/staging/opendde-competition/scripts/staging_e2e.py", line 464, in main
+    raw = archives[name].read_bytes()
+          ~~~~~~~~^^^^^^
+KeyError: 'complex'

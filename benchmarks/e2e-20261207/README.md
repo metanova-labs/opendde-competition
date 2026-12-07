@@ -47,3 +47,9 @@ The eight non-reference calls are compared to the first stock ensemble. Each plo
 Counts refer to these particular invocations; overlapping suites must not be added together. Current [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
 
 The separate Linux service invocation passed 99 tests and explicitly skipped three opt-in tests. It exercised PostgreSQL, verified-TLS object storage, scoped storage credentials, restricted database permissions, evaluator integration and backup/restore. Six real Docker boundary tests also passed. [Logs and source fingerprints](service-checks/) preserve exactly what was run; overlapping counts are not additive. Real GPU abuse/cleanup acceptance will be repeated after scientific collection releases the GPU.
+
+## Recovery rerun with current reference assessment
+
+`fixture-2d2ac6243e6f` repeated delivery-outage and worker-interruption recovery with the revised reference-scale assessment. Three uploads and three duplicate retries caused three debits, followed by promoted, fidelity-failed and not-faster outcomes. Two databases and 74 objects passed restore/checksum verification. The preceding harness attempt failed before uploads because a local endpoint-name variable shadowed submission names; its traceback is preserved. The corrected attempt used a new campaign.
+
+The associated Linux service invocation passed 100 tests with three explicit skips; all six Docker boundary tests passed. [Evidence and exact source snapshot](recovery-v4/) are separate from older runs. This fixture run does not validate scientific thresholds or real GPU isolation.

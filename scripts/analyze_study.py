@@ -35,7 +35,9 @@ def selected_receipts(root):
             expected = {
                 (case["id"], i, seed)
                 for case in cases
-                for i, seed in enumerate(specification["seeds"])
+                for i, seed in enumerate(
+                    specification.get("case_seeds", {}).get(case["id"], specification["seeds"])
+                )
             }
             completed = []
             for attempt in ordered:

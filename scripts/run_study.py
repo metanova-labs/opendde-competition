@@ -122,7 +122,7 @@ def run_session(root, session, cases, deadline):
                 raise RuntimeError("Unexpected preparation response")
             info |= {"setup_seconds": time.monotonic() - start, "runtime": ready}
             save(attempt / "session.json", info)
-            for index, seed in enumerate(session["seeds"]):
+            for index in range(len(session["seeds"])):
                 order = sorted(
                     cases,
                     key=lambda case: hashlib.sha256(
@@ -130,6 +130,9 @@ def run_session(root, session, cases, deadline):
                     ).hexdigest(),
                 )
                 for case in order:
+                    case_seed = session.get("case_seeds", {}).get(case["id"], session["seeds"])[
+                        index
+                    ]
                     if dt.datetime.now(dt.UTC) >= deadline:
                         raise TimeoutError(
                             "Planned preservation deadline reached before rental expiry"
@@ -139,7 +142,7 @@ def run_session(root, session, cases, deadline):
                         "type": "predict",
                         "run_id": run_id,
                         "case": case["id"],
-                        "seed": seed,
+                        "seed": case_seed,
                         "round": index,
                     }
                     save(
@@ -170,7 +173,7 @@ def run_session(root, session, cases, deadline):
                                 "session": session["id"],
                                 "completed": info["jobs_completed"],
                                 "case": case["id"],
-                                "seed": seed,
+                                "seed": case_seed,
                                 "seconds": round(elapsed, 3),
                             }
                         ),
@@ -208,6 +211,18 @@ def main():
     cases_raw = (root / "prepared/cases.json").read_bytes()
     if hashlib.sha256(cases_raw).hexdigest() != plan["cases_sha256"]:
         raise ValueError("Study cases differ from the frozen protocol")
+    case_ids = {case["id"] for case in json.loads(cases_raw)}
+    for session in plan["sessions"]:
+        case_seeds = session.get("case_seeds")
+        if case_seeds is not None and (
+            set(case_seeds) != case_ids
+            or any(
+                len(values) != len(session["seeds"])
+                or any(type(seed) is not int or not 0 <= seed < 2**31 for seed in values)
+                for values in case_seeds.values()
+            )
+        ):
+            raise ValueError("Every case requires its complete frozen seed list")
     deadline = dt.datetime.fromisoformat(args.deadline)
     if deadline.tzinfo is None:
         raise ValueError("An explicit timezone is required for the preservation deadline")

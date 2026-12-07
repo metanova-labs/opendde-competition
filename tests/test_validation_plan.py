@@ -1,0 +1,64 @@
+import importlib
+import json
+from dataclasses import asdict, replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+
+def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evidence(
+    tmp_path, case, monkeypatch
+):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    validation = importlib.import_module("validate_equivalence")
+    rows = [
+        asdict(replace(case, id=f"case-{i}", stratum=("small", "medium", "large")[i // 24]))
+        for i in range(72)
+    ]
+    selection = [
+        {"system_id": r["id"], "stratum": r["stratum"], "partition": "validation"} for r in rows
+    ]
+    gate = {
+        "policy": {
+            "margins": {"joint": 0.5},
+            "scale_bounds": {"joint": [1, 1]},
+            "paired": True,
+            "feature_version": 2,
+            "minimum_spread_ratio": 0.1,
+        },
+        "timing": {"repeats": 8},
+        "coordinates": "stock-serialized-before-cif-rounding",
+    }
+    args = SimpleNamespace(
+        root=tmp_path / "study",
+        gate=tmp_path / "gate.json",
+        selection=tmp_path / "selection.json",
+        pool=tmp_path / "pool.json",
+        output=tmp_path / "assessed",
+    )
+    for path, value in ((args.gate, gate), (args.selection, selection), (args.pool, rows)):
+        path.write_text(json.dumps(value))
+    validation.prepare(args)
+    plan = json.loads((args.root / "prepared/protocol.json").read_text())
+    seeds = {r["id"]: r["seeds"] for r in plan["sessions"]}
+    assert seeds["stock-reference"] == seeds["stock-candidate"]
+    assert not set(seeds["stock-calibration"]) & set(seeds["stock-reference"])
+    assert len(set(seeds["stock-diagnostic"])) == 1
+    reference = plan["sessions"][1]["case_seeds"]
+    assert reference == plan["sessions"][2]["case_seeds"]
+    assert len({tuple(value) for value in reference.values()}) == 72
+    with pytest.raises(ValueError, match="incomplete"):
+        validation.assess(args)
+    assert not args.output.exists()
+    frozen = args.root / "prepared/gate.json"
+    changed = json.loads(frozen.read_text())
+    changed["policy"]["margins"]["joint"] = 0.8
+    frozen.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="changed after"):
+        validation.assess(args)
+    args.root = tmp_path / "replacement"
+    args.selection.write_text(json.dumps(selection[:-1] + [selection[0]]))
+    with pytest.raises(ValueError, match="no replacements"):
+        validation.prepare(args)
+    assert not args.root.exists()

@@ -63,6 +63,8 @@ def scale_bounds(endpoint):
 def altered(call, case, kind, rng):
     if kind == "collapse":
         return [call[0]] * len(call)
+    if kind == "confidence_shuffle":
+        return [(sample[0], call[(i + 1) % len(call)][1]) for i, sample in enumerate(call)]
     result = []
     for coordinates, metrics in call:
         x = coordinates.copy()
@@ -269,6 +271,7 @@ def main():
             "ligand_20",
             "protein_noise_1",
             "confidence",
+            "confidence_shuffle",
             "collapse",
             "cached_call",
         ):

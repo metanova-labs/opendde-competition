@@ -100,9 +100,17 @@ def features(samples, anchor, case, alignment_limits, version=1):
         raise ValueError("Ensemble fidelity requires at least two samples per call")
     result = {}
     for sample in samples:
-        details = pair_metrics(sample, anchor, case, alignment_limits)[1]
-        permutation = details["permutation"]
-        coordinates = aligned(sample[0][permutation], anchor[0], case.receptor)
+        if version == 2:
+            candidates = [
+                (p, aligned(sample[0][list(p)], anchor[0], case.receptor))
+                for p in case.permutations
+            ]
+            permutation, coordinates = min(
+                candidates, key=lambda pair: np.square(pair[1] - anchor[0]).sum()
+            )
+        else:
+            permutation = pair_metrics(sample, anchor, case, alignment_limits)[1]["permutation"]
+            coordinates = aligned(sample[0][permutation], anchor[0], case.receptor)
         distances = cdist(coordinates[list(case.pocket)], coordinates[list(case.ligand)])
         chemical_errors = geometry_errors(sample[0], case, alignment_limits)
         bond_error = max(

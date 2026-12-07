@@ -16,7 +16,11 @@ def inventory(root, session):
     protocol = json.loads((root / "prepared/protocol.json").read_text())
     cases = json.loads((root / "prepared/cases.json").read_text())
     plan = next(r for r in protocol["sessions"] if r["id"] == session)
-    expected = {(r["id"], i, seed) for r in cases for i, seed in enumerate(plan["seeds"])}
+    expected = {
+        (r["id"], i, seed)
+        for r in cases
+        for i, seed in enumerate(plan.get("case_seeds", {}).get(r["id"], plan["seeds"]))
+    }
     files = {
         root / "prepared/cases.json",
         root / "prepared/protocol.json",

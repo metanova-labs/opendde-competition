@@ -32,11 +32,15 @@ def test_chunk_boundaries_preserve_complete_tar_stream(tmp_path):
         assert restored.extractfile("data.json").read() == source.read_bytes()
 
 
-def test_inventory_excludes_code_secrets_and_incomplete_sessions(tmp_path):
+@pytest.mark.parametrize("case_specific", [False, True])
+def test_inventory_excludes_code_secrets_and_incomplete_sessions(tmp_path, case_specific):
     prepared = tmp_path / "prepared"
     prepared.mkdir()
     (prepared / "cases.json").write_text('[{"id":"case"}]')
-    (prepared / "protocol.json").write_text('{"sessions":[{"id":"stock-0","seeds":[42]}]}')
+    session = {"id": "stock-0", "seeds": [42]}
+    if case_specific:
+        session.update(seeds=[7], case_seeds={"case": [42]})
+    (prepared / "protocol.json").write_text(json.dumps({"sessions": [session]}))
     folder = tmp_path / "runs/stock-0"
     attempt = folder / "attempt-1"
     attempt.mkdir(parents=True)

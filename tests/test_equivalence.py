@@ -206,9 +206,11 @@ def test_local_protein_geometry_detects_noise_and_mirror_independent_of_fold(
     settings = replace(
         policy(),
         feature_version=2,
-        margins=policy().margins | {"protein_local": 0.15, "protein_chirality": 0.15},
+        paired=True,
+        minimum_spread_ratio=0.1,
+        margins=policy().margins | {"protein_local": 0.15, "protein_chirality": 0.15, "joint": 0.15},
         scale_bounds=policy().scale_bounds
-        | {"protein_local": (0.05, 5), "protein_chirality": (0.01, 2)},
+        | {"protein_local": (0.05, 5), "protein_chirality": (0.01, 2), "joint": (1, 1)},
     )
     report = compare_calls(
         [baseline] * 4, [baseline] * 8, [changed] * 8, case, settings, Thresholds()
@@ -220,6 +222,24 @@ def test_local_protein_geometry_detects_noise_and_mirror_independent_of_fold(
         [baseline] * 4, [baseline] * 8, [changed] * 8, case, settings, Thresholds()
     )
     assert report["endpoints"]["protein_local"]["status"] == "fail"
+
+
+def test_confidence_values_cannot_choose_a_different_structure_alignment(output, challenge, case):
+    from opendde_competition.equivalence import features
+
+    case = replace(
+        case,
+        metric_shapes={"atom_confidence": (7,)},
+        metric_atom_axes={"atom_confidence": (0,)},
+    )
+    coordinates = np.asarray(output["predictions"][case.id][0]["coordinates"], dtype=float)
+    reference = (coordinates, {"atom_confidence": np.arange(7, dtype=float) * 100})
+    changed = (coordinates.copy(), {"atom_confidence": np.array([0, 1, 2, 3, 4, 6, 5]) * 100})
+    limits = Thresholds(metric_absolute={"atom_confidence": 1})
+    expected = features([reference] * 2, reference, case, limits, version=2)
+    observed = features([changed] * 2, reference, case, limits, version=2)
+    assert np.allclose(observed["complex"], expected["complex"])
+    assert not np.allclose(observed["model:atom_confidence"], expected["model:atom_confidence"])
 
 
 def test_replicate_seeds_match_contestants_and_keep_calibration_disjoint(challenge):

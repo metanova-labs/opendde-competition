@@ -18,6 +18,11 @@ class EquivalencePolicy:
     calibration_calls: int = 8
 
     def __post_init__(self):
+        if any(
+            type(value) is not int
+            for value in (self.bootstrap, self.minimum_calls, self.calibration_calls)
+        ):
+            raise ValueError("Call and bootstrap counts must be integers")
         if not self.margins or set(self.margins) != set(self.scale_bounds):
             raise ValueError("Every endpoint needs a practical margin and reference scale bounds")
         if not 0 < self.alpha < 0.5 or not 999 <= self.bootstrap <= 20000:
@@ -59,12 +64,23 @@ def permuted_metrics(sample, case, permutation):
 
 
 def features(samples, anchor, case, alignment_limits):
+    if len(samples) < 2:
+        raise ValueError("Ensemble fidelity requires at least two samples per call")
     result = {}
     for sample in samples:
         details = pair_metrics(sample, anchor, case, alignment_limits)[1]
         permutation = details["permutation"]
         coordinates = aligned(sample[0][permutation], anchor[0], case.receptor)
         distances = cdist(coordinates[list(case.pocket)], coordinates[list(case.ligand)])
+        chemical_errors = geometry_errors(sample[0], case, alignment_limits)
+        bond_error = max(
+            (
+                max(low - distance, distance - high, 0) / ((low + high) / 2)
+                for a, b, low, high in case.bonds
+                for distance in [np.linalg.norm(sample[0][a] - sample[0][b])]
+            ),
+            default=0,
+        )
         values = {
             "complex": coordinates.reshape(-1),
             "protein": coordinates[list(case.receptor)].reshape(-1),
@@ -73,7 +89,13 @@ def features(samples, anchor, case, alignment_limits):
             "interface": distances.reshape(-1),
             "contacts": (distances < 4.5).astype(float).reshape(-1),
             "chemistry": np.array(
-                [float(bool(geometry_errors(sample[0], case, alignment_limits)))]
+                [
+                    *[
+                        float(kind in chemical_errors)
+                        for kind in ("bond_geometry", "chirality", "interface_clash")
+                    ],
+                    bond_error,
+                ]
             ),
         } | permuted_metrics(sample, case, permutation)
         for endpoint, value in values.items():

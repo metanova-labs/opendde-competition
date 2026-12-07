@@ -1,0 +1,49 @@
+# Upload-to-decision acceptance
+
+Work in progress on isolated A100 staging; no live Nova Services changes. Scientific policy approval is still pending.
+
+## Completed fixture campaign
+
+`fixture-50f874fdfe58` exercised the three repositories over verified HTTPS, real PostgreSQL, MinIO, a real public Finney future-block draw and fresh Docker executions. A generated hotkey signed actual upload requests. Its ownership lookup was a test fixture; no real wallet credits were used.
+
+Three immutable submissions and three duplicate retries produced exactly three debits and three queue entries. The results were `promoted`, `not_faster`, and `challenger_fidelity_failed`. The 27 executions used deterministic fixture predictions. These are orchestration and decision tests, not OpenDDE fidelity or speed measurements.
+
+Both campaign databases were dumped and restored into separate databases. Every table's row count and content checksum matched. All 43 referenced objects were downloaded, restored to a separate bucket and verified by checksum. A compressed backup is retained privately outside the expiring GPU host. Test-account reconciliation and resource removal will be recorded at campaign close.
+
+Evidence: [outcomes](fixture-result.json), [full history](fixture-history.json), [upload receipts](fixture-upload-receipts.json), [frozen contract](fixture-contract.json), [backup/restore](fixture-backup-restore.json).
+
+## Actual inference
+
+`model-13b417234bc6` completed nine actual stock-model executions on three previously tested complexes: 135 scored structures, plus 45 warm-up structures. All nine cleanups were confirmed. The API saved 8,802 measurements. Setup ranged from 44.72 to 49.45 seconds and external three-complex prediction time from 85.90 to 89.19 seconds. These are nine batch times on one A100, not per-structure times or a hardware comparison.
+
+Its old fixed-threshold contract was explicitly unapproved. Stock failed against stock and the recorded outcome was `reference_unstable_or_invalid`; no promotion occurred. Both databases and all 44 referenced objects then passed a separate restore/checksum check. [Outcome](model-result.json), [history](model-history.json), [contract](model-contract.json), [backup/restore](model-backup-restore.json).
+
+The frozen 24-target reference-variance collection is now running. Final acceptance must repeat the flow with the validated policy; successful execution under the old gate is not scientific readiness.
+
+## Interrupted worker and delivery outage
+
+`fixture-3413e5080ab8` used the candidate repeated-call gate with deterministic fixture outputs. Accepted uploads stayed queued during a forced delivery connection failure. After restarting delivery, the worker was killed during an active execution and restarted from its saved state. It confirmed cleanup, created one automatic retry, and reused the original challenge exactly. Three uploads plus three duplicate requests still produced only three debits. The history contains one interrupted evaluation and three completed decisions: promoted, fidelity failed, and not faster. All 55 executions have cleanup receipts.
+
+Both databases and all 74 referenced objects passed restore checks. [Recovery events](recovery-recovery-events.json), [history](recovery-history.json), [outcomes](recovery-result.json), [backup/restore](recovery-backup-restore.json). These are fixture controls, not scientific gate validation.
+
+## Actual timing and endpoint plots
+
+![Nine fresh sandbox executions](figures/actual-timing.png)
+
+Each bar is a three-complex batch on the same A100. Setup includes loading and warm-up; the prediction interval starts with input delivery and ends after the complete output and process exit. The model, inputs and hardware were the same for all roles.
+
+![Matched structural variation](figures/actual-structural-repeatability.png)
+
+![All model output differences](figures/actual-model-endpoints.png)
+
+The eight non-reference calls are compared to the first stock ensemble. Each plotted value summarizes five matched samples with allowed symmetry and receptor alignment. The interface RMSE here uses the union of reference/candidate contacts within 8 angstroms; the candidate ensemble gate separately uses full pocket-ligand distances. Heatmap colors are normalized within each endpoint row; the printed values retain the row's native units. Full matched medians are in [the CSV](actual-matched-errors.csv). These descriptive plots do not establish equivalence or experimental accuracy.
+
+## Current regression checks
+
+- Submission branch: nine PostgreSQL/signature tests and 60 legacy credit checks passed.
+- Competition API: 83 tests passed, 19 opt-in tests skipped, with PostgreSQL and evaluator integration enabled.
+- Evaluator: 148 tests passed, six Docker opt-in tests skipped locally.
+
+Counts refer to these particular invocations; overlapping suites must not be added together. Current [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
+
+The separate Linux service invocation passed 99 tests and explicitly skipped three opt-in tests. It exercised PostgreSQL, verified-TLS object storage, scoped storage credentials, restricted database permissions, evaluator integration and backup/restore. Six real Docker boundary tests also passed. [Logs and source fingerprints](service-checks/) preserve exactly what was run; overlapping counts are not additive. Real GPU abuse/cleanup acceptance will be repeated after scientific collection releases the GPU.

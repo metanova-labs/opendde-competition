@@ -1,0 +1,32 @@
+{
+  "mc_source": "https://github.com/minio/mc/releases/download/RELEASE.2025-08-13T08-35-41Z/mc.linux-amd64.RELEASE.2025-08-13T08-35-41Z",
+  "mc_sha256": "01f866e9c5f9b87c2b09116fa5d7c06695b106242d829a8bb32990c00312e891",
+  "policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ArtifactBucketExistenceChecks",
+        "Effect": "Allow",
+        "Action": [
+          "s3:ListBucket"
+        ],
+        "Resource": [
+          "arn:aws:s3:::opendde-api-test"
+        ]
+      },
+      {
+        "Sid": "ContentAddressedArtifacts",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ],
+        "Resource": [
+          "arn:aws:s3:::opendde-api-test/sha256/*"
+        ]
+      }
+    ]
+  },
+  "credentials_in_private_file": true
+}

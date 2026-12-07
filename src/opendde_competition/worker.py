@@ -289,6 +289,7 @@ class ApiEvaluator:
                 {
                     "request_id": str(uuid.uuid4()),
                     "reason": "coordinator_restart; original challenge retained",
+                    "retry": True,
                 },
             )
         result = self.call(job, "interrupt", loads(interruption.read_bytes()))

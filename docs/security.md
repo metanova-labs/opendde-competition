@@ -19,11 +19,11 @@ Docker and an NVIDIA GPU share the worker's kernel and driver. A driver or kerne
 
 ## Production boundary
 
-The persistent A100 is an authorized development environment for organizer-controlled fixtures. It is not a deployment approval for hostile public submissions on a controller host. Put the queue, signing/approval material, provider credentials, case pool, and reference evidence on a separate coordinator. Give execution workers only their current frozen package, common public assets, and current challenge. Destroy a worker at the provider boundary after a potentially hostile execution; verify destruction before reusing capacity.
+Use a dedicated persistent GPU execution host, with fresh restricted containers per execution. Keep the submission API, credit ledger, PostgreSQL and durable object store on separate trusted services. The worker has a scoped evaluation key; submission processes receive no service credentials. Keep container tooling, kernel and NVIDIA driver patched. Verify process, GPU-context and scratch cleanup before reuse; quarantine uncertain cleanup instead of clearing the marker to continue.
 
-`EC2Runner` implements a fresh provider machine per execution, credential-free worker provisioning, strict SSH host-key bootstrap, runtime/asset verification, blocked network egress and metadata, a separate expiry watchdog, and provider-confirmed instance/disk destruction. The [worker guide](disposable-workers.md) records configuration and recovery. The CPU infrastructure campaign has executed evidence; actual disposable GPU/model acceptance is still pending. Provider and driver isolation guarantees remain part of the deployment review.
+This boundary assumes the host kernel, driver and trusted worker remain intact. It cannot prove resistance to unknown kernel or GPU-driver exploits. A suspected host compromise requires rebuilding the host and revoking its worker key. Persistent hardware does not mean persistent participant containers or shared writable caches. The optional `EC2Runner` is retained for deployments that choose machine-level replacement; its historical acceptance work is not a requirement for the persistent-worker workflow.
 
-The separate API implements authenticated size-limited ingestion, retention, backup/restore and essential monitoring. Its full real-model history was restored onto independent infrastructure. Network builds, public feedback and the live submission-service adapter remain outside this phase. Existing Blueprint implementations are development references, but their privileges and guarantees must be checked for the actual GPU deployment.
+The separate API implements authenticated size-limited ingestion, retention, backup/restore and essential monitoring. The submission API feature branch is tested with isolated databases, private buckets and test identities. Public publication and the live Nova Services deployment remain outside this phase. Blueprint supplies development patterns; the concrete GPU controls are verified independently.
 
 ## Hidden data and feedback
 
@@ -31,4 +31,4 @@ Freeze packages, a versioned diverse pool, the sampling algorithm and the future
 
 Do not return reference structures or detailed per-case distances as live participant feedback. Public development cases in this repository are not unseen validation cases. Repeated score feedback can leak information, so define submission/rate limits and coarse feedback before connecting a public API.
 
-The running Nova Services API and existing competitions are outside this phase. The adapter currently reads organizer-owned fixture files only.
+The running Nova Services API and existing competitions are unchanged. The staged adapter uses the real upload endpoint and delivery process, with generated test identities and credits.

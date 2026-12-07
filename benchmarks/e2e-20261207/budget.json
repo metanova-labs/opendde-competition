@@ -5,9 +5,20 @@
   "new_rental": {
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
     "rate_usd_per_hour": 0.87,
-    "hours": 8,
-    "max_usd": 6.96
+    "hours": 24.000000000066226,
+    "max_usd": 20.880000000057617
   },
-  "cumulative_ceiling_usd": 52.626075847133336,
-  "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project."
+  "cumulative_ceiling_usd": 66.54607584719095,
+  "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project.",
+  "extension": {
+    "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
+    "previous_termination": "2026-12-08T03:58:01.827489",
+    "verified_termination": "2026-12-08T19:57:50.263143+00:00",
+    "hourly_rate": 0.87,
+    "projected_rental_charge": 20.880000000057617,
+    "prior_closed_rental_charge": 10.666075847133333,
+    "projected_cumulative_charge": 66.54607584719095,
+    "authorized_cap": 100,
+    "estimate_not_final_billing": true
+  }
 }

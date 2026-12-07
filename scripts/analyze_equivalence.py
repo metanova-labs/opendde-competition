@@ -1,0 +1,208 @@
+"""Calibration-only repeated-call diagnostics; never approves a competition policy."""
+
+import argparse
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from analyze_study import load_prediction, native_metrics, read_json, selected_receipts
+from scipy.spatial.distance import cdist
+
+from opendde_competition.challenge import Case
+from opendde_competition.codec import atomic_json
+from opendde_competition.equivalence import EquivalencePolicy, bounds, call_kernel, features
+from opendde_competition.fidelity import Thresholds
+
+
+def samples(values, case):
+    result = []
+    for i, coordinates in enumerate(values["coordinates"]):
+        metrics = {}
+        for endpoint, shape in case.metric_shapes.items():
+            keys = [f"{group}/{i}/{endpoint}" for group in ("summary", "full")]
+            available = [values[key] for key in keys if key in values]
+            if len(available) != 1 or available[0].shape != tuple(shape):
+                raise ValueError("Captured metric does not match the case schema")
+            metrics[endpoint] = available[0]
+        result.append((coordinates, metrics))
+    return result
+
+
+def scale_bounds(endpoint):
+    if endpoint in {"complex", "protein", "pocket"}:
+        return 0.05, 2.0
+    if endpoint in {"ligand", "interface", "diversity"}:
+        return 0.1, 5.0
+    if endpoint == "contacts":
+        return 0.02, 0.5
+    if endpoint in {"chemistry", "model:has_clash"}:
+        return 0.1, 1.0
+    if endpoint == "model:plddt":
+        return 0.5, 10.0
+    if any(name in endpoint for name in ("pae", "pde")):
+        return 0.05, 5.0
+    return 0.005, 0.3 if endpoint == "model:ranking_score" else 0.15
+
+
+def altered(call, case, kind, rng):
+    if kind == "collapse":
+        return [call[0]] * len(call)
+    result = []
+    for coordinates, metrics in call:
+        x = coordinates.copy()
+        metrics = {key: value.copy() for key, value in metrics.items()}
+        if kind.startswith("ligand_"):
+            x[list(case.ligand)] += [float(kind.split("_")[1]), 0, 0]
+        elif kind == "protein_noise_1":
+            x[list(case.receptor)] += rng.normal(size=(len(case.receptor), 3)) / 3**0.5
+        elif kind == "confidence":
+            for key in metrics:
+                if key == "plddt":
+                    metrics[key] = np.maximum(0, metrics[key] - 10)
+                elif "plddt" in key or "ptm" in key or key == "ranking_score":
+                    metrics[key] = np.maximum(0, metrics[key] - 0.1)
+                elif "pae" in key or "pde" in key:
+                    metrics[key] += 5
+        else:
+            raise ValueError(kind)
+        result.append((x, metrics))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--calls", type=int, default=20)
+    parser.add_argument("--case")
+    parser.add_argument("--native", type=Path)
+    args = parser.parse_args()
+    if not 4 <= args.calls <= 20:
+        parser.error("Use 4–20 independent calls per compared group")
+    protocol = read_json(args.root / "prepared/protocol.json")
+    allowed = {
+        row["system_id"] for row in protocol["partitions"] if row["partition"] == "calibration"
+    }
+    cases = [Case.from_dict(row) for row in read_json(args.root / "prepared/cases.json")]
+    truths = {row["id"]: row for row in read_json(args.native)} if args.native else {}
+    if any(case.id not in allowed for case in cases):
+        raise ValueError("This exploratory script must not open held-out validation predictions")
+    paths, adjudication = selected_receipts(args.root)
+    indexed = defaultdict(list)
+    for path in paths:
+        row = read_json(path)
+        if row["session"].startswith("stock-"):
+            indexed[row["case"]].append((row, path))
+    args.output.mkdir(parents=True, exist_ok=True)
+    atomic_json(
+        args.output / "scope.json",
+        {
+            "approved": False,
+            "partition": "calibration",
+            "adjudication": adjudication,
+            "calls_per_group": args.calls,
+            "calibration_calls": 8,
+            "scope": "Exploratory bounded bandwidths and uncertainty, not frozen practical margins",
+            "source_protocol_sha256": hashlib.sha256(
+                (args.root / "prepared/protocol.json").read_bytes()
+            ).hexdigest(),
+            "perturbations_are_inference": False,
+        },
+    )
+    for case in cases:
+        if args.case and args.case != case.id:
+            continue
+        rows = sorted(indexed[case.id], key=lambda pair: (pair[0]["session"], pair[0]["round"]))
+        if len(rows) < 8 + 2 * args.calls:
+            print(
+                json.dumps({"case": case.id, "status": "awaiting_calls", "available": len(rows)}),
+                flush=True,
+            )
+            continue
+        rows = rows[: 8 + 2 * args.calls]
+        calls = [samples(load_prediction(row, path), case) for row, path in rows]
+        alignment = Thresholds(metric_absolute={key: 1 for key in case.metric_shapes})
+        anchor = calls[0][0]
+        reference_features = [
+            features(call, anchor, case, alignment) for call in calls[: 8 + args.calls]
+        ]
+        endpoints = reference_features[0].keys()
+        policy = EquivalencePolicy(
+            {key: 1 for key in endpoints},
+            {key: scale_bounds(key) for key in endpoints},
+            minimum_calls=args.calls,
+        )
+        report = {
+            "case": case.id,
+            "stratum": case.stratum,
+            "calls": args.calls,
+            "inputs": [
+                {
+                    "artifact_sha256": row["artifact_sha256"],
+                    "seed": row["seed"],
+                    "session": row["session"],
+                }
+                for row, _ in rows
+            ],
+            "comparisons": {},
+        }
+        seed = int.from_bytes(hashlib.sha256(case.id.encode()).digest()[:8], "big")
+        for kind in (
+            "stock",
+            "ligand_2",
+            "ligand_5",
+            "ligand_20",
+            "protein_noise_1",
+            "confidence",
+            "collapse",
+            "cached_call",
+        ):
+            rng = np.random.default_rng(seed)
+            candidate = calls[8 + args.calls :]
+            if kind == "cached_call":
+                candidate = [candidate[0]] * len(candidate)
+            elif kind != "stock":
+                candidate = [altered(call, case, kind, rng) for call in candidate]
+            candidate_features = [features(call, anchor, case, alignment) for call in candidate]
+            results = {}
+            for endpoint in endpoints:
+                calibration = np.concatenate([row[endpoint] for row in reference_features[:8]])
+                distances = cdist(calibration, calibration, "sqeuclidean") / calibration.shape[1]
+                typical = float(np.sqrt(np.median(distances[np.triu_indices(len(calibration), 1)])))
+                bandwidth = float(np.clip(typical, *policy.scale_bounds[endpoint]))
+                kernel = call_kernel(
+                    [row[endpoint] for row in reference_features[8:] + candidate_features],
+                    bandwidth,
+                )
+                results[endpoint] = bounds(
+                    kernel, args.calls, policy, np.random.default_rng(seed)
+                ) | {
+                    "reference_scale": typical,
+                    "bandwidth": bandwidth,
+                    "descriptive_reference_rms_std": float(
+                        np.sqrt(np.var(calibration, axis=0).mean())
+                    ),
+                }
+            report["comparisons"][kind] = results
+            if case.id in truths:
+                observed = [
+                    native_metrics(
+                        {"coordinates": np.stack([s[0] for s in call])}, case, truths[case.id]
+                    )
+                    for call in candidate
+                ]
+                report.setdefault("experimental_accuracy", {})[kind] = {
+                    "scope": "Descriptive experimental comparison; not a biological noninferiority claim",
+                    "calls": observed,
+                }
+            atomic_json(args.output / (case.id + ".json"), report)
+            print(
+                json.dumps({"case": case.id, "comparison": kind, "endpoints": len(results)}),
+                flush=True,
+            )
+
+
+if __name__ == "__main__":
+    main()

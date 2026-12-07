@@ -1,6 +1,6 @@
 [Unit]
-Description=OpenDDE competition development worker
-After=docker.service
+Description=OpenDDE competition polling GPU worker
+After=docker.service network-online.target
 Requires=docker.service
 StartLimitIntervalSec=300
 StartLimitBurst=3
@@ -11,15 +11,16 @@ User=contest-controller
 Group=contest-controller
 SupplementaryGroups=docker
 WorkingDirectory=/srv/opendde/repository
-ExecStart=/srv/opendde/repository/.venv/bin/opendde-contest serve --config /srv/opendde/config.json
+EnvironmentFile=/etc/opendde/worker.env
+ExecStart=/srv/opendde/repository/.venv/bin/opendde-worker serve --config /etc/opendde/worker.json
 Restart=on-failure
 RestartSec=30
-TimeoutStopSec=6h
+TimeoutStopSec=180
 UMask=0077
 NoNewPrivileges=yes
 ProtectHome=yes
 ProtectSystem=strict
-ReadWritePaths=/srv/opendde/state /srv/opendde/inbox
+ReadWritePaths=/srv/opendde/state
 PrivateTmp=no
 
 [Install]

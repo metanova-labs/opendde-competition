@@ -2,7 +2,7 @@
 
 The authenticated API serializes evaluations in PostgreSQL. A trusted intake adapter authenticates participants, uploads a checksummed package and submits an immutable event. The coordinator claims a job and snapshots its incumbent generation and scoring contract. All roles receive the same freshly selected challenge, including seeds, sample count, input order and output schema. The original inbox/SQLite controller remains a development fixture.
 
-Before revelation, the API freezes the pool, packages, submission cutoff and future-block rule. A separate signer publishes the commitment in its fixed window. Finalized block verification derives the selected complexes and seeds reproducibly, without discretionary redraws. The [dataset guide](dataset-registration.md) and API's publication protocol define the recorded proof.
+Before revelation, the API freezes the pool, packages, submission cutoff and future-block rule. The observed head fixes the future draw height before its hash is available. Public RPC finality verification derives complexes and seeds reproducibly, without discretionary redraws. The [dataset guide](dataset-registration.md) and API's public-block protocol define the recorded proof; no signer or transaction is required.
 
 ```mermaid
 flowchart LR

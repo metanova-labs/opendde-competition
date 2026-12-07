@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--local", type=Path)
     parser.add_argument("--remote")
     parser.add_argument("--until")
+    parser.add_argument("--ledger", type=Path)
     parser.add_argument("--detach", action="store_true")
     args = parser.parse_args()
     ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -181,16 +182,16 @@ def main():
         if deadline.tzinfo is None:
             raise SystemExit("The extension deadline needs a timezone")
         lifetime = deadline.timestamp() - state["started"]
-        if not time.time() + 1800 < deadline.timestamp() <= state["started"] + 16 * 3600:
+        if not time.time() + 1800 < deadline.timestamp() <= state["started"] + 48 * 3600:
             raise SystemExit(
-                "Keep this workspace within a sixteen-hour lifetime and reserve preservation time"
+                "Keep this workspace within a 48-hour lifetime and reserve preservation time"
             )
-        ledger_path = (
-            Path(__file__).resolve().parents[1] / "benchmarks/study-20261204/spending-current.json"
-        )
+        if args.ledger is None:
+            raise SystemExit("An explicit reconciled campaign ledger is required before extending")
+        ledger_path = args.ledger
         ledger = json.loads(ledger_path.read_text())
         billing = state.get("billing", {})
-        if ledger["active_rental"]["pod_id"] != pod.id or billing.get("pod_id") != pod.id:
+        if ledger["new_rental"]["pod_id"] != pod.id or billing.get("pod_id") != pod.id:
             raise SystemExit("Reconcile the active rental ledger before extending")
         reported = datetime.fromisoformat(billing["billed_until"]).replace(tzinfo=UTC).timestamp()
         if time.time() - reported > 3600:
@@ -199,9 +200,9 @@ def main():
         if any(segment["price_per_hour"] != rate for segment in billing["price_segments"]):
             raise SystemExit("The billing rate changed; reconcile it before extending")
         projected = lifetime / 3600 * rate
-        prior = ledger["prior_closed_rental"]["charge"]
-        other_cloud = ledger.get("additional_cloud_envelope", {}).get("maximum_usd", 0)
-        if prior + projected + other_cloud > min(100, ledger["authorized_total_cap"]):
+        prior = ledger["prior_lium_reported_usd"]
+        other_cloud = ledger["prior_aws_reserved_usd"]
+        if prior + projected + other_cloud > min(100, ledger["cap_usd"]):
             raise SystemExit("Extension would exceed the authorized cumulative cap")
         previous = pod.removal_scheduled_at
         client.schedule_termination(pod, termination_time=deadline.astimezone(UTC).isoformat())
@@ -224,6 +225,12 @@ def main():
         }
         state.update(operation_deadline=deadline.timestamp() - 1800, extension=receipt)
         save(state)
+        ledger["new_rental"].update(hours=lifetime / 3600, max_usd=projected)
+        ledger["cumulative_ceiling_usd"] = prior + projected + other_cloud
+        ledger["extension"] = receipt
+        temporary = ledger_path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(ledger, indent=2) + "\n")
+        temporary.replace(ledger_path)
         print(json.dumps(receipt))
         return
     if args.action == "cleanup":

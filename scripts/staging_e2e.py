@@ -112,7 +112,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("/workspace/staging"))
     parser.add_argument("--model-panel", type=Path)
+    parser.add_argument("--cpu-fixture", action="store_true")
+    parser.add_argument("--equivalence", action="store_true")
+    parser.add_argument("--recovery", action="store_true")
     args = parser.parse_args()
+    if args.model_panel and (args.cpu_fixture or args.equivalence or args.recovery):
+        parser.error("Fixture options cannot label a real-model campaign")
     root, private = args.root.resolve(), args.root.resolve() / "private"
     assert root == Path("/workspace/staging"), "This harness requires the isolated test workspace"
     mode = "model" if args.model_panel else "fixture"
@@ -188,7 +193,7 @@ def main():
     docker = DockerConfig(
         image,
         limits,
-        gpu_uuid=gpu,
+        gpu_uuid=None if args.cpu_fixture else gpu,
         assets=((Path("/workspace/contest-assets"), "/assets/opendde"),),
     )
     state = root / "private" / campaign
@@ -273,6 +278,30 @@ def main():
                 },
             },
         }
+        if args.equivalence:
+            names = [
+                "complex",
+                "protein",
+                "ligand",
+                "pocket",
+                "interface",
+                "contacts",
+                "chemistry",
+                "diversity",
+                "model:confidence",
+            ]
+            specification["evaluator"] |= {
+                "name": "ensemble-equivalence-v1",
+                "policy": {
+                    "margins": {name: 0.15 for name in names},
+                    "scale_bounds": {name: [0.1, 1] for name in names},
+                    "calibration_calls": 4,
+                    "minimum_calls": 4,
+                    "bootstrap": 999,
+                },
+            }
+            specification["required_endpoints"] = ["equivalence:" + name for name in names]
+            specification["timing"]["repeats"] = 4
         report = evidence / "scope.json"
         atomic_json(
             report,
@@ -300,7 +329,7 @@ def main():
             "resource_id": "staging-a100",
             "docker": {
                 "image": image,
-                "gpu_uuid": gpu,
+                "gpu_uuid": None if args.cpu_fixture else gpu,
                 "assets": [["/workspace/contest-assets", "/assets/opendde"]],
                 "limits": asdict(limits),
             },
@@ -317,6 +346,7 @@ def main():
         delivery_env["OPENDDE_CA_FILE"] = str(private / "public.crt")
         processes = []
         logs = []
+        commands, environments, recovery_events = [], [], []
         try:
             for name, command, env in [
                 (
@@ -346,8 +376,17 @@ def main():
             ]:
                 log = (evidence / (name + ".log")).open("w")
                 logs.append(log)
+                commands.append(command)
+                environments.append(env)
                 processes.append(
-                    subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+                    subprocess.Popen(
+                        command,
+                        env=env | {"OPENDDE_API_URL": "https://127.0.0.1:9"}
+                        if args.recovery and name == "delivery"
+                        else env,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                    )
                 )
             with httpx.Client(
                 base_url=upload_url,
@@ -374,13 +413,58 @@ def main():
                         assert response.json()["replayed"] == bool(repetition)
             atomic_json(evidence / "upload-receipts.json", receipts)
             expected = 1 if args.model_panel else 3
+            if args.recovery:
+                deadline = time.monotonic() + 30
+                while time.monotonic() < deadline:
+                    with uploads._connect() as conn:
+                        pending = conn.execute(
+                            "SELECT count(*) AS n,max(delivery_attempts) AS attempts FROM competition_submissions WHERE delivered_at IS NULL"
+                        ).fetchone()
+                    if pending["n"] == expected and pending["attempts"] > 0:
+                        break
+                    time.sleep(0.1)
+                else:
+                    raise AssertionError("The delivery outage was not exercised")
+                processes[1].terminate()
+                processes[1].wait(timeout=15)
+                processes[1] = subprocess.Popen(
+                    commands[1], env=environments[1], stdout=logs[1], stderr=subprocess.STDOUT
+                )
+                recovery_events.append(
+                    {
+                        "delivery_connection_outage": "accepted uploads remained durable; process restarted"
+                    }
+                )
+                deadline = time.monotonic() + 120
+                while time.monotonic() < deadline:
+                    with database.connect() as conn:
+                        active = conn.execute(
+                            "SELECT id,attempt FROM executions WHERE cleaned_at IS NULL ORDER BY started_at LIMIT 1"
+                        ).fetchone()
+                    if active:
+                        break
+                    time.sleep(0.05)
+                else:
+                    raise AssertionError("No active execution to interrupt")
+                processes[0].kill()
+                processes[0].wait(timeout=15)
+                processes[0] = subprocess.Popen(
+                    commands[0], env=environments[0], stdout=logs[0], stderr=subprocess.STDOUT
+                )
+                recovery_events.append(
+                    {
+                        "worker_sigkill_execution": str(active["id"]),
+                        "attempt": str(active["attempt"]),
+                    }
+                )
+                atomic_json(evidence / "recovery-events.json", recovery_events)
             deadline = time.monotonic() + (7200 if args.model_panel else 600)
             while time.monotonic() < deadline:
                 if any(p.poll() is not None for p in processes):
                     raise RuntimeError("Worker or delivery process exited; inspect evidence logs")
                 evaluations = api.request("GET", "/v1/evaluations")["evaluations"]
-                if len(evaluations) == expected and all(
-                    e["state"] == "finished" for e in evaluations
+                if sum(e["state"] == "finished" for e in evaluations) == expected and all(
+                    e["state"] in {"finished", "interrupted"} for e in evaluations
                 ):
                     break
                 time.sleep(1)
@@ -390,7 +474,23 @@ def main():
             atomic_json(evidence / "history.json", history)
             balance = uploads.get_balance(owner, competitions.config.CREDIT_ASSET)
             assert balance == 10 - expected
-            outcomes = [h["attempts"][-1]["decision"]["outcome"] for h in history]
+            outcomes = [
+                h["attempts"][-1]["decision"]["outcome"]
+                for h in history
+                if h["state"] == "finished"
+            ]
+            if args.recovery:
+                interrupted = [h for h in history if h["state"] == "interrupted"]
+                assert len(interrupted) == 1 and len(history) == expected + 1
+                original = interrupted[0]
+                replacement = next(h for h in history if h["retry_of"] == original["id"])
+                assert (
+                    original["attempts"][0]["draw"]["selection"]
+                    == replacement["attempts"][0]["draw"]["selection"]
+                )
+                assert all(
+                    e["cleaned_at"] for h in history for a in h["attempts"] for e in a["executions"]
+                )
             if not args.model_panel:
                 assert sorted(outcomes) == sorted(
                     ["promoted", "not_faster", "challenger_fidelity_failed"]
@@ -407,6 +507,8 @@ def main():
                     "public_chain": genesis,
                     "actual_inference": bool(args.model_panel),
                     "scientific_gate_validated": False,
+                    "fixture_equivalence": args.equivalence,
+                    "recovery_events": recovery_events,
                     "database": database_name,
                     "upload_database": upload_database,
                 },

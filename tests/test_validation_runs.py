@@ -81,6 +81,11 @@ def test_fresh_validation_collection_replays_pairs_and_checks_corruption(
     assert len(seen) == 8
     assert all(not directory.exists() for directory, _ in seen)
     indexed = module.inventory(tmp_path, plan, cases)
+    timing = {"repeats": 2, "relative_margin": 0.05, "absolute_margin": 0.01, "maximum_cv": 0.1}
+    measured = module.timing_controls(indexed, cases, timing)
+    assert len(measured["controls"]) == 2
+    assert measured["unchanged_qualifications"] == 0
+    assert measured["stable_fraction"] == 1
     calls, inputs = module.case_calls(indexed, plan, cases[0])
     assert len(calls["stock-reference"]) == len(calls["stock-candidate"]) == 2
     assert [r["seed"] for r in inputs] == [1, 10, 1, 10]

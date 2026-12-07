@@ -1,0 +1,15 @@
+{
+  "case": "1lwv__1__1.C__1.E",
+  "seed": 566249577,
+  "raw_sha256": "908f6e91221f5f541f442582668887ac2bed61a10df9711267f21ab07832b857",
+  "raw_bytes": 6311623,
+  "coordinate_shape": [
+    5,
+    2576,
+    3
+  ],
+  "downloaded_prefix_bytes": 33554432,
+  "source": "private S3 data-only stock-0 archive",
+  "raw_prediction_checksum_verified": true,
+  "scope": "one actual prediction restored; all archive chunk server checksums verified separately"
+}

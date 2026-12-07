@@ -142,7 +142,7 @@ def main():
         for e in endpoints
     ]
     with (args.output / "variance.csv").open("w") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     metadata = {

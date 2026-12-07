@@ -1,0 +1,44 @@
+{
+  "pool_sha256": "7bd8f928b9da0cf0263dcb0b2454bd3cd784320f93469f1c462f4a51bdf7151f",
+  "cases": 4091,
+  "maximum_batch": 5,
+  "samples_per_case": 5,
+  "estimated_maximum_output_bytes": 165491800,
+  "configured_output_cap_bytes": 201326592,
+  "largest_input_payload_upper_bytes": 292244,
+  "configured_input_cap_bytes": 8388608,
+  "largest_cases": [
+    {
+      "bytes": 34425375,
+      "case": "7eij__1__1.A__1.C",
+      "atoms": 4892,
+      "tokens": 648
+    },
+    {
+      "bytes": 34179275,
+      "case": "7x7i__1__1.B__1.D",
+      "atoms": 4658,
+      "tokens": 646
+    },
+    {
+      "bytes": 32573850,
+      "case": "6j0p__1__1.A__1.C",
+      "atoms": 4826,
+      "tokens": 630
+    },
+    {
+      "bytes": 32350150,
+      "case": "1n5u__1__1.A__1.G",
+      "atoms": 4695,
+      "tokens": 628
+    },
+    {
+      "bytes": 31963150,
+      "case": "6j1f__2__1.B__1.F",
+      "atoms": 4773,
+      "tokens": 624
+    }
+  ],
+  "reserved_validation_overlap": [],
+  "scope": "Static wire-size preflight using compact float32 tensors and 5000 bytes per sample for scalar/JSON overhead; not an inference or peak-memory measurement"
+}

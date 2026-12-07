@@ -1,0 +1,552 @@
+{
+  "scope": "Analytic Gaussian scalar example with five identical samples per call; cannot validate OpenDDE or finite-sample guarantees",
+  "source_sha256": "f0589d54b26f89fece80e09f2b8efc25a722889c2f81d41a060786573d529f79",
+  "seed": 2026120709,
+  "bootstrap": 999,
+  "results": [
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.0,
+      "mean_shift": 0.0,
+      "population_distance": 0.0,
+      "interval_coverage": {
+        "count": 462,
+        "trials": 500,
+        "fraction": 0.924,
+        "interval": [
+          0.8971744178850064,
+          0.9456592187560885
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.6845698992282092
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.0,
+      "mean_shift": 0.5,
+      "population_distance": 0.1686711880214824,
+      "interval_coverage": {
+        "count": 478,
+        "trials": 500,
+        "fraction": 0.956,
+        "interval": [
+          0.9341389996764051,
+          0.9722232327144282
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.7186435532151421
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.0,
+      "mean_shift": 1.0,
+      "population_distance": 0.32627412852122223,
+      "interval_coverage": {
+        "count": 478,
+        "trials": 500,
+        "fraction": 0.956,
+        "interval": [
+          0.9341389996764051,
+          0.9722232327144282
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.8505743474633805
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.0,
+      "mean_shift": 2.0,
+      "population_distance": 0.5755782840954107,
+      "interval_coverage": {
+        "count": 498,
+        "trials": 500,
+        "fraction": 0.996,
+        "interval": [
+          0.9856259214377997,
+          0.99951521382371
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 1.0450003676103201
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.9,
+      "mean_shift": 0.0,
+      "population_distance": 0.0,
+      "interval_coverage": {
+        "count": 473,
+        "trials": 500,
+        "fraction": 0.946,
+        "interval": [
+          0.9224025315050628,
+          0.9641157402780663
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.3435872859732124
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.9,
+      "mean_shift": 0.5,
+      "population_distance": 0.1686711880214824,
+      "interval_coverage": {
+        "count": 491,
+        "trials": 500,
+        "fraction": 0.982,
+        "interval": [
+          0.9661063038914619,
+          0.9917370455652369
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.5219300891806837
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.9,
+      "mean_shift": 1.0,
+      "population_distance": 0.32627412852122223,
+      "interval_coverage": {
+        "count": 497,
+        "trials": 500,
+        "fraction": 0.994,
+        "interval": [
+          0.9825663262740865,
+          0.9987609424564593
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.7923721673862432
+    },
+    {
+      "calls_per_role": 8,
+      "pair_correlation": 0.9,
+      "mean_shift": 2.0,
+      "population_distance": 0.5755782840954107,
+      "interval_coverage": {
+        "count": 492,
+        "trials": 500,
+        "fraction": 0.984,
+        "interval": [
+          0.9687179983101469,
+          0.9930676787975165
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 1.1420168406593916
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.0,
+      "mean_shift": 0.0,
+      "population_distance": 0.0,
+      "interval_coverage": {
+        "count": 471,
+        "trials": 500,
+        "fraction": 0.942,
+        "interval": [
+          0.9177617791061647,
+          0.9608161312028122
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.43224499864229243
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.0,
+      "mean_shift": 0.5,
+      "population_distance": 0.1686711880214824,
+      "interval_coverage": {
+        "count": 495,
+        "trials": 500,
+        "fraction": 0.99,
+        "interval": [
+          0.9768186119303405,
+          0.9967452785929757
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.4881624558787202
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.0,
+      "mean_shift": 1.0,
+      "population_distance": 0.32627412852122223,
+      "interval_coverage": {
+        "count": 496,
+        "trials": 500,
+        "fraction": 0.992,
+        "interval": [
+          0.979644367406256,
+          0.9978160918916578
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.6453805423532362
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.0,
+      "mean_shift": 2.0,
+      "population_distance": 0.5755782840954107,
+      "interval_coverage": {
+        "count": 497,
+        "trials": 500,
+        "fraction": 0.994,
+        "interval": [
+          0.9825663262740865,
+          0.9987609424564593
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.868398542822068
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.9,
+      "mean_shift": 0.0,
+      "population_distance": 0.0,
+      "interval_coverage": {
+        "count": 480,
+        "trials": 500,
+        "fraction": 0.96,
+        "interval": [
+          0.9388973906117553,
+          0.9753986879144546
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.22011707645473372
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.9,
+      "mean_shift": 0.5,
+      "population_distance": 0.1686711880214824,
+      "interval_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.3803079588622632
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.9,
+      "mean_shift": 1.0,
+      "population_distance": 0.32627412852122223,
+      "interval_coverage": {
+        "count": 498,
+        "trials": 500,
+        "fraction": 0.996,
+        "interval": [
+          0.9856259214377997,
+          0.99951521382371
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.6078712291852354
+    },
+    {
+      "calls_per_role": 20,
+      "pair_correlation": 0.9,
+      "mean_shift": 2.0,
+      "population_distance": 0.5755782840954107,
+      "interval_coverage": {
+        "count": 499,
+        "trials": 500,
+        "fraction": 0.998,
+        "interval": [
+          0.9889075231010312,
+          0.9999493656659926
+        ]
+      },
+      "upper_bound_coverage": {
+        "count": 500,
+        "trials": 500,
+        "fraction": 1.0,
+        "interval": [
+          0.9926493899480923,
+          1.0
+        ]
+      },
+      "false_equivalence_at_90_percent_of_true_distance": {
+        "count": 0,
+        "trials": 500,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.007350610051907785
+        ]
+      },
+      "upper_median": 0.9225274386035125
+    }
+  ]
+}

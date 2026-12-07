@@ -24,6 +24,8 @@ Pass requires the upper distance bound below the frozen practical margin and any
 
 The uncertainty construction is inspired by [Kernel Tests of Equivalence](https://arxiv.org/html/2603.10886v1) and kernel mean embeddings. Bootstrap coverage is asymptotic, not a finite-sample guarantee. Small-call calibration, held-out default acceptance and degradation sensitivity must be measured. Nonsignificance is never an equivalence pass. Matching stock also does not establish experimental accuracy.
 
+Version 2 uses common bootstrap call-index draws across endpoints and checks. Its bounds therefore do not depend on JSON key order and match the calibration analyzer's resampling convention. Version 1 retains its original sequential random stream for replay.
+
 Per-run database assessments point to the same ensemble report. They are repeated references to one statistical assessment, not independent observations. Reference assessments record the observed calibration scale against its validated upper bound in native RMS units. They establish that the comparison is supported, not independent stock equivalence. The report labels that distinction and includes separate same-seed diagnostics.
 
 ## Frozen validation procedure

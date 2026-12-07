@@ -299,7 +299,12 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             typical, bandwidth = scales[endpoint]
             reference_supported = supported[endpoint]
             kernel = call_kernel([row[endpoint] for row in tested], bandwidth)
-        measured = bounds(kernel, len(reference), policy, rng)
+        measured = bounds(
+            kernel,
+            len(reference),
+            policy,
+            np.random.default_rng(seed) if policy.feature_version == 2 else rng,
+        )
         status = (
             "inconclusive"
             if not reference_supported
@@ -317,7 +322,12 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             "diversity",
             "joint",
         }:
-            spread = spread_bounds(kernel, len(reference), policy, rng)
+            spread = spread_bounds(
+                kernel,
+                len(reference),
+                policy,
+                np.random.default_rng(seed) if policy.feature_version == 2 else rng,
+            )
             if reference_supported and (status == "pass" or spread["status"] == "fail"):
                 status = spread["status"]
         results[endpoint] = measured | {

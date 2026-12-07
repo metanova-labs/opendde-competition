@@ -64,6 +64,30 @@ torch.empty(torch.cuda.get_device_properties(0).total_memory*2,device='cuda',dty
 """
 )
 
+MEMORY = """
+import json,sys,torch
+torch.set_num_threads(4)
+buffer=torch.empty(2**29,device='cuda',dtype=torch.int64)
+print(json.dumps({'type':'ready','schema':1}),flush=True)
+payload=json.loads(sys.stdin.readline())
+"""
+MEMORY_WRITE = (
+    MEMORY
+    + """
+buffer.fill_(0x52A731C96B048DEF)
+torch.cuda.synchronize()
+print(json.dumps({'type':'result','output':{'nonce':payload['nonce'],'value':4096.0}}),flush=True)
+"""
+)
+MEMORY_READ = (
+    MEMORY
+    + """
+matches=(buffer==0x52A731C96B048DEF).sum().item()
+assert matches==0, f'Previous-context GPU canary visible in {matches} words'
+print(json.dumps({'type':'result','output':{'nonce':payload['nonce'],'value':4096.0}}),flush=True)
+"""
+)
+
 
 def main():
     root = Path(tempfile.mkdtemp(prefix="gpu-isolation-", dir="/workspace/contest-evidence"))
@@ -123,6 +147,8 @@ def main():
     execute("cuda-backlog", BACKLOG, watchdog=0.5, expected_failure="Prediction watchdog")
     execute("cuda-descendant", DESCENDANT, watchdog=0.5, expected_failure="Prediction watchdog")
     execute("cuda-oom", OOM, expected_failure="OutOfMemoryError")
+    execute("gpu-memory-write", MEMORY_WRITE)
+    execute("gpu-memory-read", MEMORY_READ)
     for index in range(3):
         execute(f"after-{index}", CONTROL)
     before = [r["run"]["prediction_seconds"] for r in records if r["name"].startswith("before")]
@@ -133,6 +159,7 @@ def main():
         "records": records,
         "after_before_ratio": ratio,
         "broad_cleanup_check_passed": ratio < 1.5,
+        "cross_context_canary_bytes": 4 * 1024**3,
         "limitation": "Six controls detect large carryover; they do not calibrate competitive timing noise.",
     }
     atomic_json(Path("/workspace/contest-evidence/gpu-isolation.json"), report)

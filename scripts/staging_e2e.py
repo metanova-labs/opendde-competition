@@ -35,6 +35,8 @@ from opendde_competition.api import ApiClient
 from opendde_competition.challenge import Case
 from opendde_competition.cli import pack
 from opendde_competition.codec import atomic_json, digest
+from opendde_competition.engine import Policy
+from opendde_competition.equivalence import EquivalencePolicy
 from opendde_competition.fidelity import Thresholds
 from opendde_competition.pool import register_pool
 from opendde_competition.runner import DockerConfig, DockerRunner, Limits
@@ -115,9 +117,41 @@ def main():
     parser.add_argument("--cpu-fixture", action="store_true")
     parser.add_argument("--equivalence", action="store_true")
     parser.add_argument("--recovery", action="store_true")
+    parser.add_argument("--gate", type=Path)
+    parser.add_argument("--validation-report", type=Path)
+    parser.add_argument(
+        "--model-submissions", nargs="+", choices=("fast", "slow", "bad"), default=["fast"]
+    )
+    parser.add_argument("--batch", nargs=2, type=int, metavar=("MIN", "MAX"))
     args = parser.parse_args()
     if args.model_panel and (args.cpu_fixture or args.equivalence or args.recovery):
         parser.error("Fixture options cannot label a real-model campaign")
+    if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
+        parser.error("A real-model gate requires its corresponding validation report")
+    gate, validation = None, None
+    if args.gate:
+        gate = json.loads(args.gate.read_text())
+        validation = json.loads(args.validation_report.read_text())
+        EquivalencePolicy(**gate["policy"])
+        t = gate["timing"]
+        timing = Policy(t["repeats"], t["relative_margin"], t["absolute_margin"], t["maximum_cv"])
+        if timing.repeats < gate["policy"]["minimum_calls"] or validation["gate_sha256"] != digest(
+            gate
+        ):
+            parser.error("Validation report does not bind a sufficient repeated-call gate")
+        if gate["coordinates"] != "stock-serialized-before-cif-rounding":
+            parser.error("Gate does not match the stock structure adapter")
+    submission_names = args.model_submissions if args.model_panel else ["fast", "slow", "bad"]
+    if len(submission_names) != len(set(submission_names)):
+        parser.error("Do not duplicate a submission control")
+    if args.model_panel:
+        raw = args.model_panel.read_bytes()
+        cases = json.loads(gzip.decompress(raw) if args.model_panel.suffix == ".gz" else raw)
+    else:
+        cases = [asdict(fixture_case())]
+    minimum, maximum = args.batch or (len(cases), len(cases))
+    if not 1 <= minimum <= maximum <= min(len(cases), 5):
+        parser.error("Use an explicit batch of 1–5 cases from the registered pool")
     root, private = args.root.resolve(), args.root.resolve() / "private"
     assert root == Path("/workspace/staging"), "This harness requires the isolated test workspace"
     mode = "model" if args.model_panel else "fixture"
@@ -177,7 +211,14 @@ def main():
     beacon = SubstrateBeacon(["https://entrypoint-finney.opentensor.ai"])
     genesis = beacon.agreement("chain_getBlockHash", [0])
     image = json.loads(
-        subprocess.check_output(["docker", "image", "inspect", "aurekaresearch/opendde:v2"])
+        subprocess.check_output(
+            [
+                "docker",
+                "image",
+                "inspect",
+                "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+            ]
+        )
     )[0]["Id"]
     gpu = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True
@@ -189,6 +230,7 @@ def main():
         tmp_bytes=8 * 1024**3,
         setup_seconds=600,
         prediction_seconds=1800,
+        stdout_bytes=192 * 1024**2 if args.model_panel else 64 * 1024**2,
     )
     docker = DockerConfig(
         image,
@@ -199,11 +241,6 @@ def main():
     state = root / "private" / campaign
     state.mkdir()
     runner = DockerRunner(docker, state / "runtime")
-    if args.model_panel:
-        raw = args.model_panel.read_bytes()
-        cases = json.loads(gzip.decompress(raw) if args.model_panel.suffix == ".gz" else raw)
-    else:
-        cases = [asdict(fixture_case())]
     definitions = evidence / "cases.json"
     atomic_json(definitions, cases)
     archives = {}
@@ -212,10 +249,21 @@ def main():
         if args.model_panel:
             shutil.copytree(root / "opendde-competition/examples/default_opendde", source)
             (source / "description.txt").write_text(name + " staging control\n")
+            program = source / "main.py"
+            if name == "slow":
+                program.write_text(
+                    program.read_text().replace(
+                        "challenge = json.loads(sys.stdin.readline())",
+                        'challenge = json.loads(sys.stdin.readline())\n        __import__("time").sleep(30)',
+                    )
+                )
             if name == "bad":
-                settings = json.loads((source / "settings.json").read_text())
-                settings["step"] = 20
-                atomic_json(source / "settings.json", settings)
+                program.write_text(
+                    program.read_text().replace(
+                        "_repair_terminal_oxt_coordinates(structure)",
+                        '_repair_terminal_oxt_coordinates(structure)\n                structure.coord[atoms.chain_id == "L"] += [20, 0, 0]',
+                    )
+                )
         else:
             fixture_package(
                 source, 0.2 if name in {"fast", "bad"} else 0.8, 10 if name == "bad" else 0
@@ -271,8 +319,8 @@ def main():
                 "pool": pool["digest"],
                 "genesis_hash": genesis,
                 "rules": {
-                    "minimum": len(cases),
-                    "maximum": len(cases),
+                    "minimum": minimum,
+                    "maximum": maximum,
                     "samples": 5,
                     "delay_blocks": 3,
                 },
@@ -302,21 +350,39 @@ def main():
             }
             specification["required_endpoints"] = ["equivalence:" + name for name in names]
             specification["timing"]["repeats"] = 4
+        if gate:
+            specification["evaluator"] |= {
+                "name": "ensemble-equivalence-v1",
+                "policy": gate["policy"],
+            }
+            specification["timing"] = gate["timing"]
+            specification["required_endpoints"] = [
+                "equivalence:" + name for name in gate["policy"]["margins"]
+            ]
+            specification["coordinates"] = gate["coordinates"]
         report = evidence / "scope.json"
         atomic_json(
             report,
             {
                 "actual_inference": bool(args.model_panel),
-                "scientific_gate_validated": False,
+                "scientific_gate_validated": validation.get("accepted") is True
+                if validation
+                else False,
                 "fixture_promotion_only": not bool(args.model_panel),
                 "ownership_lookup": "generated test identity fixture",
             },
         )
+        if validation:
+            atomic_json(evidence / "validation.json", validation)
+            atomic_json(evidence / "gate.json", gate)
+            report = evidence / "validation.json"
         contract = {
             "digest": digest(specification),
             "reference": reference,
             "specification": specification,
-            "approved": not bool(args.model_panel),
+            "approved": validation.get("accepted") is True
+            if validation
+            else not bool(args.model_panel),
             "validation_report": api.upload(report, "report"),
         }
         api.request("POST", "/v1/contracts", contract)
@@ -394,7 +460,7 @@ def main():
                 trust_env=False,
                 timeout=60,
             ) as sender:
-                for name in ["fast"] if args.model_panel else ["fast", "slow", "bad"]:
+                for name in submission_names:
                     raw = archives[name].read_bytes()
                     request = submission.SubmitRequest(
                         competition="opendde",
@@ -412,7 +478,7 @@ def main():
                         receipts.append(response.json())
                         assert response.json()["replayed"] == bool(repetition)
             atomic_json(evidence / "upload-receipts.json", receipts)
-            expected = 1 if args.model_panel else 3
+            expected = len(submission_names)
             if args.recovery:
                 deadline = time.monotonic() + 30
                 while time.monotonic() < deadline:
@@ -458,7 +524,7 @@ def main():
                     }
                 )
                 atomic_json(evidence / "recovery-events.json", recovery_events)
-            deadline = time.monotonic() + (7200 if args.model_panel else 600)
+            deadline = time.monotonic() + (21600 if args.model_panel else 600)
             while time.monotonic() < deadline:
                 if any(p.poll() is not None for p in processes):
                     raise RuntimeError("Worker or delivery process exited; inspect evidence logs")
@@ -506,7 +572,9 @@ def main():
                     "duplicate_requests": len(receipts) // 2,
                     "public_chain": genesis,
                     "actual_inference": bool(args.model_panel),
-                    "scientific_gate_validated": False,
+                    "scientific_gate_validated": validation.get("accepted") is True
+                    if validation
+                    else False,
                     "fixture_equivalence": args.equivalence,
                     "recovery_events": recovery_events,
                     "database": database_name,

@@ -1,4 +1,5 @@
 import fcntl
+import hashlib
 import secrets
 import shutil
 import subprocess
@@ -6,7 +7,7 @@ import tempfile
 import threading
 import time
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import httpx
@@ -15,6 +16,7 @@ from .api import ApiError, ApiUnavailable
 from .challenge import Case, Challenge
 from .codec import atomic_json, digest, dumps, loads
 from .engine import Policy, speed_decision
+from .equivalence import EquivalencePolicy, compare_calls
 from .fidelity import Thresholds, compare, validate_output
 from .runner import InfrastructureUnavailable, Quarantined, RunFailure
 
@@ -475,9 +477,11 @@ class ApiEvaluator:
         if specification.get("executor_profile") != self.runner.profile:
             raise ValueError("Worker runtime differs from the frozen competition contract")
         scoring = specification.get("evaluator", {})
-        if scoring.get("name") != "fixed-thresholds-v1":
+        statistical = scoring.get("name") == "ensemble-equivalence-v1"
+        if scoring.get("name") not in {"fixed-thresholds-v1", "ensemble-equivalence-v1"}:
             raise ValueError("Unsupported evaluator contract")
         thresholds = Thresholds(**scoring["thresholds"])
+        equivalence = EquivalencePolicy(**scoring["policy"]) if statistical else None
         timing = specification["timing"]
         policy = Policy(
             timing["repeats"],
@@ -513,8 +517,11 @@ class ApiEvaluator:
             role = "reference"
             result = {"competitive": job["contract"]["approved"], "promoted": False, "order": order}
             try:
-                for repeat in range(policy.repeats):
-                    pair = ["incumbent", "challenger"]
+                reference_repeats = policy.repeats + (
+                    equivalence.calibration_calls + 2 if statistical else 0
+                )
+                for repeat in range(reference_repeats):
+                    pair = ["incumbent", "challenger"] if repeat < policy.repeats else []
                     if (repeat + selected["initial_timing_reverse"]) % 2:
                         pair.reverse()
                     for role in ["reference", *pair] if repeat % 2 == 0 else [*pair, "reference"]:
@@ -522,28 +529,47 @@ class ApiEvaluator:
                         order.append({"role": role, "repeat": repeat})
                         runs[role].append(
                             self.execute(
-                                job, role, repeat, roles[role], challenge, directory, guard
+                                job,
+                                role,
+                                repeat,
+                                roles[role],
+                                self.replicate(challenge, role, repeat, policy.repeats, equivalence)
+                                if statistical
+                                else challenge,
+                                directory,
+                                guard,
                             )
                         )
-                reference = runs["reference"][0][0].output
-                passes = {}
-                for role, values in runs.items():
-                    passes[role] = True
-                    for run, run_id, local in values:
-                        guard.require()
-                        check = compare(run.output, reference, challenge, thresholds)
-                        atomic_json(local / "assessment.json", check)
-                        report = self.api.upload(local / "assessment.json", "report", job)
-                        self.api.request(
-                            "POST",
-                            f"/v1/runs/{run_id}/assessment",
-                            {
-                                "token": job["token"],
-                                "report": report,
-                                "measurements": measurements(check, thresholds),
-                            },
-                        )
-                        passes[role] &= check["passed"]
+                if statistical:
+                    assessments = self.assess_ensembles(
+                        job, runs, challenge, equivalence, thresholds, guard
+                    )
+                    passes = {
+                        role: value["status"] == "pass" for role, value in assessments.items()
+                    }
+                    result["ensemble_assessments"] = {
+                        role: value["status"] for role, value in assessments.items()
+                    }
+                else:
+                    reference = runs["reference"][0][0].output
+                    passes = {}
+                    for role, values in runs.items():
+                        passes[role] = True
+                        for run, run_id, local in values:
+                            guard.require()
+                            check = compare(run.output, reference, challenge, thresholds)
+                            atomic_json(local / "assessment.json", check)
+                            report = self.api.upload(local / "assessment.json", "report", job)
+                            self.api.request(
+                                "POST",
+                                f"/v1/runs/{run_id}/assessment",
+                                {
+                                    "token": job["token"],
+                                    "report": report,
+                                    "measurements": measurements(check, thresholds),
+                                },
+                            )
+                            passes[role] &= check["passed"]
                 speed = speed_decision(
                     [r[0] for r in runs["challenger"]], [r[0] for r in runs["incumbent"]], policy
                 )
@@ -551,9 +577,17 @@ class ApiEvaluator:
                 if not passes["reference"]:
                     outcome = "reference_unstable_or_invalid"
                 elif not passes["incumbent"]:
-                    outcome = "incumbent_ineligible"
+                    outcome = (
+                        "incumbent_fidelity_inconclusive"
+                        if statistical and assessments["incumbent"]["status"] == "inconclusive"
+                        else "incumbent_ineligible"
+                    )
                 elif not passes["challenger"]:
-                    outcome = "challenger_fidelity_failed"
+                    outcome = (
+                        "challenger_fidelity_inconclusive"
+                        if statistical and assessments["challenger"]["status"] == "inconclusive"
+                        else "challenger_fidelity_failed"
+                    )
                 elif not speed["stable"]:
                     outcome = "timing_inconclusive"
                 elif not speed["faster"]:
@@ -574,6 +608,112 @@ class ApiEvaluator:
                 )
             guard.require()
             return self.finish(job, directory, result)
+
+    @staticmethod
+    def replicate(challenge, role, repeat, repeats, policy):
+        if role == "reference" and repeat < policy.calibration_calls:
+            phase, index = "calibration", repeat
+        elif role == "reference" and repeat >= policy.calibration_calls + repeats:
+            phase, index = "diagnostic", 0
+        else:
+            phase, index = (
+                "evaluation",
+                repeat - policy.calibration_calls if role == "reference" else repeat,
+            )
+        seeds = tuple(
+            int.from_bytes(
+                hashlib.sha256(
+                    f"opendde-repeat-v1:{challenge.nonce}:{seed}:{phase}:{index}".encode()
+                ).digest()[:4],
+                "big",
+            )
+            % 2**31
+            for seed in challenge.seeds
+        )
+        return replace(challenge, seeds=seeds)
+
+    def assess_ensembles(self, job, runs, challenge, policy, alignment, guard):
+        checked = {
+            role: [validate_output(run.output, challenge) for run, _, _ in values]
+            for role, values in runs.items()
+        }
+        n = policy.calibration_calls
+        calibration = checked["reference"][:n]
+        reference = checked["reference"][n:-2]
+        diagnostic = compare(
+            runs["reference"][-1][0].output,
+            runs["reference"][-2][0].output,
+            challenge,
+            alignment,
+        )
+        for details in diagnostic["cases"].values():
+            details.pop("passed")
+            for match in details["matches"]:
+                match.pop("normalized_error")
+        results = {
+            "reference": {
+                "status": "pass",
+                "cases": {},
+                "scope": "reference source; not an independent fidelity test",
+                "same_seed_diagnostic": diagnostic["cases"],
+                "diagnostic_scope": "Descriptive only; no fixed-coordinate gate is applied",
+            }
+        }
+        for role in ("incumbent", "challenger"):
+            cases = {}
+            for case in challenge.cases:
+                guard.require()
+                seed = int.from_bytes(
+                    hashlib.sha256(f"{challenge.nonce}:{case.id}".encode()).digest()[:8], "big"
+                )
+                cases[case.id] = compare_calls(
+                    [v[case.id] for v in calibration],
+                    [v[case.id] for v in reference],
+                    [v[case.id] for v in checked[role]],
+                    case,
+                    policy,
+                    alignment,
+                    seed,
+                )
+            statuses = [value["status"] for value in cases.values()]
+            results[role] = {
+                "status": "fail"
+                if "fail" in statuses
+                else "inconclusive"
+                if "inconclusive" in statuses
+                else "pass",
+                "cases": cases,
+            }
+        for role, values in runs.items():
+            check = results[role]
+            rows = []
+            for case in challenge.cases:
+                for endpoint in policy.margins:
+                    measured = check["cases"].get(case.id, {}).get("endpoints", {}).get(endpoint)
+                    rows.append(
+                        {
+                            "case_id": case.id,
+                            "endpoint": "equivalence:" + endpoint,
+                            "value": measured["upper"] if measured else 0,
+                            "limit": policy.margins[endpoint],
+                            "passed": measured["status"] == "pass" if measured else True,
+                            "unit": "kernel_distance",
+                        }
+                    )
+            for _, run_id, local in values:
+                guard.require()
+                atomic_json(local / "assessment.json", check)
+                report = self.api.upload(local / "assessment.json", "report", job)
+                self.api.request(
+                    "POST",
+                    f"/v1/runs/{run_id}/assessment",
+                    {
+                        "token": job["token"],
+                        "report": report,
+                        "measurements": rows,
+                    },
+                )
+        return results
 
     def finish(self, job, directory, result):
         decision = {

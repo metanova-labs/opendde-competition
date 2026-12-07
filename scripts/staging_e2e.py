@@ -1,0 +1,431 @@
+"""Isolated three-repository acceptance; real signatures, HTTP, storage, chain and sandboxes.
+
+Only the generated hotkey's ownership lookup is a fixture. Never run against live databases.
+"""
+
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import os
+import shutil
+import socket
+import ssl
+import subprocess
+import sys
+import threading
+import time
+import uuid
+from contextlib import contextmanager
+from dataclasses import asdict
+from pathlib import Path
+
+import httpx
+import psycopg
+import uvicorn
+from opendde_competition_api.app import create_app
+from opendde_competition_api.beacon import SubstrateBeacon
+from opendde_competition_api.database import Database
+from opendde_competition_api.storage import ObjectStore
+from psycopg import sql
+from substrateinterface import Keypair
+
+from opendde_competition.api import ApiClient
+from opendde_competition.challenge import Case
+from opendde_competition.cli import pack
+from opendde_competition.codec import atomic_json, digest
+from opendde_competition.fidelity import Thresholds
+from opendde_competition.pool import register_pool
+from opendde_competition.runner import DockerConfig, DockerRunner, Limits
+
+
+@contextmanager
+def service(app, private):
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    url = f"https://127.0.0.1:{sock.getsockname()[1]}"
+    server = uvicorn.Server(
+        uvicorn.Config(
+            app,
+            log_level="warning",
+            access_log=False,
+            ssl_keyfile=str(private / "private.key"),
+            ssl_certfile=str(private / "public.crt"),
+        )
+    )
+    thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+    thread.start()
+    try:
+        deadline = time.monotonic() + 20
+        while not server.started:
+            if not thread.is_alive() or time.monotonic() > deadline:
+                raise RuntimeError("Test API did not start")
+            time.sleep(0.1)
+        yield url
+    finally:
+        server.should_exit = True
+        thread.join(timeout=15)
+        sock.close()
+        assert not thread.is_alive()
+
+
+def fixture_case():
+    return Case(
+        "fixture-complex",
+        "small",
+        {"sequence": "FIXTURE", "ligand": "fixture"},
+        ("A:1:C", "A:2:C", "A:3:C", "A:4:C", "L:1:C", "L:2:O", "L:3:O"),
+        ("C", "C", "C", "C", "C", "O", "O"),
+        (0, 1, 2, 3),
+        (4, 5, 6),
+        (0, 1, 2, 3),
+        (tuple(range(7)), (0, 1, 2, 3, 4, 6, 5)),
+        {"confidence": ()},
+        ((4, 5, 0.8, 1.8), (4, 6, 0.8, 1.8)),
+    )
+
+
+def fixture_package(path, delay, shift=0):
+    path.mkdir()
+    atomic_json(
+        path / "submission.json",
+        {"schema": 1, "entrypoint": ["/opt/python/current/bin/python", "/submission/main.py"]},
+    )
+    (path / "main.py").write_text(
+        "import json,sys,time\n"
+        "print(json.dumps({'type':'ready','schema':1}),flush=True)\n"
+        "c=json.loads(sys.stdin.readline())\n"
+        f"time.sleep({delay})\n"
+        "predictions={}\n"
+        "for job in c['jobs']:\n"
+        " samples=[]\n"
+        " for i in range(c['samples']):\n"
+        f"  x=[[0,0,0],[2,0,0],[0,2,0],[0,0,2],[{3 + shift}+i*.1,3,3],[{4 + shift}+i*.1,3,3],[{3 + shift}+i*.1,4,3]]\n"
+        "  samples.append({'atoms':job['atoms'],'coordinates':x,'metrics':{'confidence':.8}})\n"
+        " predictions[job['id']]=samples\n"
+        "print(json.dumps({'type':'result','output':{'schema':c['schema'],'nonce':c['nonce'],'predictions':predictions}}),flush=True)\n"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("/workspace/staging"))
+    parser.add_argument("--model-panel", type=Path)
+    args = parser.parse_args()
+    root, private = args.root.resolve(), args.root.resolve() / "private"
+    assert root == Path("/workspace/staging"), "This harness requires the isolated test workspace"
+    mode = "model" if args.model_panel else "fixture"
+    campaign = mode + "-" + uuid.uuid4().hex[:12]
+    evidence = root / "evidence" / campaign
+    evidence.mkdir(mode=0o700)
+    credentials = json.loads((private / "credentials.json").read_text())
+    prefix = f"postgresql://contest:{credentials['POSTGRES_PASSWORD']}@127.0.0.1:55437/"
+    database_name = "e2e_" + campaign.replace("-", "_")
+    upload_database = database_name + "_uploads"
+    with psycopg.connect(prefix + "postgres", autocommit=True) as conn:
+        for name in [database_name, upload_database]:
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+    os.environ.update(
+        {
+            "SUBMISSION_DB_DSN": prefix + upload_database,
+            "OPENDDE_ENABLED": "true",
+            "OPENDDE_SUBMISSION_PRICE": "1",
+            "OPENDDE_MINIO_BUCKET": "opendde-staging-uploads",
+            "SUBMISSION_MINIO_BUCKET": "blueprint-staging-uploads",
+            "MINIO_ENDPOINT": "127.0.0.1:59000",
+            "MINIO_ACCESS_KEY": credentials["MINIO_ROOT_USER"],
+            "MINIO_SECRET_KEY": credentials["MINIO_ROOT_PASSWORD"],
+            "AWS_ACCESS_KEY_ID": credentials["MINIO_ROOT_USER"],
+            "AWS_SECRET_ACCESS_KEY": credentials["MINIO_ROOT_PASSWORD"],
+            "AWS_DEFAULT_REGION": "us-east-1",
+            "AWS_CA_BUNDLE": str(private / "public.crt"),
+            "SSL_CERT_FILE": str(private / "public.crt"),
+            "POST_RATE_LIMIT_PER_MIN": "1000",
+        }
+    )
+    os.environ.pop("AWS_SESSION_TOKEN", None)
+    sys.path.insert(0, str(root / "submission-api"))
+    import api as submission
+    import competitions
+    import storage as uploads
+
+    key = Keypair.create_from_mnemonic(Keypair.generate_mnemonic())
+    owner = "staging-" + campaign
+    submission._substrate_conn = lambda: None
+    submission.resolve_owner_uid_on_chain = lambda hotkey, **kwargs: (
+        None,
+        owner if hotkey == key.ss58_address else None,
+    )
+    uploads.init_db()
+    with uploads._connect() as conn:
+        conn.execute(
+            "INSERT INTO credits(coldkey,asset,balance) VALUES (%s,%s,10)",
+            (owner, competitions.config.CREDIT_ASSET),
+        )
+    database = Database(prefix + database_name)
+    database.migrate()
+    admin = database.create_key("staging admin", ["admin"])["token"]
+    ingest = database.create_key("staging delivery", ["ingest"])["token"]
+    evaluator_key = database.create_key("staging GPU worker", ["evaluate"])["token"]
+    objects = ObjectStore("opendde-staging-results", "https://127.0.0.1:59000")
+    beacon = SubstrateBeacon(["https://entrypoint-finney.opentensor.ai"])
+    genesis = beacon.agreement("chain_getBlockHash", [0])
+    image = json.loads(
+        subprocess.check_output(["docker", "image", "inspect", "aurekaresearch/opendde:v2"])
+    )[0]["Id"]
+    gpu = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True
+    ).strip()
+    assert "\n" not in gpu
+    limits = Limits(
+        cpus=6,
+        memory_bytes=32 * 1024**3,
+        tmp_bytes=8 * 1024**3,
+        setup_seconds=600,
+        prediction_seconds=1800,
+    )
+    docker = DockerConfig(
+        image,
+        limits,
+        gpu_uuid=gpu,
+        assets=((Path("/workspace/contest-assets"), "/assets/opendde"),),
+    )
+    state = root / "private" / campaign
+    state.mkdir()
+    runner = DockerRunner(docker, state / "runtime")
+    if args.model_panel:
+        raw = args.model_panel.read_bytes()
+        cases = json.loads(gzip.decompress(raw) if args.model_panel.suffix == ".gz" else raw)
+    else:
+        cases = [asdict(fixture_case())]
+    definitions = evidence / "cases.json"
+    atomic_json(definitions, cases)
+    archives = {}
+    for name in ("reference", "fast", "slow", "bad"):
+        source = state / name
+        if args.model_panel:
+            shutil.copytree(root / "opendde-competition/examples/default_opendde", source)
+            (source / "description.txt").write_text(name + " staging control\n")
+            if name == "bad":
+                settings = json.loads((source / "settings.json").read_text())
+                settings["step"] = 20
+                atomic_json(source / "settings.json", settings)
+        else:
+            fixture_package(
+                source, 0.2 if name in {"fast", "bad"} else 0.8, 10 if name == "bad" else 0
+            )
+        archive = state / (name + ".tar.gz")
+        pack(source, archive)
+        archives[name] = archive
+    receipts = []
+    with (
+        service(create_app(database, objects, beacon), private) as api_url,
+        service(submission.app, private) as upload_url,
+    ):
+        api = ApiClient(api_url, admin, ca_file=str(private / "public.crt"))
+        reference = api.upload(archives["reference"], "package")
+        pool = register_pool(
+            api,
+            definitions,
+            hashlib.sha256(definitions.read_bytes()).hexdigest(),
+            {"campaign": campaign, "fixture_ownership_only": True},
+            campaign,
+            evidence / "pool.json",
+        )
+        thresholds = Thresholds(
+            metric_absolute={
+                k: 2.0 if k == "plddt" else 0.05 for c in cases for k in c["metric_shapes"]
+            }
+        )
+        specification = {
+            "reference": reference,
+            "fixture": not bool(args.model_panel),
+            "output_schema": 2,
+            "executor_profile": runner.profile,
+            "evaluator": {"name": "fixed-thresholds-v1", "thresholds": asdict(thresholds)},
+            "timing": {
+                "repeats": 3,
+                "relative_margin": 0.05,
+                "absolute_margin": 0.01,
+                "maximum_cv": 0.1,
+            },
+            "required_endpoints": [
+                "complex_rmsd",
+                "protein_rmsd",
+                "ligand_rmsd",
+                "interface_rmse",
+                "contact_disagreement",
+                "diversity_error",
+                "chemical_errors",
+                *["model:" + k for k in thresholds.metric_absolute],
+            ],
+            "selection": {
+                "mode": "public-block-v2",
+                "competition": "opendde",
+                "pool": pool["digest"],
+                "genesis_hash": genesis,
+                "rules": {
+                    "minimum": len(cases),
+                    "maximum": len(cases),
+                    "samples": 5,
+                    "delay_blocks": 3,
+                },
+            },
+        }
+        report = evidence / "scope.json"
+        atomic_json(
+            report,
+            {
+                "actual_inference": bool(args.model_panel),
+                "scientific_gate_validated": False,
+                "fixture_promotion_only": not bool(args.model_panel),
+                "ownership_lookup": "generated test identity fixture",
+            },
+        )
+        contract = {
+            "digest": digest(specification),
+            "reference": reference,
+            "specification": specification,
+            "approved": not bool(args.model_panel),
+            "validation_report": api.upload(report, "report"),
+        }
+        api.request("POST", "/v1/contracts", contract)
+        api.request("POST", "/v1/contracts/activate", {"digest": contract["digest"]})
+        atomic_json(evidence / "contract.json", contract)
+        worker_config = {
+            "api_url": api_url,
+            "ca_file": str(private / "public.crt"),
+            "state": str(state / "worker"),
+            "resource_id": "staging-a100",
+            "docker": {
+                "image": image,
+                "gpu_uuid": gpu,
+                "assets": [["/workspace/contest-assets", "/assets/opendde"]],
+                "limits": asdict(limits),
+            },
+        }
+        atomic_json(state / "worker.json", worker_config)
+        worker_env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith(("AWS_", "MINIO_", "SUBMISSION_", "OPENDDE_", "LIUM_"))
+        }
+        worker_env["OPENDDE_API_KEY"] = evaluator_key
+        delivery_env = os.environ | {"OPENDDE_API_URL": api_url, "OPENDDE_INGEST_KEY": ingest}
+        # The transport uses a private CA; verify it explicitly in delivery, not by disabling TLS.
+        delivery_env["OPENDDE_CA_FILE"] = str(private / "public.crt")
+        processes = []
+        logs = []
+        try:
+            for name, command, env in [
+                (
+                    "worker",
+                    [
+                        sys.executable,
+                        "-m",
+                        "opendde_competition.worker_cli",
+                        "serve",
+                        "--config",
+                        str(state / "worker.json"),
+                        "--poll-seconds",
+                        "0.2",
+                    ],
+                    worker_env,
+                ),
+                (
+                    "delivery",
+                    [
+                        sys.executable,
+                        str(root / "submission-api/delivery.py"),
+                        "--poll-seconds",
+                        "0.2",
+                    ],
+                    delivery_env,
+                ),
+            ]:
+                log = (evidence / (name + ".log")).open("w")
+                logs.append(log)
+                processes.append(
+                    subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+                )
+            with httpx.Client(
+                base_url=upload_url,
+                verify=ssl.create_default_context(cafile=str(private / "public.crt")),
+                trust_env=False,
+                timeout=60,
+            ) as sender:
+                for name in ["fast"] if args.model_panel else ["fast", "slow", "bad"]:
+                    raw = archives[name].read_bytes()
+                    request = submission.SubmitRequest(
+                        competition="opendde",
+                        request_id=uuid.uuid4(),
+                        hotkey=key.ss58_address,
+                        code=base64.b64encode(raw).decode(),
+                        code_hash="sha256:" + hashlib.sha256(raw).hexdigest(),
+                        signature="",
+                        submission_name=name,
+                    )
+                    request.signature = "0x" + key.sign(competitions.proof(request)).hex()
+                    for repetition in range(2):
+                        response = sender.post("/submit", json=request.model_dump(mode="json"))
+                        response.raise_for_status()
+                        receipts.append(response.json())
+                        assert response.json()["replayed"] == bool(repetition)
+            atomic_json(evidence / "upload-receipts.json", receipts)
+            expected = 1 if args.model_panel else 3
+            deadline = time.monotonic() + (7200 if args.model_panel else 600)
+            while time.monotonic() < deadline:
+                if any(p.poll() is not None for p in processes):
+                    raise RuntimeError("Worker or delivery process exited; inspect evidence logs")
+                evaluations = api.request("GET", "/v1/evaluations")["evaluations"]
+                if len(evaluations) == expected and all(
+                    e["state"] == "finished" for e in evaluations
+                ):
+                    break
+                time.sleep(1)
+            else:
+                raise TimeoutError("Staging evaluation deadline")
+            history = [api.request("GET", f"/v1/evaluations/{e['id']}") for e in evaluations]
+            atomic_json(evidence / "history.json", history)
+            balance = uploads.get_balance(owner, competitions.config.CREDIT_ASSET)
+            assert balance == 10 - expected
+            outcomes = [h["attempts"][-1]["decision"]["outcome"] for h in history]
+            if not args.model_panel:
+                assert sorted(outcomes) == sorted(
+                    ["promoted", "not_faster", "challenger_fidelity_failed"]
+                ), outcomes
+            atomic_json(
+                evidence / "result.json",
+                {
+                    "campaign": campaign,
+                    "outcomes": outcomes,
+                    "credit_debits": expected,
+                    "remaining_test_credits": str(balance),
+                    "accepted_uploads": len(receipts) // 2,
+                    "duplicate_requests": len(receipts) // 2,
+                    "public_chain": genesis,
+                    "actual_inference": bool(args.model_panel),
+                    "scientific_gate_validated": False,
+                    "database": database_name,
+                    "upload_database": upload_database,
+                },
+            )
+            print(json.dumps({"evidence": str(evidence), "outcomes": outcomes}), flush=True)
+        finally:
+            for process in processes:
+                process.terminate()
+            for process in processes:
+                try:
+                    process.wait(timeout=45)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            for log in logs:
+                log.close()
+            runner.recover()
+            api.close()
+
+
+if __name__ == "__main__":
+    main()

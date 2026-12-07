@@ -1,0 +1,119 @@
+import copy
+
+import numpy as np
+import pytest
+
+from opendde_competition.equivalence import EquivalencePolicy, bounds, call_kernel, compare_calls
+from opendde_competition.fidelity import Thresholds, validate_output
+from opendde_competition.worker import ApiEvaluator
+
+
+def policy(margin=0.15, calls=8):
+    names = [
+        "complex",
+        "protein",
+        "ligand",
+        "pocket",
+        "interface",
+        "contacts",
+        "diversity",
+        "chemistry",
+        "model:confidence",
+    ]
+    return EquivalencePolicy(
+        {key: margin for key in names},
+        {key: (0.1, 1.0) for key in names},
+        minimum_calls=calls,
+        calibration_calls=4,
+        bootstrap=999,
+    )
+
+
+def test_kernel_is_positive_semidefinite_and_ensemble_order_invariant():
+    rng = np.random.default_rng(41)
+    calls = [rng.normal(size=(5, 7)) for _ in range(16)]
+    kernel = call_kernel(calls, 1)
+    assert np.linalg.eigvalsh(kernel).min() >= -1e-12
+    assert np.allclose(kernel, call_kernel([row[::-1] for row in calls], 1))
+    assert np.allclose(np.diag(kernel), 1)
+
+
+def test_known_exact_distribution_and_separated_calls():
+    calls = [np.zeros((5, 2)) for _ in range(16)]
+    same = bounds(call_kernel(calls, 1), 8, policy(), np.random.default_rng(2))
+    assert same["upper"] < 1e-7
+    calls[8:] = [np.full((5, 2), 20) for _ in range(8)]
+    different = bounds(call_kernel(calls, 1), 8, policy(), np.random.default_rng(2))
+    assert different["lower"] > 1
+
+
+def test_uncertainty_remains_with_limited_independent_calls():
+    rng = np.random.default_rng(45)
+    # Five samples are not counted as five independent calls.
+    calls = [rng.normal(size=(5, 3)) for _ in range(16)]
+    result = bounds(call_kernel(calls, 0.3), 8, policy(), np.random.default_rng(4))
+    assert result["reference_calls"] == result["candidate_calls"] == 8
+    assert result["upper"] > result["estimate"] > result["lower"]
+    with pytest.raises(ValueError, match="Too few"):
+        bounds(call_kernel(calls[:12], 0.3), 8, policy(), np.random.default_rng(4))
+
+
+def test_rigid_symmetry_and_sample_order_pass(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    rotated = copy.deepcopy(output)
+    rotation = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    for sample in rotated["predictions"][case.id]:
+        sample["coordinates"] = (
+            np.asarray(sample["coordinates"])[[0, 1, 2, 3, 4, 6, 5]] @ rotation + [30, -4, 7]
+        ).tolist()
+    rotated["predictions"][case.id].reverse()
+    contender = validate_output(rotated, challenge)[case.id]
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [contender] * 8, case, policy(), Thresholds()
+    )
+    assert report["status"] == "pass"
+    assert max(row["upper"] for row in report["endpoints"].values()) < 1e-6
+
+
+def test_pose_error_cannot_hide_in_empty_contacts(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    altered = copy.deepcopy(output)
+    for sample in altered["predictions"][case.id]:
+        for coordinate in sample["coordinates"][4:]:
+            coordinate[0] += 30
+    contender = validate_output(altered, challenge)[case.id]
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [contender] * 8, case, policy(), Thresholds()
+    )
+    assert report["status"] == "fail"
+    assert report["endpoints"]["ligand"]["status"] == "fail"
+
+
+def test_metric_tampering_and_policy_completeness(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    altered = copy.deepcopy(output)
+    for sample in altered["predictions"][case.id]:
+        sample["metrics"]["confidence"] = 0
+    contender = validate_output(altered, challenge)[case.id]
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [contender] * 8, case, policy(), Thresholds()
+    )
+    assert report["endpoints"]["model:confidence"]["status"] == "fail"
+    incomplete = policy()
+    del incomplete.margins["model:confidence"]
+    with pytest.raises(ValueError, match="all structural and model"):
+        compare_calls(
+            [baseline] * 4, [baseline] * 8, [contender] * 8, case, incomplete, Thresholds()
+        )
+
+
+def test_replicate_seeds_match_contestants_and_keep_calibration_disjoint(challenge):
+    p = policy()
+    reference = [ApiEvaluator.replicate(challenge, "reference", i, 8, p).seeds for i in range(14)]
+    incumbent = [ApiEvaluator.replicate(challenge, "incumbent", i, 8, p).seeds for i in range(8)]
+    challenger = [ApiEvaluator.replicate(challenge, "challenger", i, 8, p).seeds for i in range(8)]
+    assert reference[4:12] == incumbent == challenger
+    assert not set(reference[:4]) & set(challenger)
+    assert len(set(challenger)) == 8
+    assert reference[-2] == reference[-1]
+    assert not set(reference[-2:]) & set(challenger)

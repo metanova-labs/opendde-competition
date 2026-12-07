@@ -201,7 +201,7 @@ def main():
             raise SystemExit("The billing rate changed; reconcile it before extending")
         projected = lifetime / 3600 * rate
         prior = ledger["prior_lium_reported_usd"]
-        other_cloud = ledger["prior_aws_reserved_usd"]
+        other_cloud = ledger["prior_aws_reserved_usd"] + ledger.get("additional_reserved_usd", 0)
         if prior + projected + other_cloud > min(100, ledger["cap_usd"]):
             raise SystemExit("Extension would exceed the authorized cumulative cap")
         previous = pod.removal_scheduled_at

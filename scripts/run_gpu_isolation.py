@@ -83,7 +83,7 @@ def main():
     runner.recover()
     records = []
 
-    def execute(name, code, watchdog=60, expected_failure=False):
+    def execute(name, code, watchdog=60, expected_failure=None):
         directory = root / name
         directory.mkdir(mode=0o755)
         (directory / "main.py").write_text(code)
@@ -100,7 +100,16 @@ def main():
         except RunFailure as error:
             if not expected_failure:
                 raise
-            record = {"name": name, "expected_failure": str(error)}
+            if expected_failure.lower() not in (str(error) + "\n" + error.stderr).lower():
+                raise AssertionError("Probe failed for an unrelated reason") from error
+            record = {"name": name, "expected_failure": str(error), "stderr": error.stderr}
+        record["cleanup"] = runner.last_cleanup
+        if (
+            not record["cleanup"]
+            or not record["cleanup"]["absence_verified"]
+            or not record["cleanup"]["gpu_idle_verified"]
+        ):
+            raise AssertionError("Probe has no confirmed GPU cleanup receipt")
         runner.recover()
         record["gpu_after"] = subprocess.check_output(
             ["nvidia-smi", "-i", gpu, "--query-gpu=memory.used", "--format=csv,noheader"], text=True
@@ -111,9 +120,9 @@ def main():
 
     for index in range(3):
         execute(f"before-{index}", CONTROL)
-    execute("cuda-backlog", BACKLOG, watchdog=0.5, expected_failure=True)
-    execute("cuda-descendant", DESCENDANT, watchdog=0.5, expected_failure=True)
-    execute("cuda-oom", OOM, expected_failure=True)
+    execute("cuda-backlog", BACKLOG, watchdog=0.5, expected_failure="Prediction watchdog")
+    execute("cuda-descendant", DESCENDANT, watchdog=0.5, expected_failure="Prediction watchdog")
+    execute("cuda-oom", OOM, expected_failure="OutOfMemoryError")
     for index in range(3):
         execute(f"after-{index}", CONTROL)
     before = [r["run"]["prediction_seconds"] for r in records if r["name"].startswith("before")]

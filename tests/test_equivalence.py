@@ -143,6 +143,32 @@ def test_rigid_symmetry_and_sample_order_pass(output, challenge, case):
     assert max(row["upper"] for row in report["endpoints"].values()) < 1e-6
 
 
+def test_version_two_resampling_does_not_depend_on_policy_key_order(output, challenge, case):
+    baseline = validate_output(output, challenge)[case.id]
+    rng = np.random.default_rng(48)
+    calls = []
+    for _ in range(20):
+        call = copy.deepcopy(baseline)
+        for coordinates, metrics in call:
+            coordinates[list(case.ligand)] += rng.normal(size=(3, 3)) * 0.1
+            metrics["confidence"] += rng.normal() * 0.1
+        calls.append(call)
+    settings = replace(
+        policy(),
+        feature_version=2,
+        paired=True,
+        minimum_spread_ratio=0.1,
+        margins=policy().margins
+        | {"protein_local": 0.15, "protein_chirality": 0.15, "joint": 0.15},
+        scale_bounds=policy().scale_bounds
+        | {"protein_local": (0.05, 5), "protein_chirality": (0.01, 2), "joint": (1, 1)},
+    )
+    first = compare_calls(calls[:4], calls[4:12], calls[12:], case, settings, Thresholds(), 19)
+    changed = replace(settings, margins=dict(reversed(list(settings.margins.items()))))
+    second = compare_calls(calls[:4], calls[4:12], calls[12:], case, changed, Thresholds(), 19)
+    assert first == second
+
+
 def test_pose_error_cannot_hide_in_empty_contacts(output, challenge, case):
     baseline = validate_output(output, challenge)[case.id]
     altered = copy.deepcopy(output)
@@ -208,7 +234,8 @@ def test_local_protein_geometry_detects_noise_and_mirror_independent_of_fold(
         feature_version=2,
         paired=True,
         minimum_spread_ratio=0.1,
-        margins=policy().margins | {"protein_local": 0.15, "protein_chirality": 0.15, "joint": 0.15},
+        margins=policy().margins
+        | {"protein_local": 0.15, "protein_chirality": 0.15, "joint": 0.15},
         scale_bounds=policy().scale_bounds
         | {"protein_local": (0.05, 5), "protein_chirality": (0.01, 2), "joint": (1, 1)},
     )

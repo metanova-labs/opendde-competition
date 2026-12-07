@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from analyze_equivalence import analysis_provenance, samples, stock_receipts
-from analyze_study import load_prediction, read_json
+from analyze_study import compare, load_prediction, read_json
 
 from opendde_competition.challenge import Case
 from opendde_competition.codec import atomic_json
@@ -56,6 +56,7 @@ def main():
         "scope": "Calibration only; fresh-process same-seed pipeline differences, not an attribution to GPU arithmetic alone",
         "units": "RMS across elements of five-sample call means; coordinate values are scalar-component angstroms, not per-sample RMSD",
         "feature_version": 2,
+        "matched_pair_scope": "Receptor alignment and valid atom symmetry; Hungarian sample assignment minimizes equal-weight protein/ligand RMSD. Confidence does not choose matches. Five matches remain one paired call.",
         "analysis": analysis_provenance(),
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "cases": [],
@@ -73,6 +74,7 @@ def main():
             raise ValueError("Paired session is incomplete")
         transformed = [[], []]
         inputs = []
+        matched_pairs = []
         for expected, (right, right_path) in zip(
             paired["paired_reference_calls"], candidates, strict=True
         ):
@@ -90,23 +92,28 @@ def main():
                     },
                 }
             )
+            loaded = []
             for side, root, row, path in (
                 (0, args.reference, left, left_path),
                 (1, args.candidate, right, right_path),
             ):
+                prediction = load_prediction(row, path, root / "serialized")
+                loaded.append(prediction)
                 values = features(
-                    samples(load_prediction(row, path, root / "serialized"), case),
+                    samples(prediction, case),
                     anchor,
                     case,
                     Thresholds(metric_absolute={k: 1 for k in case.metric_shapes}),
                     version=2,
                 )
                 transformed[side].append({k: v.mean(axis=0) for k, v in values.items()})
+            matched_pairs.append({"seed": left["seed"]} | compare(loaded[1], loaded[0], case))
         report["cases"].append(
             {
                 "id": case.id,
                 "stratum": case.stratum,
                 "inputs": inputs,
+                "matched_pairs": matched_pairs,
                 "endpoints": {
                     k: describe([r[k] for r in transformed[0]], [r[k] for r in transformed[1]])
                     for k in transformed[0][0]

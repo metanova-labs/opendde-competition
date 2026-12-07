@@ -1,4 +1,5 @@
 import copy
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -38,6 +39,53 @@ def test_kernel_is_positive_semidefinite_and_ensemble_order_invariant():
     assert np.allclose(np.diag(kernel), 1)
 
 
+def test_vectorized_kernel_matches_direct_distances_with_unequal_call_sizes():
+    from scipy.spatial.distance import cdist
+
+    rng = np.random.default_rng(198)
+    calls = [rng.normal(size=(count, 200)) + 1e4 for count in (3, 5, 2, 5)]
+    inner = np.array(
+        [
+            [np.exp(-cdist(a, b, "sqeuclidean") / (200 * 0.3**2 * 2)).mean() for b in calls]
+            for a in calls
+        ]
+    )
+    expected = np.exp(-(np.diag(inner)[:, None] + np.diag(inner)[None, :] - 2 * inner) / 2)
+    assert np.allclose(call_kernel(calls, 0.3), expected, rtol=1e-12, atol=1e-12)
+
+
+def test_joint_kernel_preserves_structure_confidence_association():
+    x = np.array([[-2.0], [2.0]])
+    reference = {"coordinates": x, "confidence": x, "diversity": np.ones((1, 3))}
+    reversed_confidence = reference | {"confidence": x[::-1]}
+    calls = [reference] * 8 + [reversed_confidence] * 8
+    for endpoint in reference:
+        assert np.allclose(call_kernel([c[endpoint] for c in calls], 1), 1)
+    widths = dict.fromkeys(reference, 1)
+    kernel = call_kernel(calls, widths)
+    assert np.linalg.eigvalsh(kernel).min() > -1e-12
+    shuffled = [{k: v[::-1] for k, v in call.items()} for call in calls]
+    assert np.allclose(kernel, call_kernel(shuffled, widths))
+    assert bounds(kernel, 8, policy(), np.random.default_rng(1))["lower"] > 0.8
+
+
+def test_spread_gate_rejects_cached_call_but_allows_matching_ensemble():
+    from opendde_competition.equivalence import spread_bounds
+
+    rng = np.random.default_rng(93)
+    reference = [rng.normal(size=(5, 3)) for _ in range(8)]
+    settings = replace(policy(), paired=True, minimum_spread_ratio=0.1)
+    matching = spread_bounds(call_kernel(reference * 2, 1), 8, settings, rng)
+    assert matching["status"] == "pass"
+    assert matching["lower"] == pytest.approx(1)
+    cached = spread_bounds(call_kernel(reference + [reference[0]] * 8, 1), 8, settings, rng)
+    assert cached["status"] == "fail"
+    assert cached["upper"] < 1e-10
+    stable = spread_bounds(call_kernel([reference[0]] * 16, 1), 8, settings, rng)
+    assert stable["status"] == "pass"
+    assert "practical resolution" in stable["reason"]
+
+
 def test_known_exact_distribution_and_separated_calls():
     calls = [np.zeros((5, 2)) for _ in range(16)]
     same = bounds(call_kernel(calls, 1), 8, policy(), np.random.default_rng(2))
@@ -45,6 +93,8 @@ def test_known_exact_distribution_and_separated_calls():
     calls[8:] = [np.full((5, 2), 20) for _ in range(8)]
     different = bounds(call_kernel(calls, 1), 8, policy(), np.random.default_rng(2))
     assert different["lower"] > 1
+    with pytest.raises(ValueError, match="practical margin"):
+        policy(margin=1.13)
 
 
 def test_uncertainty_remains_with_limited_independent_calls():
@@ -56,6 +106,24 @@ def test_uncertainty_remains_with_limited_independent_calls():
     assert result["upper"] > result["estimate"] > result["lower"]
     with pytest.raises(ValueError, match="Too few"):
         bounds(call_kernel(calls[:12], 0.3), 8, policy(), np.random.default_rng(4))
+
+
+def test_paired_bootstrap_resamples_joint_differences_and_respects_common_seeds():
+    rng = np.random.default_rng(12)
+    calls = [rng.normal(size=(5, 3)) for _ in range(8)]
+    settings = replace(policy(), paired=True)
+    equal = bounds(call_kernel(calls + calls, 1), 8, settings, np.random.default_rng(4))
+    assert equal["upper"] < 1e-7
+    x = rng.normal(size=(16, 4))
+    kernel = x @ x.T
+    measured = bounds(kernel, 8, settings, np.random.default_rng(4))
+    weights = (np.random.default_rng(4).multinomial(8, np.full(8, 1 / 8), size=999) - 1) / 8
+    differences = x[:8] - x[8:]
+    expected = np.quantile(np.linalg.norm(weights @ differences, axis=1), 0.95, method="higher")
+    assert measured["estimate"] == pytest.approx(np.linalg.norm(differences.mean(axis=0)))
+    assert measured["uncertainty"] == pytest.approx(expected)
+    with pytest.raises(ValueError, match="complete seed pairs"):
+        bounds(np.eye(17), 8, settings, np.random.default_rng(4))
 
 
 def test_rigid_symmetry_and_sample_order_pass(output, challenge, case):
@@ -121,6 +189,39 @@ def test_excess_reference_variance_cannot_be_clipped_into_a_pass(output, challen
     assert report["status"] != "pass"
 
 
+def test_local_protein_geometry_detects_noise_and_mirror_independent_of_fold(
+    output, challenge, case
+):
+    from opendde_competition.equivalence import features
+
+    case = replace(case, atoms=("A:1:N", "A:1:CA", "A:1:C", "A:1:CB", *case.atoms[4:]))
+    baseline = validate_output(output, challenge)[case.id]
+    reference = features(baseline, baseline[0], case, Thresholds(), version=2)
+    changed = copy.deepcopy(baseline)
+    for coordinates, _ in changed:
+        coordinates[:4] *= [-1, 1, 1]
+    mirrored = features(changed, baseline[0], case, Thresholds(), version=2)
+    assert np.allclose(reference["protein_local"], mirrored["protein_local"])
+    assert np.allclose(reference["protein_chirality"], -mirrored["protein_chirality"])
+    settings = replace(
+        policy(),
+        feature_version=2,
+        margins=policy().margins | {"protein_local": 0.15, "protein_chirality": 0.15},
+        scale_bounds=policy().scale_bounds
+        | {"protein_local": (0.05, 5), "protein_chirality": (0.01, 2)},
+    )
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [changed] * 8, case, settings, Thresholds()
+    )
+    assert report["endpoints"]["protein_chirality"]["status"] == "fail"
+    for coordinates, _ in changed:
+        coordinates[0] += [3, 0, 0]
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [changed] * 8, case, settings, Thresholds()
+    )
+    assert report["endpoints"]["protein_local"]["status"] == "fail"
+
+
 def test_replicate_seeds_match_contestants_and_keep_calibration_disjoint(challenge):
     p = policy()
     reference = [ApiEvaluator.replicate(challenge, "reference", i, 8, p).seeds for i in range(14)]
@@ -157,7 +258,5 @@ def test_different_chemical_defects_and_severity_cannot_cancel(output, challenge
     "field,value", [("minimum_calls", True), ("calibration_calls", 8.0), ("bootstrap", 1999.0)]
 )
 def test_policy_rejects_ambiguous_repetition_counts(field, value):
-    from dataclasses import replace
-
     with pytest.raises(ValueError, match="integers"):
         replace(policy(), **{field: value})

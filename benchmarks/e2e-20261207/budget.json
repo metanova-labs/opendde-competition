@@ -1,0 +1,13 @@
+{
+  "cap_usd": 100,
+  "prior_lium_reported_usd": 10.666075847133333,
+  "prior_aws_reserved_usd": 35,
+  "new_rental": {
+    "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
+    "rate_usd_per_hour": 0.87,
+    "hours": 8,
+    "max_usd": 6.96
+  },
+  "cumulative_ceiling_usd": 52.626075847133336,
+  "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project."
+}

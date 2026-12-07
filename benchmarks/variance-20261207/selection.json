@@ -1,0 +1,674 @@
+[
+  {
+    "system_id": "5wid__2__1.B__1.G",
+    "stratum": "small",
+    "protein_cluster": "5wid:A",
+    "ligand_cluster": "c890",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "1lwv__1__1.C__1.E",
+    "stratum": "large",
+    "protein_cluster": "6w13:A",
+    "ligand_cluster": "c912",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4ib2__1__1.A__1.G",
+    "stratum": "medium",
+    "protein_cluster": "4k3f:A",
+    "ligand_cluster": "c643",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "5nzo__1__1.B__1.D",
+    "stratum": "medium",
+    "protein_cluster": "5n53:A",
+    "ligand_cluster": "c2235",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4dvn__2__1.B__1.U",
+    "stratum": "medium",
+    "protein_cluster": "4dvk:B",
+    "ligand_cluster": "c278",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "6sj8__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "6sj8:A",
+    "ligand_cluster": "c1271",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "7qk9__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "1cw3:A",
+    "ligand_cluster": "c5",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4i9h__1__1.A__1.I",
+    "stratum": "large",
+    "protein_cluster": "8s88:A",
+    "ligand_cluster": "c4160",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4dvw__1__1.A__1.N",
+    "stratum": "large",
+    "protein_cluster": "6bf4:D",
+    "ligand_cluster": "c16171",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "9rtm__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "9rtm:B",
+    "ligand_cluster": "c1541",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "3ma0__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "4ywh:B",
+    "ligand_cluster": "c279",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "1qw9__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "5o7z:A",
+    "ligand_cluster": "c231",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "3az1__1__1.A__1.B",
+    "stratum": "medium",
+    "protein_cluster": "5gic:A",
+    "ligand_cluster": "c1886",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "8hvz__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "11ro:A",
+    "ligand_cluster": "c244",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "6bqa__1__1.A__1.B",
+    "stratum": "small",
+    "protein_cluster": "4uit:A",
+    "ligand_cluster": "c2616",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "5a0f__1__1.A__1.B",
+    "stratum": "medium",
+    "protein_cluster": "3tvd:A",
+    "ligand_cluster": "c17",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "5am6__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "5a46:B",
+    "ligand_cluster": "c10801",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4gj8__2__1.B__1.H",
+    "stratum": "large",
+    "protein_cluster": "5mlg:A",
+    "ligand_cluster": "c8334",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2fcu__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "2fct:A",
+    "ligand_cluster": "c2365",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7qty__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "8ad3:A",
+    "ligand_cluster": "c7226",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "6kkb__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "1nuo:A",
+    "ligand_cluster": "c764",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6u0k__1__1.A__1.E",
+    "stratum": "medium",
+    "protein_cluster": "7qhw:B",
+    "ligand_cluster": "c2878",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7taz__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "8u6n:A",
+    "ligand_cluster": "c3161",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2f2a__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "3kfu:H",
+    "ligand_cluster": "c1723",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3rjc__1__1.A__1.B",
+    "stratum": "large",
+    "protein_cluster": "11gv:A",
+    "ligand_cluster": "c429",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5h19__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "3jzn:A",
+    "ligand_cluster": "c7479",
+    "partition": "validation"
+  },
+  {
+    "system_id": "9lm7__2__1.B__1.D",
+    "stratum": "large",
+    "protein_cluster": "9lm7:B",
+    "ligand_cluster": "c377",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7gq1__2__1.B__1.D",
+    "stratum": "medium",
+    "protein_cluster": "3zyd:A",
+    "ligand_cluster": "c4719",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5ngs__2__1.B__1.K",
+    "stratum": "medium",
+    "protein_cluster": "6eq2:A",
+    "ligand_cluster": "c4641",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4fil__1__1.A__1.E",
+    "stratum": "medium",
+    "protein_cluster": "4fna:A",
+    "ligand_cluster": "c2538",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8bdf__1__1.B__1.M",
+    "stratum": "large",
+    "protein_cluster": "1ffx:B",
+    "ligand_cluster": "c1099",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5dgr__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "6gdt:A",
+    "ligand_cluster": "c118",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8f7u__2__1.B__1.F",
+    "stratum": "medium",
+    "protein_cluster": "2asu:B",
+    "ligand_cluster": "c2261",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8iui__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "9hjy:A",
+    "ligand_cluster": "c1508",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6d6a__1__1.A__1.I",
+    "stratum": "medium",
+    "protein_cluster": "6mvm:B",
+    "ligand_cluster": "c601",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6o6f__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "6bw2:A",
+    "ligand_cluster": "c3380",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3rm4__2__1.B__1.D",
+    "stratum": "large",
+    "protein_cluster": "8fg5:A",
+    "ligand_cluster": "c15909",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4n4t__1__1.A__1.D",
+    "stratum": "medium",
+    "protein_cluster": "3kr7:A",
+    "ligand_cluster": "c5413",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6g2r__2__1.B__1.F",
+    "stratum": "medium",
+    "protein_cluster": "4x50:A",
+    "ligand_cluster": "c1231",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2ej9__1__1.A__1.B",
+    "stratum": "medium",
+    "protein_cluster": "2ej9:A",
+    "ligand_cluster": "c369",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2igb__1__1.B__1.E",
+    "stratum": "medium",
+    "protein_cluster": "1non:A",
+    "ligand_cluster": "c35",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7fai__1__1.A__1.E",
+    "stratum": "large",
+    "protein_cluster": "7qrd:A",
+    "ligand_cluster": "c6213",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5r4n__1__1.A__1.D",
+    "stratum": "small",
+    "protein_cluster": "7f5c:A",
+    "ligand_cluster": "c1566",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "8c6o__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "1sl8:A",
+    "ligand_cluster": "c3405",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5s9y__1__1.A__1.K",
+    "stratum": "large",
+    "protein_cluster": "4dna:B",
+    "ligand_cluster": "c2024",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3re4__1__1.A__1.C",
+    "stratum": "medium",
+    "protein_cluster": "12ez:B",
+    "ligand_cluster": "c521",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4bbe__4__1.D__1.H",
+    "stratum": "medium",
+    "protein_cluster": "3q32:A",
+    "ligand_cluster": "c4682",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8i71__1__1.C__1.V",
+    "stratum": "medium",
+    "protein_cluster": "6vzp:A",
+    "ligand_cluster": "c9724",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4j93__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "1m9c:C",
+    "ligand_cluster": "c8185",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "6vhw__2__1.B__1.K",
+    "stratum": "large",
+    "protein_cluster": "6vht:A",
+    "ligand_cluster": "c74",
+    "partition": "validation"
+  },
+  {
+    "system_id": "9hbg__1__1.A__1.B",
+    "stratum": "small",
+    "protein_cluster": "6stz:A",
+    "ligand_cluster": "c475",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "4rp9__1__1.A__1.B",
+    "stratum": "large",
+    "protein_cluster": "5zov:B",
+    "ligand_cluster": "c5123",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3ase__1__1.A__1.F",
+    "stratum": "medium",
+    "protein_cluster": "5oj9:A",
+    "ligand_cluster": "c1466",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6zuu__1__1.B__1.D",
+    "stratum": "medium",
+    "protein_cluster": "1nu9:C",
+    "ligand_cluster": "c2857",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8qj8__1__1.A__1.D",
+    "stratum": "medium",
+    "protein_cluster": "9iyg:A",
+    "ligand_cluster": "c4577",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3fuw__1__1.A__1.B",
+    "stratum": "medium",
+    "protein_cluster": "3fut:A",
+    "ligand_cluster": "c64",
+    "partition": "validation"
+  },
+  {
+    "system_id": "9ib5__1__1.A__1.E",
+    "stratum": "medium",
+    "protein_cluster": "9u5t:A",
+    "ligand_cluster": "c1284",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3ixg__2__1.B__1.C",
+    "stratum": "large",
+    "protein_cluster": "1zc2:A",
+    "ligand_cluster": "c4780",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7bpz__1__1.A__1.E",
+    "stratum": "medium",
+    "protein_cluster": "2j14:A",
+    "ligand_cluster": "c1130",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8jmo__1__1.A__1.D",
+    "stratum": "medium",
+    "protein_cluster": "7w45:B",
+    "ligand_cluster": "c2022",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8cg1__2__1.F__1.SA",
+    "stratum": "large",
+    "protein_cluster": "9pdh:A",
+    "ligand_cluster": "c4144",
+    "partition": "validation"
+  },
+  {
+    "system_id": "9u3b__1__1.A__1.I",
+    "stratum": "large",
+    "protein_cluster": "2uzz:A",
+    "ligand_cluster": "c3358",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5thh__1__1.A__1.B",
+    "stratum": "large",
+    "protein_cluster": "1n3l:A",
+    "ligand_cluster": "c392",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2hu4__1__1.A__1.I",
+    "stratum": "large",
+    "protein_cluster": "3nss:A",
+    "ligand_cluster": "c1472",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2zx8__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "1hl8:A",
+    "ligand_cluster": "c1655",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7d9o__1__1.A__1.E",
+    "stratum": "large",
+    "protein_cluster": "4pqe:A",
+    "ligand_cluster": "c2872",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3cuh__1__1.A__1.B",
+    "stratum": "large",
+    "protein_cluster": "3wug:A",
+    "ligand_cluster": "c812",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4x6k__1__1.A__1.C",
+    "stratum": "large",
+    "protein_cluster": "4x6k:A",
+    "ligand_cluster": "c15968",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7avu__1__1.A__1.D",
+    "stratum": "large",
+    "protein_cluster": "1bkd:B",
+    "ligand_cluster": "c1613",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5ur9__6__1.F__1.CA",
+    "stratum": "small",
+    "protein_cluster": "5n4p:A",
+    "ligand_cluster": "c16707",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "8chj__4__1.D__1.J",
+    "stratum": "small",
+    "protein_cluster": "1fkl:A",
+    "ligand_cluster": "c1113",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "3h82__1__1.B__1.C",
+    "stratum": "small",
+    "protein_cluster": "2a24:A",
+    "ligand_cluster": "c4794",
+    "partition": "calibration"
+  },
+  {
+    "system_id": "2w3l__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "4ieh:A",
+    "ligand_cluster": "c5602",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4mre__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "4pz3:B",
+    "ligand_cluster": "c4426",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4nf1__1__1.A__1.I",
+    "stratum": "small",
+    "protein_cluster": "4nf1:A",
+    "ligand_cluster": "c245",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2e7p__3__1.B__1.G",
+    "stratum": "small",
+    "protein_cluster": "5gtx:B",
+    "ligand_cluster": "c462",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4i3c__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "1fdq:A",
+    "ligand_cluster": "c2591",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5bvb__1__1.A__1.E",
+    "stratum": "small",
+    "protein_cluster": "5bvb:A",
+    "ligand_cluster": "c1290",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6w70__1__1.A__1.E",
+    "stratum": "small",
+    "protein_cluster": "9tav:B",
+    "ligand_cluster": "c11827",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4rww__1__1.A__1.E",
+    "stratum": "small",
+    "protein_cluster": "4rww:A",
+    "ligand_cluster": "c211",
+    "partition": "validation"
+  },
+  {
+    "system_id": "2i0u__3__1.A__1.F",
+    "stratum": "small",
+    "protein_cluster": "1gmz:B",
+    "ligand_cluster": "c2839",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4erf__1__1.A__1.D",
+    "stratum": "small",
+    "protein_cluster": "1t4f:A",
+    "ligand_cluster": "c1187",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6zc3__2__1.B__1.E",
+    "stratum": "small",
+    "protein_cluster": "6zbq:A",
+    "ligand_cluster": "c2193",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7vkh__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "9ehi:A",
+    "ligand_cluster": "c4098",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4g88__1__1.A__1.I",
+    "stratum": "small",
+    "protein_cluster": "5u1h:A",
+    "ligand_cluster": "c162",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3akn__1__1.A__1.B",
+    "stratum": "small",
+    "protein_cluster": "1ael:A",
+    "ligand_cluster": "c320",
+    "partition": "validation"
+  },
+  {
+    "system_id": "4l7y__1__1.C__1.H",
+    "stratum": "small",
+    "protein_cluster": "1a00:A",
+    "ligand_cluster": "c1154",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5ier__1__1.A__1.E",
+    "stratum": "small",
+    "protein_cluster": "5ier:A",
+    "ligand_cluster": "c5549",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5yaw__1__1.A__1.B",
+    "stratum": "small",
+    "protein_cluster": "5tar:B",
+    "ligand_cluster": "c11919",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5oo5__1__1.A__1.B",
+    "stratum": "small",
+    "protein_cluster": "5njo:A",
+    "ligand_cluster": "c3363",
+    "partition": "validation"
+  },
+  {
+    "system_id": "3qxv__1__1.A__1.F",
+    "stratum": "small",
+    "protein_cluster": "7tjc:B",
+    "ligand_cluster": "c991",
+    "partition": "validation"
+  },
+  {
+    "system_id": "7naj__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "9tzw:A",
+    "ligand_cluster": "c809",
+    "partition": "validation"
+  },
+  {
+    "system_id": "1u1b__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "1c0b:A",
+    "ligand_cluster": "c0",
+    "partition": "validation"
+  },
+  {
+    "system_id": "6vcv__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "6tz8:F",
+    "ligand_cluster": "c724",
+    "partition": "validation"
+  },
+  {
+    "system_id": "5c3k__1__1.A__1.C",
+    "stratum": "small",
+    "protein_cluster": "1nw9:A",
+    "ligand_cluster": "c12846",
+    "partition": "validation"
+  },
+  {
+    "system_id": "8tnd__1__1.B__1.F",
+    "stratum": "small",
+    "protein_cluster": "8tn1:A",
+    "ligand_cluster": "c6873",
+    "partition": "validation"
+  }
+]

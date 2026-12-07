@@ -685,20 +685,42 @@ class ApiEvaluator:
                 else "pass",
                 "cases": cases,
             }
+        results["reference"]["cases"] = {
+            case_id: {
+                "endpoints": {
+                    endpoint: {
+                        "reference_scale": measured["reference_scale"],
+                        "status": "pass" if measured["reference_supported"] else "inconclusive",
+                    }
+                    for endpoint, measured in report["endpoints"].items()
+                }
+            }
+            for case_id, report in results["incumbent"]["cases"].items()
+        }
+        if not all(r["reference_supported"] for r in results["incumbent"]["cases"].values()):
+            results["reference"]["status"] = "inconclusive"
+            results["reference"]["reason"] = (
+                "Reference variability exceeds the validated bandwidth range"
+            )
         for role, values in runs.items():
             check = results[role]
             rows = []
             for case in challenge.cases:
                 for endpoint in policy.margins:
-                    measured = check["cases"].get(case.id, {}).get("endpoints", {}).get(endpoint)
+                    measured = check["cases"][case.id]["endpoints"][endpoint]
+                    reference_only = role == "reference"
                     rows.append(
                         {
                             "case_id": case.id,
                             "endpoint": "equivalence:" + endpoint,
-                            "value": measured["upper"] if measured else 0,
-                            "limit": policy.margins[endpoint],
-                            "passed": measured["status"] == "pass" if measured else True,
-                            "unit": "kernel_distance",
+                            "value": measured["reference_scale"]
+                            if reference_only
+                            else measured["upper"],
+                            "limit": policy.scale_bounds[endpoint][1]
+                            if reference_only
+                            else policy.margins[endpoint],
+                            "passed": measured["status"] == "pass",
+                            "unit": "native_rms" if reference_only else "kernel_distance",
                         }
                     )
             for _, run_id, local in values:

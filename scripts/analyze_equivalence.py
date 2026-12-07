@@ -25,25 +25,25 @@ def samples(values, case):
             available = [values[key] for key in keys if key in values]
             if len(available) != 1 or available[0].shape != tuple(shape):
                 raise ValueError("Captured metric does not match the case schema")
-            metrics[endpoint] = available[0]
+            metrics[endpoint] = np.asarray(available[0], dtype=np.float64)
         result.append((coordinates, metrics))
     return result
 
 
 def scale_bounds(endpoint):
     if endpoint in {"complex", "protein", "pocket"}:
-        return 0.05, 2.0
+        return 0.05, 50.0
     if endpoint in {"ligand", "interface", "diversity"}:
-        return 0.1, 5.0
+        return 0.1, 100.0
     if endpoint == "contacts":
-        return 0.02, 0.5
+        return 0.02, 1.0
     if endpoint in {"chemistry", "model:has_clash"}:
         return 0.1, 1.0
     if endpoint == "model:plddt":
-        return 0.5, 10.0
+        return 0.5, 100.0
     if any(name in endpoint for name in ("pae", "pde")):
-        return 0.05, 5.0
-    return 0.005, 0.3 if endpoint == "model:ranking_score" else 0.15
+        return 0.05, 50.0
+    return 0.005, 100.0 if endpoint == "model:ranking_score" else 1.0
 
 
 def altered(call, case, kind, rng):
@@ -71,6 +71,32 @@ def altered(call, case, kind, rng):
     return result
 
 
+def stock_receipts(root, protocol, case_ids):
+    paths, adjudication = selected_receipts(root)
+    sessions = {row["id"]: row for row in protocol["sessions"]}
+    indexed, seen = defaultdict(list), set()
+    for path in paths:
+        row = read_json(path)
+        session, position = path.parent.parent.name, row["round"]
+        declared_session = row.get("session", session)
+        row = row | {"session": session}
+        identity = (session, row["case"], position)
+        if (
+            declared_session != session
+            or session not in sessions
+            or row["case"] not in case_ids
+            or type(position) is not int
+            or not 0 <= position < len(sessions[session]["seeds"])
+            or row["seed"] != sessions[session]["seeds"][position]
+            or identity in seen
+        ):
+            raise ValueError("Receipt differs from the frozen call plan or duplicates a call")
+        seen.add(identity)
+        if session.startswith("stock-"):
+            indexed[row["case"]].append((row, path))
+    return indexed, adjudication
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -78,6 +104,7 @@ def main():
     parser.add_argument("--calls", type=int, default=20)
     parser.add_argument("--case")
     parser.add_argument("--native", type=Path)
+    parser.add_argument("--structures", type=Path)
     args = parser.parse_args()
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
@@ -89,12 +116,7 @@ def main():
     truths = {row["id"]: row for row in read_json(args.native)} if args.native else {}
     if any(case.id not in allowed for case in cases):
         raise ValueError("This exploratory script must not open held-out validation predictions")
-    paths, adjudication = selected_receipts(args.root)
-    indexed = defaultdict(list)
-    for path in paths:
-        row = read_json(path)
-        if row["session"].startswith("stock-"):
-            indexed[row["case"]].append((row, path))
+    indexed, adjudication = stock_receipts(args.root, protocol, {case.id for case in cases})
     args.output.mkdir(parents=True, exist_ok=True)
     atomic_json(
         args.output / "scope.json",
@@ -109,6 +131,7 @@ def main():
                 (args.root / "prepared/protocol.json").read_bytes()
             ).hexdigest(),
             "perturbations_are_inference": False,
+            "coordinate_scope": "stock serialization" if args.structures else "raw model tensor",
         },
     )
     for case in cases:
@@ -122,7 +145,7 @@ def main():
             )
             continue
         rows = rows[: 8 + 2 * args.calls]
-        calls = [samples(load_prediction(row, path), case) for row, path in rows]
+        calls = [samples(load_prediction(row, path, args.structures), case) for row, path in rows]
         alignment = Thresholds(metric_absolute={key: 1 for key in case.metric_shapes})
         anchor = calls[0][0]
         reference_features = [
@@ -181,6 +204,7 @@ def main():
                 ) | {
                     "reference_scale": typical,
                     "bandwidth": bandwidth,
+                    "reference_supported": typical <= policy.scale_bounds[endpoint][1],
                     "descriptive_reference_rms_std": float(
                         np.sqrt(np.var(calibration, axis=0).mean())
                     ),

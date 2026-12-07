@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -68,7 +69,12 @@ def test_interrupted_sessions_never_mix_attempts_or_select_by_quality(tmp_path, 
         for case in cases:
             (attempt / f"{case}.result.json").write_text(
                 json.dumps(
-                    {"case": case, "round": 0, "seed": 101, "quality": 100 if index == 1 else -index}
+                    {
+                        "case": case,
+                        "round": 0,
+                        "seed": 101,
+                        "quality": 100 if index == 1 else -index,
+                    }
                 )
             )
     if not complete:
@@ -85,3 +91,84 @@ def test_interrupted_sessions_never_mix_attempts_or_select_by_quality(tmp_path, 
             "excluded_partial_or_later_jobs": 3,
         }
     ]
+
+
+def test_variance_decomposition_keeps_calls_and_samples_distinct(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from summarize_variance import summarize
+
+    calls = [np.asarray([[1.0, 4.0], [3.0, 6.0]]), np.asarray([[5.0, 8.0], [7.0, 10.0]])]
+    result = summarize(calls)
+    assert result["calls"] == result["samples_per_call"] == 2
+    assert result["within_call_rms_sd"] == pytest.approx(1)
+    assert result["between_call_mean_rms_sd"] == pytest.approx(2)
+    assert result["pooled_rms_sd"] ** 2 == pytest.approx(np.concatenate(calls).var(axis=0).mean())
+
+
+def test_calibration_receipts_cannot_inflate_calls_or_change_seeds(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from analyze_equivalence import stock_receipts
+
+    attempt = tmp_path / "runs/stock-0/attempt-1"
+    attempt.mkdir(parents=True)
+    protocol = {"sessions": [{"id": "stock-0", "seeds": [11]}]}
+    receipt = {"case": "a", "round": 0, "seed": 11}
+    path = attempt / "a.result.json"
+    path.write_text(json.dumps(receipt))
+    assert len(stock_receipts(tmp_path, protocol, {"a"})[0]["a"]) == 1
+    duplicate = attempt / "duplicate.result.json"
+    duplicate.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match="duplicates a call"):
+        stock_receipts(tmp_path, protocol, {"a"})
+    duplicate.unlink()
+    path.write_text(json.dumps(receipt | {"seed": 12}))
+    with pytest.raises(ValueError, match="frozen call plan"):
+        stock_receipts(tmp_path, protocol, {"a"})
+
+
+def test_captured_boolean_metrics_are_numeric_for_comparison(case, output, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from analyze_equivalence import samples
+
+    from opendde_competition.equivalence import features
+    from opendde_competition.fidelity import Thresholds
+
+    captured = {
+        "coordinates": np.asarray(
+            [s["coordinates"] for s in output["predictions"][case.id]], dtype=np.float32
+        )
+    }
+    for i in range(len(captured["coordinates"])):
+        captured[f"summary/{i}/confidence"] = np.asarray(True)
+    parsed = samples(captured, case)
+    assert all(s[1]["confidence"].dtype == np.float64 for s in parsed)
+    result = features(parsed, parsed[0], case, Thresholds())
+    assert np.all(result["model:confidence"] == 1)
+
+
+def test_serialized_coordinates_require_verified_derivation_and_preserve_raw(tmp_path):
+    coordinates = np.ones((1, 3, 3), dtype=np.float32)
+    values = {"coordinates": coordinates, "full/0/atom_coordinate": coordinates[0]}
+    for name in ("token_has_frame", "token_asym_id", "atom_to_token_idx", "atom_is_polymer"):
+        values["full/0/" + name] = np.arange(3)
+    raw = tmp_path / "raw.npz"
+    np.savez(raw, **values)
+    digest = hashlib.sha256(raw.read_bytes()).hexdigest()
+    receipt = {"artifact": raw.name, "artifact_sha256": digest}
+    exported = tmp_path / (digest + ".npz")
+    repaired = coordinates.copy()
+    repaired[0, -1] += 2
+    np.savez(exported, coordinates=repaired)
+    metadata_path = exported.with_suffix(".json")
+    metadata_path.write_text(
+        json.dumps(
+            {"raw_sha256": digest, "sha256": hashlib.sha256(exported.read_bytes()).hexdigest()}
+        )
+    )
+    assert np.array_equal(study.load_prediction(receipt, raw)["coordinates"], coordinates)
+    derived = study.load_prediction(receipt, raw, tmp_path)
+    assert np.array_equal(derived["coordinates"], repaired)
+    assert np.array_equal(derived["full/0/atom_coordinate"], coordinates[0])
+    exported.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="derivation receipt"):
+        study.load_prediction(receipt, raw, tmp_path)

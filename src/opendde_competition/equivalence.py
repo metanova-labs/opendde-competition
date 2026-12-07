@@ -163,10 +163,13 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
         typical = float(np.sqrt(np.median(distances[np.triu_indices(len(values), 1)])))
         low, high = policy.scale_bounds[endpoint]
         bandwidth = float(np.clip(typical, low, high))
+        supported = typical <= high
         kernel = call_kernel([row[endpoint] for row in tested], bandwidth)
         measured = bounds(kernel, len(reference), policy, rng)
         status = (
-            "pass"
+            "inconclusive"
+            if not supported
+            else "pass"
             if measured["upper"] < margin
             else "fail"
             if measured["lower"] > margin
@@ -177,6 +180,7 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             "status": status,
             "reference_scale": typical,
             "bandwidth": bandwidth,
+            "reference_supported": supported,
         }
     status = (
         "fail"
@@ -190,4 +194,5 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
         "endpoints": results,
         "statistical_unit": "inference_call",
         "bootstrap_seed": seed,
+        "reference_supported": all(r["reference_supported"] for r in results.values()),
     }

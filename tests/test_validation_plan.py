@@ -19,10 +19,24 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     selection = [
         {"system_id": r["id"], "stratum": r["stratum"], "partition": "validation"} for r in rows
     ]
+    endpoints = [
+        "complex",
+        "protein",
+        "ligand",
+        "pocket",
+        "interface",
+        "contacts",
+        "chemistry",
+        "diversity",
+        "protein_local",
+        "protein_chirality",
+        "joint",
+        "model:confidence",
+    ]
     gate = {
         "policy": {
-            "margins": {"joint": 0.5},
-            "scale_bounds": {"joint": [1, 1]},
+            "margins": dict.fromkeys(endpoints, 0.5),
+            "scale_bounds": dict.fromkeys(endpoints, [1, 1]),
             "paired": True,
             "feature_version": 2,
             "minimum_spread_ratio": 0.1,
@@ -48,6 +62,9 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     reference = plan["sessions"][1]["case_seeds"]
     assert reference == plan["sessions"][2]["case_seeds"]
     assert len({tuple(value) for value in reference.values()}) == 72
+    assert plan["collection"] == "fresh-stock-containers-v1"
+    assert plan["batch_size"] == 4
+    assert "metric:confidence" in plan["controls"]
     with pytest.raises(ValueError, match="incomplete"):
         validation.assess(args)
     assert not args.output.exists()
@@ -60,5 +77,12 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     args.root = tmp_path / "replacement"
     args.selection.write_text(json.dumps(selection[:-1] + [selection[0]]))
     with pytest.raises(ValueError, match="no replacements"):
+        validation.prepare(args)
+    assert not args.root.exists()
+    args.selection.write_text(json.dumps(selection))
+    del gate["policy"]["margins"]["protein_local"]
+    del gate["policy"]["scale_bounds"]["protein_local"]
+    args.gate.write_text(json.dumps(gate))
+    with pytest.raises(ValueError, match="every structural and model endpoint"):
         validation.prepare(args)
     assert not args.root.exists()

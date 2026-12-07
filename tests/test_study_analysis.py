@@ -105,6 +105,32 @@ def test_variance_decomposition_keeps_calls_and_samples_distinct(monkeypatch):
     assert result["pooled_rms_sd"] ** 2 == pytest.approx(np.concatenate(calls).var(axis=0).mean())
 
 
+@pytest.mark.parametrize(
+    "endpoint,values,magnitude",
+    [
+        ("plddt", [0.0, 95.0], 10),
+        ("atom_plddt", [0.0, 0.95], 0.1),
+        ("token_pair_pae", [0.0, 31.0], 5),
+        ("ranking_score", [-100.0, 0.8], 0.1),
+        ("has_clash", [0.0, 1.0], 1),
+    ],
+)
+def test_individual_metric_damage_cannot_be_hidden_by_clipping_or_another_endpoint(
+    case, monkeypatch, endpoint, values, magnitude
+):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from analyze_equivalence import altered
+
+    coordinates = np.zeros((len(case.atoms), 3))
+    original = np.asarray(values)
+    call = [(coordinates, {endpoint: original, "unchanged": np.array(7.0)})]
+    changed = altered(call, case, "metric:" + endpoint, np.random.default_rng(1))[0]
+    assert np.array_equal(changed[0], coordinates)
+    assert np.array_equal(changed[1]["unchanged"], call[0][1]["unchanged"])
+    assert np.allclose(abs(changed[1][endpoint] - original), magnitude)
+    assert np.array_equal(call[0][1][endpoint], original)
+
+
 def test_calibration_receipts_cannot_inflate_calls_or_change_seeds(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
     from analyze_equivalence import stock_receipts

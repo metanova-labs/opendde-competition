@@ -4,26 +4,30 @@ import argparse
 import hashlib
 import inspect
 import json
-import shutil
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
-from analyze_equivalence import altered, samples
-from analyze_study import load_prediction, read_json, selected_receipts
+from analyze_equivalence import altered
+from analyze_study import read_json
+from run_study import IMAGE
 from scipy.stats import binomtest
+from validation_runs import LIMITS, case_calls, collect, inventory
 
 from opendde_competition.challenge import Case
+from opendde_competition.cli import pack
 from opendde_competition.codec import atomic_json, digest, dumps
 from opendde_competition.equivalence import EquivalencePolicy, compare_calls
-from opendde_competition.fidelity import Thresholds
+from opendde_competition.fidelity import Thresholds, validate_output
+from opendde_competition.runner import DockerRunner
 
 CONTROLS = ("stock", "ligand_20", "protein_noise_1", "confidence", "collapse", "cached_call")
 CRITERIA = {"minimum_stock_pass_fraction": 0.95, "minimum_damage_block_fraction": 0.95}
 
 
 def sources():
-    functions = (compare_calls, Thresholds, samples, load_prediction)
+    functions = (compare_calls, Thresholds, altered, validate_output, collect, DockerRunner)
     paths = {Path(inspect.getfile(f)) for f in functions} | {Path(__file__)}
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
@@ -49,6 +53,26 @@ def prepare(args):
     ) != dict.fromkeys(("small", "medium", "large"), 24):
         raise ValueError("Use all 72 reserved validation cases with no replacements")
     cases = [pool[r["system_id"]] for r in selected]
+    endpoints = sorted(cases[0]["metric_shapes"])
+    if any(sorted(row["metric_shapes"]) != endpoints for row in cases):
+        raise ValueError("Validation requires a common complete model-output contract")
+    required = set(
+        [
+            "complex",
+            "protein",
+            "ligand",
+            "pocket",
+            "interface",
+            "contacts",
+            "chemistry",
+            "diversity",
+            "protein_local",
+            "protein_chirality",
+            "joint",
+        ]
+    ) | {"model:" + key for key in endpoints}
+    if set(policy.margins) != required:
+        raise ValueError("Validation policy must cover every structural and model endpoint")
     gate_hash = digest(gate)
 
     def seeds(phase, count):
@@ -84,6 +108,8 @@ def prepare(args):
     raw = dumps(cases)
     (prepared / "cases.json").write_bytes(raw)
     atomic_json(prepared / "gate.json", gate)
+    reference = Path(__file__).resolve().parents[1] / "examples/default_opendde"
+    archive_hash = pack(reference, args.root / "reference.tar.gz")
     protocol = {
         "schema": 1,
         "purpose": "untouched scientific validation; never refit this policy on these outputs",
@@ -94,20 +120,19 @@ def prepare(args):
         "partitions": selected,
         "sessions": [r | {"mode": "stock", "steps": 200, "deterministic": False} for r in sessions],
         "samples_per_job": 5,
-        "controls": CONTROLS,
+        "controls": [*CONTROLS, *["metric:" + key for key in endpoints]],
         "criteria": CRITERIA,
         "analysis_sources": sources(),
-        "model_sources": {
-            name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ("run_study.py", "study_inference.py")
-        },
+        "collection": "fresh-stock-containers-v1",
+        "image": IMAGE,
+        "batch_size": 4,
+        "limits": asdict(LIMITS),
+        "reference_archive_sha256": archive_hash,
         "failure_policy": "Preserve every attempt; no replacement cases or favorable reruns. Infrastructure recovery must retain the original plan.",
         "stopping_rule": "Assess once after all planned calls complete. Failed criteria require a new policy and a new untouched panel, not relabeling this panel.",
         "claim_scope": "Stock reproduction and specified perturbation sensitivity, not biological noninferiority or a universal anti-cheating guarantee",
     }
     atomic_json(prepared / "protocol.json", protocol)
-    for name in ("run_study.py", "study_inference.py"):
-        shutil.copyfile(Path(__file__).with_name(name), args.root / name)
     print(
         json.dumps(
             {
@@ -131,52 +156,11 @@ def assess(args):
     if hashlib.sha256(raw).hexdigest() != plan["cases_sha256"]:
         raise ValueError("Validation cases changed")
     cases = [Case.from_dict(r) for r in json.loads(raw)]
-    expected = {
-        (s["id"], c.id, i): seed
-        for s in plan["sessions"]
-        for c in cases
-        for i, seed in enumerate(s["case_seeds"][c.id])
-    }
-    paths, adjudication = selected_receipts(args.root)
-    indexed = {}
-    for path in paths:
-        row = read_json(path)
-        key = path.parent.parent.name, row["case"], row["round"]
-        if key in indexed or row["seed"] != expected.get(key):
-            raise ValueError("Unexpected or duplicated validation call")
-        indexed[key] = row, path
-    if set(indexed) != set(expected):
-        raise ValueError("Validation is incomplete")
-    for session in plan["sessions"]:
-        complete = read_json(args.root / "runs" / session["id"] / "complete.json")
-        if complete["status"] != "complete" or complete["jobs_completed"] != len(cases) * len(
-            session["seeds"]
-        ):
-            raise ValueError("Validation session did not finish")
-        if (
-            complete["script_sha256"] != plan["model_sources"]
-            or complete["protocol_sha256"]
-            != hashlib.sha256((args.root / "prepared/protocol.json").read_bytes()).hexdigest()
-        ):
-            raise ValueError("Inference did not use the frozen validation source and protocol")
+    indexed = inventory(args.root, plan, cases)
     args.output.mkdir(parents=True, exist_ok=False)
     outcomes = []
     for case in cases:
-        calls = {}
-        inputs = []
-        for session in plan["sessions"]:
-            values = []
-            for i in range(len(session["seeds"])):
-                row, path = indexed[session["id"], case.id, i]
-                values.append(samples(load_prediction(row, path, args.root / "serialized"), case))
-                inputs.append(
-                    {
-                        "session": session["id"],
-                        "seed": row["seed"],
-                        "raw_sha256": row["artifact_sha256"],
-                    }
-                )
-            calls[session["id"]] = values
+        calls, inputs = case_calls(indexed, plan, case)
         alignment = Thresholds(metric_absolute={k: 1 for k in case.metric_shapes})
         seed = int.from_bytes(hashlib.sha256(case.id.encode()).digest()[:8], "big")
         report = {"case": case.id, "stratum": case.stratum, "inputs": inputs, "controls": {}}
@@ -225,7 +209,8 @@ def assess(args):
             ).hexdigest(),
             "coordinates": gate["coordinates"],
             "analysis_sources": sources(),
-            "adjudication": adjudication,
+            "collection": plan["collection"],
+            "execution": read_json(args.root / "complete.json"),
             "cases": outcomes,
             "counts": counts,
             "criteria": plan["criteria"],
@@ -241,17 +226,23 @@ def assess(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "assess"))
+    parser.add_argument("command", choices=("prepare", "collect", "assess"))
     parser.add_argument("root", type=Path)
     parser.add_argument("--gate", type=Path)
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--pool", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--assets", type=Path)
+    parser.add_argument("--deadline")
     args = parser.parse_args()
     if args.command == "prepare":
         if not all((args.gate, args.selection, args.pool)):
             parser.error("Preparation requires gate, selection and pool")
         prepare(args)
+    elif args.command == "collect":
+        if not args.assets or not args.deadline:
+            parser.error("Collection requires assets and a bounded deadline")
+        collect(args)
     else:
         if args.output is None:
             parser.error("Assessment requires an output directory")

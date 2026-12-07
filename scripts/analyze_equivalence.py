@@ -73,6 +73,18 @@ def altered(call, case, kind, rng):
             x[list(case.ligand)] += [float(kind.split("_")[1]), 0, 0]
         elif kind == "protein_noise_1":
             x[list(case.receptor)] += rng.normal(size=(len(case.receptor), 3)) / 3**0.5
+        elif kind.startswith("metric:"):
+            key = kind.removeprefix("metric:")
+            value = metrics[key]
+            if key == "has_clash":
+                metrics[key] = 1 - value
+            elif "pae" in key or "pde" in key:
+                metrics[key] = value + 5
+            elif key == "ranking_score":
+                metrics[key] = value - 0.1
+            else:
+                maximum, change = (100, 10) if key == "plddt" else (1, 0.1)
+                metrics[key] = np.where(value <= maximum - change, value + change, value - change)
         elif kind == "confidence":
             for key in metrics:
                 if key == "plddt":
@@ -147,6 +159,7 @@ def main():
     parser.add_argument("--candidate-root", type=Path)
     parser.add_argument("--candidate-structures", type=Path)
     parser.add_argument("--minimum-spread-ratio", type=float, default=0.1)
+    parser.add_argument("--individual-metrics", action="store_true")
     args = parser.parse_args()
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
@@ -180,6 +193,7 @@ def main():
             "feature_version": 2,
             "paired_bootstrap": args.paired,
             "minimum_spread_ratio": args.minimum_spread_ratio,
+            "individual_metric_controls": args.individual_metrics,
             "seed_design": "same seed pairs in separate processes"
             if candidate_indexed is not None
             else "distinct seeds in the two calibration comparison groups",
@@ -264,7 +278,7 @@ def main():
             "comparisons": {},
         }
         seed = int.from_bytes(hashlib.sha256(case.id.encode()).digest()[:8], "big")
-        for kind in (
+        controls = [
             "stock",
             "ligand_2",
             "ligand_5",
@@ -274,7 +288,10 @@ def main():
             "confidence_shuffle",
             "collapse",
             "cached_call",
-        ):
+        ]
+        if args.individual_metrics:
+            controls.extend("metric:" + key for key in case.metric_shapes)
+        for kind in controls:
             rng = np.random.default_rng(seed)
             candidate = calls[8 + args.calls :]
             if kind == "cached_call":

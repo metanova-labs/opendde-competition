@@ -4,9 +4,9 @@
 
 - Work in this private repository and retain the current conversation as the project context.
 - Build the competition scaffold, not an optimized OpenDDE submission.
-- Do not access or change the running Nova Services submission API yet. Develop the future integration against fixtures and a mock service.
+- Keep the running Nova Services submission API untouched. Implement shared-competition uploads on a separate submission API branch and test the complete flow against isolated real services.
 - Do not deploy into existing Blueprint competitions or alter their state.
-- GPU rental through Lium is authorized for inference, sandbox, evaluator, and mock-submission testing, including a persistent Docker-capable development worker. The user explicitly authorized a new total cap of $100 on December 4. Set an automatic expiry, track costs, and reconcile cleanup.
+- GPU rental through Lium is authorized for inference, sandbox, evaluator, and mock-submission testing, including a persistent Docker-capable development worker. The cumulative authorized testing cap is $100, including prior campaigns. Set an automatic expiry, track costs, and reconcile cleanup.
 - Rewards and payouts are excluded.
 - No claim that cheating is impossible: define a threat model, enforce boundaries, and document residual risks.
 
@@ -37,8 +37,8 @@ Compare complete ensembles with one-to-one sample assignment, valid ligand atom 
 
 Separate calibration and held-out validation. Measure default-versus-default false rejection and sensitivity to deliberately degraded or malformed outputs. A small global RMSD or a nearest-reference match alone is insufficient. Keep thresholds versioned and configurable; fail closed or label results noncompetitive until calibration is approved. Fidelity is agreement with the reference, not proven biological accuracy.
 
-## Future integration
+## Shared submission integration
 
-Reuse Blueprint upload/archive handling, restricted entry-point execution, output collection, result persistence, and cleanup where verified. The saved implementation currently uses epoch-based submission retrieval; do not assume a webhook or contest namespace exists. Define a mock adapter now and investigate polling/webhook/contest separation later without touching the live API in this phase.
+Reuse Blueprint upload/archive handling, restricted entry-point execution, output collection, result persistence, and cleanup where verified. The shared upload endpoint must require explicit OpenDDE competition selection, preserve Blueprint behavior, debit the same credit balance exactly once, and save immutable archives in a separate private bucket. A small durable outbox delivers committed uploads to the competition API; the always-running GPU worker polls that API. No webhook or additional queue product is required. Isolated staging may use generated accounts and test credits, with reconciliation at campaign close.
 
 Submission-triggered evaluation means queue promptly and run when resources are free, not unlimited parallel execution. Persist job state, retries, failure classification, and evidence across restarts. Limit feedback and rotate hidden challenges to mitigate adaptive leakage and memorization; random selection alone cannot prove inputs were unseen in training.

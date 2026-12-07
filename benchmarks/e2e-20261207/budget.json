@@ -8,7 +8,7 @@
     "hours": 24.000000000066226,
     "max_usd": 20.880000000057617
   },
-  "cumulative_ceiling_usd": 66.54607584719095,
+  "cumulative_ceiling_usd": 73.54607584719095,
   "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project.",
   "extension": {
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
@@ -20,5 +20,13 @@
     "projected_cumulative_charge": 66.54607584719095,
     "authorized_cap": 100,
     "estimate_not_final_billing": true
+  },
+  "additional_reserved_usd": 7,
+  "research_archive": {
+    "bucket": "opendde-research-20261207-5ca996d71ea74837",
+    "region": "us-east-1",
+    "maximum_bytes": 51539607552,
+    "retention_days": 30,
+    "reserved_usd": 7
   }
 }

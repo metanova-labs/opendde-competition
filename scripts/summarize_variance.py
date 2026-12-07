@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 
 import numpy as np
-from analyze_equivalence import samples, stock_receipts
+from analyze_equivalence import analysis_provenance, samples, stock_receipts
 from analyze_study import load_prediction, native_metrics, read_json
 
 from opendde_competition.challenge import Case
@@ -50,6 +50,8 @@ def main():
     report = {
         "scope": "Descriptive calibration data only; no tolerances or equivalence claims",
         "coordinate_scope": "stock serialization" if args.structures else "raw model tensor",
+        "feature_version": 2,
+        "analysis": analysis_provenance(),
         "protocol_sha256": hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
         "analysis_sha256": {
             name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
@@ -81,6 +83,7 @@ def main():
                     anchor,
                     case,
                     Thresholds(metric_absolute={k: 1 for k in case.metric_shapes}),
+                    version=2,
                 )
             )
             if case.id in truths:

@@ -2,17 +2,25 @@
 
 import argparse
 import hashlib
+import inspect
 import json
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+import scipy
 from analyze_study import load_prediction, native_metrics, read_json, selected_receipts
 from scipy.spatial.distance import cdist
 
 from opendde_competition.challenge import Case
 from opendde_competition.codec import atomic_json
-from opendde_competition.equivalence import EquivalencePolicy, bounds, call_kernel, features
+from opendde_competition.equivalence import (
+    EquivalencePolicy,
+    bounds,
+    call_kernel,
+    features,
+    spread_bounds,
+)
 from opendde_competition.fidelity import Thresholds
 
 
@@ -31,6 +39,12 @@ def samples(values, case):
 
 
 def scale_bounds(endpoint):
+    if endpoint == "joint":
+        return 1.0, 1.0
+    if endpoint == "protein_local":
+        return 0.05, 5.0
+    if endpoint == "protein_chirality":
+        return 0.01, 2.0
     if endpoint in {"complex", "protein", "pocket"}:
         return 0.05, 50.0
     if endpoint in {"ligand", "interface", "diversity"}:
@@ -61,10 +75,18 @@ def altered(call, case, kind, rng):
             for key in metrics:
                 if key == "plddt":
                     metrics[key] = np.maximum(0, metrics[key] - 10)
-                elif "plddt" in key or "ptm" in key or key == "ranking_score":
+                elif "plddt" in key or "ptm" in key:
                     metrics[key] = np.maximum(0, metrics[key] - 0.1)
                 elif "pae" in key or "pde" in key:
                     metrics[key] += 5
+                elif key == "ranking_score":
+                    metrics[key] -= 0.1
+                elif key == "has_clash":
+                    metrics[key] = 1 - metrics[key]
+                elif key in {"contact_probs", "disorder"}:
+                    metrics[key] = np.minimum(1, metrics[key] + 0.1)
+                else:
+                    raise ValueError("No declared perturbation for " + key)
         else:
             raise ValueError(kind)
         result.append((x, metrics))
@@ -97,6 +119,20 @@ def stock_receipts(root, protocol, case_ids):
     return indexed, adjudication
 
 
+def analysis_provenance():
+    paths = [
+        Path(__file__),
+        Path(__file__).with_name("analyze_study.py"),
+        Path(inspect.getfile(features)),
+        Path(inspect.getfile(Thresholds)),
+    ]
+    return {
+        "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -105,6 +141,10 @@ def main():
     parser.add_argument("--case")
     parser.add_argument("--native", type=Path)
     parser.add_argument("--structures", type=Path)
+    parser.add_argument("--paired", action="store_true")
+    parser.add_argument("--candidate-root", type=Path)
+    parser.add_argument("--candidate-structures", type=Path)
+    parser.add_argument("--minimum-spread-ratio", type=float, default=0.1)
     args = parser.parse_args()
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
@@ -117,12 +157,31 @@ def main():
     if any(case.id not in allowed for case in cases):
         raise ValueError("This exploratory script must not open held-out validation predictions")
     indexed, adjudication = stock_receipts(args.root, protocol, {case.id for case in cases})
+    candidate_indexed, candidate_protocol = None, None
+    if args.candidate_root:
+        if args.candidate_root.resolve() == args.root.resolve() or bool(args.structures) != bool(
+            args.candidate_structures
+        ):
+            parser.error("Use a separate candidate session and matching coordinate semantics")
+        candidate_protocol = read_json(args.candidate_root / "prepared/protocol.json")
+        if candidate_protocol["cases_sha256"] != protocol["cases_sha256"]:
+            parser.error("Paired calibration inputs differ")
+        candidate_indexed, _ = stock_receipts(
+            args.candidate_root, candidate_protocol, {case.id for case in cases}
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     atomic_json(
         args.output / "scope.json",
         {
             "approved": False,
             "partition": "calibration",
+            "feature_version": 2,
+            "paired_bootstrap": args.paired,
+            "minimum_spread_ratio": args.minimum_spread_ratio,
+            "seed_design": "same seed pairs in separate processes"
+            if candidate_indexed is not None
+            else "distinct seeds in the two calibration comparison groups",
+            "analysis": analysis_provenance(),
             "adjudication": adjudication,
             "calls_per_group": args.calls,
             "calibration_calls": 8,
@@ -132,31 +191,62 @@ def main():
             ).hexdigest(),
             "perturbations_are_inference": False,
             "coordinate_scope": "stock serialization" if args.structures else "raw model tensor",
+            "candidate_protocol_sha256": hashlib.sha256(
+                (args.candidate_root / "prepared/protocol.json").read_bytes()
+            ).hexdigest()
+            if args.candidate_root
+            else None,
         },
     )
     for case in cases:
         if args.case and args.case != case.id:
             continue
         rows = sorted(indexed[case.id], key=lambda pair: (pair[0]["session"], pair[0]["round"]))
-        if len(rows) < 8 + 2 * args.calls:
+        required = 8 + args.calls if candidate_indexed is not None else 8 + 2 * args.calls
+        if len(rows) < required:
             print(
                 json.dumps({"case": case.id, "status": "awaiting_calls", "available": len(rows)}),
                 flush=True,
             )
             continue
-        rows = rows[: 8 + 2 * args.calls]
+        rows = rows[:required]
         calls = [samples(load_prediction(row, path, args.structures), case) for row, path in rows]
+        paired_rows = []
+        if candidate_indexed is not None:
+            paired_rows = sorted(
+                candidate_indexed[case.id], key=lambda pair: (pair[0]["session"], pair[0]["round"])
+            )[: args.calls]
+            if [r["seed"] for r, _ in paired_rows] != [r["seed"] for r, _ in rows[8:]]:
+                raise ValueError("Candidate calls are not the complete planned seed pairs")
+            calls.extend(
+                samples(load_prediction(row, path, args.candidate_structures), case)
+                for row, path in paired_rows
+            )
         alignment = Thresholds(metric_absolute={key: 1 for key in case.metric_shapes})
         anchor = calls[0][0]
         reference_features = [
-            features(call, anchor, case, alignment) for call in calls[: 8 + args.calls]
+            features(call, anchor, case, alignment, version=2) for call in calls[: 8 + args.calls]
         ]
-        endpoints = reference_features[0].keys()
+        endpoints = [*reference_features[0], "joint"]
         policy = EquivalencePolicy(
             {key: 1 for key in endpoints},
             {key: scale_bounds(key) for key in endpoints},
             minimum_calls=args.calls,
+            feature_version=2,
+            paired=args.paired,
+            minimum_spread_ratio=args.minimum_spread_ratio,
         )
+        scales = {}
+        for endpoint in reference_features[0]:
+            calibration = np.concatenate([row[endpoint] for row in reference_features[:8]])
+            distances = cdist(calibration, calibration, "sqeuclidean") / calibration.shape[1]
+            typical = float(np.sqrt(np.median(distances[np.triu_indices(len(calibration), 1)])))
+            scales[endpoint] = {
+                "reference_scale": typical,
+                "bandwidth": float(np.clip(typical, *policy.scale_bounds[endpoint])),
+                "reference_supported": typical <= policy.scale_bounds[endpoint][1],
+                "descriptive_reference_rms_std": float(np.sqrt(np.var(calibration, axis=0).mean())),
+            }
         report = {
             "case": case.id,
             "stratum": case.stratum,
@@ -167,7 +257,7 @@ def main():
                     "seed": row["seed"],
                     "session": row["session"],
                 }
-                for row, _ in rows
+                for row, _ in [*rows, *paired_rows]
             ],
             "comparisons": {},
         }
@@ -188,27 +278,31 @@ def main():
                 candidate = [candidate[0]] * len(candidate)
             elif kind != "stock":
                 candidate = [altered(call, case, kind, rng) for call in candidate]
-            candidate_features = [features(call, anchor, case, alignment) for call in candidate]
+            candidate_features = [
+                features(call, anchor, case, alignment, version=2) for call in candidate
+            ]
             results = {}
             for endpoint in endpoints:
-                calibration = np.concatenate([row[endpoint] for row in reference_features[:8]])
-                distances = cdist(calibration, calibration, "sqeuclidean") / calibration.shape[1]
-                typical = float(np.sqrt(np.median(distances[np.triu_indices(len(calibration), 1)])))
-                bandwidth = float(np.clip(typical, *policy.scale_bounds[endpoint]))
-                kernel = call_kernel(
-                    [row[endpoint] for row in reference_features[8:] + candidate_features],
-                    bandwidth,
+                tested = reference_features[8:] + candidate_features
+                if endpoint == "joint":
+                    kernel = call_kernel(tested, {k: v["bandwidth"] for k, v in scales.items()})
+                    metadata = {
+                        "reference_scale": 1.0,
+                        "bandwidth": 1.0,
+                        "reference_supported": all(
+                            v["reference_supported"] for v in scales.values()
+                        ),
+                    }
+                else:
+                    metadata = scales[endpoint]
+                    kernel = call_kernel([row[endpoint] for row in tested], metadata["bandwidth"])
+                results[endpoint] = (
+                    bounds(kernel, args.calls, policy, np.random.default_rng(seed)) | metadata
                 )
-                results[endpoint] = bounds(
-                    kernel, args.calls, policy, np.random.default_rng(seed)
-                ) | {
-                    "reference_scale": typical,
-                    "bandwidth": bandwidth,
-                    "reference_supported": typical <= policy.scale_bounds[endpoint][1],
-                    "descriptive_reference_rms_std": float(
-                        np.sqrt(np.var(calibration, axis=0).mean())
-                    ),
-                }
+                if endpoint in {"protein", "ligand", "interface", "diversity", "joint"}:
+                    results[endpoint]["spread"] = spread_bounds(
+                        kernel, args.calls, policy, np.random.default_rng(seed)
+                    )
             report["comparisons"][kind] = results
             if case.id in truths:
                 observed = [

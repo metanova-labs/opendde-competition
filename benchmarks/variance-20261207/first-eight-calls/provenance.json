@@ -1,0 +1,13 @@
+{
+  "report_sha256": "34110422324cc23cda3b068895c08175d691e4e36560a5230dfac4b27aadd519",
+  "script_sha256": "7c748990561a588f8cc235a72cade4d84920cba0fb7941ad4c5c98120d2c2a6b",
+  "cases": 24,
+  "calls_per_case": 8,
+  "structures": 960,
+  "alignment": "all receptor atoms and valid chemical symmetries relative to first stock sample",
+  "aggregation": "population variance decomposition, then RMS across endpoint elements; positional RMSF equals sqrt(3) times scalar coordinate RMS SD",
+  "uncertainty": "descriptive figures, not confidence intervals or fidelity acceptance limits",
+  "coordinate_scope": "stock serialization",
+  "feature_version": 1,
+  "inputs": "one protein chain plus CCD ligand; stock v2 bf16, 10 cycles, 200 steps; no MSA, templates or site guidance"
+}

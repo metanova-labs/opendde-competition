@@ -6,6 +6,12 @@
 
 Collection measures stock behavior. Research session timings do not establish competition speed, and repeatability does not establish experimental accuracy.
 
+## First eight calls per target
+
+The first completed descriptive slice contains 192 calls and 960 structures across all 24 calibration cases. The [structural plot](first-eight-calls/structural-variance.png), [27-endpoint plot](first-eight-calls/all-endpoint-variance.png), [variance decomposition](first-eight-calls/variance-decomposition.png), and [numeric table](first-eight-calls/variance.csv) use stock-serialized coordinates. They cover the initial feature version; the subsequent version adds two local protein-geometry endpoints. No held-out predictions are included and these plots are not acceptance limits.
+
+For example, receptor-aligned ligand positional RMSF is 0.190 Å in 9HBG, 0.963 Å in 4DVW and 22.231 Å in 4IB2. Protein positional RMSF ranges from 0.506 Å in 4DVW to 16.021 Å in 7QK9. A larger protein is not necessarily less stable: 4DVW has 353 residues, while several smaller targets vary much more. Tensor plots report RMS standard deviation across elements, not the standard deviation of a scalar average confidence. All reported variances use the population denominator for descriptive decomposition; calls remain the statistical units for inference.
+
 ## Serialization audit during calibration
 
 The collection preserves raw model tensors before the stock dumper. The initial adapter called the stock dumper but then returned those raw tensors. Inspection of the pinned release showed that the structure writer repairs invalid terminal OXT coordinates on a copy; those changes are absent from raw tensor coordinates. This affects receptor termini and the amino-acid ligand in 4IB2. Raw 4IB2 had 32 of its first 40 C–OXT distances above 5 Å; this is not a claim about the serialized stock CIF files.

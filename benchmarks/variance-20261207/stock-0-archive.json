@@ -1,0 +1,22 @@
+{
+  "session": "stock-0",
+  "completed_calls": 384,
+  "structures": 1920,
+  "bytes": 1783592960,
+  "manifest_sha256": "a553e6c2eab1ee09d88346b8c42cf57c1e67df23ed75b875ec02cb28d334ea48",
+  "chunks": [
+    {
+      "name": "archive.part0000",
+      "sha256": "76ca179813311542439d78a254d408cdf87f5769abc88c62ddd5af747e77463f",
+      "bytes": 1073741824
+    },
+    {
+      "name": "archive.part0001",
+      "sha256": "eea2cc43fd67c34e7e25ec51a4aa9e066a0a5b11ea385192197bb31e8afc0477",
+      "bytes": 709851136
+    }
+  ],
+  "verification": "S3 server SHA256, size and AES256 verified; private data-only archive",
+  "retention_days": 30,
+  "contains_private_code": false
+}

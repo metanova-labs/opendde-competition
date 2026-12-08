@@ -1,0 +1,217 @@
+{
+  "created_at": "2026-12-08T06:44:49.299527+00:00",
+  "scope": "Planning estimate only, not a performance benchmark, upper cost bound, or fidelity assessment. No validation inference or predictions inspected.",
+  "method": "Nonnegative quadratic token-count fit on 24 same-A100 research medians, checked by leave-one-case-out prediction; additive prediction overhead from two observed fresh batches; fresh setup median. Holdout uses all 72 frozen input sizes. Final flow assumes four stratified cases per random draw; actual three-to-five case draws may differ.",
+  "limitations": [
+    "Only two fresh batch profiles observed; one is incomplete.",
+    "Timing estimates exclude unknown cooling, infrastructure delays and failure recovery.",
+    "Three-hour allowance is a planning reserve for analysis, backup and final accounting, not a measured duration.",
+    "Auto-termination and the cumulative spending guard, not this fit, enforce the budget."
+  ],
+  "coefficient_seconds_per_scaled_token_polynomial": [
+    2.7523296311328687,
+    0.0,
+    1.4177877400810381
+  ],
+  "leave_one_out": [
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "measured": 17.888872819487005,
+      "predicted": 18.804545971407553,
+      "absolute_relative_error": 0.0511867439139637
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "measured": 43.03602111944929,
+      "predicted": 40.294838805463705,
+      "absolute_relative_error": 0.06369506851893329
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "measured": 13.931939620990306,
+      "predicted": 14.282935740664795,
+      "absolute_relative_error": 0.025193629115767002
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "measured": 6.624081143527292,
+      "predicted": 5.316981043563974,
+      "absolute_relative_error": 0.19732549641855582
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "measured": 17.2694654839579,
+      "predicted": 17.55727581498337,
+      "absolute_relative_error": 0.01666585056108563
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "measured": 7.487774146953598,
+      "predicted": 7.78060923960588,
+      "absolute_relative_error": 0.03910843020972027
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "measured": 21.3825457385974,
+      "predicted": 22.906317201555566,
+      "absolute_relative_error": 0.0712623969842666
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "measured": 21.6245469924761,
+      "predicted": 23.592499500422043,
+      "absolute_relative_error": 0.09100549059504745
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "measured": 11.50048575096298,
+      "predicted": 11.84250744022848,
+      "absolute_relative_error": 0.029739760273765983
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "measured": 6.864735592040233,
+      "predicted": 6.695387307381601,
+      "absolute_relative_error": 0.02466930916538053
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "measured": 8.557111699366942,
+      "predicted": 8.967172430095628,
+      "absolute_relative_error": 0.047920460213114024
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "measured": 18.281445553409867,
+      "predicted": 19.087017983035466,
+      "absolute_relative_error": 0.044065029063051465
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "measured": 8.300884964526631,
+      "predicted": 8.919289382416048,
+      "absolute_relative_error": 0.07449861316379326
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "measured": 6.7007771340431646,
+      "predicted": 5.310874634934729,
+      "absolute_relative_error": 0.20742407504452934
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "measured": 6.816934622009285,
+      "predicted": 6.851984085652663,
+      "absolute_relative_error": 0.005141528500246494
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "measured": 7.021244243951514,
+      "predicted": 7.367134066148175,
+      "absolute_relative_error": 0.049263322878224776
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "measured": 6.1487838755128905,
+      "predicted": 4.947113310781715,
+      "absolute_relative_error": 0.19543223327733897
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "measured": 16.115751631441526,
+      "predicted": 17.325544577940004,
+      "absolute_relative_error": 0.0750689743901361
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "measured": 42.821752785588615,
+      "predicted": 40.19532827398787,
+      "absolute_relative_error": 0.06133388618516924
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "measured": 14.820808743592352,
+      "predicted": 15.365846573277839,
+      "absolute_relative_error": 0.0367751746287887
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "measured": 6.576555475476198,
+      "predicted": 5.363229681108578,
+      "absolute_relative_error": 0.18449259629787657
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "measured": 17.96453449886758,
+      "predicted": 18.901364286099597,
+      "absolute_relative_error": 0.05214884845978459
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "measured": 6.09271394344978,
+      "predicted": 4.090845988482693,
+      "absolute_relative_error": 0.32856752730353883
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "measured": 7.427392422454432,
+      "predicted": 7.7279849003313394,
+      "absolute_relative_error": 0.04047079523739167
+    }
+  ],
+  "loo_median_absolute_relative_error": 0.05166779618687414,
+  "loo_max_absolute_relative_error": 0.32856752730353883,
+  "fresh_batch_prediction_overheads_seconds": [
+    15.072806962416507,
+    15.607305156067014
+  ],
+  "setup_median_seconds": 46.21538718789816,
+  "fresh_executions_observed": 73,
+  "calibration_total_hours_estimate": 9.891573806471165,
+  "calibration_remaining_hours_estimate": 7.64203614561217,
+  "holdout_token_range": [
+    110,
+    598
+  ],
+  "scenarios": [
+    {
+      "paired_calls": 8,
+      "holdout_executions": 468,
+      "holdout_hours_estimate": 16.60937733422392,
+      "three_upload_executions": 102,
+      "three_upload_hours_estimate": 3.709764329525433,
+      "remaining_hours_with_three_hour_analysis_preservation_allowance": 30.961177809361526
+    },
+    {
+      "paired_calls": 12,
+      "holdout_executions": 612,
+      "holdout_hours_estimate": 21.719954975523592,
+      "three_upload_executions": 138,
+      "three_upload_hours_estimate": 5.038700759554017,
+      "remaining_hours_with_three_hour_analysis_preservation_allowance": 37.40069188068978
+    },
+    {
+      "paired_calls": 16,
+      "holdout_executions": 756,
+      "holdout_hours_estimate": 26.830532616823255,
+      "three_upload_executions": 174,
+      "three_upload_hours_estimate": 6.367637189582601,
+      "remaining_hours_with_three_hour_analysis_preservation_allowance": 43.84020595201803
+    },
+    {
+      "paired_calls": 20,
+      "holdout_executions": 900,
+      "holdout_hours_estimate": 31.941110258122926,
+      "three_upload_executions": 210,
+      "three_upload_hours_estimate": 7.696573619611185,
+      "remaining_hours_with_three_hour_analysis_preservation_allowance": 50.279720023346286
+    }
+  ],
+  "inputs_sha256": {
+    "artifacts/variance-20261207/research-timing-summary.json": "6ad1fda7e6411562e31b0eb3634a47a6c3b9b2a5af8aff7b3bddc433210df000",
+    "artifacts/variance-20261207/fresh-timing-snapshot.json": "bb32e50eed4e78ec8e33dd1d7f1b03026b72c42be69418797522ca6e097172b7",
+    "benchmarks/variance-20261207/selection.json": "b9184a8a0a40ba3578068111862010209a09fb53c9e7ac3c7e4176aab27cde7e",
+    "artifacts/study-20261204/full-metrics-pool/cases.json.gz": "7bd8f928b9da0cf0263dcb0b2454bd3cd784320f93469f1c462f4a51bdf7151f"
+  },
+  "script_sha256": "8cb455bc094eb8bb1d9db94143b77b241949b73a5912dd9c36e59fe653ef9dca"
+}

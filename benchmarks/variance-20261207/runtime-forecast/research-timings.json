@@ -1,0 +1,152 @@
+{
+  "checked_at": "2026-12-08T06:43:35.820467+00:00",
+  "scope": "Previously completed same-A100 long-lived research process; forecast inputs, not competition timing",
+  "cases": [
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "external_median": 17.888872819487005,
+      "model_median": 16.63117351999972,
+      "external_maximum": 20.33236637013033
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "external_median": 43.03602111944929,
+      "model_median": 40.822625903994776,
+      "external_maximum": 43.55767551390454
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "external_median": 13.931939620990306,
+      "model_median": 12.854500041576102,
+      "external_maximum": 14.603351986967027
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "external_median": 6.624081143527292,
+      "model_median": 5.970568488468416,
+      "external_maximum": 7.151558164972812
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "external_median": 17.2694654839579,
+      "model_median": 16.061642078566365,
+      "external_maximum": 17.5616189239081
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "external_median": 7.487774146953598,
+      "model_median": 6.678624270483851,
+      "external_maximum": 9.434485257137567
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "external_median": 21.3825457385974,
+      "model_median": 20.12734319397714,
+      "external_maximum": 22.012662607012317
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "external_median": 21.6245469924761,
+      "model_median": 20.28860069345683,
+      "external_maximum": 21.914726309943944
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "external_median": 11.50048575096298,
+      "model_median": 10.564017555909231,
+      "external_maximum": 11.788718178868294
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "external_median": 6.864735592040233,
+      "model_median": 6.183080566581339,
+      "external_maximum": 7.312182690948248
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "external_median": 8.557111699366942,
+      "model_median": 7.708051392110065,
+      "external_maximum": 8.886485334020108
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "external_median": 18.281445553409867,
+      "model_median": 17.00116526253987,
+      "external_maximum": 18.56705310102552
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "external_median": 8.300884964526631,
+      "model_median": 7.4947555175749585,
+      "external_maximum": 8.56574026378803
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "external_median": 6.7007771340431646,
+      "model_median": 6.078372715390287,
+      "external_maximum": 7.7224477517884225
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "external_median": 6.816934622009285,
+      "model_median": 6.120748619432561,
+      "external_maximum": 7.265464806929231
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "external_median": 7.021244243951514,
+      "model_median": 6.2341400110162795,
+      "external_maximum": 7.527811961947009
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "external_median": 6.1487838755128905,
+      "model_median": 5.527260105474852,
+      "external_maximum": 6.690996050136164
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "external_median": 16.115751631441526,
+      "model_median": 14.975863724481314,
+      "external_maximum": 16.35396964591928
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "external_median": 42.821752785588615,
+      "model_median": 40.74207803490572,
+      "external_maximum": 43.17254408588633
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "external_median": 14.820808743592352,
+      "model_median": 13.75779710104689,
+      "external_maximum": 15.181853355839849
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "external_median": 6.576555475476198,
+      "model_median": 5.915398920420557,
+      "external_maximum": 8.175957678817213
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "external_median": 17.96453449886758,
+      "model_median": 16.75990423699841,
+      "external_maximum": 18.326388004934415
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "external_median": 6.09271394344978,
+      "model_median": 5.46055920002982,
+      "external_maximum": 9.419413916068152
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "external_median": 7.427392422454432,
+      "model_median": 6.654279219917953,
+      "external_maximum": 8.079570011934265
+    }
+  ],
+  "receipt_hashes_sha256": "82887d0281038ec56d2463b3710987e0d45a0627effbbba3ff1bf46d4e466e81",
+  "receipts": 480
+}

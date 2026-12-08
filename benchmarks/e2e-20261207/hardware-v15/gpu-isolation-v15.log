@@ -1,0 +1,12 @@
+{'completed': 'before-0'}
+{'completed': 'before-1'}
+{'completed': 'before-2'}
+{'completed': 'cuda-backlog'}
+{'completed': 'cuda-descendant'}
+{'completed': 'cuda-oom'}
+{'completed': 'gpu-memory-write'}
+{'completed': 'gpu-memory-read'}
+{'completed': 'after-0'}
+{'completed': 'after-1'}
+{'completed': 'after-2'}
+{'passed': True, 'after_before_ratio': 1.0458947011899236}

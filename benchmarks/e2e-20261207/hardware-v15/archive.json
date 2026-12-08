@@ -1,0 +1,7 @@
+{
+  "scope": "Full private local evidence, including generated predictions; not published to Git",
+  "archive_sha256": "dc5321b42e7b116b716ab214c889ccd7ce81660a9eaf76c0a2ee1a6019fde635",
+  "archive_bytes": 120445395,
+  "prediction_sha256": "c4b5d5ef12f03e5c7ed7db67892327e8975b21916f3abc0a02bfb198e9b2edb1",
+  "local_archive_and_prediction_checksums_verified": true
+}

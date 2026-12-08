@@ -42,7 +42,7 @@ The eight non-reference calls are compared to the first stock ensemble. Each plo
 
 The latest complete Linux evaluator run passed **197 tests with no skips**, including six real Docker boundary checks and the research comparison tests. The competition API passed **109 tests with three explicit opt-in skips**, using PostgreSQL, verified-TLS MinIO, scoped storage permissions, evaluator integration and backup/restore. The submission image passed **11 competition/upload tests and 60 legacy credit checks**. Counts describe separate invocations and are not additive.
 
-[Exact source identities, logs and earlier test-bundle failures](service-regression-v16/README.md) are retained. These checks do not approve the scientific policy. Real GPU abuse/cleanup acceptance is queued after scientific collection releases the GPU. The [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
+[Exact source identities, logs and earlier test-bundle failures](service-regression-v16/README.md) are retained. These checks do not approve the scientific policy. The [executed hardware acceptance](hardware-v15/README.md) passed the maximal-output model batch and all 11 CUDA cleanup probes. Competitive timing calibration remains separate. The [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
 
 ## Recovery rerun with current reference assessment
 

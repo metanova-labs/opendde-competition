@@ -1,0 +1,10 @@
+{
+  "bundle_sha256": "ff03101517d32399eb8f783dee6d4dbcdfe38891fe1aa2e89ba34e5805cc8695",
+  "files": {
+    "scripts/check_model_envelope.py": "cf681903abbbea715e4e030e4c4ca7ef0d56d316b90d6cb07fda68df7fbcf116",
+    "scripts/run_gpu_isolation.py": "a89a11a3ca40cc8d97a76d2e1e14e80c71614e2ce74dcf0e22c2922d4a281cb5",
+    "src/opendde_competition/runner.py": "c1a57e4c90d8089de839ea5ea88986b83a6675d482a3aaaa05c13dfbf4d7be7b",
+    "examples/default_opendde/main.py": "600615cec02b452bf12cc6ea8381936237bdba2c3dcbd9b6b5f35d7832c08e0b",
+    "examples/default_opendde/settings.json": "b96d1605d1081d91a290f841f4a97dc50163b8582d7ffc0a5543041b94ef29d1"
+  }
+}

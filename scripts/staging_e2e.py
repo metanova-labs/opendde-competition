@@ -9,6 +9,7 @@ import hashlib
 import heapq
 import json
 import os
+import secrets
 import socket
 import ssl
 import subprocess
@@ -747,6 +748,32 @@ def main():
                 raise TimeoutError("Staging evaluation deadline")
             history = [api.request("GET", f"/v1/evaluations/{e['id']}") for e in evaluations]
             atomic_json(evidence / "history.json", history)
+            operations = api.request("GET", "/v1/operations")
+            assert not operations["quarantined"] and not operations["active_attempts"]
+            assert operations["cleanup_pending"]["count"] == 0
+            assert {row["state"] for row in operations["queue"]} <= {"finished", "interrupted"}
+            claimant = ApiClient(api_url, evaluator_key, ca_file=str(private / "public.crt"))
+            try:
+                assert (
+                    claimant.request(
+                        "POST",
+                        "/v1/claims",
+                        {"request_id": str(uuid.uuid4()), "token": secrets.token_urlsafe(32)},
+                    )["job"]
+                    is None
+                )
+            finally:
+                claimant.close()
+            atomic_json(
+                evidence / "completion-check.json",
+                {
+                    "fresh_authenticated_claim_returned_no_job": True,
+                    "active_attempts": 0,
+                    "cleanup_pending": 0,
+                    "queue": operations["queue"],
+                    "completed_records_retained": len(history),
+                },
+            )
             if single:
                 artifacts = set()
                 for evaluation in history:
@@ -866,10 +893,14 @@ def main():
                     process.wait()
             for log in logs:
                 log.close()
-            runner.recover()
-            database.revoke_key(reviewer_key["id"])
-            reviewer.close()
-            api.close()
+            try:
+                runner.recover()
+            finally:
+                try:
+                    database.revoke_key(reviewer_key["id"])
+                finally:
+                    reviewer.close()
+                    api.close()
 
 
 if __name__ == "__main__":

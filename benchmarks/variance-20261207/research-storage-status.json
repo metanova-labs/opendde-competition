@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-08T03:57:59.407580+00:00",
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "objects": 17,
+  "stored_bytes": 7803854504,
+  "maximum_bytes": 51539607552,
+  "remaining_bytes": 43735753048,
+  "local_free_bytes": 14315159552,
+  "scope": "Object metadata inventory; per-session receipts separately verify checksums and encryption."
+}

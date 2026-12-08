@@ -1,0 +1,22 @@
+{
+  "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "created_at": "2026-12-07T19:57:50.902097",
+  "billed_until": "2026-12-08T04:00:12.051301",
+  "billed_seconds": 28930.227800999994,
+  "total": 6.991471718575002,
+  "removed": false,
+  "price_segments": [
+    {
+      "price_per_hour": 0.87,
+      "billed_seconds": 28930.227800999994,
+      "amount": 6.991471718575002
+    }
+  ],
+  "prior_lium_reported_usd": 10.666075847133333,
+  "combined_lium_reported_usd": 17.657547565708335,
+  "prior_aws_reserved_usd": 35,
+  "research_storage_reserved_usd": 7,
+  "cumulative_ceiling_usd": 87.46607584719095,
+  "scope": "Reported Lium usage through billed_until; AWS and storage remain conservative reservations, not attributed final charges."
+}

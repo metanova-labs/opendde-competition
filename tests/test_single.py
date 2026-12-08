@@ -9,6 +9,7 @@ from opendde_competition.single import (
     SinglePolicy,
     assess,
     calibrate,
+    chemistry,
     metric_error,
     qualified_cases,
     speed_decision,
@@ -176,3 +177,12 @@ def test_sparse_contacts_cannot_be_replaced_by_zeros(case):
     assert np.mean(np.abs(candidate - target)) < 0.05
     assert metric_error(candidate, target, "contact_probs", case) == 0.8
     assert metric_error(target, candidate, "contact_probs", case) == 0.8
+
+
+def test_broken_backbone_cannot_hide_under_global_rmsd(case, samples, policy):
+    case = replace(case, atoms=("A:1:N", "A:1:CA", "A:1:C", "A:1:O", *case.atoms[4:]))
+    sample = copy.deepcopy(samples[0])
+    sample[0][:4] = [[0, 0, 0], [1.46, 0, 0], [2.3, 1.2, 0], [3.4, 1.2, 0]]
+    assert chemistry(sample, case, policy) == []
+    sample[0][1] += [0, 3, 0]
+    assert "protein_backbone_bond_lengths" in chemistry(sample, case, policy)

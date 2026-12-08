@@ -1,0 +1,7 @@
+{
+  "reason": "Restart lossless packaging at gzip level 3 after a four-input byte-equivalence and compression-cost probe. Molecular definitions, alignments, eligibility rules and target selection are unchanged; no validation selection or predictions existed.",
+  "bytes": 1767894531,
+  "partial_compressed_sha256": "3ba29be7afa318d4e4ce850ab5b3b710cfd488ebe27746dd1a62cff7ca7782c8",
+  "complete": false,
+  "source_sha256": "ede26f285c59e4e6f80298f2a633398bfd91333aa8b3638d2f803c30f9649ada"
+}

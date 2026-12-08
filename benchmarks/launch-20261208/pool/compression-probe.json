@@ -1,0 +1,101 @@
+{
+  "scope": "Public alignment compression-only probe. No model calls, eligibility or target changes. Four alignment sizes selected before compression timing. Concurrent pool assembly may affect CPU timings.",
+  "results": [
+    {
+      "alignment_sha256": "b6f6fdf8c800fde0e4e44fad03c740cc58d4b6e23c1f7f8c74889d6ecd1ccd8d",
+      "raw_bytes": 2051367,
+      "checks": [
+        {
+          "level": 3,
+          "bytes": 576231,
+          "seconds": 0.018720697844401002,
+          "decoded_equal": true
+        },
+        {
+          "level": 6,
+          "bytes": 506142,
+          "seconds": 0.03578623314388096,
+          "decoded_equal": true
+        },
+        {
+          "level": 9,
+          "bytes": 495555,
+          "seconds": 0.08975375210866332,
+          "decoded_equal": true
+        }
+      ]
+    },
+    {
+      "alignment_sha256": "cd2fdd1323c5d6342b74f1612757a22e6916e92bf433978e85320c5c3fe34619",
+      "raw_bytes": 5349980,
+      "checks": [
+        {
+          "level": 3,
+          "bytes": 2036595,
+          "seconds": 0.06590652978047729,
+          "decoded_equal": true
+        },
+        {
+          "level": 6,
+          "bytes": 1859799,
+          "seconds": 0.12758282595314085,
+          "decoded_equal": true
+        },
+        {
+          "level": 9,
+          "bytes": 1837978,
+          "seconds": 0.31193343293853104,
+          "decoded_equal": true
+        }
+      ]
+    },
+    {
+      "alignment_sha256": "b69669c2f89ede7f3b618afafbf4feef03b3856361226ddf0d36828acbc66570",
+      "raw_bytes": 7733054,
+      "checks": [
+        {
+          "level": 3,
+          "bytes": 1358821,
+          "seconds": 0.04401961714029312,
+          "decoded_equal": true
+        },
+        {
+          "level": 6,
+          "bytes": 1190008,
+          "seconds": 0.07588100410066545,
+          "decoded_equal": true
+        },
+        {
+          "level": 9,
+          "bytes": 1164278,
+          "seconds": 0.24215080705471337,
+          "decoded_equal": true
+        }
+      ]
+    },
+    {
+      "alignment_sha256": "8410596ff1f710cfa53ca91fc2e3fda105bce8594ea8d8f80ceb0342a7c0c5fa",
+      "raw_bytes": 14819774,
+      "checks": [
+        {
+          "level": 3,
+          "bytes": 3290661,
+          "seconds": 0.11112703895196319,
+          "decoded_equal": true
+        },
+        {
+          "level": 6,
+          "bytes": 2934359,
+          "seconds": 0.19113839487545192,
+          "decoded_equal": true
+        },
+        {
+          "level": 9,
+          "bytes": 2893963,
+          "seconds": 0.5316633998882025,
+          "decoded_equal": true
+        }
+      ]
+    }
+  ]
+}

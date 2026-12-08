@@ -32,6 +32,14 @@ Version 2 uses common bootstrap call-index draws across endpoints and checks. It
 
 Per-run database assessments point to the same ensemble report. They are repeated references to one statistical assessment, not independent observations. Reference assessments record the observed calibration scale against its validated upper bound in native RMS units. They establish that the comparison is supported, not independent stock equivalence. The report labels that distinction and includes separate same-seed diagnostics.
 
+## Calibration selection rule
+
+Before opening fresh-container calibration outcomes, `scripts/select_equivalence.py` fixes a simple selection rule. Keep the reference-only scale bounds, 0.1 retained-spread floor, bootstrap settings and timing thresholds fixed. Compare 8, 12, 16 and 20 common-seed calls. Use one common dimensionless distance margin across all normalized endpoints, rather than fitting a separate margin to each endpoint.
+
+For each repeat count, an unchanged or altered case can pass only if every endpoint is supported, every active spread check passes, and the largest upper distance bound is below that common margin. Unsupported and inconclusive cases remain in the denominator. The feasible margin interval must accept at least 95% of unchanged calibration cases and block at least 95% for each declared damage control. Select its midpoint, which balances distance to the two empirical boundaries; select the smallest repeat count with a nonempty interval, stable timing and zero unchanged-code speed qualifications. If no count qualifies, selection fails without relaxing criteria.
+
+This is empirical classifier calibration, not a finite-sample guarantee. The selected gate remains unapproved until the untouched 72-case validation succeeds. The 2 Å and 5 Å ligand shifts and confidence reassignment are additional descriptive controls, not the stated 20 Å displacement acceptance test; report them separately so gross-damage sensitivity is not mistaken for sensitivity to every smaller or different change. Whole-batch stock acceptance and uncertainty are reported separately from case-level rates.
+
 ## Frozen validation procedure
 
 Before selecting the final gate, `prepare --partition calibration` and `collect` can run the same execution protocol on the original 24 calibration targets. `analyze_equivalence.py` accepts these complete fresh-container records for exploration. The approval command refuses calibration records. This distinguishes variation measured in a long-lived research process from variation under the actual competition lifecycle; neither is silently substituted for the other.

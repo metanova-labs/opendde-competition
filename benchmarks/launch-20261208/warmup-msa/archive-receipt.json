@@ -1,0 +1,13 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "d8108d1ffb25215a92104e0c8706143230f5bd3ea315b37cd1efd70ce63d107c",
+  "chunks": [
+    {
+      "name": "msa-warmup-data.tar.gz",
+      "bytes": 196748182,
+      "sha256": "e982cdd9255c33e28a49aa157a568252a15e72196ce114897ffaa51edf5e94c2"
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

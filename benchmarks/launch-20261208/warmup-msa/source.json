@@ -1,0 +1,12 @@
+{
+  "collection_sources": {
+    "examples/default_opendde/main.py": "5652da6807be9af586e40acf17343f073cbe8d5fb9ddbe3a54f0328627d57a5a",
+    "scripts/measure_warmup.py": "badfd904199226dd502714128abf9e3a81a2d121bdc1d3ee6f42195b0dfe4ad3",
+    "src/opendde_competition/artifacts.py": "864424151005edd5f86fd6277d7bb1942600a6e1108c44a4dbd0d4ec1f9d6a68",
+    "src/opendde_competition/challenge.py": "67e1620719cd6d1aaa9d0a1ff5a9ab8fd2515f3594c594b3425baf7eaa6e8614",
+    "src/opendde_competition/codec.py": "204397af33e073d812da1749880c2f8196fb64655787b82984b8de82e2b303d2",
+    "src/opendde_competition/fidelity.py": "f420a0a252a2f548b7baaa5c9edc4455b440ea3e43ff31b7dc52eb36da8d94e6",
+    "src/opendde_competition/runner.py": "c1a57e4c90d8089de839ea5ea88986b83a6675d482a3aaaa05c13dfbf4d7be7b"
+  },
+  "analysis_sha256": "5a7d4279a9f462a9396ac6ff18dec883cfea3ff33fb08c69134bee27aa203e5b"
+}

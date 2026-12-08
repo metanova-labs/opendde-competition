@@ -115,7 +115,7 @@ def prepare(args):
             )
     limits = replace(
         LIMITS,
-        input_bytes=64 * 1024**2,
+        input_bytes=256 * 1024**2,
         stdout_bytes=256 * 1024**2,
         setup_seconds=600,
         prediction_seconds=1800,

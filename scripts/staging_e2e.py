@@ -34,26 +34,37 @@ from psycopg import sql
 from substrateinterface import Keypair
 
 from opendde_competition.api import ApiClient
-from opendde_competition.challenge import Case
+from opendde_competition.challenge import Case, Challenge
 from opendde_competition.cli import pack
-from opendde_competition.codec import atomic_json, digest
+from opendde_competition.codec import atomic_json, digest, dumps
 from opendde_competition.engine import Policy
 from opendde_competition.equivalence import EquivalencePolicy
 from opendde_competition.fidelity import Thresholds
 from opendde_competition.pool import register_pool
 from opendde_competition.runner import DockerConfig, DockerRunner, Limits
+from opendde_competition.single import SinglePolicy
 
 
-def verify_completed_runs(history, specification):
-    expected = {
-        role: repetition_count(specification, role)
-        for role in ("reference", "incumbent", "challenger")
-    }
+def verify_completed_runs(history, specification, *, research=False):
     for evaluation in history:
         if evaluation["state"] != "finished":
             continue
         attempt = evaluation["attempts"][-1]
         runs, executions = attempt["runs"], attempt["executions"]
+        expected = {
+            role: repetition_count(specification, role)
+            for role in ("reference", "incumbent", "challenger")
+        }
+        insufficient = (
+            research and attempt["decision"]["outcome"] == "reference_coverage_insufficient"
+        )
+        if specification["evaluator"]["name"] == "single-structure-v1":
+            count = sum(r["role"] == "reference" for r in runs)
+            if count not in (3, 5):
+                raise ValueError("Single-output acceptance requires complete default calibration")
+            expected["reference"] = count
+            if insufficient:
+                expected = {"reference": 5}
         if (
             Counter(r["role"] for r in runs) != expected
             or len(executions) != sum(expected.values())
@@ -63,7 +74,10 @@ def verify_completed_runs(history, specification):
                 r["status"] == "succeeded" and r["output"] and r["assessment"] and r["measurements"]
                 for r in runs
             )
-            or not {"speed", "fidelity_passed"} <= attempt["decision"]["result"].keys()
+            or (
+                not insufficient
+                and not {"speed", "fidelity_passed"} <= attempt["decision"]["result"].keys()
+            )
         ):
             raise ValueError(
                 "Acceptance requires every planned prediction, assessment and verified cleanup"
@@ -146,6 +160,7 @@ def main():
     parser.add_argument("--equivalence", action="store_true")
     parser.add_argument("--recovery", action="store_true")
     parser.add_argument("--gate", type=Path)
+    parser.add_argument("--candidate-gate", type=Path)
     parser.add_argument("--validation-report", type=Path)
     parser.add_argument("--slow-incumbent", action="store_true")
     parser.add_argument(
@@ -156,6 +171,10 @@ def main():
     )
     parser.add_argument("--batch", nargs=2, type=int, metavar=("MIN", "MAX"))
     args = parser.parse_args()
+    if args.gate and args.candidate_gate:
+        parser.error("Use either a validated gate or an unapproved research candidate")
+    if args.candidate_gate and not args.model_panel:
+        parser.error("Research gates require actual model inputs")
     if args.model_panel and (args.cpu_fixture or args.equivalence or args.recovery):
         parser.error("Fixture options cannot label a real-model campaign")
     if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
@@ -167,19 +186,29 @@ def main():
     ):
         parser.error("The delayed-incumbent control needs a validated gate and stock upload first")
     gate, validation = None, None
-    if args.gate:
-        gate = json.loads(args.gate.read_text())
-        validation = json.loads(args.validation_report.read_text())
-        EquivalencePolicy(**gate["policy"])
+    single = False
+    if args.gate or args.candidate_gate:
+        gate = json.loads((args.gate or args.candidate_gate).read_text())
+        single = gate.get("evaluator") == "single-structure-v1"
+        validation = (
+            json.loads(args.validation_report.read_text()) if args.validation_report else None
+        )
+        (SinglePolicy if single else EquivalencePolicy)(**gate["policy"])
         t = gate["timing"]
-        timing = Policy(t["repeats"], t["relative_margin"], t["absolute_margin"], t["maximum_cv"])
-        if timing.repeats < gate["policy"]["minimum_calls"] or validation["gate_sha256"] != digest(
-            gate
-        ):
-            parser.error("Validation report does not bind a sufficient repeated-call gate")
+        if single:
+            if t["repeats"] != 1:
+                parser.error("Single-output gates require one competitor execution")
+        else:
+            timing = Policy(
+                t["repeats"], t["relative_margin"], t["absolute_margin"], t["maximum_cv"]
+            )
+            if timing.repeats < gate["policy"]["minimum_calls"]:
+                parser.error("Insufficient repeated calls for the legacy gate")
+        if validation and validation["gate_sha256"] != digest(gate):
+            parser.error("Validation report does not bind this gate")
         if gate["coordinates"] != "stock-serialized-before-cif-rounding":
             parser.error("Gate does not match the stock structure adapter")
-        if validation.get("accepted") is not True:
+        if validation and validation.get("accepted") is not True:
             parser.error("Final-gate staging requires passing untouched validation")
     submission_names = args.model_submissions if args.model_panel else ["fast", "slow", "bad"]
     if len(submission_names) != len(set(submission_names)):
@@ -190,8 +219,33 @@ def main():
     else:
         cases = [asdict(fixture_case())]
     minimum, maximum = args.batch or (len(cases), len(cases))
-    if not 1 <= minimum <= maximum <= min(len(cases), 5):
-        parser.error("Use an explicit batch of 1–5 cases from the registered pool")
+    if not 1 <= minimum <= maximum <= min(len(cases), 16 if single else 5):
+        parser.error("Batch exceeds the declared rehearsal envelope")
+    input_bytes = (256 if single else 8) * 1024**2
+    largest = sorted(
+        cases,
+        key=lambda row: len(
+            dumps(
+                {
+                    "id": row["id"],
+                    "seed": 2**31 - 1,
+                    "input": row["model_input"],
+                    "atoms": row["atoms"],
+                    "metric_shapes": row["metric_shapes"],
+                }
+            )
+        ),
+        reverse=True,
+    )[:maximum]
+    envelope = Challenge(
+        tuple(Case.from_dict(row) for row in largest),
+        1 if single else 5,
+        (2**31 - 1,) * len(largest),
+        "f" * 64,
+        schema=2,
+    )
+    if len(dumps(envelope.payload())) + 1 > input_bytes:
+        parser.error("The largest possible drawn batch exceeds the frozen input bound")
     root, private = args.root.resolve(), args.root.resolve() / "private"
     code = Path(__file__).resolve().parents[2]
     assert root == Path("/workspace/staging"), "This harness requires the isolated test workspace"
@@ -272,7 +326,8 @@ def main():
         tmp_bytes=8 * 1024**3,
         setup_seconds=600,
         prediction_seconds=1800,
-        stdout_bytes=192 * 1024**2 if args.model_panel else 64 * 1024**2,
+        stdout_bytes=(256 if single else 192) * 1024**2 if args.model_panel else 64 * 1024**2,
+        input_bytes=input_bytes,
     )
     docker = DockerConfig(
         image,
@@ -290,6 +345,13 @@ def main():
         source = state / name
         if args.model_panel:
             shutil.copytree(code / "opendde-competition/examples/default_opendde", source)
+            if single:
+                settings = source / "settings.json"
+                atomic_json(
+                    settings,
+                    json.loads(settings.read_text())
+                    | {"sample": 1, "warmup_samples": 0, "use_msa": True},
+                )
             if name != "reference":
                 (source / "description.txt").write_text(name + " staging control\n")
             program = source / "main.py"
@@ -318,7 +380,10 @@ def main():
         pack(source, archive)
         archives[name] = archive
     if validation:
-        from validate_equivalence import verify_release
+        if single:
+            from validate_single import verify_release
+        else:
+            from validate_equivalence import verify_release
 
         verify_release(
             validation,
@@ -425,14 +490,21 @@ def main():
             specification["required_endpoints"] = ["equivalence:" + name for name in names]
             specification["timing"]["repeats"] = 4
         if gate:
-            specification["evaluator"] |= {
-                "name": "ensemble-equivalence-v1",
+            specification["evaluator"] = {
+                **({} if single else {"thresholds": asdict(thresholds)}),
+                "name": "single-structure-v1" if single else "ensemble-equivalence-v1",
                 "policy": gate["policy"],
             }
             specification["timing"] = gate["timing"]
-            specification["required_endpoints"] = [
-                "equivalence:" + name for name in gate["policy"]["margins"]
-            ]
+            specification["required_endpoints"] = (
+                ["chemical_errors", "protein_rmsd", "ligand_rmsd"]
+                + ["model:" + name for name in gate["policy"]["metric_mae"]]
+                if single
+                else ["equivalence:" + name for name in gate["policy"]["margins"]]
+            )
+            if single:
+                specification["selection"]["rules"]["samples"] = 1
+                specification["selection"]["rules"]["algorithm"] = "sha256-balanced-v2"
             specification["coordinates"] = gate["coordinates"]
         report = evidence / "scope.json"
         atomic_json(
@@ -634,7 +706,9 @@ def main():
                 )
                 atomic_json(evidence / "recovery-events.json", recovery_events)
             deadline = time.monotonic() + (
-                21600 * specification["timing"]["repeats"] / 8 if args.model_panel else 600
+                (2700 * expected if single else 21600 * specification["timing"]["repeats"] / 8)
+                if args.model_panel
+                else 600
             )
             while time.monotonic() < deadline:
                 if any(p.poll() is not None for p in processes):
@@ -649,6 +723,29 @@ def main():
                 raise TimeoutError("Staging evaluation deadline")
             history = [api.request("GET", f"/v1/evaluations/{e['id']}") for e in evaluations]
             atomic_json(evidence / "history.json", history)
+            if single:
+                artifacts = set()
+                for evaluation in history:
+                    for attempt in evaluation["attempts"]:
+                        for run in attempt["runs"]:
+                            artifacts.update(
+                                v
+                                for v in (
+                                    run["output"],
+                                    run["log"],
+                                    (run["assessment"] or {}).get("report"),
+                                )
+                                if v
+                            )
+                for sha in sorted(artifacts):
+                    api.download(sha, evidence / "results" / (sha + ".json"))
+                atomic_json(
+                    evidence / "result-artifacts.json",
+                    {
+                        "sha256": sorted(artifacts),
+                        "scope": "Predictions, assessments and run logs retrieved through the authenticated API; no packages or credentials",
+                    },
+                )
             balance = uploads.get_balance(owner, competitions.config.CREDIT_ASSET)
             assert balance == 10 - expected
             outcomes = [
@@ -672,7 +769,7 @@ def main():
                 assert sorted(outcomes) == sorted(
                     ["promoted", "not_faster", "challenger_fidelity_failed"]
                 ), outcomes
-            verify_completed_runs(history, specification)
+            verify_completed_runs(history, specification, research=bool(args.candidate_gate))
             atomic_json(
                 evidence / "result.json",
                 {
@@ -700,6 +797,7 @@ def main():
                     if args.model_panel
                     else None,
                     "fixture_equivalence": args.equivalence,
+                    "candidate_gate_only": bool(args.candidate_gate),
                     "recovery_events": recovery_events,
                     "review": {
                         "pending_uploads_could_not_run": True,

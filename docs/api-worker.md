@@ -22,7 +22,8 @@ Use a dedicated Linux GPU machine and an organizer-owned JSON configuration:
       "cpus": 6,
       "memory_bytes": 34359738368,
       "tmp_bytes": 8589934592,
-      "stdout_bytes": 201326592,
+      "input_bytes": 268435456,
+      "stdout_bytes": 268435456,
       "setup_seconds": 600,
       "prediction_seconds": 1800
     }
@@ -48,9 +49,9 @@ The coordinator saves its claim identity and lease token before sending a claim.
 
 Each execution is registered before package code starts. Readiness precedes input revelation. External timing includes input delivery, computation, required output materialization and process exit. Setup is recorded separately. The runner verifies cleanup before the next role can start. Its persisted execution identity supports reconciliation after coordinator loss.
 
-Outputs, logs, setup time, inference time and runtime provenance are uploaded after each run. Fidelity assessments are appended afterwards. Cleanup and failed-entrypoint diagnostics are preserved independently of a successful prediction. The API checks endpoint completeness and paired timing rules again before applying an incumbent change in one transaction.
+Outputs, logs, setup time, inference time and runtime provenance are uploaded after each run. Fidelity assessments are appended afterwards. Cleanup and failed-entrypoint diagnostics are preserved independently of a successful prediction. The API checks endpoint completeness and the declared timing rule again before applying an incumbent change in one transaction.
 
-Each matched sample also records receptor-aligned pocket RMSD, pocket-aligned ligand RMSD where the pocket defines a nondegenerate alignment, and RMSE/mean absolute error for every model endpoint after the same chemical, chain and token permutation used by the maximum-error check. These additional measurements are diagnostics: their limit and pass/fail fields are null. Legacy fixed-threshold contracts use their declared maximum-error thresholds; the candidate repeated-call contract uses the separate ensemble-equivalence report. An underdetermined pocket alignment is explicitly null in the assessment report and has no invented numeric value in the database.
+The launch candidate uses [single-structure evaluation](single-evaluation.md): bounded default-only calibration, a saved qualified workload, then one answer per complex from each competitor. Assessments retain chemistry errors, aligned protein and ligand RMSD, all required model-output errors, calibrated limits and the selected reference/symmetry. Default calibration and competitor acceptance are separate records. Historical fixed-threshold and ensemble contracts retain their original diagnostics and are replayable; their older numerical rules do not govern a single-structure contract.
 
 On restart, the coordinator reconciles outstanding executions, uploads surviving forensic evidence and interrupts the attempt. It requests at most one automatic retry after all cleanup is confirmed and the contract/incumbent still match. That retry retains the original draw and queue priority. Further retries require an operator action. A lost final response is replayed from the saved decision. Failed cleanup keeps the queue fenced until verified recovery; never remove a quarantine marker merely to resume the queue.
 
@@ -60,6 +61,6 @@ After host loss, an administrator must reconcile provider resources before relea
 
 ## Current acceptance boundary
 
-The completed [A100 model lifecycle](../benchmarks/protocol-acceptance-20261204/README.md) saved nine actual OpenDDE executions, 135 scored structures, all 19 model endpoints and cleanup receipts through verified HTTPS, PostgreSQL and object storage. Its reference failed the unapproved fidelity rule and no champion was promoted. Its containers do not establish a disposable-machine security boundary. The optional [L4 disposable-model acceptance](../benchmarks/ec2-model-acceptance-20261204/README.md) is historical work, not a prerequisite for the persistent-GPU deployment. The current `fixed-thresholds-v1` adapter is a development contract: no scientifically approved production thresholds exist yet.
+The [current evidence index](../benchmarks/launch-20261208/README.md) distinguishes executed integration checks, actual predictions, numerical calibration and outstanding acceptance. The single-structure policy still requires passing independent validation and a complete real upload-to-result rehearsal. Earlier fixed-threshold and ensemble campaigns remain historical evidence, including stock-versus-stock failures. Fresh containers on a persistent host share the host kernel and GPU driver; they do not establish a disposable-machine security boundary. The optional [L4 disposable-model acceptance](../benchmarks/ec2-model-acceptance-20261204/README.md) is historical work, not a prerequisite for the persistent-GPU deployment.
 
 The [systemd service](../deploy/opendde-contest.service) runs the polling worker with state under `/srv/opendde/state`. Put the configuration at `/etc/opendde/worker.json` and the scoped API key in `/etc/opendde/worker.env`, readable only by the service administrator. Current three-repository upload, recovery and real-inference evidence is in [the staging report](../benchmarks/e2e-20261207/README.md).

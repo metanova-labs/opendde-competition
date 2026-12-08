@@ -1,0 +1,32 @@
+{
+  "source_directory": "/workspace/release-code-v31/opendde-competition-api",
+  "source_snapshot": "code-v30 plus recorded test-only fixture patch",
+  "label_correction": "The probe results source_snapshot label code-v32 identifies this image-check iteration; the actual source directory was release-code-v31. These per-file hashes identify the built source.",
+  "files": {
+    "deploy/Dockerfile": "85c2a6372cc1f998974e4275be00a4651bdb1da0b7c337a0ef5b3ad842ed95da",
+    "deploy/requirements.lock": "3b0e42ff4aa4757676d9eaca146392a2ec5d5deb2dad9123e448de80e203fad0",
+    "src/opendde_competition_api/__init__.py": "4613da88ddec7ed38890c8d07f5401f58714b09e72de4c6e10cfb8f61b812515",
+    "src/opendde_competition_api/app.py": "a6b3204a8208abfa38ce0e45bd50d4acc46cb0e8012f12411addd72d75bc592c",
+    "src/opendde_competition_api/backup.py": "f8b7a55304ee26d137fbe17efb9bdd8336d41b15d89903d5162b6144e45e6dcd",
+    "src/opendde_competition_api/beacon.py": "65a57281b4d1d86b6747466c16637d29047f0788a5897f161b120c3153bcdfd1",
+    "src/opendde_competition_api/cli.py": "fd39884615825bcb1697fd6c14428d135eebedfd6707551d802d345e9cb52dd2",
+    "src/opendde_competition_api/database.py": "bf172600b8d0c44b1b133a47f0e3a44e9a1945752854c45808da4082ff12255f",
+    "src/opendde_competition_api/draws.py": "12e898fabfdb2b2f9ed32c2bfc159e2f572d98d780f464271960a300a0b568ae",
+    "src/opendde_competition_api/executions.py": "a9569a008e390163ee7ff547c574df34f91fc2f90a34f20d0cb9d3ea0f8b5e11",
+    "src/opendde_competition_api/limits.py": "d740411a2a1879814f40f5c3b3d3f638e26b0fdf2904bb6b39e4d702e05e93b2",
+    "src/opendde_competition_api/migrations/001_initial.sql": "c26667cf2363ef40841d1f22bf42bc79b56c5ff81f45b02cf4995f9d134cd1c2",
+    "src/opendde_competition_api/migrations/002_recovery.sql": "bfbb245e88ce3880638d81b8f6d089cdbbfb8660d22061eaec4917c07576e1d6",
+    "src/opendde_competition_api/migrations/003_auditable_draws.sql": "e281f00fb875a07f4a4d8552e069b8a8d09cd5a4951a3dc2f30a09b4c269b605",
+    "src/opendde_competition_api/migrations/004_execution_fencing.sql": "c85e6053e614fbb4ac3f9882c6811d6a7a0db3f115201b24aff6df56ef66bfd3",
+    "src/opendde_competition_api/migrations/005_run_assessments.sql": "16801ab0903480c275eccfa1effa19f68218c6bf6cfe51b59aeea66be124a311",
+    "src/opendde_competition_api/migrations/006_artifact_retention.sql": "b0f32e5e87246d7185c4152bf16880920002187f0a2a45cf92981e4cee00df62",
+    "src/opendde_competition_api/migrations/009_submission_identity.sql": "c9fe13f2422643c3abe8ff0d41b338edcc389615f194269356af7bf9afbe142a",
+    "src/opendde_competition_api/migrations/010_submission_review.sql": "5fb746c54c7dfb930d3feac15a04a007f2f60bca2c8901df6849579e1710ebfc",
+    "src/opendde_competition_api/models.py": "290cfe8235091db9a42f0d9185bf723056dca12e233d568a48ff7f7a1939e9e0",
+    "src/opendde_competition_api/publisher.py": "dd5ba2b10b6dbee3cae166f056c5a996a496568d86f9fde8768c4f2b355e4be0",
+    "src/opendde_competition_api/retention.py": "48173b2102cc438ad56cc391235869328bdf104a4bf9bcba92b49fbd1969a4bd",
+    "src/opendde_competition_api/selection.py": "bb1dc2f9ed47eb4e7acb7d999d24effe2ac38133d6fd9ba7c0fbff465c22ed53",
+    "src/opendde_competition_api/single.py": "03f00984d5b6234e1bf27a8f87423a1cc97814978e1ba095a37c12dda9a0079e",
+    "src/opendde_competition_api/storage.py": "3f2bc7fe3dbdfa9bc87b1f236654ed778f8702d814ab0120c165726bd2fa27e6"
+  }
+}

@@ -8,6 +8,33 @@ from types import SimpleNamespace
 import pytest
 
 
+def test_validation_reports_case_and_batch_uncertainty_separately(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    validation = importlib.import_module("validate_equivalence")
+    outcomes = [
+        {"case": "a", "controls": {"stock": "pass", "damage": "fail"}},
+        {"case": "b", "controls": {"stock": "inconclusive", "damage": "inconclusive"}},
+        {"case": "c", "controls": {"stock": "pass", "damage": "pass"}},
+    ]
+    timing = {
+        "controls": [
+            {"cases": ["a", "b"], "stable": True, "faster": False},
+            {"cases": ["c"], "stable": False, "faster": False},
+        ]
+    }
+    report = validation.outcome_rates(outcomes, timing)
+    assert report["per_control"]["stock"]["pass"]["fraction"] == 2 / 3
+    assert report["stock_batch_pass"]["fraction"] == 1 / 2
+    damage = report["per_control"]["damage"]
+    assert damage["blocked"]["count"] == 2
+    assert damage["fail"]["count"] == damage["inconclusive"]["count"] == 1
+    assert report["stable_timing"]["fraction"] == 1 / 2
+    assert report["unchanged_speed_qualification"]["total"] == 2
+    low, high = damage["blocked"]["binomial_95_interval"]
+    assert 0 < low < 2 / 3 < high < 1
+    assert report["unchanged_speed_qualification"]["binomial_95_interval"][1] > 0
+
+
 def test_release_refuses_acceptance_from_another_runtime_model_or_policy(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
     validation = importlib.import_module("validate_equivalence")

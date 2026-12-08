@@ -22,7 +22,7 @@ def unit(endpoint):
         return "score" if endpoint.endswith("ranking_score") else "fraction / indicator"
     if endpoint == "chemistry":
         return "indicators + relative violation"
-    if endpoint == "protein_chirality":
+    if endpoint.endswith("_chirality"):
         return "signed normalized volume"
     return "fraction" if endpoint == "contacts" else "Å"
 

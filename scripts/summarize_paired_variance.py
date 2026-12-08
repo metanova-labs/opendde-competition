@@ -37,6 +37,7 @@ def main():
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--feature-version", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     original_path = args.reference / "prepared/protocol.json"
     original = read_json(original_path)
@@ -55,7 +56,7 @@ def main():
     report = {
         "scope": "Calibration only; fresh-process same-seed pipeline differences, not an attribution to GPU arithmetic alone",
         "units": "RMS across elements of five-sample call means; coordinate values are scalar-component angstroms, not per-sample RMSD",
-        "feature_version": 2,
+        "feature_version": args.feature_version,
         "matched_pair_scope": "Receptor alignment and valid atom symmetry; Hungarian sample assignment minimizes equal-weight protein/ligand RMSD. Confidence does not choose matches. Five matches remain one paired call.",
         "analysis": analysis_provenance(),
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -104,7 +105,7 @@ def main():
                     anchor,
                     case,
                     Thresholds(metric_absolute={k: 1 for k in case.metric_shapes}),
-                    version=2,
+                    version=args.feature_version,
                 )
                 transformed[side].append({k: v.mean(axis=0) for k, v in values.items()})
             matched_pairs.append({"seed": left["seed"]} | compare(loaded[1], loaded[0], case))

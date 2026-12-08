@@ -121,7 +121,10 @@ def main():
     parser.add_argument("--validation-report", type=Path)
     parser.add_argument("--slow-incumbent", action="store_true")
     parser.add_argument(
-        "--model-submissions", nargs="+", choices=("fast", "slow", "bad"), default=["fast"]
+        "--model-submissions",
+        nargs="+",
+        choices=("fast", "slow", "bad", "steps20"),
+        default=["fast"],
     )
     parser.add_argument("--batch", nargs=2, type=int, metavar=("MIN", "MAX"))
     args = parser.parse_args()
@@ -249,13 +252,16 @@ def main():
     definitions = evidence / "cases.json"
     atomic_json(definitions, cases)
     archives = {}
-    for name in ("reference", "fast", "slow", "bad"):
+    for name in ("reference", "fast", "slow", "bad", "steps20"):
         source = state / name
         if args.model_panel:
             shutil.copytree(root / "opendde-competition/examples/default_opendde", source)
             if name != "reference":
                 (source / "description.txt").write_text(name + " staging control\n")
             program = source / "main.py"
+            if name == "steps20":
+                settings = source / "settings.json"
+                atomic_json(settings, json.loads(settings.read_text()) | {"step": 20})
             if name == "slow":
                 program.write_text(
                     program.read_text().replace(
@@ -611,6 +617,17 @@ def main():
                     if validation
                     else False,
                     "initial_incumbent_fixture": initial_incumbent,
+                    "submission_controls": {
+                        name: {
+                            "fast": "unchanged stock model",
+                            "slow": "stock model with 30 seconds of input-dependent delay",
+                            "bad": "stock with a 20 angstrom ligand shift",
+                            "steps20": "20 instead of 200 diffusion steps; changed-compute comparison, not assumed biologically worse",
+                        }[name]
+                        for name in submission_names
+                    }
+                    if args.model_panel
+                    else None,
                     "fixture_equivalence": args.equivalence,
                     "recovery_events": recovery_events,
                     "database": database_name,

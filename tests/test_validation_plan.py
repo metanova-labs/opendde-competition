@@ -1,3 +1,4 @@
+import copy
 import importlib
 import json
 from dataclasses import asdict, replace
@@ -5,6 +6,36 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+
+def test_release_refuses_acceptance_from_another_runtime_model_or_policy(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    validation = importlib.import_module("validate_equivalence")
+    gate, runtime = {"policy": "frozen"}, {"gpu": "gpu-a", "limits": {"cpus": 6}}
+    report = {
+        "accepted": True,
+        "collection": "fresh-stock-containers-v1",
+        "gate_sha256": validation.digest(gate),
+        "analysis_sources": validation.sources(),
+        "reference_archive_sha256": "a" * 64,
+        "pool_sha256": "b" * 64,
+        "execution": {"runtime": runtime},
+    }
+    validation.verify_release(report, gate, runtime, "a" * 64, "b" * 64)
+    changes = {
+        "accepted": False,
+        "collection": "research-process",
+        "gate_sha256": "c" * 64,
+        "analysis_sources": {},
+        "reference_archive_sha256": "d" * 64,
+        "pool_sha256": "e" * 64,
+        "execution": {"runtime": {"gpu": "gpu-b", "limits": {"cpus": 6}}},
+    }
+    for field, value in changes.items():
+        changed = copy.deepcopy(report)
+        changed[field] = value
+        with pytest.raises(ValueError, match="does not bind"):
+            validation.verify_release(changed, gate, runtime, "a" * 64, "b" * 64)
 
 
 @pytest.mark.parametrize("feature_version", (2, 3))

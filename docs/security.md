@@ -4,6 +4,7 @@ Submitted archives, entrypoints, dependencies, weights, logs, and results are un
 
 ## Enforced controls
 
+- Only an exact frozen package marked `ready` can reach GPU evaluation. Pending and held packages are skipped without blocking later eligible work. Scoped review decisions bind the archive digest and observed prior status; an interrupted or stale review cannot approve by default. Review complements the execution boundary and follows the shared [rules](rules.md).
 - Archives are content-addressed and rehashed before execution. Extraction rejects traversal, symlinks, hard links, devices, FIFOs, sparse files, duplicate paths, and excessive sizes/member counts. A bounded subprocess parses archives with CPU, memory, open-file, wall-time, and file-size limits on Linux. Artifact storage has a quota and free-space reserve.
 - Every execution gets a fresh copy from the verified archive, a new non-root container, and ephemeral scratch. The root filesystem, submission, and organizer assets are read-only. All capabilities are dropped; `no-new-privileges`, private IPC, the selected Docker runtime's default seccomp policy, and CPU/RAM/process/file-descriptor limits apply.
 - Network access is disabled. No Docker socket, provider credentials, host directories, case pool, reference outputs, or other submissions are mounted. Only the selected GPU UUID is exposed. Scratch is `nosuid,nodev` but executable because Triton compiles and loads shared libraries there.

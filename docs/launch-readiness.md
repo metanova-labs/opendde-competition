@@ -1,0 +1,27 @@
+# Launch acceptance record
+
+Implementation is active. **Do not enable the competition yet:** the frozen 72-complex validation is running, and the final real upload-to-result rehearsal must follow it. No live Nova Services configuration, real participant balance, public release or reward mechanism has changed.
+
+| Requirement | Executed evidence | Remaining acceptance |
+| --- | --- | --- |
+| Shared upload endpoint and credits | Explicit `competition: "opendde"`, signed immutable requests, separate bucket, duplicate-safe debit and durable delivery; 11 upload checks and 60 existing Blueprint credit checks passed | Final real-model rehearsal with the current gate; real payment-provider calls remain untested |
+| Durable queue and continuous worker | PostgreSQL queue, polling delivery and worker, one claimed evaluation at a time; outage and killed-worker fixture campaigns preserved the original draw and avoided duplicate charges | Confirm the final real-model jobs finish and are not selected again |
+| Exact-package review | Pending/held exclusion, scoped review, digest-bound decisions, concurrent/stale decision checks and completed-history behavior passed | Hosted Claude account/connector setup and an actual remote routine run require the user; rehearsal uses explicit normal-API test approval |
+| Auditable selection | Public Finney future-block receipts executed in staging; versioned balanced selection and replay tests passed | Use the completed release pool in the final real-model campaign and retain its actual draw receipts |
+| Functional complex pool | 10,412 prepared cases, 5,417 protein sequences and 6,392 ligand SMILES; pinned chemistry, source structures and exact-query public alignments | Reference eligibility is calibrated per draw, not presumed for every prepared case |
+| Understandable fidelity | One answer per complex; bounded default-only calibration; chemistry, protein, ligand and required-output checks; no ensemble imitation | The precommitted rule must pass the independent 72-case validation and meaningful corruption controls |
+| Timing boundary | Actual zero/one/five warm-up studies, external timing through complete output and exit, separately recorded setup, unchanged-stock timing controls | Complete the current stock-ranked timing validation and final faster/slower rehearsal controls |
+| Isolation and cleanup | Fresh non-root containers, no network, read-only mounts, resource/output limits, six actual Docker boundary checks and all 11 CUDA cleanup probes passed | Retain cleanup receipts for every final execution; these tests do not prove immunity to host-kernel or driver exploits |
+| Persistent results and promotion | API-owned PostgreSQL history, checksummed object storage, per-run measurements, cleanup fencing and atomic incumbent decisions passed integration tests | Retrieve final predictions, assessments and decisions through the API and retain a user-readable report |
+| Backup and restore | Earlier campaigns restored both databases and all referenced objects with matching row/content checksums | Repeat against the completed current campaign, then reconcile test resources without losing audit evidence |
+| Precomputation rules | Shared rulebook prohibits case-indexed answers, including warm-up reuse; review holds ambiguous assets | Quantify finite-pool cost from measured runs. A larger public pool and static review do not guarantee unseen inputs or prevent every concealed cache |
+| Deployable code | Clean locked Linux install: 234 core tests, 142 API tests with two explicit skips, current API image built and started non-root/read-only | Final acceptance and private-branch review. GitHub workflow activation and deployment configuration remain rollout work |
+| Budget and cleanup | Cumulative $300 cap; reported charges distinguished from the full rental and prior-cloud/storage reserves; rental has an expiry; completed local PostgreSQL test service stopped | Final billing reconciliation, verified data preservation, temporary-key/credit cleanup and GPU release |
+
+The [evidence index](../benchmarks/launch-20261208/README.md) links the measurements and source identities. The [frozen validation record](../benchmarks/launch-20261208/validation/README.md) precedes every held-out prediction. Earlier failed gates and superseded ensemble research remain available; their successful orchestration does not approve the new numerical policy.
+
+The final rehearsal's delayed incumbent and slower upload are organizer controls. Their artificial delay tests the real promotion rule across varying batch sizes; promoting unchanged stock over that control is not an OpenDDE optimization result. The damaged upload runs the model and then shifts the ligand. Both valid and invalid outcomes must be retained rather than selecting a favorable attempt.
+
+The [competition rules](rules.md), [worker operations](operations.md), [submission protocol](submission-protocol.md) and [hosted review assignment](hosted-review.md) describe the launch path. Hosted review uses the existing scoped API; there is no additional scheduler service or review dashboard. Multi-GPU scheduling, automatic rental/teardown, public package sharing and rewards remain outside this launch implementation.
+
+Private review branches: [evaluator](https://github.com/metanova-labs/opendde-competition/pull/1), [competition API](https://github.com/metanova-labs/opendde-competition-api/pull/1), [shared submission API](https://github.com/metanova-labs/submission-api/pull/3).

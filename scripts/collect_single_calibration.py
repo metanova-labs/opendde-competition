@@ -143,7 +143,11 @@ def collect(args):
         args.root / "runtime",
     )
     runner.recover()
-    atomic_json(args.root / "environment.json", runner.profile)
+    environment = args.root / "environment.json"
+    profile = runner.profile
+    if environment.exists() and json.loads(environment.read_text()) != profile:
+        raise ValueError("Research runtime changed during recovery")
+    atomic_json(environment, profile)
     store = ArtifactStore(args.root / "packages")
     packages = plan["packages"] if "packages" in plan else {"reference": plan["package"]}
     for name, checksum in packages.items():

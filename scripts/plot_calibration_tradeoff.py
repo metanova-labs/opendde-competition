@@ -11,7 +11,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from select_equivalence import score, separation
+from select_equivalence import SAMPLE_RATIOS, score, separation
 
 from opendde_competition.codec import atomic_json
 
@@ -21,39 +21,57 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("reports", nargs="+", type=Path)
     args = parser.parse_args()
-    inputs, trials, table, identities, designs = [], [], [], [], set()
+    inputs, trials, table, identities, designs, versions = [], [], [], [], set(), set()
+    grid = []
     extras = {"ligand_2", "ligand_5", "confidence_shuffle"}
     for path in args.reports:
         raw = path.read_bytes()
         report = json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
         rows = [r for r in report.values() if isinstance(r, dict) and "comparisons" in r]
         scope = report["scope"]
-        if len(rows) != 24 or any(len(r["comparisons"]) != 29 for r in rows):
-            raise ValueError("Use complete feature-version-3 calibration analyses")
-        if (
-            scope["approved"]
-            or scope["feature_version"] != 3
-            or scope["partition"] != "calibration"
-        ):
+        version = scope["feature_version"]
+        expected = 32 if version == 4 else 29
+        if len(rows) != 24 or any(len(r["comparisons"]) != expected for r in rows):
+            raise ValueError("Use complete calibration analyses")
+        if scope["approved"] or version not in (3, 4) or scope["partition"] != "calibration":
             raise ValueError("Use unapproved calibration diagnostics")
         identities.append({r["case"] for r in rows})
         designs.add(scope["seed_design"])
+        versions.add(version)
         n = scope["calls_per_group"]
         if any(r["calls"] != n for r in rows):
             raise ValueError("Mismatched call counts")
-        trial = separation(rows, set(rows[0]["comparisons"]) - extras) | {"calls": n}
+        candidates = [
+            separation(rows, set(rows[0]["comparisons"]) - extras, ratio)
+            | {"calls": n, "minimum_sample_separation_ratio": ratio}
+            for ratio in (SAMPLE_RATIOS if version == 4 else (None,))
+        ]
+        grid.extend(candidates)
+        trial = next((t for t in candidates if t["margin"] is not None), candidates[-1])
+        ratio = trial["minimum_sample_separation_ratio"]
         trials.append(trial)
         inputs.append({"name": path.name, "sha256": hashlib.sha256(raw).hexdigest()})
         if trial["margin"] is not None:
             for kind in sorted(rows[0]["comparisons"]):
-                passes = sum(score(r["comparisons"][kind]) < trial["margin"] for r in rows)
-                table.append({"calls": n, "control": kind, "passes": passes, "total": len(rows)})
-    if len(designs) != 1 or any(ids != identities[0] for ids in identities):
-        raise ValueError("Compare one seed design on the same calibration cases")
+                passes = sum(score(r["comparisons"][kind], ratio) < trial["margin"] for r in rows)
+                table.append(
+                    {
+                        "calls": n,
+                        "control": kind,
+                        "passes": passes,
+                        "total": len(rows),
+                        "minimum_sample_separation_ratio": ratio,
+                    }
+                )
+    if len(designs) != 1 or len(versions) != 1 or any(ids != identities[0] for ids in identities):
+        raise ValueError(
+            "Compare one feature version and seed design on the same calibration cases"
+        )
     trials.sort(key=lambda r: r["calls"])
     if len({r["calls"] for r in trials}) != len(trials):
         raise ValueError("Duplicate repeat count")
     design = designs.pop()
+    version = versions.pop()
     fig, axes = plt.subplots(1, 2, figsize=(14, 6), layout="constrained")
     for trial in trials:
         n, lower, upper, margin = (
@@ -73,6 +91,14 @@ def main():
             )
         if margin is not None:
             axes[0].scatter(n, margin, color="#359365", zorder=3)
+        if version == 4:
+            axes[0].text(
+                n,
+                0.03,
+                f"floor {trial['minimum_sample_separation_ratio']:g}",
+                ha="center",
+                fontsize=8,
+            )
     axes[0].scatter([], [], marker="^", color="#2877a8", label="Stock acceptance boundary")
     axes[0].scatter([], [], marker="v", color="#cf7436", label="Required damage-blocking boundary")
     axes[0].scatter([], [], color="#359365", label="Midpoint when a feasible interval exists")
@@ -116,7 +142,7 @@ def main():
     fig.suptitle(
         "Calibration tradeoff · "
         + design
-        + "\nExploratory fit only; no policy approval or held-out error estimate",
+        + f"\nFeature version {version} · fitted fidelity only; timing and held-out acceptance are separate",
         fontsize=14,
     )
     fig.text(
@@ -130,7 +156,9 @@ def main():
     plt.close(fig)
     with (args.output / "control-rates.csv").open("w") as stream:
         writer = csv.DictWriter(
-            stream, fieldnames=["calls", "control", "passes", "total"], lineterminator="\n"
+            stream,
+            fieldnames=["calls", "control", "passes", "total", "minimum_sample_separation_ratio"],
+            lineterminator="\n",
         )
         writer.writeheader()
         writer.writerows(table)
@@ -140,6 +168,8 @@ def main():
             "approved": False,
             "inputs": inputs,
             "seed_design": design,
+            "feature_version": version,
+            "ratio_grid": grid,
             "trials": trials,
             "plot_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "selection_source_sha256": hashlib.sha256(

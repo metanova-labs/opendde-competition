@@ -7,13 +7,13 @@ Use the persistent API/PostgreSQL workflow. The original SQLite command is a dev
 1. The [submission API branch](https://github.com/metanova-labs/submission-api/tree/codex/opendde-submissions) accepts `competition: "opendde"` at the shared upload endpoint, charges shared credits once, and stores the immutable archive in its separate private bucket.
 2. Its small `delivery.py` process polls committed uploads and registers each event with the competition API. Failed delivery retries the same event. No webhook, Redis service or additional message broker is required.
 3. The [competition API](https://github.com/metanova-labs/opendde-competition-api/tree/codex/end-to-end) owns PostgreSQL, one S3-compatible object store, the durable queue and incumbent history.
-4. One continuously running `opendde-worker serve` process claims work, selects the auditable challenge, executes default/incumbent/challenger, and saves each run before assessing the decision.
+4. A scoped reviewer approves the exact frozen package or holds it for human review. One continuously running `opendde-worker serve` process claims only ready work, selects the auditable challenge, executes default/incumbent/challenger, and saves each run before assessing the decision.
 
 The [shared-upload instructions](https://github.com/metanova-labs/submission-api/blob/codex/opendde-submissions/COMPETITIONS.md) cover routing, signatures, prices, retries and the delivery service. The [worker guide](api-worker.md) gives its configuration and exact commands. Use the API repository's migration, scoped-key, runtime-role and container instructions for the trusted service.
 
 ## Reference and contract
 
-Pin the image by inspected immutable ID and the default archive by content hash. `examples/default_opendde/settings.json` specifies stock v2, five samples, ten cycles, 200 steps, BF16 and no MSA/templates. Preparation verifies the checkpoint hash and loads the model; public input-independent warm-up precedes readiness. The adapter returns the stock writer's repaired coordinates and all 19 configured confidence endpoints.
+Pin the image by inspected immutable ID and the default archive by content hash. `examples/default_opendde/settings.json` specifies stock v2, five internal samples, ten cycles, 200 steps, BF16, frozen MSA inputs and no templates. The default returns the highest-ranked single answer with the stock writer's repaired coordinates and all 19 configured confidence endpoints. Preparation verifies the checkpoint hash and loads the model. Prediction warm-up is optional; the reference defaults to zero. Historical ensemble contracts retain their separately frozen archives and settings.
 
 Register the frozen pool and scoring/runtime contract with the API administrator key. Bind the model, input/output schema, complete worker profile, batch bounds, seed rule, fidelity policy and timing rule to that contract. A passing validation report must correspond to the exact policy. A provisional contract records results without competitive promotion. Activating a production contract remains part of the user's rollout review.
 

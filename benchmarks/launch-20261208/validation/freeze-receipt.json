@@ -1,0 +1,17 @@
+{
+  "plan_sha256": "08f497edce5b417f322acfab4c80afc3205abf1b47649d036ea6b8312d7f0c0a",
+  "selection_sha256": "bb565f8ae6341af7f048348a2ade77fd501c27160638cc1e6527ce1c93532cf9",
+  "pool_sha256": "2a4a6c369284ac5c40bfd51e53a9baacdef113b4193145c7f345c0eeeb74bb41",
+  "source_hashes_match_current_checkout": true,
+  "selection_independently_replayed": true,
+  "known_cases_excluded": 96,
+  "known_protein_and_ligand_clusters_excluded": true,
+  "selected_cases_have_distinct_clusters": true,
+  "reference_archive_sha256": "7a09813ecd6449bc8dfaeed568d6bec13443b03bad58ee03b5eb072620b3a98c",
+  "bundle": {
+    "bytes": 3553316,
+    "sha256": "946fec693baee56194a768b039371546e920c2207a66af09043826b963c2e608",
+    "local_path": "artifacts/e2e-20261207/release-validation-freeze.tar.gz"
+  },
+  "predictions_started": false
+}

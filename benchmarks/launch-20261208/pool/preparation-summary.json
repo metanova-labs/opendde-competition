@@ -1,0 +1,65 @@
+{
+  "status": "Input preparation complete; model-reference eligibility is not preselected or established",
+  "pool_sha256": "2a4a6c369284ac5c40bfd51e53a9baacdef113b4193145c7f345c0eeeb74bb41",
+  "prepared": 10412,
+  "strata": {
+    "large": 4418,
+    "medium": 4376,
+    "small": 1618
+  },
+  "bounds": {
+    "protein_residues": [
+      50,
+      600
+    ],
+    "ligand_heavy_atoms": [
+      8,
+      100
+    ],
+    "strata": "small 50-150 residues; medium 151-300; large 301-600"
+  },
+  "distinct": {
+    "chain_sequence": 5417,
+    "ligand_smiles": 6392,
+    "protein_cluster": 2392,
+    "ligand_cluster": 3655,
+    "entry_pdb_id": 10256
+  },
+  "sizes": {
+    "compressed_bytes": 17883768990,
+    "uncompressed_definition_bytes": 53048114466,
+    "largest_definition_bytes": 15021353,
+    "largest_sixteen_definitions_bytes": 226473375
+  },
+  "stages": {
+    "relaxed_metadata_candidates": 13463,
+    "alignment_metadata_matches": 11085,
+    "verified_source_cases": 10994,
+    "native_extraction": 10970,
+    "prepared_topology": 10469,
+    "verified_alignment_proteins": 5601,
+    "joined_release_cases": 10412
+  },
+  "earlier_pool": {
+    "cases": 4091,
+    "retained_case_ids": 2905,
+    "new_case_ids": 7507,
+    "old_case_ids_not_retained": 1186,
+    "note": "Earlier pool lacked these alignments and used stricter experimental-quality filtering. This is a revised functional pool, not simply an appended dataset. Case identifiers can change when relaxed deduplication chooses a different experimental entry for the same sequence-ligand input; same_sequence_ligand_inputs reports that overlap separately.",
+    "same_sequence_ligand_inputs": 3199
+  },
+  "source_audits": {
+    "expanded-topology/plan.json": "4dd0aaa0332b9069a2198d07230ebd0114a177b9bb8d61b179064d7df9c350ac",
+    "expanded-topology/native.report.json": "d89a30a3cdb36870fb9d3771644175c4b862d9c52f5640359b3e14b7987bc43d",
+    "release-pool/preparation.json": "549c592f62d34d308c505cccc4cccfe6f7b67d83a03f2f72a5063a98cf8ce6e9",
+    "expanded-pool/alignments/report.json": "6c638be27b2e3b2644f026bf1c9cb7b239deee3845f7388da288ee08f1ed7a04",
+    "expanded-topology/prepared/preparation.json": "ccdf8e73b281a2f8b4a2ce129e3358dba7071e586db40434d0586516cab253ab",
+    "expanded-topology/sources/source-provenance.json": "133ef100f8f6795f9df5d38cf936aeccb0a30c832fad336781b36a392cf3f15e"
+  },
+  "full_audit_bundle": {
+    "bytes": 3553316,
+    "sha256": "946fec693baee56194a768b039371546e920c2207a66af09043826b963c2e608",
+    "local_path": "artifacts/e2e-20261207/release-validation-freeze.tar.gz"
+  },
+  "scope": "Known experimental single-protein/single-ligand systems with bounded sizes, valid input chemistry and exact-query public alignments. Experimental-quality predicate relaxed; preparation is not evidence of correct predictions or biological accuracy. All exclusions occurred before model inference."
+}

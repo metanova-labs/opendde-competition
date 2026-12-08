@@ -54,6 +54,8 @@ The acceptance report gives separate pass, definite-failure, inconclusive and bl
 
 The same collection provides 18 paired unchanged-stock timing controls under the frozen timing rule. Acceptance requires at least 95% of those controls to meet the timing-stability rule, and none to qualify unchanged code as faster. Setup remains separate. This reuses actual fresh-container measurements rather than funding another identical baseline campaign. It does not replace the disruptive GPU cleanup checks or a positive speed-control submission in the final end-to-end run.
 
+The current timing proposal requires a median prediction-time improvement greater than both 5% and 0.01 seconds, a faster challenger in every matched repeat, and a coefficient of variation no greater than 10% for either contestant. These are explicit practical thresholds, not a confidence interval for speedup. The unchanged-stock controls test accidental qualification under this rule; the delayed-incumbent end-to-end control tests a known improvement. The numerical thresholds remain provisional until that acceptance work succeeds.
+
 New plans vary batch size before inference so validation covers the declared three-to-five-complex competition range without extra calls. Older fixed-size plans retain their exact batches for replay.
 
 New collection plans follow the worker's phase order for each batch: complete default calibration, alternate the seed-matched reference/candidate pairs, then collect diagnostics. Older interleaved calibration plans retain their recorded schedule for replay. The holdout still has two stock copies rather than a third contestant; the final upload-to-decision campaign exercises all three roles.

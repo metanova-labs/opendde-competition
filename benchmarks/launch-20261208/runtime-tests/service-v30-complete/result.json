@@ -1,0 +1,8 @@
+{
+  "source_archive_sha256": "fc37cee69b3fd069a49d2df584a6cc1c31ca063451e1785ccfac84ac9727c3e0",
+  "test_fixture_archive_sha256": "c146079d333e88b7006d6f1871500c31be0bf647d2229e6dbdd3d5ac7f51c62a",
+  "results": {
+    "core": 0,
+    "api": 1
+  }
+}

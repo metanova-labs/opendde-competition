@@ -1,5 +1,9 @@
 # Acceptance evidence and launch criteria
 
+The revised single-answer launch status is tracked in [the current evidence index](../benchmarks/launch-20261208/README.md). Current Linux verification passed 234 core tests, 142 API tests, 11 shared-upload tests and 60 Blueprint credit checks. The exact ranked reference adapter also completed real inference. Independent release-pool fidelity/timing validation and the final real upload-to-result rehearsal remain outstanding. Hosted review account setup and real-payment integration are unverified.
+
+The following records describe earlier implementation checkpoints and retained requirements; their older ensemble numerical policy is superseded by [single-structure evaluation](single-evaluation.md).
+
 The implementation has executed evidence for queueing, restricted execution, external timing, scoring mechanics, recovery, real model inference and GPU cleanup. The [current three-repository campaign](../benchmarks/e2e-20261207/README.md) records upload, shared-credit and persistent-worker acceptance. The earlier [scientific study](../benchmarks/validation-20261204/README.md) and [API/model lifecycle](../benchmarks/protocol-acceptance-20261204/README.md) remain historical evidence. Scientific approval is still open. Disposable GPU machines and a signing wallet are not requirements for the current workflow.
 
 | Area | Executed evidence | Remaining launch work |

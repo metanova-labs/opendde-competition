@@ -1,0 +1,90 @@
+INFO:submission_api:submission_accepted request_id=test hotkey=5FvHRGAX3W5jCWN36WLSr7ha7Wxf1u8pkdgbmA9YLpeET9cb submission_name=first code_hash=sha256:64865337ce1f39669f27b60dbc887254cfee37f927548270d2b05357b36193b3 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5FvHRGAX3W5jCWN36WLSr7ha7Wxf1u8pkdgbmA9YLpeET9cb ts_utc=1796732896 epoch=20796
+INFO:submission_api:submission_superseded request_id=test hotkey=5FvHRGAX3W5jCWN36WLSr7ha7Wxf1u8pkdgbmA9YLpeET9cb submission_name=second code_hash=sha256:254deec6f0b299f05865fcf49ef207625e7dbf7e0b5ef8249eae173a4a4ba1c1 ts_utc=1796732896 epoch=20796
+INFO:submission_api:submission_accepted request_id=test hotkey=5FvHRGAX3W5jCWN36WLSr7ha7Wxf1u8pkdgbmA9YLpeET9cb submission_name=second code_hash=sha256:254deec6f0b299f05865fcf49ef207625e7dbf7e0b5ef8249eae173a4a4ba1c1 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5FvHRGAX3W5jCWN36WLSr7ha7Wxf1u8pkdgbmA9YLpeET9cb ts_utc=1796732896 epoch=20796
+INFO:submission_api:submission_accepted request_id=test hotkey=5FjaDv7eQKsBFPnod5hY4dutw6tzApYppE5juLKCCAdDh59C submission_name=goofy_edison code_hash=sha256:adcbd205605df7de596cdd623aadce4e03fbdcab6dd1319b8ed567a44ace6038 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5FjaDv7eQKsBFPnod5hY4dutw6tzApYppE5juLKCCAdDh59C ts_utc=1796732896 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=duplicate_submission hotkey=5FjaDv7eQKsBFPnod5hY4dutw6tzApYppE5juLKCCAdDh59C code_hash=sha256:adcbd205605df7de596cdd623aadce4e03fbdcab6dd1319b8ed567a44ace6038 ts_utc=1796732896
+INFO:submission_api:submission_accepted request_id=test hotkey=5DNzoTEMjUWXJW9tUbNUupFd4LaxKzPBhwaGY5n12W8CFTsZ submission_name=taken-name code_hash=sha256:952cc65e03fe88978a8b51b5877fe0694eaec8b852a86a0baac3547e9c7de372 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5DNzoTEMjUWXJW9tUbNUupFd4LaxKzPBhwaGY5n12W8CFTsZ ts_utc=1796732896 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=duplicate_name hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz submission_name=taken-name code_hash=sha256:c074f13b5524cf8c5a8f6988b5038be74f7a52feec44b899afaf18feac565090 ts_utc=1796732896
+INFO:submission_api:submission_accepted request_id=test hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz submission_name=its-own-name code_hash=sha256:c074f13b5524cf8c5a8f6988b5038be74f7a52feec44b899afaf18feac565090 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz ts_utc=1796732896 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=duplicate_name hotkey=5CFNAbwMMS86xkYBZrQJ4neZapHxfMZLvQPrDLSgoXbacG85 submission_name=taken-name code_hash=sha256:2bf480b9e4015a97091ad084e918b49528cae6c82db061bc711469e2c0fef97f ts_utc=1796732896
+INFO:submission_api:submission_superseded request_id=test hotkey=5DNzoTEMjUWXJW9tUbNUupFd4LaxKzPBhwaGY5n12W8CFTsZ submission_name=taken-name code_hash=sha256:743201ba4f7142b0e1934eeda48d16798f679b68ab9eb450c9206945d51e3854 ts_utc=1796732896 epoch=20796
+INFO:submission_api:submission_accepted request_id=test hotkey=5DNzoTEMjUWXJW9tUbNUupFd4LaxKzPBhwaGY5n12W8CFTsZ submission_name=taken-name code_hash=sha256:743201ba4f7142b0e1934eeda48d16798f679b68ab9eb450c9206945d51e3854 ts_utc=1796732896 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5DNzoTEMjUWXJW9tUbNUupFd4LaxKzPBhwaGY5n12W8CFTsZ ts_utc=1796732896 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=duplicate_name hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz submission_name=taken-name code_hash=sha256:73cbe341e61ff908a30f535a15ee0f870bcb8e2495da848d1964bdc2625f0a2c ts_utc=1796732896
+INFO:submission_api:submission_superseded request_id=test hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz submission_name=flamboyant_chatterjee code_hash=sha256:8b8b5f774cbf611aad8f66f1dcf30d621d99b3027ba6b8ec9c3c81e46ee884b8 ts_utc=1796732897 epoch=20796
+INFO:submission_api:submission_accepted request_id=test hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz submission_name=flamboyant_chatterjee code_hash=sha256:8b8b5f774cbf611aad8f66f1dcf30d621d99b3027ba6b8ec9c3c81e46ee884b8 ts_utc=1796732897 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5Eo1vkUzkWRSWkJ9B1nJZLbUiaU4QBH5BHAyJBgAQbkYyvVz ts_utc=1796732897 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=owner_unset hotkey=5DhHaHNWxhHZTYwxLfpNtFcG9eWRweyh9dp5tijY1uKNvvHp code_hash=sha256:51d22c08921edc1f0205612a3a6d26adf703520a4316bd857eeabc38184ff888 ts_utc=1796732897
+WARNING:submission_api:submission_rejected request_id=test error=insufficient_balance hotkey=5GdaKf3DCrMmWPTLgSqdh7FtsXiUa1dtA9RU9rtCPMHGJiGy code_hash=sha256:51d22c08921edc1f0205612a3a6d26adf703520a4316bd857eeabc38184ff888 ts_utc=1796732897
+INFO:submission_api:submission_accepted request_id=test hotkey=5Hjn9PCimJ1U3rMnW2Am22j654ZkXj8kUZDhDQbYmBQ9aK3S submission_name=vigilant_elion code_hash=sha256:952cc65e03fe88978a8b51b5877fe0694eaec8b852a86a0baac3547e9c7de372 ts_utc=1796732897 ip=1.2.3.4 epoch=20796
+INFO:submission_api:submission_charged request_id=test hotkey=5Hjn9PCimJ1U3rMnW2Am22j654ZkXj8kUZDhDQbYmBQ9aK3S ts_utc=1796732897 epoch=20796
+WARNING:submission_api:submission_rejected request_id=test error=slots_full hotkey=5GjLRr3pniG4sso7J1TJKbCZtS2UaCdgWcjNxkrkjj8jVEBC code_hash=sha256:c074f13b5524cf8c5a8f6988b5038be74f7a52feec44b899afaf18feac565090 ts_utc=1796732897
+WARNING:submission_api:rate_limited_read request_id=test ts_utc=1796732897 ip=9.9.9.9
+INFO:submission_api:submission_accepted request_id=test hotkey=5CZspKR9n5enyjtC8gNACjU8vR5CZN3vuwewbwNQ8buRgQJN uid=42 submission_name=interesting_chatterjee code_hash=sha256:5e499731b94e12e885eecb7de3e47961f87ddc6921387937f1807fd57b7bfcf9 ts_utc=1796732897 ip=1.2.3.4 epoch=20796
+[PASS] charge_first
+[PASS] reupload_free
+[PASS] one_slot_used
+[PASS] has_slot_true
+[PASS] insufficient_result
+[PASS] insufficient_no_charge
+[PASS] no_balance_insufficient
+[PASS] cap_first_charged
+[PASS] cap_second_full
+[PASS] cap_one_slot
+[PASS] race_exactly_one_charged
+[PASS] race_balance_zero_not_negative
+[PASS] race_one_slot
+[PASS] read_all_has_both
+[PASS] read_paid_only_one
+[PASS] read_uid_nullable
+[PASS] api_charged_status
+[PASS] api_charged_fields
+[PASS] api_balance_after
+[PASS] api_slot_str
+[PASS] api_free_overwrite
+[PASS] api_balance_unchanged
+[PASS] api_duplicate_409
+[PASS] name_first_claim
+[PASS] name_duplicate_409
+[PASS] name_duplicate_message
+[PASS] name_duplicate_not_charged
+[PASS] name_alternative_ok
+[PASS] name_other_hotkey_blocked
+[PASS] name_supersede_same_ok
+[PASS] name_sanitized_collision
+[PASS] name_generated_ok
+[PASS] api_owner_unset_402
+[PASS] api_owner_unset_cmd
+[PASS] api_insufficient_402
+[PASS] api_insufficient_cmd
+[PASS] api_insufficient_deficit
+[PASS] api_slots_full_first_ok
+[PASS] api_slots_full_409
+[PASS] api_slots_full_msg
+[PASS] quote_public
+[PASS] quote_personal
+[PASS] quote_no_code_fields
+[PASS] quote_owner_unset
+[PASS] balance_value
+[PASS] ledger_has_topup
+[PASS] ledger_no_code_fields
+[PASS] owner_cache_single_chain_call
+[PASS] owner_cache_stores_coldkey_only
+[PASS] owner_unset_not_cached
+[PASS] read_rate_limit_trips
+[PASS] client_ip_prefers_xrealip
+[PASS] client_ip_xff_rightmost
+[PASS] client_ip_socket_fallback
+[PASS] reg_status_200
+[PASS] reg_uid_present
+[PASS] reg_no_credit_fields
+[PASS] reg_read_visible
+[PASS] reg_registered_true
+[PASS] reg_quote_msg
+
+60/60 checks passed

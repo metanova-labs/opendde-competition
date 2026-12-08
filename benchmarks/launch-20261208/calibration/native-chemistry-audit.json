@@ -1,0 +1,363 @@
+{
+  "source_archive_sha256": "25aa32232b5073e92f18cae55f394b4862ec838b8e5a51df3c861f5a8fac6c81",
+  "subset_sha256": "98868d58896348eb8b8d69d74e5e53928db4475f56b39d6e4a5665cc72e2ceb1",
+  "scope": "Experimental ligand atoms only; complete ligand coverage. No claim about missing protein atoms, energetic validity or biological accuracy.",
+  "cases": [
+    {
+      "case": "5wid__2__1.B__1.G",
+      "chirality": [
+        {
+          "center": "L:1:C2'",
+          "signed_volume": 2.5097979440000056
+        },
+        {
+          "center": "L:1:C3'",
+          "signed_volume": 2.430974943
+        },
+        {
+          "center": "L:1:C4'",
+          "signed_volume": 2.4968415849999954
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "chirality": [
+        {
+          "center": "L:1:CA",
+          "signed_volume": 2.684265371000003
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "chirality": [
+        {
+          "center": "L:1:C4'",
+          "signed_volume": 2.8088480560000075
+        },
+        {
+          "center": "L:1:C1'",
+          "signed_volume": 2.423278818000005
+        },
+        {
+          "center": "L:1:C2'",
+          "signed_volume": 2.7902991339999934
+        },
+        {
+          "center": "L:1:C3'",
+          "signed_volume": 2.970049820000013
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "chirality": [
+        {
+          "center": "L:1:C02",
+          "signed_volume": 2.401250332000008
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "chirality": [
+        {
+          "center": "L:1:PB",
+          "signed_volume": 2.651978169000008
+        },
+        {
+          "center": "L:1:PA",
+          "signed_volume": 2.700939223000008
+        },
+        {
+          "center": "L:1:C4'",
+          "signed_volume": 2.442158777999998
+        },
+        {
+          "center": "L:1:C3'",
+          "signed_volume": 2.701608255999996
+        },
+        {
+          "center": "L:1:C2'",
+          "signed_volume": 2.6621716520000063
+        },
+        {
+          "center": "L:1:C1'",
+          "signed_volume": 2.366363760000005
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "chirality": [
+        {
+          "center": "L:1:C11",
+          "signed_volume": 2.5146066319999947
+        },
+        {
+          "center": "L:1:C14",
+          "signed_volume": 2.4281555689999834
+        },
+        {
+          "center": "L:1:C15",
+          "signed_volume": 2.520733010000004
+        },
+        {
+          "center": "L:1:C40",
+          "signed_volume": 2.1059972000000013
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "chirality": [
+        {
+          "center": "L:1:C16",
+          "signed_volume": 2.8398790830000062
+        },
+        {
+          "center": "L:1:C20",
+          "signed_volume": 2.910143122000004
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "chirality": [
+        {
+          "center": "L:1:C1",
+          "signed_volume": 2.498200323999985
+        },
+        {
+          "center": "L:1:C2",
+          "signed_volume": 2.509169419999994
+        },
+        {
+          "center": "L:1:C3",
+          "signed_volume": 2.5991637299999826
+        },
+        {
+          "center": "L:1:C4",
+          "signed_volume": 2.5756348449999713
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "chirality": [
+        {
+          "center": "L:1:C4",
+          "signed_volume": 2.588921199999966
+        },
+        {
+          "center": "L:1:C1",
+          "signed_volume": 2.5451594140000013
+        },
+        {
+          "center": "L:1:C2",
+          "signed_volume": 2.2484220930000096
+        },
+        {
+          "center": "L:1:C3",
+          "signed_volume": 2.5345776000000044
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "chirality": [
+        {
+          "center": "L:1:C44",
+          "signed_volume": 2.5727526630000033
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "chirality": [
+        {
+          "center": "L:1:C15",
+          "signed_volume": 2.6113240009012175
+        },
+        {
+          "center": "L:1:C20",
+          "signed_volume": 2.671724704051218
+        },
+        {
+          "center": "L:1:C18",
+          "signed_volume": 2.4335915470700784
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "chirality": [
+        {
+          "center": "L:1:PA",
+          "signed_volume": 2.2511056300000014
+        },
+        {
+          "center": "L:1:C4'",
+          "signed_volume": 2.5536950599999955
+        },
+        {
+          "center": "L:1:C3'",
+          "signed_volume": 2.727264193000004
+        },
+        {
+          "center": "L:1:C2'",
+          "signed_volume": 2.4874380740000013
+        },
+        {
+          "center": "L:1:C1'",
+          "signed_volume": 2.5860198349999965
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "chirality": [
+        {
+          "center": "L:1:C16",
+          "signed_volume": 2.6347507059999997
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "chirality": [
+        {
+          "center": "L:1:C2",
+          "signed_volume": 2.4344051045479946
+        },
+        {
+          "center": "L:1:C3",
+          "signed_volume": 2.4751027442159876
+        },
+        {
+          "center": "L:1:C4",
+          "signed_volume": 2.4345681663082144
+        },
+        {
+          "center": "L:1:C5",
+          "signed_volume": 2.5469623065309097
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "chirality": [
+        {
+          "center": "L:1:C05",
+          "signed_volume": 2.8804896028512927
+        },
+        {
+          "center": "L:1:C26",
+          "signed_volume": 2.90000967391857
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "chirality": [
+        {
+          "center": "L:1:SAC",
+          "signed_volume": 3.4740523819999893
+        },
+        {
+          "center": "L:1:CA",
+          "signed_volume": 2.100869066999994
+        },
+        {
+          "center": "L:1:CAF",
+          "signed_volume": 2.4869412690000052
+        },
+        {
+          "center": "L:1:CAV",
+          "signed_volume": 2.574303167999986
+        }
+      ],
+      "failed_bonds": [],
+      "passed": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "chirality": [],
+      "failed_bonds": [],
+      "passed": true
+    }
+  ]
+}

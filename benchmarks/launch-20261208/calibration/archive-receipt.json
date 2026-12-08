@@ -1,0 +1,13 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "8b2404e4f185730b4f0dd6d81b67bcc30a3212a7036eafc742320a4c54ad87c8",
+  "chunks": [
+    {
+      "name": "single-calibration-data.tar",
+      "bytes": 234485760,
+      "sha256": "c6a08f4d172af2ed2a793034783ffb6fe58cb029d88e3d9caadbe6a9dc5e502a"
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

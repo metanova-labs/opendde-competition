@@ -145,7 +145,9 @@ def collect(args):
     runner.recover()
     atomic_json(args.root / "environment.json", runner.profile)
     store = ArtifactStore(args.root / "packages")
-    store.ingest(args.root / "reference.tar.gz", plan["package"])
+    packages = plan["packages"] if "packages" in plan else {"reference": plan["package"]}
+    for name, checksum in packages.items():
+        store.ingest(args.root / f"{name}.tar.gz", checksum)
     cases = {c["id"]: Case.from_dict(c) for c in json.loads((args.root / "cases.json").read_text())}
     cancelled = threading.Event()
     timer = threading.Timer(deadline.timestamp() - time.time(), cancelled.set)
@@ -164,14 +166,16 @@ def collect(args):
             folder.mkdir(parents=True, exist_ok=False)
             batch = Challenge(
                 tuple(cases[c] for c in task["cases"]),
-                1,
+                task.get("samples", 1),
                 tuple(task["seed"] for _ in task["cases"]),
                 digest(task),
                 schema=2,
             )
             atomic_json(folder / "started.json", task | {"started": time.time()})
             with tempfile.TemporaryDirectory(dir=args.root) as temporary:
-                artifact = store.materialize(plan["package"], Path(temporary) / "source")
+                artifact = store.materialize(
+                    packages[task.get("package", "reference")], Path(temporary) / "source"
+                )
                 run = runner.run(artifact, batch.payload(), cancelled=cancelled)
             validate_output(run.output, batch)
             (folder / "output.json.gz").write_bytes(gzip.compress(dumps(run.output), mtime=0))

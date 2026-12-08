@@ -45,6 +45,7 @@ def test_fresh_validation_collection_replays_pairs_and_checks_corruption(
         ],
     }
     atomic_json(prepared / "protocol.json", plan)
+    atomic_json(prepared / "gate.json", {"test": True})
     seen = []
 
     class MockRunner:
@@ -97,8 +98,16 @@ def test_fresh_validation_collection_replays_pairs_and_checks_corruption(
     module.collect(args)
     assert len(seen) == 8
     assert json.loads((tmp_path / "complete.json").read_text())["protocol_sha256"] == digest(plan)
+    archive = importlib.import_module("archive_study")
+    (tmp_path / "credentials.json").write_text('{"secret":"excluded"}')
+    (tmp_path / "code.py").write_text("private source")
+    preserved = archive.inventory(tmp_path, "fresh-containers")
+    assert len(preserved) == 5 + 3 * len(seen)
+    assert not {"credentials.json", "code.py", "reference.tar.gz"} & {p.name for p in preserved}
     row, path, _ = indexed["stock-reference", cases[0].id, 0]
     path.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="prediction changed"):
+        archive.inventory(tmp_path, "fresh-containers")
     with pytest.raises(ValueError, match="differs from its receipt"):
         module.case_calls(indexed, plan, cases[0])
     receipt = path.with_suffix("")

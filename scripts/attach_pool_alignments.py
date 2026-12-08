@@ -30,7 +30,7 @@ def main():
     with (
         args.cases.open() as source,
         output.open("wb") as file,
-        gzip.GzipFile(fileobj=file, mode="wb", mtime=0) as target,
+        gzip.GzipFile(fileobj=file, mode="wb", mtime=0, compresslevel=3) as target,
     ):
         for line in source:
             row = json.loads(line)

@@ -1,0 +1,11 @@
+{
+  "commits": {
+    "opendde-competition": "a66c1589076a55c9fadf21814c6e5d56f4ae28b4",
+    "opendde-competition-api": "a5d45e8f65be9c2deb6dd66ba4b74df68023bf88",
+    "submission-api": "e7d226c6ba3f54230ea6ce2dd006a2642d993b17"
+  },
+  "files": 291,
+  "bytes": 569400,
+  "sha256": "6489f159ae06451532f7cedfa79c432cb67dddf5fd4f0967fe6bf08098e176a2",
+  "scope": "Private committed source only, excluding research data. No launch approval or deployment."
+}

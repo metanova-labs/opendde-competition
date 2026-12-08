@@ -1,0 +1,51 @@
+{
+  "scope": "Public inputs, generated predictions, logs and receipts; no source, credentials or submission packages",
+  "plan_sha256": "807248b9be39c05d3c7cd2482aa152ca98663d991c88fca7a325204f4976a225",
+  "files": [
+    {
+      "path": "plan.json",
+      "bytes": 2082,
+      "sha256": "0fa38a7d0db0fe38be3ebaaf252c0cef04ba0e3ea525f3a03b34d41911b68d28"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 938414,
+      "sha256": "00cff9b0216f1811a7c6b7b3bc940eb30f6ee40ce5ac380cbe1b63173b70e64f"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 640,
+      "sha256": "bf950223dafa7cc97fa58c191bc8d7b823ae54d809c8ab45d5d62fb66b41afb7"
+    },
+    {
+      "path": "complete.json",
+      "bytes": 92,
+      "sha256": "a93e8719f325357d98c49555c1bd0123ed9aa12c89521dbf6eb831182b318e76"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 959,
+      "sha256": "9b5a0cb48555e636627c90344ba8dc0967b3009afa3e6fc8f6a54be2298e2a3a"
+    },
+    {
+      "path": "collection.log",
+      "bytes": 195,
+      "sha256": "2f468e1dea9f18350d39991a3ff87edb35700e024bb501db09b4b6daa0ae986f"
+    },
+    {
+      "path": "calls/filtered-five/started.json",
+      "bytes": 163,
+      "sha256": "8037b556df49b6dc588fc8b7a68dd23ac3d6f176d82cebffe1e56d0327de5383"
+    },
+    {
+      "path": "calls/filtered-five/receipt.json",
+      "bytes": 9457,
+      "sha256": "b85a683491f5a2a0a0714ddcf4fd82e9cba15e432bc553a0071c989d6c0f6e7d"
+    },
+    {
+      "path": "calls/filtered-five/output.json.gz",
+      "bytes": 1597940,
+      "sha256": "63e74021c6c20db402316f53df88434a18e4f36557af2fa412e6d4ce462c3e26"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "archive.part0000",
+    "sha256": "d74fe953cb2f50807e292732a4fea83f9931c62afe4ab8bda2e1db51d8e2caba",
+    "bytes": 1073741824
+  },
+  {
+    "name": "archive.part0001",
+    "sha256": "8c96ceffccde66eb5bb9834173156c8dcc0a314377cd72e9d60d7cef4ba2e33d",
+    "bytes": 709881856
+  }
+]

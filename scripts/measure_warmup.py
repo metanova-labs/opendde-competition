@@ -54,6 +54,8 @@ def prepare(args):
     ):
         raise ValueError("MSA timing requires frozen alignments in every selected input")
     limits = replace(LIMITS, input_bytes=64 * 1024**2) if args.msa else LIMITS
+    if args.internal_samples == 5:
+        limits = replace(limits, input_bytes=256 * 1024**2, stdout_bytes=256 * 1024**2)
     args.root.mkdir(parents=True, exist_ok=False)
     atomic_json(args.root / "cases.json", selected)
     packages = {}
@@ -65,7 +67,13 @@ def prepare(args):
             settings = json.loads((CODE / "examples/default_opendde/settings.json").read_text())
             atomic_json(
                 source / "settings.json",
-                settings | {"sample": 1, "warmup_samples": count, "use_msa": args.msa},
+                settings
+                | {
+                    "sample": args.internal_samples,
+                    "output_samples": 1,
+                    "warmup_samples": count,
+                    "use_msa": args.msa,
+                },
             )
             packages[str(count)] = pack(source, args.root / f"warmup-{count}.tar.gz")
     orders = list(itertools.permutations((0, 1, 5)))
@@ -96,6 +104,7 @@ def prepare(args):
             "image": args.image,
             "runs": runs,
             "target_samples": 1,
+            "internal_samples": args.internal_samples,
             "analysis": "Six matched blocks, every condition order once and every case order once. Report all runs, external setup/prediction/total times, trusted-adapter load/warm-up and per-case diagnostics. No automatic timing-policy acceptance.",
         },
     )
@@ -180,7 +189,9 @@ def collect(args):
                 if (
                     len(preparation) != 1
                     or preparation[0]["warmup_samples"] != task["warmup"]
-                    or preparation[0]["target_samples"] != 1
+                    or preparation[0]["target_samples"]
+                    != plan.get("internal_samples", plan["target_samples"])
+                    or preparation[0].get("output_samples", 1) != 1
                 ):
                     raise ValueError("Preparation evidence differs from plan")
                 raw.write_bytes(gzip.compress(dumps(run.output), mtime=0))
@@ -236,6 +247,7 @@ def main():
     prep.add_argument("--cases", type=Path, required=True)
     prep.add_argument("--image", required=True)
     prep.add_argument("--msa", action="store_true")
+    prep.add_argument("--internal-samples", type=int, choices=(1, 5), default=1)
     run = commands.add_parser("collect")
     run.add_argument("root", type=Path)
     run.add_argument("--assets", type=Path, required=True)

@@ -1,22 +1,21 @@
 # OpenDDE Competition
 
-A submission-triggered inference-speed competition with fidelity to organizer-controlled default OpenDDE.
+An inference-speed competition for protein–ligand structure predictions. A submission must satisfy a versioned fidelity contract against default OpenDDE and beat the current incumbent on the same workload and GPU.
 
-The evaluator runs: immutable package ingestion, a durable queue, fresh hidden batches, external timing, restricted Docker execution, reference fidelity, incumbent promotion, recovery, and a continuously polling API worker. It has been exercised on a rented A100 with actual stock OpenDDE predictions and deliberately adversarial test submissions.
+**Launch acceptance is in progress.** The independent 72-complex validation is running; final real upload-to-result acceptance must follow it. Competitive promotion requires an explicitly approved contract. See the [requirement-by-requirement status](docs/launch-readiness.md) and [measured evidence](benchmarks/launch-20261208/README.md).
 
-**Competitive promotion remains disabled by default.** The initial protein-ligand repeatability campaign found that stock OpenDDE can disagree substantially with itself. Its proposed fidelity limits failed held-out repeat comparisons. This repository does not contain an approved production calibration or a live submission-service connection.
+Participants may change the implementation, model, weights, precision or sampling algorithm. Return one structure per requested complex and all required outputs. The competition does not require imitation of default sampling diversity or seed-specific behavior. Case-indexed answer caches are prohibited.
 
-Participants may change any implementation detail, weights, precision, sampling, or model, provided complete outputs satisfy the independently evaluated fidelity contract. Each challenger competes against the current incumbent on a fresh hidden batch. Fidelity is always measured against default OpenDDE, never against the incumbent.
+- Read the shared [competition rules](docs/rules.md) and [entrypoint/output protocol](docs/submission-protocol.md).
+- Choose `competition: "opendde"` at the [shared upload endpoint](https://github.com/metanova-labs/submission-api/blob/codex/opendde-submissions/COMPETITIONS.md). Uploads use shared credits, immutable archives and duplicate-safe request identities.
+- Approved packages enter the existing queue. A continuously running worker draws an auditable public-block challenge, calibrates default-only eligibility, runs incumbent and challenger, and saves the assessment and incumbent decision.
+- Preparation precedes readiness. Input-independent warm-up is optional. All input-dependent work is timed externally through complete output and exit; setup and total cost are recorded separately.
 
-The [submission protocol](docs/submission-protocol.md) defines the entrypoint, readiness handshake, externally timed interval and complete prediction outputs. Version 2 supports bounded compact arrays for full confidence matrices.
+The [functional pool](benchmarks/launch-20261208/pool/README.md) contains 10,412 prepared complexes with frozen public alignments. The [single-answer evaluator](docs/single-evaluation.md) uses bounded default calibration and chemical/structural/output checks. Default agreement is a correctness proxy, not proof of experimental accuracy or binding affinity. A public finite pool remains precomputable; rules and exact-package review are part of the boundary.
 
-Start with the [current upload-to-decision evidence](benchmarks/e2e-20261207/README.md) and [reference-variance study](benchmarks/variance-20261207/README.md), then the [architecture](docs/architecture.md), [security boundaries](docs/security.md), and [operating guide](docs/operations.md). The [requirements](docs/requirements.md) and [acceptance evidence](docs/acceptance.md) preserve scope and remaining work.
+Operators use one [competition API](https://github.com/metanova-labs/opendde-competition-api), PostgreSQL, an S3-compatible object store and a dedicated persistent Docker-capable GPU worker. Each submission execution gets a fresh restricted container. Start with [operations](docs/operations.md), [architecture](docs/architecture.md), [security](docs/security.md) and the [worker configuration](docs/api-worker.md). The original SQLite controller and disposable-worker alternative remain available for their documented uses.
 
-The [API-backed coordinator](docs/api-worker.md) connects to the separate PostgreSQL/object-store service and persists each run before assessment. The original local SQLite controller remains a development fixture.
-
-The expanded work prepared a [4,091-case complex pool](benchmarks/pool-20261204/README.md) and completed [held-out and independent validation](benchmarks/validation-20261204/README.md). The primary study contains 6,200 structures across 68 targets. Deterministic same-seed runs were exact on the tested A100, but changing that setting alters the reference and did not establish biological noninferiority. Stock remains the judge. A separate [API/model acceptance run](benchmarks/protocol-acceptance-20261204/README.md) persisted all nine real executions and correctly withheld promotion under the unapproved fidelity rule.
-
-Use a dedicated persistent Docker-capable GPU host with fresh containers for each execution. The [optional disposable-worker guide](docs/disposable-workers.md) records the earlier EC2 alternative; it is not a prerequisite for this workflow. Current upload-to-decision evidence is in [the staging report](benchmarks/e2e-20261207/README.md).
+Install and verify the complete development environment:
 
 ```sh
 uv sync --frozen --group dev --group research --extra aws
@@ -24,6 +23,6 @@ uv run --no-sync pytest -q
 uv run --no-sync ruff check src tests scripts examples
 ```
 
-Docker tests require an explicitly enabled isolated Linux worker. The ordinary test command skips them if `CONTEST_DOCKER_IMAGE` is unset. Real inference uses the pinned adapter in `examples/default_opendde`; `examples/mock_submission` is synthetic and only tests orchestration.
+Docker tests require an isolated Linux host and an explicitly configured `CONTEST_DOCKER_IMAGE`; otherwise they are reported as skipped. `examples/default_opendde` adapts the pinned stock model. `examples/mock_submission` tests orchestration with synthetic outputs and does not establish fidelity.
 
-The [submission API feature branch](https://github.com/metanova-labs/submission-api/tree/codex/opendde-submissions) adds explicit competition routing and shared credits. Only isolated staging copies are connected; the live Nova Services API and existing Blueprint competitions remain untouched. Rewards are out of scope. GPU containers share a host kernel and driver; see the documented production isolation boundary before accepting hostile public submissions.
+All branches and staging resources remain private. The live Nova Services API and existing Blueprint competitions are untouched. Hosted reviewer account connection is still user setup; public package sharing, rewards and multi-GPU scheduling are outside this launch scope.

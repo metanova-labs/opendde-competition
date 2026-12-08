@@ -55,7 +55,7 @@ def prepare(args):
     Policy(repeats, timing["relative_margin"], timing["absolute_margin"], timing["maximum_cv"])
     if (
         not 8 <= policy.minimum_calls <= repeats <= 20
-        or policy.feature_version != 2
+        or policy.feature_version not in (2, 3)
         or not policy.paired
         or "joint" not in policy.margins
         or not policy.minimum_spread_ratio
@@ -89,6 +89,8 @@ def prepare(args):
             "joint",
         ]
     ) | {"model:" + key for key in endpoints}
+    if policy.feature_version >= 3:
+        required |= {"ligand_local", "ligand_chirality"}
     if set(policy.margins) != required:
         raise ValueError("Validation policy must cover every structural and model endpoint")
     gate_hash = digest(gate)
@@ -141,7 +143,8 @@ def prepare(args):
         "partitions": selected,
         "sessions": [r | {"mode": "stock", "steps": 200, "deterministic": False} for r in sessions],
         "samples_per_job": 5,
-        "controls": [*CONTROLS, *["metric:" + key for key in endpoints]],
+        "controls": [*CONTROLS, *["metric:" + key for key in endpoints]]
+        + (["ligand_noise_1"] if policy.feature_version >= 3 else []),
         "criteria": CRITERIA if partition == "validation" else None,
         "analysis_sources": sources(),
         "collection": "fresh-stock-containers-v1",

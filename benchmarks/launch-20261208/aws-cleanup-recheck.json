@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-08T14:40:03.821707+00:00",
+  "scope": "Read-only check of the two retired, explicitly owned AWS test campaigns; no live services queried or changed. Cost allocation remains reserved rather than claimed as settled billing.",
+  "campaigns": [
+    {
+      "campaign": "opendde-b7ccac9755df4249",
+      "region": "us-east-1",
+      "nonterminated_instances": [],
+      "remaining_tagged_volumes": [],
+      "remaining_worker_images": [],
+      "remaining_tagged_snapshots": [],
+      "billable_capacity_reservations": [],
+      "capacity_states": {},
+      "recorded_snapshot_ids_checked": [
+        "snap-03f21ad4891c7f08f"
+      ],
+      "remaining_recorded_snapshots": []
+    },
+    {
+      "campaign": "opendde-b7ccac9755df4249-west",
+      "region": "us-west-2",
+      "nonterminated_instances": [],
+      "remaining_tagged_volumes": [],
+      "remaining_worker_images": [],
+      "remaining_tagged_snapshots": [],
+      "billable_capacity_reservations": [],
+      "capacity_states": {},
+      "recorded_snapshot_ids_checked": [
+        "snap-0d50d018e8b47c24c"
+      ],
+      "remaining_recorded_snapshots": []
+    }
+  ],
+  "clean": true
+}

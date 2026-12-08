@@ -12,6 +12,8 @@ The authoritative execution scope is [docs/launch-plan.md](../../docs/launch-pla
 - Data-only partial archive: 2,612,817,920 bytes, three checksum-addressed chunks. Private encrypted S3, 30-day expiry, within the approved 48 GiB reservation. See `partial-archive-receipt.json` and `partial-archive-manifest.json`.
 - [billing.json](billing.json) distinguishes reported GPU charges from AWS/storage reserves and the remaining rental ceiling. The revised $300 cap includes all prior spending.
 
+The later [billing checkpoint](billing-progress.json) retains that distinction while validation runs. A [read-only AWS cleanup recheck](aws-cleanup-recheck.json) confirmed no remaining nonterminated instances, tagged disks/snapshots, recorded worker images/snapshots or billable capacity reservations in the two retired test campaigns. The earlier $35 AWS allocation remains a reserve, not a claimed settled charge.
+
 ## Existing evidence retained
 
 | Evidence | Location | Interpretation |

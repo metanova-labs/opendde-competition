@@ -1,0 +1,9 @@
+{
+  "inputs": {
+    "benchmarks/launch-20261208/validation-next/results/report.json": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d",
+    "benchmarks/launch-20261208/validation-next/gate.json": "3c29a8e5ba2e31dcd280cdd235b915ef041c5a851c5b583c0597752c1742f8cb"
+  },
+  "source_sha256": "6d3048a14e32a04e841b5051b18532119849ce5f1e83b2b9bc8e7804fcf570c8",
+  "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. Native accuracy is a separate diagnostic.",
+  "native_symmetry": "The saved native diagnostic selects one permitted atom mapping by minimum ligand RMSD after whole-protein alignment, then reports both whole-protein and pocket-aligned distances under that same mapping. The plotted pocket distance is not independently minimized over mappings."
+}

@@ -1,0 +1,13 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "57b0b960d63e455fdf98cd1aec1c25721062c06668bacc82b0a22a8c95930582",
+  "chunks": [
+    {
+      "name": "archive.part0000",
+      "sha256": "b7f2c8d6b5ace8768d653c208a460d03229038ee352ff9c8c7f1265b7742d1e4",
+      "bytes": 909895680
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

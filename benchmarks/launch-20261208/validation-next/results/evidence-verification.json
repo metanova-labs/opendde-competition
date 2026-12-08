@@ -1,0 +1,8 @@
+{
+  "plan_and_gate_match": true,
+  "analysis_source_hashes_match_frozen_plan": true,
+  "local_evidence_matches_verified_archive_inventory": true,
+  "executions": 84,
+  "distinct_cases": 72,
+  "report_sha256": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d"
+}

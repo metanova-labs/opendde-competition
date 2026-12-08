@@ -1,0 +1,12 @@
+{
+  "launched_at": "2026-12-08T23:08:07Z",
+  "state": "running",
+  "source_snapshot": "release-code-v38",
+  "source_archive_sha256": "da6a4805cf76370c89e69c4295d2f798153779cd3781a3051856b0490946957d",
+  "validation_report_sha256": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d",
+  "validation_plan_sha256": "b82b5da5193f40625f10bc1b12e9e2bbbb73e6b10d0d91e6a886a000448e614e",
+  "staging_harness_sha256": "5537d767632e687a0faa1cc0c53755d173b40bfd6794fd09748ee4d036c340ef",
+  "supervisor_pid": 835518,
+  "deadline": "2026-12-09T08:30:00Z",
+  "scope": "Isolated test credits, normal package review and real-model execution. Not a completion receipt."
+}

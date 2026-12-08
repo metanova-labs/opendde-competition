@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-08T06:00:58.556457+00:00",
+  "pids": [
+    39149
+  ],
+  "reason": "Replace the local waiting queue with a self-contained remote queue; no prediction process stopped",
+  "replacement_archive_sha256": "2cd8b0a39cc9b18db5ba1edf87409b6ef5c83522c4744de39dd989a70fe14ad0"
+}

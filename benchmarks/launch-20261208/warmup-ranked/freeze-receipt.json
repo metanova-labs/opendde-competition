@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-12-08T16:19:24.697858+00:00",
+  "validation_reference_archive_sha256": "7a09813ecd6449bc8dfaeed568d6bec13443b03bad58ee03b5eb072620b3a98c",
+  "exact_reference_package_and_limits_verified": true,
+  "same_previously_observed_inputs_orders_and_seeds_as_N1_MSA_study": true,
+  "existing_N1_analysis_values_unchanged": true,
+  "predictions_started": false,
+  "scope": "Confirm warm-up on final N5-to-one reference. No changed fidelity policy and no use of untouched validation targets.",
+  "plan_sha256": "2330145c48362e967c2375d9e22c055ef93fbb55f7e78213c65615853db87c75",
+  "validation_targets_excluded": true,
+  "bundles": {
+    "code.tar.gz": {
+      "bytes": 57613,
+      "sha256": "3fdef3bde4a0b1e81f9c98cc28fed2c22fdc702466373ae60ad6d3cd7901386a"
+    },
+    "inputs.tar.gz": {
+      "bytes": 3999213,
+      "sha256": "d0fd8f90b2b3ef5299826fb0292b6eac25a852efc77e9b6bbc8678841948b357"
+    }
+  }
+}

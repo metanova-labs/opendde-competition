@@ -19,6 +19,7 @@ def main():
     args = parser.parse_args()
     source = json.loads((args.root / "summary-raw.json").read_text())
     plan, rows = source["plan"], source["runs"]
+    internal_samples = plan.get("internal_samples", plan["target_samples"])
     if len(rows) != 18 or {r["id"] for r in rows} != {r["id"] for r in plan["runs"]}:
         raise ValueError("Expected all 18 planned executions")
     records = []
@@ -93,9 +94,10 @@ def main():
     report = {
         "executions": 18,
         "target_structures": 54,
+        "internal_target_proposals": 54 * internal_samples,
         "public_warmup_structures": 36,
         "source_sha256": hashlib.sha256((args.root / "summary-raw.json").read_bytes()).hexdigest(),
-        "scope": "One internal diffusion sample per target; three previously observed complexes; six blocks per condition on one A100. Full case order and warm-up order permutations. Descriptive ranges are not confidence intervals. This study does not validate fidelity or all alternative models.",
+        "scope": f"{internal_samples} internal diffusion samples per target, one retained answer; three previously observed complexes; six blocks per condition on one A100. Full case order and warm-up order permutations. Descriptive ranges are not confidence intervals. This study does not validate fidelity or all alternative models.",
         "summaries": summaries,
         "paired_differences_vs_zero": comparisons,
         "records": records,
@@ -130,7 +132,7 @@ def main():
     fig.text(
         0.5,
         0.01,
-        "A100 80 GB • one predicted structure per complex • 8CHJ, 4IB2, 4DVW • dots: individual runs; bars: medians",
+        f"A100 80 GB • N{internal_samples} internal → one answer • 8CHJ, 4IB2, 4DVW • dots: runs; bars: medians",
         ha="center",
         fontsize=9,
     )

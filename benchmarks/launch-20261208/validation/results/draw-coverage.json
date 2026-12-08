@@ -1,0 +1,144 @@
+{
+  "scope": "Exact combinatorial resampling of the 72 observed v1 cases with their observed fixed eligibility labels. This is not a measured production success rate or a validated forecast for the full pool. It ignores uncertainty and correlations in new default calibration and the distinct-cluster sampling differences. No gate or acceptance criterion is changed.",
+  "observed_cases": {
+    "small": {
+      "total": 24,
+      "eligible": 12
+    },
+    "medium": {
+      "total": 24,
+      "eligible": 17
+    },
+    "large": {
+      "total": 24,
+      "eligible": 6
+    }
+  },
+  "draws": [
+    {
+      "drawn": 12,
+      "required_eligible": 6,
+      "mean_over_balanced_allocations": 0.49755629394747974,
+      "allocations": [
+        {
+          "stratum_counts": {
+            "small": 4,
+            "medium": 4,
+            "large": 4
+          },
+          "qualification_probability": 0.49755629394747974
+        }
+      ]
+    },
+    {
+      "drawn": 13,
+      "required_eligible": 6,
+      "mean_over_balanced_allocations": 0.5820388262058379,
+      "allocations": [
+        {
+          "stratum_counts": {
+            "small": 4,
+            "medium": 4,
+            "large": 5
+          },
+          "qualification_probability": 0.5814237252175085
+        },
+        {
+          "stratum_counts": {
+            "small": 4,
+            "medium": 5,
+            "large": 4
+          },
+          "qualification_probability": 0.5921238253596298
+        },
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 4,
+            "large": 4
+          },
+          "qualification_probability": 0.5725689280403756
+        }
+      ]
+    },
+    {
+      "drawn": 14,
+      "required_eligible": 7,
+      "mean_over_balanced_allocations": 0.5097170607133286,
+      "allocations": [
+        {
+          "stratum_counts": {
+            "small": 4,
+            "medium": 5,
+            "large": 5
+          },
+          "qualification_probability": 0.5219888310335353
+        },
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 4,
+            "large": 5
+          },
+          "qualification_probability": 0.48221111015892565
+        },
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 5,
+            "large": 4
+          },
+          "qualification_probability": 0.5249512409475247
+        }
+      ]
+    },
+    {
+      "drawn": 15,
+      "required_eligible": 7,
+      "mean_over_balanced_allocations": 0.6100146377745681,
+      "allocations": [
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 5,
+            "large": 5
+          },
+          "qualification_probability": 0.6100146377745681
+        }
+      ]
+    },
+    {
+      "drawn": 16,
+      "required_eligible": 8,
+      "mean_over_balanced_allocations": 0.5215741027825295,
+      "allocations": [
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 5,
+            "large": 6
+          },
+          "qualification_probability": 0.48985995250049524
+        },
+        {
+          "stratum_counts": {
+            "small": 5,
+            "medium": 6,
+            "large": 5
+          },
+          "qualification_probability": 0.5563960009284584
+        },
+        {
+          "stratum_counts": {
+            "small": 6,
+            "medium": 5,
+            "large": 5
+          },
+          "qualification_probability": 0.5184663549186348
+        }
+      ]
+    }
+  ],
+  "source_report_sha256": "5aa3a9c2955715b6d9e8b89380d8bfbc838f9aeb8b9d2f5648628e3681f3e4fe",
+  "calculation": "For each balanced draw allocation n_s, enumerate independent X_s ~ Hypergeometric(N_s=24, K_s=observed eligible, n_s). Sum probability where every X_s >= 1 and total X_s >= floor(total drawn / 2). Average over all unique balanced allocations of the draw size across the three named strata. Sampling is without replacement inside each observed stratum."
+}

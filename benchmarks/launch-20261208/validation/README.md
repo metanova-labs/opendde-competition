@@ -18,6 +18,8 @@ The [post-validation diagnosis](results/diagnosis.json) separates chemical failu
 
 An exploratory three-support rule, with identical candidate tolerances and chemistry requirements, qualified 40 cases but accepted only 75/80 stock replays. It is **not approved** and does not replace the frozen result. Further development must preserve this failure and use a new untouched panel for any revised rule.
 
+The [draw-coverage diagnostic](results/draw-coverage.json) illustrates the operational impact of the failed coverage. Treating the observed eligibility labels as fixed, exact within-panel resampling gives roughly 50–61% probability that a balanced 12–16-case draw contains at least one eligible case in every stratum and enough eligible cases overall. It enumerates independent hypergeometric counts per stratum and averages across balanced allocations. This is not a measured production rate: the small, distinct-cluster validation panel differs from the full pool, and new calibration has uncertainty. It changes no rule or acceptance criterion.
+
 - [Endpoint variation](results/endpoint-variation.png): maximum default pair discrepancy divided by half the endpoint cap, **not statistical variance**; all 3/5 calibration calls are shown, including outliers excluded from an eligible subset.
 - [Structures and replays](results/structure-and-replays.png): symmetry-aware ligand distance after pocket alignment, with native structure used only as a diagnostic. Three eligible cases still have median native ligand RMSD above 2 Å; stability does not prove accuracy.
 - [Timing](results/timing.png): external elapsed time from input delivery through complete output and exit; three default calls per stability estimate and one call per replay.

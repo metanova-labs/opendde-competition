@@ -39,9 +39,10 @@ def sources():
         "scripts/analyze_single_calibration.py",
         "scripts/analyze_msa_probe.py",
         "examples/default_opendde/main.py",
+        "scripts/package_reference.py",
     ] + [
         f"src/opendde_competition/{name}.py"
-        for name in ("single", "fidelity", "challenge", "codec", "runner", "artifacts")
+        for name in ("single", "chemistry", "fidelity", "challenge", "codec", "runner", "artifacts")
     ]
     return {name: checksum(CODE / name) for name in names}
 

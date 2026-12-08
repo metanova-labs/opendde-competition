@@ -9,7 +9,6 @@ import hashlib
 import heapq
 import json
 import os
-import shutil
 import socket
 import ssl
 import subprocess
@@ -354,22 +353,16 @@ def main():
     for name in ("reference", "fast", "slow", "bad", "steps20"):
         source = state / name
         if args.model_panel:
-            source.mkdir()
-            for filename in ("main.py", "submission.json", "settings.json"):
-                shutil.copyfile(
-                    code / "opendde-competition/examples/default_opendde" / filename,
-                    source / filename,
-                )
-            settings = source / "settings.json"
-            atomic_json(
-                settings,
-                json.loads(settings.read_text())
-                | {
-                    "sample": 5,
-                    "output_samples": 1 if single else 5,
-                    "warmup_samples": 0 if single else 5,
-                    "use_msa": single,
-                },
+            from package_reference import write_reference
+
+            write_reference(
+                source,
+                code / "opendde-competition",
+                sample=5,
+                output_samples=1 if single else 5,
+                warmup_samples=0 if single else 5,
+                use_msa=single,
+                chemical_ranking=bool(single and gate.get("reference", {}).get("chemical_ranking")),
             )
             if name != "reference":
                 (source / "description.txt").write_text(name + " staging control\n")
@@ -379,9 +372,10 @@ def main():
                 atomic_json(settings, json.loads(settings.read_text()) | {"step": 20})
             if name == "slow":
                 text = program.read_text()
-                if text.count("challenge = json.loads(sys.stdin.readline())") != 1 or text.count(
-                    "        output = {"
-                ) != 1:
+                if (
+                    text.count("challenge = json.loads(sys.stdin.readline())") != 1
+                    or text.count("        output = {") != 1
+                ):
                     raise ValueError("The delayed control no longer matches the stock adapter")
                 program.write_text(
                     text.replace(

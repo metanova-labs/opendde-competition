@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "files": {
+    "report.json.gz": "37d1722f9da4c71a84757657cd48a7832a47652bdb566334497363e72b62b9a5",
+    "separation-report.json.gz": "385da1ea1612cc55e379d6060f07764ef446a8221db7c203eb554ba1b53e279e",
+    "restore-calibration-cases.py": "b2d51ec9fdc669cafa1c7005b1a12191f4e88b50f8a7fbd1da0e2a984eb9ed8f",
+    "diagnose-reuse.py": "a8f9d5046363d068f50ed5ede7634249ef7a9519e1c33aad3eb051cc435d94aa",
+    "diagnose-separation.py": "d365ee63400485a60aac99c729a16a9a609249c9a2efacf84b9ef832b743735b",
+    "stock-0-restoration.json": "376792ba4dac84935c8d5cf7542d69e038bef5dbaf0714d3bd303d0d8a170467",
+    "stock-1-restoration.json": "c01a1430fd9dc67231f10a0f4e7f2bb1c8bde760950c90ce23efa99e49d61ddb",
+    "stock-paired-restoration.json": "be46ab7269e76af3331137f8e52f3a2ea763883e0cd3d929db71a98d90cd4d46"
+  },
+  "data": "Selected raw predictions and serialized coordinates restored and hash verified; prior stock endpoint bounds reproduced within 1e-9"
+}

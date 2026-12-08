@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-08T04:08:15.075056+00:00",
+  "terminated_waiting_launcher": 279651,
+  "children": [
+    {
+      "pid": 279658,
+      "program": "python3 waiting preflight"
+    }
+  ],
+  "inference_started": false,
+  "reason": "Preserve complete paired-analysis reports off host before starting timed collection; frozen scientific protocol and inference schedule unchanged"
+}

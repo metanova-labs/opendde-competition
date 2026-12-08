@@ -11,6 +11,7 @@ import numpy as np
 import scipy
 from analyze_study import load_prediction, native_metrics, read_json, selected_receipts
 from scipy.spatial.distance import cdist
+from validation_runs import case_calls, inventory
 
 from opendde_competition.challenge import Case
 from opendde_competition.codec import atomic_json
@@ -164,6 +165,7 @@ def main():
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
     protocol = read_json(args.root / "prepared/protocol.json")
+    fresh = protocol.get("collection") == "fresh-stock-containers-v1"
     allowed = {
         row["system_id"] for row in protocol["partitions"] if row["partition"] == "calibration"
     }
@@ -171,7 +173,14 @@ def main():
     truths = {row["id"]: row for row in read_json(args.native)} if args.native else {}
     if any(case.id not in allowed for case in cases):
         raise ValueError("This exploratory script must not open held-out validation predictions")
-    indexed, adjudication = stock_receipts(args.root, protocol, {case.id for case in cases})
+    if fresh:
+        if any((args.structures, args.candidate_root, args.candidate_structures)):
+            parser.error(
+                "Fresh-container calibration already includes both roles and stock coordinates"
+            )
+        indexed, adjudication = inventory(args.root, protocol, cases), []
+    else:
+        indexed, adjudication = stock_receipts(args.root, protocol, {case.id for case in cases})
     candidate_indexed, candidate_protocol = None, None
     if args.candidate_root:
         if args.candidate_root.resolve() == args.root.resolve() or bool(args.structures) != bool(
@@ -194,7 +203,9 @@ def main():
             "paired_bootstrap": args.paired,
             "minimum_spread_ratio": args.minimum_spread_ratio,
             "individual_metric_controls": args.individual_metrics,
-            "seed_design": "same seed pairs in separate processes"
+            "seed_design": "same seed pairs in fresh competition containers"
+            if fresh
+            else "same seed pairs in separate processes"
             if candidate_indexed is not None
             else "distinct seeds in the two calibration comparison groups",
             "analysis": analysis_provenance(),
@@ -206,7 +217,9 @@ def main():
                 (args.root / "prepared/protocol.json").read_bytes()
             ).hexdigest(),
             "perturbations_are_inference": False,
-            "coordinate_scope": "stock serialization" if args.structures else "raw model tensor",
+            "coordinate_scope": "stock serialization"
+            if args.structures or fresh
+            else "raw model tensor",
             "candidate_protocol_sha256": hashlib.sha256(
                 (args.candidate_root / "prepared/protocol.json").read_bytes()
             ).hexdigest()
@@ -217,16 +230,36 @@ def main():
     for case in cases:
         if args.case and args.case != case.id:
             continue
-        rows = sorted(indexed[case.id], key=lambda pair: (pair[0]["session"], pair[0]["round"]))
+        if fresh:
+            grouped, evidence = case_calls(indexed, protocol, case)
+            counts = {
+                "stock-calibration": 8,
+                "stock-reference": args.calls,
+                "stock-candidate": args.calls,
+            }
+            if any(len(grouped[name]) < count for name, count in counts.items()):
+                raise ValueError("Fresh calibration has fewer calls than requested")
+            calls = [call for name, count in counts.items() for call in grouped[name][:count]]
+            inputs = [
+                row
+                for name, count in counts.items()
+                for row in [e for e in evidence if e["session"] == name][:count]
+            ]
+            rows, paired_rows = [], []
+        else:
+            rows = sorted(indexed[case.id], key=lambda pair: (pair[0]["session"], pair[0]["round"]))
         required = 8 + args.calls if candidate_indexed is not None else 8 + 2 * args.calls
-        if len(rows) < required:
+        if not fresh and len(rows) < required:
             print(
                 json.dumps({"case": case.id, "status": "awaiting_calls", "available": len(rows)}),
                 flush=True,
             )
             continue
         rows = rows[:required]
-        calls = [samples(load_prediction(row, path, args.structures), case) for row, path in rows]
+        if not fresh:
+            calls = [
+                samples(load_prediction(row, path, args.structures), case) for row, path in rows
+            ]
         paired_rows = []
         if candidate_indexed is not None:
             paired_rows = sorted(
@@ -267,7 +300,9 @@ def main():
             "case": case.id,
             "stratum": case.stratum,
             "calls": args.calls,
-            "inputs": [
+            "inputs": inputs
+            if fresh
+            else [
                 {
                     "artifact_sha256": row["artifact_sha256"],
                     "seed": row["seed"],

@@ -177,6 +177,7 @@ def main():
                 },
                 "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. Native accuracy is a separate diagnostic.",
+                "native_symmetry": "The saved native diagnostic selects one permitted atom mapping by minimum ligand RMSD after whole-protein alignment, then reports both whole-protein and pocket-aligned distances under that same mapping. The plotted pocket distance is not independently minimized over mappings.",
             },
             indent=2,
         )

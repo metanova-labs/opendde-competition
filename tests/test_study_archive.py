@@ -73,3 +73,47 @@ def test_inventory_excludes_code_secrets_and_incomplete_sessions(tmp_path, case_
     (attempt / "prediction.npz").write_bytes(b"changed")
     with pytest.raises(ValueError, match="prediction changed"):
         archive.inventory(tmp_path, "stock-0")
+
+
+def test_partial_archive_requires_checkpoint_and_rejects_changed_or_unindexed_data(tmp_path):
+    prepared, calls = tmp_path / "prepared", tmp_path / "calls"
+    prepared.mkdir()
+    calls.mkdir()
+    for name in ("cases.json", "protocol.json", "gate.json"):
+        (prepared / name).write_text("{}")
+    for name in ("environment.json", "progress.json"):
+        (tmp_path / name).write_text("{}")
+    for name in ("run.json", "run.started.json", "run.json.gz"):
+        (calls / name).write_text("{}")
+    sha = hashlib.sha256(b"{}").hexdigest()
+    stop = {
+        "status": "administratively_stopped_at_completed_execution_boundary",
+        "gpu_idle": True,
+        "worker_containers_removed": True,
+        "completed_executions": 1,
+        "protocol_sha256": sha,
+        "outputs": [
+            {
+                "receipt": "run.json",
+                "receipt_sha256": sha,
+                "output": "run.json.gz",
+                "output_sha256": sha,
+            }
+        ],
+        "administrative_failure": [],
+    }
+    checkpoint = tmp_path / "administrative-stop.json"
+    checkpoint.write_text(json.dumps(stop))
+    (tmp_path / "reference.tar.gz").write_text("must not leave")
+    files = archive.inventory(tmp_path, "fresh-partial-containers")
+    assert len(files) == 9 and all(p.name != "reference.tar.gz" for p in files)
+    (calls / "unexpected.json").write_text("{}")
+    with pytest.raises(ValueError, match="Unindexed"):
+        archive.inventory(tmp_path, "fresh-partial-containers")
+    (calls / "unexpected.json").unlink()
+    (calls / "run.json.gz").write_text("changed")
+    with pytest.raises(ValueError, match="changed after checkpoint"):
+        archive.inventory(tmp_path, "fresh-partial-containers")
+    (tmp_path / "complete.json").write_text("{}")
+    with pytest.raises(ValueError, match="verified administrative checkpoint"):
+        archive.inventory(tmp_path, "fresh-partial-containers")

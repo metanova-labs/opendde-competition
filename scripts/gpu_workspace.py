@@ -103,7 +103,7 @@ def main():
                     "gpu": args.gpu,
                     "price_per_hour": preview.price_per_hour,
                     "maximum_8h_exposure": preview.price_per_hour * 8,
-                    "total_authorized_cap": 100,
+                    "total_authorized_cap": 300,
                 }
             )
         )
@@ -202,7 +202,7 @@ def main():
         projected = lifetime / 3600 * rate
         prior = ledger["prior_lium_reported_usd"]
         other_cloud = ledger["prior_aws_reserved_usd"] + ledger.get("additional_reserved_usd", 0)
-        if prior + projected + other_cloud > min(100, ledger["cap_usd"]):
+        if prior + projected + other_cloud > min(300, ledger["cap_usd"]):
             raise SystemExit("Extension would exceed the authorized cumulative cap")
         previous = pod.removal_scheduled_at
         client.schedule_termination(pod, termination_time=deadline.astimezone(UTC).isoformat())
@@ -220,7 +220,7 @@ def main():
             "projected_rental_charge": projected,
             "prior_closed_rental_charge": prior,
             "projected_cumulative_charge": prior + projected + other_cloud,
-            "authorized_cap": 100,
+            "authorized_cap": 300,
             "estimate_not_final_billing": True,
         }
         state.update(operation_deadline=deadline.timestamp() - 1800, extension=receipt)

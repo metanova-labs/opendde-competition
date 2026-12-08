@@ -1,0 +1,152 @@
+{
+  "sources": [
+    {
+      "bucket": "openfold",
+      "key": "data_caches/chain_data_cache.json",
+      "bytes": 256384107,
+      "sha256": "7286d79a9060cd67e16df69deced99bd7aa96d56add30f28d852438dffe3f1ea",
+      "etag": "\"a32cbaf4b2ecf5622ccd4e151e99e5af-31\"",
+      "last_modified": "2024-05-25T16:14:47+00:00",
+      "version_id": "tDmZhvqVbrjU8Bx44YG6TEnp48dbqXnq"
+    },
+    {
+      "bucket": "openfold",
+      "key": "duplicate_pdb_chains.txt",
+      "bytes": 4524064,
+      "sha256": "73cf5d547cfcb291bbd3aa9f4c2f35aa5c030d663da0622f4312ca3b6a1657d8",
+      "etag": "\"30a7a554795287a58b3ce8d8ea5ff920\"",
+      "last_modified": "2022-08-28T21:57:09+00:00",
+      "version_id": "null"
+    }
+  ],
+  "candidate_sha256": "27aa338fcc3f07c851a88bc71e5c58b00b6f65a51e2bfc6c8f6221d111150200",
+  "candidates": 13463,
+  "exact_sequence_matches": 11085,
+  "scope": "Metadata coverage only; individual alignment availability and exact query sequences still require verification. No model predictions examined or generated.",
+  "license": "CC BY 4.0",
+  "attribution": "OpenProteinSet, OpenFold Consortium; https://registry.opendata.aws/openfold/",
+  "unique_matched_protein_sequences": 5653,
+  "matches_by_stratum": {
+    "medium": 4731,
+    "large": 4668,
+    "small": 1686
+  },
+  "full_report_sha256": "f9e88a52c8d305e132719aa7c27bdd709cb8713094fcb69c64c7e212fe56ddc9",
+  "three_input_probe": {
+    "source": "s3://openfold/",
+    "cases": [
+      {
+        "case": "5wid__2__1.B__1.G",
+        "status": "verified_exact_query",
+        "chain": "5wid_A",
+        "sources": [
+          {
+            "bucket": "openfold",
+            "key": "pdb/5wid_A/a3m/uniref90_hits.a3m",
+            "bytes": 1766577,
+            "sha256": "4c0e6d488430716e3b1ebe64945e211239995c89462abdf72e9300e039d7822d",
+            "etag": "\"e3661347b227c2b7be15af2f0f9757ce\"",
+            "last_modified": "2022-06-16T18:54:23+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/5wid_A/a3m/bfd_uniclust_hits.a3m",
+            "bytes": 345608,
+            "sha256": "0e674cc762ac4870fc54b27e3d04b4ec3d765852f5f515c817761b735ba350f8",
+            "etag": "\"3be668a683fb9586df883747ab2bc67b\"",
+            "last_modified": "2022-06-16T18:54:23+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/5wid_A/a3m/mgnify_hits.a3m",
+            "bytes": 1125541,
+            "sha256": "5dccedffbb81a4241630bc8b6b8769633e166af32932a32e628ed01b89c2e4ff",
+            "etag": "\"e7958f93c46949416a1c435ea02bebda\"",
+            "last_modified": "2022-06-16T18:54:23+00:00",
+            "version_id": "null"
+          }
+        ],
+        "alignment_rows": 12485,
+        "sequence_sha256": "70e5e726c6ce37c491f170d5d5ad73b4c0776a0e312ce668002adbfa988ae7c4",
+        "a3m_sha256": "dd7d90ba61b506f9f5eb302a70330e194cd62ecf85b63dea339231f33b8a9b93"
+      },
+      {
+        "case": "5nzo__1__1.B__1.D",
+        "status": "verified_exact_query",
+        "chain": "5n53_A",
+        "sources": [
+          {
+            "bucket": "openfold",
+            "key": "pdb/5n53_A/a3m/uniref90_hits.a3m",
+            "bytes": 3408489,
+            "sha256": "62119f096a6b46127cb451890eac46371c2641684b9a95e3a5f4f1c6ddeab46a",
+            "etag": "\"9c4ff93df9ffa6b05466b73e6f4b9d4b\"",
+            "last_modified": "2022-06-16T18:54:26+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/5n53_A/a3m/bfd_uniclust_hits.a3m",
+            "bytes": 351734,
+            "sha256": "8cff4004897ea36c3f115c4c30c2007803f47fd045c5f353b4032cbfe6214c6b",
+            "etag": "\"731857a91bc8a597fc326ca6b1baaa74\"",
+            "last_modified": "2022-06-16T18:54:26+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/5n53_A/a3m/mgnify_hits.a3m",
+            "bytes": 1338365,
+            "sha256": "c521b109fa73c49b8affddee74573eb78d4d34528bde0dd9270f6ded08b8edfb",
+            "etag": "\"c1819fff5f496e7e0db80f19d83feb37\"",
+            "last_modified": "2022-06-16T18:54:26+00:00",
+            "version_id": "null"
+          }
+        ],
+        "alignment_rows": 16353,
+        "sequence_sha256": "a40176782c4fe47de4b0834896d062033b30c2b47afebdf61467013540ca75d3",
+        "a3m_sha256": "abefacc2132c7e5d593caa70bb9b7604cc6b95a9417785230fef2ccece20a11e"
+      },
+      {
+        "case": "4dvw__1__1.A__1.N",
+        "status": "verified_exact_query",
+        "chain": "4dko_A",
+        "sources": [
+          {
+            "bucket": "openfold",
+            "key": "pdb/4dko_A/a3m/uniref90_hits.a3m",
+            "bytes": 5041174,
+            "sha256": "0993ab7900264a9165c493780c92540b934e6d3de18a49bf5d78ff6e4d846bcd",
+            "etag": "\"23dad7c5d1b46aaea1765cc95fc341b9\"",
+            "last_modified": "2022-06-16T18:37:46+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/4dko_A/a3m/bfd_uniclust_hits.a3m",
+            "bytes": 2143323,
+            "sha256": "4bacca347def5b648419daafb42b3d08c7b8d3eebb0bd24019bc07a418d3fd88",
+            "etag": "\"3ba504482de7db73d10364a1f1a34daf\"",
+            "last_modified": "2022-06-16T18:37:46+00:00",
+            "version_id": "null"
+          },
+          {
+            "bucket": "openfold",
+            "key": "pdb/4dko_A/a3m/mgnify_hits.a3m",
+            "bytes": 785,
+            "sha256": "2a92f15b3845601a9d0b6ba7ff6b15bf8a09ca13c8dfc68dbf7d279074b333c3",
+            "etag": "\"ad6df490742cdf181d57d08a97354cad\"",
+            "last_modified": "2022-06-16T18:37:46+00:00",
+            "version_id": "null"
+          }
+        ],
+        "alignment_rows": 14048,
+        "sequence_sha256": "1465c50dd0dc560ff529e6d65943617d7ffb2c48186413b1811c93364b549ad8",
+        "a3m_sha256": "49859737cc871de7ce12b2d2691c96119672a1f1a5c0331ac4bbc64ba36bead8"
+      }
+    ]
+  },
+  "availability_finding": "Do not use duplicate_pdb_chains group leaders as object paths without checking availability; two leaders were absent. Direct exact-sequence chain keys for all three probes had complete verified query alignments."
+}

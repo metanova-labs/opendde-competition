@@ -1,0 +1,8 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:submission_api:api_startup ts_utc=1796691623
+INFO:submission_api:api_startup_config ts_utc=1796691623
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58090 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37558 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37568 - "GET /quote?competition=opendde HTTP/1.1" 200 OK

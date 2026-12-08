@@ -22,8 +22,9 @@ Use a dedicated Linux GPU machine and an organizer-owned JSON configuration:
       "cpus": 6,
       "memory_bytes": 34359738368,
       "tmp_bytes": 8589934592,
+      "stdout_bytes": 201326592,
       "setup_seconds": 600,
-      "prediction_seconds": 1200
+      "prediction_seconds": 1800
     }
   }
 }

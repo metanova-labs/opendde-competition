@@ -1,0 +1,46 @@
+[
+  {
+    "role": "competition",
+    "image": "sha256:a7f6031e5edb1c3a148214e5051fc6e41040b143d77ced9872d4c8ef96257772",
+    "probes": {
+      "/healthz": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "/v1/state": {
+        "status": 401
+      }
+    },
+    "nonroot_readonly": true,
+    "source_snapshot": "code-v12"
+  },
+  {
+    "role": "submission",
+    "image": "sha256:b6730058321ad4b11de6230dd10194048ceccc21028af41532766f9075ac51da",
+    "probes": {
+      "/health": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "/quote?competition=opendde": {
+        "status": 200,
+        "body": {
+          "competition": "opendde",
+          "netuid": null,
+          "mode": "credit-only",
+          "asset": "alpha:68",
+          "price": "1",
+          "accepting": true,
+          "immutable": true,
+          "maximum_archive_bytes": 134217728
+        }
+      }
+    },
+    "nonroot_readonly": true,
+    "source_snapshot": "code-v12"
+  }
+]

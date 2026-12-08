@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-08T04:25:42.428925+00:00",
+  "scope": "Read-only recheck of the two recorded prior OpenDDE EC2 campaigns; no resource or account-setting changes",
+  "campaigns": [
+    {
+      "region": "us-east-1",
+      "campaign": "opendde-b7ccac9755df4249",
+      "instances": [],
+      "volumes": [],
+      "images": [],
+      "tagged_snapshots": [],
+      "known_snapshots": [
+        {
+          "id": "snap-03f21ad4891c7f08f",
+          "state": "absent"
+        }
+      ],
+      "capacity_reservations": [],
+      "no_remaining_ec2_compute_or_storage": true
+    },
+    {
+      "region": "us-west-2",
+      "campaign": "opendde-b7ccac9755df4249-west",
+      "instances": [],
+      "volumes": [],
+      "images": [],
+      "tagged_snapshots": [],
+      "known_snapshots": [
+        {
+          "id": "snap-0d50d018e8b47c24c",
+          "state": "absent"
+        }
+      ],
+      "capacity_reservations": [
+        {
+          "id": "cr-03b6b911d13875323",
+          "state": "absent"
+        }
+      ],
+      "no_remaining_ec2_compute_or_storage": true
+    }
+  ],
+  "passed": true
+}

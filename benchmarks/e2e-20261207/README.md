@@ -44,6 +44,8 @@ The latest complete Linux evaluator run passed **197 tests with no skips**, incl
 
 [Exact source identities, logs and earlier test-bundle failures](service-regression-v16/README.md) are retained. These checks do not approve the scientific policy. The [executed hardware acceptance](hardware-v15/README.md) passed the maximal-output model batch and all 11 CUDA cleanup probes. Competitive timing calibration remains separate. The [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
 
+The [reported GPU charges](billing-latest.json) are separate from reserved ceilings. A [read-only recheck](prior-aws-cleanup-recheck.json) confirmed no remaining EC2 instances, volumes, images or tagged snapshots for the two earlier AWS campaigns; their known snapshots and capacity reservation are absent too. This does not retrospectively attribute the shared account's bill, so the $35 prior-AWS reserve remains unchanged.
+
 ## Recovery rerun with current reference assessment
 
 `fixture-2d2ac6243e6f` repeated delivery-outage and worker-interruption recovery with the revised reference-scale assessment. Three uploads and three duplicate retries caused three debits, followed by promoted, fidelity-failed and not-faster outcomes. Two databases and 74 objects passed restore/checksum verification. The preceding harness attempt failed before uploads because a local endpoint-name variable shadowed submission names; its traceback is preserved. The corrected attempt used a new campaign.

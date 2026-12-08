@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-08T06:32:17.282575+00:00",
+  "executions": 73,
+  "timing_only": true,
+  "groups": [
+    {
+      "cases": [
+        "5nzo__1__1.B__1.D",
+        "6bqa__1__1.A__1.B",
+        "4i9h__1__1.A__1.I"
+      ],
+      "executions": 50,
+      "prediction_median": 51.14702279493213,
+      "prediction_maximum": 52.69322671997361,
+      "setup_median": 46.07796910905745,
+      "completed_20_pair_control": {
+        "maximum_cv": 0.020526144198201632,
+        "reference_median": 51.340309784398414,
+        "candidate_median": 50.6887716705678,
+        "stable": true,
+        "unchanged_qualifies": false
+      }
+    },
+    {
+      "cases": [
+        "3az1__1__1.A__1.B",
+        "5wid__2__1.B__1.G",
+        "1qw9__1__1.A__1.C",
+        "7qty__1__1.A__1.C"
+      ],
+      "executions": 23,
+      "prediction_median": 94.41731888405047,
+      "prediction_maximum": 96.58968726894818,
+      "setup_median": 46.261103133903816
+    }
+  ],
+  "snapshot_sha256": "bb32e50eed4e78ec8e33dd1d7f1b03026b72c42be69418797522ca6e097172b7",
+  "path": "/workspace/staging/evidence/fresh-timing-snapshot-20261208T0633.json"
+}

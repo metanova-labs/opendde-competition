@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-08T19:12:15Z",
+  "freeze_commit": "8ca90326afeacefb2ebbf0b6483a3310209bcc64",
+  "plan_sha256": "b82b5da5193f40625f10bc1b12e9e2bbbb73e6b10d0d91e6a886a000448e614e",
+  "source_archive_sha256": "6489f159ae06451532f7cedfa79c432cb67dddf5fd4f0967fe6bf08098e176a2",
+  "collection_deadline": "2026-12-09T03:00:00+00:00",
+  "analysis_wait_deadline": "2026-12-09T03:15:00+00:00",
+  "collection_process": 745941,
+  "analysis_process": 746362,
+  "root": "/workspace/release-validation-v2",
+  "status": "running",
+  "launch_approved": false
+}

@@ -177,6 +177,10 @@ class Challenge:
                     "input": case.model_input,
                     "atoms": case.atoms,
                     "metric_shapes": case.metric_shapes,
+                    "chemistry": {
+                        name: getattr(case, name)
+                        for name in ("receptor", "ligand", "bonds", "chirality")
+                    },
                 }
                 for case, seed in zip(self.cases, self.seeds, strict=True)
             ],

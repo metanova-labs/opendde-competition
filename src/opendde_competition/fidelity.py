@@ -8,6 +8,7 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 
 from .challenge import Case, Challenge
+from .chemistry import ligand_errors
 from .codec import finite
 
 
@@ -129,20 +130,9 @@ def rmsd(a, b):
 
 
 def geometry_errors(x, case: Case, limits: Thresholds):
-    errors = []
-    for a, b, low, high in case.bonds:
-        distance = np.linalg.norm(x[a] - x[b])
-        if not low <= distance <= high:
-            errors.append("bond_geometry")
-            break
-    for a, b, c, d, sign in case.chirality:
-        volume = np.linalg.det(np.stack([x[b] - x[a], x[c] - x[a], x[d] - x[a]]))
-        if volume * sign <= 1e-6:
-            errors.append("chirality")
-            break
-    if cdist(x[list(case.pocket)], x[list(case.ligand)]).min() < limits.minimum_separation:
-        errors.append("interface_clash")
-    return errors
+    return ligand_errors(
+        x, case.bonds, case.chirality, case.pocket, case.ligand, limits.minimum_separation
+    )
 
 
 def pair_metrics(candidate, reference, case, thresholds):

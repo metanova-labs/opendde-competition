@@ -46,10 +46,15 @@ def main():
     settings = json.loads(Path("/submission/settings.json").read_text())
     warmup_samples = settings.pop("warmup_samples", settings["sample"])
     output_samples = settings.pop("output_samples", settings["sample"])
+    chemical_ranking = settings.pop("chemical_ranking", False)
     if type(warmup_samples) is not int or warmup_samples not in (0, 1, 5):
         raise ValueError("Unsupported public warm-up sample count")
     if type(output_samples) is not int or output_samples not in (1, settings["sample"]):
         raise ValueError("Return all internal samples or the single stock-ranked answer")
+    if type(chemical_ranking) is not bool or (chemical_ranking and output_samples != 1):
+        raise ValueError("Chemistry-aware ranking requires one output")
+    if chemical_ranking:
+        from chemistry import ranked_index, structure_errors
     started = time.perf_counter()
     checkpoint = Path("/assets/opendde/checkpoint/opendde_v2.pt")
     with checkpoint.open("rb") as stream:
@@ -101,6 +106,7 @@ def main():
                     "warmup_samples": warmup_samples,
                     "target_samples": settings["sample"],
                     "output_samples": output_samples,
+                    "chemical_ranking": chemical_ranking,
                 }
             ),
             file=sys.stderr,
@@ -123,22 +129,45 @@ def main():
                 raise ValueError("Reference atom topology differs from challenge contract")
             samples = []
             indices = range(len(prediction["coordinate"]))
+            coordinates = []
+            for index in indices:
+                structure = atoms.copy()
+                structure.coord = (
+                    prediction["coordinate"][index].detach().float().cpu().numpy().copy()
+                )
+                _repair_terminal_oxt_coordinates(structure)
+                coordinates.append(structure.coord)
             if output_samples == 1:
                 scores = [float(s["ranking_score"]) for s in prediction["summary_confidence"]]
                 if len(scores) != len(indices) or not all(np.isfinite(scores)):
                     raise ValueError("Invalid stock sample ranking")
-                indices = [max(indices, key=scores.__getitem__)]
+                index = max(indices, key=scores.__getitem__)
+                if chemical_ranking:
+                    topology = job["chemistry"] | {"atoms": names}
+                    errors = [structure_errors(value, topology) for value in coordinates]
+                    selected = ranked_index(scores, errors)
+                    print(
+                        json.dumps(
+                            {
+                                "event": "reference_selection",
+                                "case": job["id"],
+                                "stock_index": index,
+                                "selected_index": selected,
+                                "geometry_errors": errors,
+                            }
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    index = selected
+                indices = [index]
             for index in indices:
-                coordinates = prediction["coordinate"][index]
-                structure = atoms.copy()
-                structure.coord = coordinates.detach().float().cpu().numpy().copy()
-                _repair_terminal_oxt_coordinates(structure)
                 summary = dict(prediction["summary_confidence"][index])
                 summary.update(prediction["full_data"][index])
                 samples.append(
                     {
                         "atoms": names,
-                        "coordinates": plain(structure.coord, challenge["schema"] == 2),
+                        "coordinates": plain(coordinates[index], challenge["schema"] == 2),
                         "metrics": {
                             key: plain(summary[key], challenge["schema"] == 2)
                             for key in job["metric_shapes"]

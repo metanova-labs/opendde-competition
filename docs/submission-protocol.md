@@ -6,6 +6,8 @@ Prepare dependencies and load weights, then print exactly one JSON line to stdou
 
 The challenge includes `schema`, a draw-derived `nonce`, the required `samples` count and `jobs`. Every job includes its identity, seed, molecular input, canonical atom names and required metric shapes. Both competitors receive identical qualified jobs and seed metadata. Default calibration uses additional independent seeds and may include reserve cases. The single-structure contract requests one sample per complex; seeds do not require other architectures to reproduce stock sampling behavior. Preparation cannot depend on the unrevealed challenge.
 
+Each job also carries `chemistry`: receptor and ligand atom indices, ligand bond bounds and input stereochemistry constraints. These indices refer to the supplied atom order. They permit input-based chemical validation and output selection. Experimental coordinates and the experimental pocket are not delivered.
+
 Return `{"type":"result","output":{"schema":2,"nonce":"CHALLENGE_NONCE","predictions":{"JOB_ID":[SAMPLE]}}}` with the exact challenge version and nonce. Each sample has `atoms`, `coordinates` and `metrics`. Atom names/order, sample count, job identities and metric keys must match the challenge exactly. Coordinates are angstroms and follow the pinned stock structure writer, including its terminal OXT repair, before CIF decimal rounding. The separate confidence tensors retain the stock model values. Endpoint scales match the pinned default model.
 
 Version 1 accepts ordinary finite numeric arrays. Version 2 additionally accepts compact arrays for coordinates or metric values:

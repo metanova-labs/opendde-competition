@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import scipy
-from analyze_equivalence import altered
+from analyze_equivalence import REUSE_CONTROLS, altered
 from analyze_study import read_json
 from run_study import IMAGE
 from scipy.stats import binomtest
@@ -114,7 +114,7 @@ def prepare(args):
     Policy(repeats, timing["relative_margin"], timing["absolute_margin"], timing["maximum_cv"])
     if (
         not 8 <= policy.minimum_calls <= repeats <= 20
-        or policy.feature_version not in (2, 3)
+        or policy.feature_version not in (2, 3, 4)
         or not policy.paired
         or "joint" not in policy.margins
         or not policy.minimum_spread_ratio
@@ -203,7 +203,8 @@ def prepare(args):
         "sessions": [r | {"mode": "stock", "steps": 200, "deterministic": False} for r in sessions],
         "samples_per_job": 5,
         "controls": [*CONTROLS, *["metric:" + key for key in endpoints]]
-        + (["ligand_noise_1"] if policy.feature_version >= 3 else []),
+        + (["ligand_noise_1"] if policy.feature_version >= 3 else [])
+        + (list(REUSE_CONTROLS) if policy.feature_version >= 4 else []),
         "criteria": CRITERIA if partition == "validation" else None,
         "analysis_sources": sources(),
         "numerical_environment": numerical_environment(),

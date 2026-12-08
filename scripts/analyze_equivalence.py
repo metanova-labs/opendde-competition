@@ -20,9 +20,12 @@ from opendde_competition.equivalence import (
     bounds,
     call_kernel,
     features,
+    separation_bounds,
     spread_bounds,
 )
 from opendde_competition.fidelity import Thresholds
+
+REUSE_CONTROLS = ("four_unique_jitter", "three_unique_jitter", "copied_metrics")
 
 
 def samples(values, case):
@@ -62,6 +65,16 @@ def scale_bounds(endpoint):
 
 
 def altered(call, case, kind, rng):
+    if kind == "copied_metrics":
+        return [(sample[0], call[0][1]) for sample in call]
+    if kind in {"four_unique_jitter", "three_unique_jitter"}:
+        unique = 4 if kind == "four_unique_jitter" else 3
+        if len(call) != 5:
+            raise ValueError("Partial reuse controls require five samples")
+        return [
+            *call[:unique],
+            *[(x + rng.normal(0, 1e-5, x.shape), metrics) for x, metrics in call[: 5 - unique]],
+        ]
     if kind == "collapse":
         return [call[0]] * len(call)
     if kind == "confidence_shuffle":
@@ -163,7 +176,7 @@ def main():
     parser.add_argument("--candidate-structures", type=Path)
     parser.add_argument("--minimum-spread-ratio", type=float, default=0.1)
     parser.add_argument("--individual-metrics", action="store_true")
-    parser.add_argument("--feature-version", type=int, choices=(2, 3), default=2)
+    parser.add_argument("--feature-version", type=int, choices=(2, 3, 4), default=2)
     args = parser.parse_args()
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
@@ -205,6 +218,7 @@ def main():
             "feature_version": args.feature_version,
             "paired_bootstrap": args.paired,
             "minimum_spread_ratio": args.minimum_spread_ratio,
+            "minimum_sample_separation_ratio": 0.001 if args.feature_version >= 4 else 0,
             "individual_metric_controls": args.individual_metrics,
             "seed_design": "same seed pairs in fresh competition containers"
             if fresh
@@ -288,6 +302,7 @@ def main():
             feature_version=args.feature_version,
             paired=args.paired,
             minimum_spread_ratio=args.minimum_spread_ratio,
+            minimum_sample_separation_ratio=0.001 if args.feature_version >= 4 else 0,
         )
         scales = {}
         for endpoint in reference_features[0]:
@@ -332,6 +347,8 @@ def main():
             controls.extend("metric:" + key for key in case.metric_shapes)
         if args.feature_version >= 3:
             controls.append("ligand_noise_1")
+        if args.feature_version >= 4:
+            controls.extend(REUSE_CONTROLS)
         for kind in controls:
             rng = np.random.default_rng(seed)
             candidate = calls[8 + args.calls :]
@@ -364,6 +381,14 @@ def main():
                 if endpoint in {"protein", "ligand", "interface", "diversity", "joint"}:
                     results[endpoint]["spread"] = spread_bounds(
                         kernel, args.calls, policy, np.random.default_rng(seed)
+                    )
+                if args.feature_version >= 4 and endpoint not in {"joint", "diversity"}:
+                    results[endpoint]["sample_separation"] = separation_bounds(
+                        [row[endpoint] for row in tested],
+                        metadata["bandwidth"],
+                        args.calls,
+                        policy,
+                        np.random.default_rng(seed),
                     )
             report["comparisons"][kind] = results
             if case.id in truths:

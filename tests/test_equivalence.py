@@ -97,6 +97,93 @@ def test_known_exact_distribution_and_separated_calls():
         policy(margin=1.13)
 
 
+def test_within_call_separation_blocks_partial_copies_even_with_jitter():
+    from opendde_competition.equivalence import separation_bounds
+
+    rng = np.random.default_rng(120)
+    reference = [rng.normal(size=(5, 30)) for _ in range(12)]
+    settings = replace(
+        policy(calls=12),
+        feature_version=4,
+        paired=True,
+        minimum_spread_ratio=0.1,
+        minimum_sample_separation_ratio=0.001,
+    )
+    copied = [np.vstack((call[:4], call[0] + rng.normal(0, 1e-5, 30))) for call in reference]
+    same = separation_bounds(reference * 2, 1, 12, settings, np.random.default_rng(4))
+    changed = separation_bounds(reference + copied, 1, 12, settings, np.random.default_rng(4))
+    assert same["status"] == "pass"
+    assert same["lower"] == pytest.approx(1)
+    assert changed["status"] == "fail"
+    assert changed["upper"] < 1e-8
+    reordered = [call[::-1] for call in copied]
+    assert (
+        separation_bounds(reference + reordered, 1, 12, settings, np.random.default_rng(4))
+        == changed
+    )
+    assert separation_bounds(
+        [call * 100 for call in reference + copied], 100, 12, settings, np.random.default_rng(4)
+    )["ratio"] == pytest.approx(changed["ratio"])
+    with pytest.raises(ValueError, match="complete pairs"):
+        separation_bounds(reference + copied[:4], 1, 12, settings, rng)
+
+
+def test_within_call_separation_handles_constant_reference_and_requires_explicit_policy():
+    from opendde_competition.equivalence import separation_bounds
+
+    settings = replace(
+        policy(),
+        feature_version=4,
+        paired=True,
+        minimum_spread_ratio=0.1,
+        minimum_sample_separation_ratio=0.001,
+    )
+    result = separation_bounds([np.zeros((5, 1))] * 16, 1, 8, settings, np.random.default_rng(9))
+    assert result["status"] == "pass"
+    assert "numerical resolution" in result["reason"]
+    with pytest.raises(ValueError, match="paired calls"):
+        replace(settings, paired=False)
+    with pytest.raises(ValueError, match="positive retained spread"):
+        replace(settings, minimum_spread_ratio=0)
+    with pytest.raises(ValueError, match="sample separation"):
+        replace(settings, minimum_sample_separation_ratio=0)
+
+
+def test_version_four_checks_confidence_reuse_without_rejecting_unchanged_stock(
+    output, challenge, case
+):
+    from opendde_competition.equivalence import features
+
+    baseline = validate_output(output, challenge)[case.id][0]
+    rng = np.random.default_rng(304)
+    calls = []
+    for _ in range(12):
+        call = []
+        for sample in range(5):
+            coordinates, metrics = copy.deepcopy(baseline)
+            coordinates[list(case.ligand)] += rng.normal(0, 0.1, 3)
+            metrics["confidence"] = np.array(sample / 10 + rng.uniform(0, 0.01))
+            call.append((coordinates, metrics))
+        calls.append(call)
+    endpoints = [*features(calls[0], calls[0][0], case, Thresholds(), 4), "joint"]
+    settings = EquivalencePolicy(
+        dict.fromkeys(endpoints, 1.0),
+        {key: (1, 1) if key == "joint" else (0.01, 100) for key in endpoints},
+        minimum_calls=8,
+        calibration_calls=4,
+        feature_version=4,
+        paired=True,
+        minimum_spread_ratio=0.1,
+        minimum_sample_separation_ratio=0.001,
+    )
+    unchanged = compare_calls(calls[:4], calls[4:], calls[4:], case, settings, Thresholds())
+    assert unchanged["status"] == "pass"
+    changed = [[(sample[0], call[0][1]) for sample in call] for call in calls[4:]]
+    result = compare_calls(calls[:4], calls[4:], changed, case, settings, Thresholds())
+    assert result["status"] == "fail"
+    assert result["endpoints"]["model:confidence"]["sample_separation"]["status"] == "fail"
+
+
 def test_uncertainty_remains_with_limited_independent_calls():
     rng = np.random.default_rng(45)
     # Five samples are not counted as five independent calls.

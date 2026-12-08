@@ -5,7 +5,7 @@ from functools import lru_cache
 from itertools import combinations
 
 import numpy as np
-from scipy.spatial.distance import cdist
+from scipy.spatial.distance import cdist, pdist
 
 from .fidelity import aligned, ensemble_distance, geometry_errors, pair_metrics
 
@@ -23,14 +23,30 @@ class EquivalencePolicy:
     feature_version: int = 1
     paired: bool = False
     minimum_spread_ratio: float = 0
+    minimum_sample_separation_ratio: float = 0
 
     def __post_init__(self):
-        if type(self.feature_version) is not int or self.feature_version not in (1, 2, 3):
+        if type(self.feature_version) is not int or self.feature_version not in (1, 2, 3, 4):
             raise ValueError("Unsupported ensemble feature version")
         if type(self.paired) is not bool:
             raise ValueError("Paired resampling must be explicit")
         if not np.isfinite(self.minimum_spread_ratio) or not 0 <= self.minimum_spread_ratio < 1:
             raise ValueError("Invalid minimum retained ensemble spread")
+        if (
+            not np.isfinite(self.minimum_sample_separation_ratio)
+            or not 0 <= self.minimum_sample_separation_ratio < 1
+        ):
+            raise ValueError("Invalid minimum sample separation ratio")
+        if self.feature_version < 4 and self.minimum_sample_separation_ratio:
+            raise ValueError("Sample separation requires feature version four")
+        if self.feature_version >= 4 and (
+            not self.paired
+            or not self.minimum_spread_ratio
+            or not self.minimum_sample_separation_ratio
+        ):
+            raise ValueError(
+                "Within-call separation requires paired calls and positive retained spread and sample separation"
+            )
         if any(
             type(value) is not int
             for value in (self.bootstrap, self.minimum_calls, self.calibration_calls)
@@ -288,6 +304,40 @@ def spread_bounds(kernel, reference_count, policy, rng):
     }
 
 
+def separation_bounds(calls, bandwidth, reference_count, policy, rng):
+    n = reference_count
+    if len(calls) != 2 * n or n < policy.minimum_calls or any(len(c) < 2 for c in calls):
+        raise ValueError("Sample separation requires complete pairs of independent ensemble calls")
+    values = np.array(
+        [pdist(call, "sqeuclidean").min() / (call.shape[1] * bandwidth**2) for call in calls]
+    )
+    reference, candidate = values[:n], values[n:]
+    r, c = float(reference.mean()), float(candidate.mean())
+    if r < 1e-8:
+        return {
+            "status": "pass",
+            "reference": r,
+            "candidate": c,
+            "reason": "reference minimum sample separation below numerical resolution",
+        }
+    weights = rng.multinomial(n, np.full(n, 1 / n), size=policy.bootstrap) / n
+    ratios = (weights @ candidate) / np.maximum(weights @ reference, 1e-12)
+    lower, upper = np.quantile(ratios, [policy.alpha, 1 - policy.alpha], method="higher")
+    return {
+        "reference": r,
+        "candidate": c,
+        "ratio": c / r,
+        "lower": float(lower),
+        "upper": float(upper),
+        "minimum": policy.minimum_sample_separation_ratio,
+        "status": "pass"
+        if lower > policy.minimum_sample_separation_ratio
+        else "fail"
+        if upper < policy.minimum_sample_separation_ratio
+        else "inconclusive",
+    }
+
+
 def compare_calls(calibration, reference, candidate, case, policy, alignment_limits, seed=0):
     if len(calibration) != policy.calibration_calls:
         raise ValueError("Reference calibration call count differs from the frozen policy")
@@ -352,6 +402,17 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             )
             if reference_supported and (status == "pass" or spread["status"] == "fail"):
                 status = spread["status"]
+        separation = None
+        if policy.feature_version >= 4 and endpoint not in {"joint", "diversity"}:
+            separation = separation_bounds(
+                [row[endpoint] for row in tested],
+                bandwidth,
+                len(reference),
+                policy,
+                np.random.default_rng(seed),
+            )
+            if reference_supported and (status == "pass" or separation["status"] == "fail"):
+                status = separation["status"]
         results[endpoint] = measured | {
             "margin": margin,
             "status": status,
@@ -360,6 +421,8 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             "reference_supported": reference_supported,
             "spread": spread,
         }
+        if policy.feature_version >= 4:
+            results[endpoint]["sample_separation"] = separation
     status = (
         "fail"
         if any(r["status"] == "fail" for r in results.values())

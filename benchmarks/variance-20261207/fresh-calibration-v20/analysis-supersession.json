@@ -1,0 +1,13 @@
+{
+  "changed_at": "2026-12-08T05:41:45.910673+00:00",
+  "original_launcher_sha256": "02f61d33a4fa50520cd4ea58b9840ecc7fc418fe42a7ea77b1c5002bc8b7c909",
+  "replacement_launcher_sha256": "9ad33deadbf505f9944802b1319188ecbafea6ca6e38bf1676f64b5888c093a0",
+  "collection_source_changed": false,
+  "collection_protocol_sha256": "da4e56d03661b13bb5fd1653975f50097cccf377a669d1431e8fdc4b0c8cf6d5",
+  "old_analysis_started": false,
+  "reason": "Version four reports retain the existing distance and between-call comparisons and add partial-reuse controls. Avoid a duplicate legacy analysis before the expanded calibration pass.",
+  "stopped_waiting_selector": [
+    267549,
+    267551
+  ]
+}

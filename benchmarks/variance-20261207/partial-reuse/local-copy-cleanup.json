@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-08T05:36:47.582028+00:00",
+  "removed": "Temporary local restored calibration copies only",
+  "bytes": 5786525654,
+  "source": "Original immutable research archives remain in the approved private S3 bucket; stock-1 full archive also remains locally",
+  "receipts": [
+    {
+      "name": "stock-0",
+      "receipt_sha256": "5510b944cc9eacc11ca729a79fc89aae2b654973e1389c176f210c75138366b2",
+      "preserved_receipt": "benchmarks/variance-20261207/partial-reuse/stock-0-all-restoration.json.gz",
+      "source_manifest_sha256": "a553e6c2eab1ee09d88346b8c42cf57c1e67df23ed75b875ec02cb28d334ea48"
+    },
+    {
+      "name": "stock-1",
+      "receipt_sha256": "1ce63099add5ed6e65b9a309eefcf0ca93389757853e9ca50cbc8d843b99d764",
+      "preserved_receipt": "benchmarks/variance-20261207/partial-reuse/stock-1-all-restoration.json.gz",
+      "source_manifest_sha256": "2c101555c20d5b765f39d75c017749b6bf56114eeb689c9ab0aab2637ac2074e"
+    },
+    {
+      "name": "stock-paired",
+      "receipt_sha256": "134ff0a077e8f0eef920ca96da301ee4f9a5f4dde5a75011a8cc7b3047f9e5c8",
+      "preserved_receipt": "benchmarks/variance-20261207/partial-reuse/stock-paired-all-restoration.json.gz",
+      "source_manifest_sha256": "ec32f2927ab7b1cf06161e662fba68386fb191665edd99805c03c44aff482f5a"
+    }
+  ],
+  "local_free_bytes": 12807921664
+}

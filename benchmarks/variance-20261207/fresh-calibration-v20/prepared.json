@@ -1,0 +1,13 @@
+{
+  "prepared_at": "2026-12-08T05:42:55.117264+00:00",
+  "state": "Locally queued; waiting for the unchanged 300-container collection before upload and staging tests",
+  "code_archive_sha256": "d0fa4288bcc605510d00e4dc7c9f0e957e9bc9a27c84d4e4ba74a3ca5f22ce2e",
+  "source_hashes": {
+    "source.json": "daf75bc9b8d8da67bd930da65f893aef1583b65753b6131667b3fcdca3563b41",
+    "run-after-collection.sh": "88a885948fa464c731ab39915766aadf988817b341ebb1376afa75eb1cb630ec",
+    "test-services.py": "9be2bc0b25a85dc034c64e0dc8ef7ff87161d761cc9624cf28fa7baacde1d6ef",
+    "analyze.py": "2e96c3fd7c6ec713e2285a5eccac48a574b2a80858a5278ec6e38b74bcbd5019"
+  },
+  "public_or_production_deployment": false,
+  "holdout_started": false
+}

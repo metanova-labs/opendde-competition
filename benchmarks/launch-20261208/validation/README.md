@@ -20,4 +20,4 @@ An exploratory three-support rule, with identical candidate tolerances and chemi
 - [Structures and replays](results/structure-and-replays.png): symmetry-aware ligand distance after pocket alignment, with native structure used only as a diagnostic. Three eligible cases still have median native ligand RMSD above 2 Å; stability does not prove accuracy.
 - [Timing](results/timing.png): external elapsed time from input delivery through complete output and exit; three default calls per stability estimate and one call per replay.
 
-Full predictions, inputs, logs and receipts are preserved separately from this compact report. This record is evidence of a failed release candidate, not production approval.
+Full predictions, inputs, logs and receipts are preserved in the 892,518,400-byte data-only archive: [file inventory](results/archive-files.json), [manifest](results/archive-manifest.json), [verified private S3 receipt](results/archive-receipt.json). The approved archive expires after 30 days. Source snapshots remain in Git and on the test host, separate from the research bucket. This record is evidence of a failed release candidate, not production approval.

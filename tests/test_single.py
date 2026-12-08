@@ -1,0 +1,119 @@
+import copy
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from opendde_competition.fidelity import validate_output
+from opendde_competition.single import SinglePolicy, assess, calibrate
+
+
+@pytest.fixture
+def policy():
+    return SinglePolicy((0.5, 1), (0.5, 2), {"confidence": (0.05, 0.2)})
+
+
+@pytest.fixture
+def samples(output, challenge):
+    return validate_output(output, challenge)["case-a"]
+
+
+def moved(sample, indices, delta):
+    result = copy.deepcopy(sample)
+    result[0][list(indices)] += delta
+    return result
+
+
+def test_one_structure_matches_reference_without_imitation(case, samples, policy):
+    calibration = calibrate(samples, case, policy)
+    assert calibration["status"] == "eligible"
+    assert calibration["limits"]["ligand_rmsd"] == 0.5
+    candidate = moved(samples[0], case.ligand, [0.15, 0, 0])
+    result = assess(candidate, samples, calibration, case, policy)
+    assert result["passed"]
+    assert result["match"]["reference"] in (1, 2)
+
+
+def test_rotation_translation_and_chemical_symmetry(case, samples, policy):
+    calibration = calibrate(samples, case, policy)
+    permutation = case.permutations[1]
+    rotation = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    candidate = (samples[0][0][list(permutation)] @ rotation + [12, 6, -8], samples[0][1])
+    assert assess(candidate, samples, calibration, case, policy)["passed"]
+
+
+@pytest.mark.parametrize("change", ["pose", "protein", "confidence", "bond", "clash"])
+def test_meaningful_wrong_answer_fails(case, samples, policy, change):
+    calibration = calibrate(samples, case, policy)
+    candidate = copy.deepcopy(samples[0])
+    if change == "pose":
+        candidate = moved(candidate, case.ligand, [5, 0, 0])
+    elif change == "protein":
+        candidate = moved(candidate, [0], [0, 0, 10])
+    elif change == "confidence":
+        candidate[1]["confidence"] = np.array(0.1)
+    elif change == "bond":
+        candidate[0][5] = candidate[0][4]
+    else:
+        candidate = moved(candidate, case.ligand, -candidate[0][4])
+    assert not assess(candidate, samples, calibration, case, policy)["passed"]
+
+
+def test_invalid_default_never_becomes_eligible(case, samples, policy):
+    bad = moved(samples[0], case.ligand, -samples[0][0][4])
+    assert calibrate([bad] * 3, case, policy)["status"] == "need_more"
+    result = calibrate([bad] * 5, case, policy)
+    assert result["status"] == "excluded"
+    with pytest.raises(ValueError, match="eligible"):
+        assess(samples[0], [bad] * 5, result, case, policy)
+
+
+def test_default_outlier_requires_additional_calls_and_keeps_evidence(case, samples, policy):
+    unstable = moved(samples[0], case.ligand, [10, 0, 0])
+    reference = [samples[0], unstable, samples[1]]
+    assert calibrate(reference, case, policy)["status"] == "need_more"
+    reference += [samples[2], samples[0]]
+    result = calibrate(reference, case, policy)
+    assert result["status"] == "eligible"
+    assert result["reference_indices"] == (0, 2, 3, 4)
+    assert len(result["pairs"]) == 10
+    assert assess(samples[0], reference, result, case, policy)["passed"]
+
+
+def test_exclusion_cannot_be_fixed_by_bad_candidate(case, samples, policy):
+    reference = [moved(samples[0], case.ligand, [i * 10, 0, 0]) for i in range(5)]
+    calibration = calibrate(reference, case, policy)
+    assert calibration["status"] == "excluded"
+    with pytest.raises(ValueError, match="eligible"):
+        assess(reference[0], reference, calibration, case, policy)
+
+
+def test_calibration_is_bounded_and_responds_to_reference_variation(case, samples, policy):
+    reference = [moved(samples[0], case.ligand, [i * 0.3, 0, 0]) for i in range(3)]
+    calibration = calibrate(reference, case, policy)
+    assert calibration["limits"]["ligand_rmsd"] == pytest.approx(1.2)
+    assert calibration["limits"]["protein_rmsd"] == 0.5
+    calibration["limits"]["ligand_rmsd"] = 20
+    with pytest.raises(ValueError, match="bounds"):
+        assess(samples[0], reference, calibration, case, policy)
+
+
+def test_confidence_tracks_the_same_chemical_symmetry(case, samples, policy):
+    case = replace(case, metric_shapes={"atom": (7,)}, metric_atom_axes={"atom": (0,)})
+    policy = replace(policy, metric_mae={"atom": (0.001, 0.01)})
+    reference = [(row[0], {"atom": np.arange(7) / 7}) for row in samples]
+    calibration = calibrate(reference, case, policy)
+    permutation = list(case.permutations[1])
+    candidate = (reference[0][0][permutation], {"atom": reference[0][1]["atom"][permutation]})
+    assert assess(candidate, reference, calibration, case, policy)["passed"]
+    candidate[1]["atom"] = reference[0][1]["atom"]
+    assert not assess(candidate, reference, calibration, case, policy)["passed"]
+
+
+def test_partial_calibration_and_missing_endpoint_policy_rejected(case, samples, policy):
+    with pytest.raises(ValueError, match="three or five"):
+        calibrate(samples[:2], case, policy)
+    with pytest.raises(ValueError, match="Every required output"):
+        calibrate(samples, case, replace(policy, metric_mae={"wrong": (0.1, 0.2)}))
+    with pytest.raises(ValueError, match="finite cap"):
+        replace(policy, ligand_rmsd=(1, float("inf")))

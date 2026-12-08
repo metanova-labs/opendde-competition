@@ -378,7 +378,7 @@ class ApiEvaluator:
                 "nonce": challenge.nonce,
                 "samples": challenge.samples,
                 "jobs": [
-                    {"id": c.id, "seed": seed, "input": c.model_input}
+                    {"id": c.id, "seed": seed, "input_digest": digest(c.model_input)}
                     for c, seed in zip(cases, challenge.seeds, strict=True)
                 ],
             },

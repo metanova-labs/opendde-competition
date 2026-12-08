@@ -1,0 +1,151 @@
+"""Single-structure agreement with bounded, default-only reference calibration."""
+
+import itertools
+from dataclasses import dataclass
+from math import isfinite
+
+import numpy as np
+from scipy.spatial.distance import cdist
+
+from .fidelity import Thresholds, aligned, geometry_errors, rmsd
+
+
+@dataclass(frozen=True)
+class SinglePolicy:
+    protein_rmsd: tuple[float, float]
+    ligand_rmsd: tuple[float, float]
+    metric_mae: dict[str, tuple[float, float]]
+    minimum_separation: float = 0.6
+
+    def __post_init__(self):
+        if not self.metric_mae or not 0 < self.minimum_separation <= 2:
+            raise ValueError("Explicit output tolerances and a physical separation are required")
+        for bounds in (self.protein_rmsd, self.ligand_rmsd, *self.metric_mae.values()):
+            if (
+                len(bounds) != 2
+                or not all(type(v) in (int, float) and isfinite(v) for v in bounds)
+                or not 0 < bounds[0] <= bounds[1]
+            ):
+                raise ValueError("Each endpoint needs a positive floor and finite cap")
+
+    @property
+    def bounds(self):
+        return {"protein_rmsd": self.protein_rmsd, "ligand_rmsd": self.ligand_rmsd} | {
+            "model:" + key: bounds for key, bounds in self.metric_mae.items()
+        }
+
+
+def chemistry(sample, case, policy):
+    errors = geometry_errors(
+        sample[0], case, Thresholds(minimum_separation=policy.minimum_separation)
+    )
+    if (
+        cdist(sample[0][list(case.receptor)], sample[0][list(case.ligand)]).min()
+        < policy.minimum_separation
+        and "interface_clash" not in errors
+    ):
+        errors.append("interface_clash")
+    return errors
+
+
+def pair(candidate, reference, case, policy, limits=None):
+    if set(policy.metric_mae) != set(case.metric_shapes):
+        raise ValueError("Every required output needs an explicit tolerance")
+    target, target_metrics = reference
+    limits = limits or {key: cap for key, (_, cap) in policy.bounds.items()}
+    best = None
+    for symmetry, permutation in enumerate(case.permutations):
+        moving = candidate[0][list(permutation)]
+        global_aligned = aligned(moving, target, case.receptor)
+        pocket_aligned = aligned(moving, target, case.pocket)
+        distances = {
+            "protein_rmsd": rmsd(global_aligned[list(case.receptor)], target[list(case.receptor)]),
+            "ligand_rmsd": rmsd(pocket_aligned[list(case.ligand)], target[list(case.ligand)]),
+        }
+        chain_map = []
+        for chain in case.chain_order:
+            mapped = {
+                case.atoms[permutation[i]].split(":")[0]
+                for i, atom in enumerate(case.atoms)
+                if atom.split(":")[0] == chain
+            }
+            if len(mapped) != 1:
+                raise ValueError("Symmetry must map entire chains")
+            chain_map.append(case.chain_order.index(mapped.pop()))
+        for key in case.metric_shapes:
+            value = candidate[1][key]
+            for axes, mapping in (
+                (case.metric_atom_axes.get(key, ()), permutation),
+                (case.metric_chain_axes.get(key, ()), chain_map),
+                (case.metric_token_axes.get(key, ()), case.token_permutation(permutation)),
+            ):
+                for axis in axes:
+                    value = np.take(value, mapping, axis=axis)
+            distances["model:" + key] = float(np.mean(np.abs(value - target_metrics[key])))
+        normalized = max(value / limits[key] for key, value in distances.items())
+        row = {"distances": distances, "symmetry": symmetry, "normalized": normalized}
+        if best is None or normalized < best["normalized"]:
+            best = row
+    return best
+
+
+def calibrate(reference, case, policy):
+    if len(reference) not in (3, 5):
+        raise ValueError("Reference calibration needs three or five independent calls")
+    errors = [chemistry(sample, case, policy) for sample in reference]
+    pairs = {
+        (a, b): pair(reference[a], reference[b], case, policy)
+        for a, b in itertools.combinations(range(len(reference)), 2)
+    }
+    required = 3 if len(reference) == 3 else 4
+    clusters = []
+    for count in range(len(reference), required - 1, -1):
+        for indices in itertools.combinations(range(len(reference)), count):
+            if any(errors[i] for i in indices):
+                continue
+            edges = [pairs[a, b] for a, b in itertools.combinations(indices, 2)]
+            scale = max(edge["normalized"] for edge in edges)
+            if scale <= 0.5:
+                clusters.append((scale, indices, edges))
+        if clusters:
+            break
+    evidence = {
+        "calls": len(reference),
+        "geometry_errors": errors,
+        "pairs": [{"a": a, "b": b, **value} for (a, b), value in pairs.items()],
+    }
+    if not clusters:
+        return evidence | {
+            "status": "need_more" if len(reference) < 5 else "excluded",
+            "reason": "default_reference_unstable_or_invalid",
+        }
+    _, indices, edges = min(clusters)
+    tolerances = {
+        key: max(floor, 2 * max(edge["distances"][key] for edge in edges))
+        for key, (floor, _) in policy.bounds.items()
+    }
+    return evidence | {"status": "eligible", "reference_indices": indices, "limits": tolerances}
+
+
+def assess(candidate, reference, calibration, case, policy):
+    if calibration["status"] != "eligible":
+        raise ValueError("A candidate cannot make its own reference eligible")
+    limits = calibration["limits"]
+    if set(limits) != set(policy.bounds) or any(
+        not floor <= limits[key] <= cap for key, (floor, cap) in policy.bounds.items()
+    ):
+        raise ValueError("Calibrated tolerances exceed their frozen bounds")
+    errors = chemistry(candidate, case, policy)
+    matches = []
+    for index in calibration["reference_indices"]:
+        measured = pair(candidate, reference[index], case, policy, limits)
+        normalized = max(value / limits[key] for key, value in measured["distances"].items())
+        matches.append({**measured, "reference": index, "normalized": normalized})
+    best = min(matches, key=lambda row: (row["normalized"], row["reference"]))
+    return {
+        "passed": not errors and best["normalized"] <= 1,
+        "geometry_errors": errors,
+        "match": best,
+        "limits": limits,
+        "failures": [key for key, value in best["distances"].items() if value > limits[key]],
+    }

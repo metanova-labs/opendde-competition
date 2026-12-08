@@ -25,3 +25,11 @@ The authoritative execution scope is [docs/launch-plan.md](../../docs/launch-pla
 | Upload, recovery, isolation, backup tests | `benchmarks/e2e-20261207/` | Executed component/staging evidence; final revised-policy acceptance still required |
 
 Local large artifacts remain under ignored `artifacts/`; source snapshots and logs remain on the test host and selected local evidence folders. Research S3 excludes code, credentials and participant archives. Preserve the verified source snapshots and older Git commits when simplifying code.
+
+## Revised launch work
+
+- `review-gate/`: 119 real PostgreSQL/API checks passed, three unrelated optional checks skipped; 207 Linux/Docker core checks passed at that source checkpoint. Exact frozen-package review gates queue claims. Hosted account connection remains user setup.
+- [warmup/](warmup/README.md): all 18 real executions complete; zero/one/five warm-up samples compared, raw outputs verified and charted. No mandatory warm-up is the measured launch direction, subject to final integrated timing acceptance.
+- [pool/](pool/README.md): exact strict-profile replay and 13,463 relaxed metadata candidates. Full preparation and practical cache costs remain open.
+- [single/](single/README.md): small single-answer evaluator prototype, 384-call saved-data replay and meaningful corruption controls. Only 1/24 no-MSA references qualifies; numerical policy remains unapproved and worker integration incomplete.
+- `msa/plan.json`: predeclared 18-run matched MSA/no-MSA diagnostic on three previously studied targets. Uses public alignments and one actual output per call. No untouched validation subjects.

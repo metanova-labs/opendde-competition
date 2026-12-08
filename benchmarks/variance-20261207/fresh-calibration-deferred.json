@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-08T01:27:29.690046+00:00",
+  "reason": "Choose fresh-container repeat count from completed paired calibration before starting inference",
+  "stopped_waiting_processes": [
+    167734,
+    167754
+  ],
+  "inference_started": false,
+  "prepared_protocol_sha256": "f85f9dbf28988ce02a01eaf8f1fa5be739e22879636e6962a281732671cacc11",
+  "action": "Plan and all inputs preserved; no study data removed or replaced"
+}

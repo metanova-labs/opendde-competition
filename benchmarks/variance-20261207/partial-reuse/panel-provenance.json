@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "files": {
+    "panel.json.gz": "c7972df87bb0e0ad28a9b08410d26664c52c7c590c9e3b0a88cb90bad62a9a1a",
+    "panel-v2.json.gz": "ddef8d39402bc7a877dd3a7f151b4098a8096941fd07c84f75d9433b48b57174",
+    "geometric-report.json.gz": "6cac520dc60a8bc1db6db36d8d3fcfacf755861d2c7ec3eacc623b395f977439",
+    "analyze-panel-separation.py": "36fd0bd9d7ff72b29d531bd0d73728b4b69031ff86ee8373df24c4fc29380cfe",
+    "analyze-panel-separation-v2.py": "5fd2eaa738aab7d65a0ecee3f2fdce7cbce0a9a801c80add7943b6659c77fbb7"
+  },
+  "source": "The previously preserved stock-0, stock-1 and paired data-only archives; restored predictions individually checksum verified"
+}

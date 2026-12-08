@@ -67,7 +67,7 @@ def test_release_refuses_acceptance_from_another_runtime_model_or_policy(monkeyp
             validation.verify_release(changed, gate, runtime, "a" * 64, "b" * 64)
 
 
-@pytest.mark.parametrize("feature_version", (2, 3))
+@pytest.mark.parametrize("feature_version", (2, 3, 4))
 def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evidence(
     tmp_path, case, monkeypatch, feature_version
 ):
@@ -94,7 +94,7 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
         "joint",
         "model:confidence",
     ]
-    if feature_version == 3:
+    if feature_version >= 3:
         endpoints.extend(("ligand_local", "ligand_chirality"))
     gate = {
         "policy": {
@@ -103,6 +103,7 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
             "paired": True,
             "feature_version": feature_version,
             "minimum_spread_ratio": 0.1,
+            "minimum_sample_separation_ratio": 0.001 if feature_version >= 4 else 0,
         },
         "timing": {
             "repeats": 8,
@@ -134,7 +135,12 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     assert plan["schedule"] == "calibration-then-paired-v1"
     assert plan["batch_sizes"] == [3, 4, 5] * 6
     assert "metric:confidence" in plan["controls"]
-    assert ("ligand_noise_1" in plan["controls"]) == (feature_version == 3)
+    assert ("ligand_noise_1" in plan["controls"]) == (feature_version >= 3)
+    assert (
+        set(validation.REUSE_CONTROLS) <= set(plan["controls"])
+        if feature_version >= 4
+        else not set(validation.REUSE_CONTROLS) & set(plan["controls"])
+    )
     collection = importlib.import_module("validation_runs")
     assignments = {}
     collected = list(collection.jobs(plan, [case.from_dict(row) for row in rows]))

@@ -9,6 +9,7 @@ from opendde_competition.single import (
     SinglePolicy,
     assess,
     calibrate,
+    metric_error,
     qualified_cases,
     speed_decision,
 )
@@ -143,3 +144,35 @@ def test_one_trial_timing_does_not_claim_competitor_variance():
     assert not speed_decision(8, 10, [20, 30, 20], timing)["stable"]
     with pytest.raises(ValueError):
         speed_decision(float("nan"), 10, [20, 20, 20], timing)
+
+
+def test_ligand_confidence_error_cannot_hide_in_a_large_protein():
+    from types import SimpleNamespace
+
+    case = SimpleNamespace(
+        receptor=tuple(range(99)),
+        ligand=(99,),
+        atom_to_token=(),
+        chain_order=("A", "L"),
+        metric_atom_axes={"atom_plddt": (0,)},
+        metric_chain_axes={},
+        metric_token_axes={},
+    )
+    target, candidate = np.ones(100), np.ones(100)
+    candidate[-1] = 0
+    assert np.mean(np.abs(candidate - target)) == 0.01
+    assert metric_error(candidate, target, "atom_plddt", case) == 1
+
+
+def test_sparse_contacts_cannot_be_replaced_by_zeros(case):
+    case = replace(
+        case,
+        atom_to_token=tuple(range(7)),
+        metric_shapes={"contact_probs": (7, 7)},
+        metric_token_axes={"contact_probs": (0, 1)},
+    )
+    target, candidate = np.zeros((7, 7)), np.zeros((7, 7))
+    target[0, 1] = target[1, 0] = 0.8
+    assert np.mean(np.abs(candidate - target)) < 0.05
+    assert metric_error(candidate, target, "contact_probs", case) == 0.8
+    assert metric_error(target, candidate, "contact_probs", case) == 0.8

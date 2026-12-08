@@ -87,6 +87,7 @@ def test_gpu_readiness_waits_for_cooldown_and_rejects_hot_or_unknown_state(tmp_p
     runner = module.DockerRunner(DockerConfig("sha256:" + "b" * 64, gpu_uuid="GPU-a1"), tmp_path)
     values = iter((80, 64))
     sleeps = []
+    configuration = ["fixed GPU configuration"]
 
     def command(*args):
         if "--query-gpu=temperature.gpu" in args:
@@ -94,13 +95,14 @@ def test_gpu_readiness_waits_for_cooldown_and_rejects_hot_or_unknown_state(tmp_p
         elif "--query-compute-apps=pid" in args:
             value = ""
         else:
-            value = "fixed GPU configuration"
+            value = configuration[0]
         return SimpleNamespace(stdout=value)
 
     monkeypatch.setattr(runner, "_command", command)
     monkeypatch.setattr(module.time, "sleep", sleeps.append)
     assert runner._gpu_idle()["temperature_c"] == 64
     assert sleeps == [1]
+    accepted_profile = runner.profile
     values = iter((80,))
     clock = iter((0, 121))
     monkeypatch.setattr(module.time, "monotonic", lambda: next(clock))
@@ -109,6 +111,10 @@ def test_gpu_readiness_waits_for_cooldown_and_rejects_hot_or_unknown_state(tmp_p
     values = iter(("N/A",))
     monkeypatch.setattr(module.time, "monotonic", lambda: 0)
     with pytest.raises(module.Quarantined, match="could not be verified"):
+        runner._gpu_idle()
+    configuration[0] = "changed driver or power configuration"
+    assert runner.profile != accepted_profile
+    with pytest.raises(module.Quarantined, match="configuration changed"):
         runner._gpu_idle()
 
 

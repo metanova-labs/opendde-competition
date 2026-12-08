@@ -245,6 +245,7 @@ class DockerRunner:
         return {
             "image": self.config.image,
             "gpu": self.config.gpu_uuid,
+            "gpu_configuration": self._gpu_configuration() if self.config.gpu_uuid else None,
             "runtime": self.config.runtime,
             "limits": asdict(self.config.limits),
             "assets": [[str(source), target] for source, target in self.config.assets],
@@ -273,15 +274,18 @@ class DockerRunner:
         finally:
             os.close(fd)
 
+    def _gpu_configuration(self):
+        return self._command(
+            "nvidia-smi",
+            "-i",
+            self.config.gpu_uuid,
+            "--query-gpu=name,uuid,driver_version,memory.total,compute_mode,power.limit,clocks.applications.graphics,clocks.applications.memory",
+            "--format=csv,noheader,nounits",
+        ).stdout.strip()
+
     def _gpu_idle(self):
         if self.config.gpu_uuid:
-            profile = self._command(
-                "nvidia-smi",
-                "-i",
-                self.config.gpu_uuid,
-                "--query-gpu=name,uuid,driver_version,memory.total,compute_mode,power.limit,clocks.applications.graphics,clocks.applications.memory",
-                "--format=csv,noheader,nounits",
-            ).stdout.strip()
+            profile = self._gpu_configuration()
             profile_path = self.state / "gpu-profile.json"
             if profile_path.exists() and loads(profile_path.read_bytes())["profile"] != profile:
                 raise Quarantined("GPU configuration changed between runs")

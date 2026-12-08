@@ -7,7 +7,7 @@ import tarfile
 from pathlib import Path
 
 
-def inventory(root, session):
+def research_files(root, session):
     folder = root / "runs" / session
     completed = json.loads((folder / "complete.json").read_text())
     if completed["status"] != "complete":
@@ -54,6 +54,31 @@ def inventory(root, session):
         files.update((path, raw, derived, derived.with_suffix(".json")))
     if seen != expected or completed["jobs_completed"] != len(expected):
         raise ValueError("Incomplete session inventory")
+    return files
+
+
+def fresh_files(root):
+    from validation_runs import inventory, read_plan
+
+    plan, cases = read_plan(root)
+    if plan.get("collection") != "fresh-stock-containers-v1":
+        raise ValueError("Expected a completed stock-container study")
+    indexed = inventory(root, plan, cases)
+    files = {
+        root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")
+    } | {root / "complete.json", root / "environment.json"}
+    outputs = {path: row for row, path, _ in indexed.values()}
+    for path, row in outputs.items():
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != row["output_sha256"]:
+                raise ValueError("Saved prediction changed before archiving")
+        receipt = path.with_suffix("")
+        files.update((path, receipt, receipt.with_suffix(".started.json")))
+    return files
+
+
+def inventory(root, session):
+    files = fresh_files(root) if session == "fresh-containers" else research_files(root, session)
     if any(
         p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(root.resolve())
         for p in files

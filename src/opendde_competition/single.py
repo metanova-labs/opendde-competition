@@ -40,6 +40,25 @@ def chemistry(sample, case, policy):
     errors = geometry_errors(
         sample[0], case, Thresholds(minimum_separation=policy.minimum_separation)
     )
+    positions = {case.atoms[i]: i for i in case.receptor}
+    bonds = []
+    for name, index in positions.items():
+        chain, residue, atom = name.split(":")
+        neighbors = {
+            "N": [(residue, "CA")],
+            "CA": [(residue, "C")],
+            "C": [(residue, "O"), (residue, "OXT"), (str(int(residue) + 1), "N")],
+        }.get(atom, ())
+        for other_residue, other_atom in neighbors:
+            other = positions.get(f"{chain}:{other_residue}:{other_atom}")
+            if other is not None:
+                bonds.append((index, other))
+    if bonds:
+        lengths = np.linalg.norm(
+            sample[0][[a for a, _ in bonds]] - sample[0][[b for _, b in bonds]], axis=1
+        )
+        if np.any((lengths < 1) | (lengths > 1.9)):
+            errors.append("protein_backbone_bond_lengths")
     if (
         cdist(sample[0][list(case.receptor)], sample[0][list(case.ligand)]).min()
         < policy.minimum_separation

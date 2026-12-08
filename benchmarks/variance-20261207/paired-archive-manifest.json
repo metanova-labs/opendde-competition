@@ -1,0 +1,17 @@
+[
+  {
+    "name": "archive.part0000",
+    "sha256": "df927f66cfee181e6ebef3abae47b80d5bab19ce6c9dea2cd3dd14d8e48bc31b",
+    "bytes": 1073741824
+  },
+  {
+    "name": "archive.part0001",
+    "sha256": "2950455367cb69197424a125a49080772691397f272043794e4f1b58b56bd60f",
+    "bytes": 1073741824
+  },
+  {
+    "name": "archive.part0002",
+    "sha256": "f2b9f030eeb6e62bb8c99d0d5e0b7792a215612588c3e44a67a71cc3dc0c5696",
+    "bytes": 81610752
+  }
+]

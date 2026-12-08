@@ -24,7 +24,7 @@ Exploratory kernel scales were also broadened after finding that tight upper cap
 
 ## Additional calibration and numerical checks
 
-The [paired protocol](paired-protocol.json) schedules 480 additional calls on the same 24 calibration complexes in a fresh model process, reusing 20 evaluation seeds per target. This measures covariance under the competition's common-seed design. It adds no validation targets and leaves the original study intact. Its status is planned/running until a completion receipt is recorded.
+The [paired protocol](paired-protocol.json) completed 480 additional calls and 2,400 target structures on the same 24 calibration complexes in one fresh model process, reusing 20 evaluation seeds per target. The [completion receipt](paired-completion.json) verifies all planned calls. This supplies covariance measurements under the common-seed design; it does not substitute for fresh competition containers. It adds no validation targets and leaves the original study intact. Analysis and archive verification are recorded separately.
 
 The [analytic bootstrap check](analytic-bootstrap-check.json) uses an exactly calculable Gaussian example, 500 trials for each of 16 combinations of sample size, correlation and shift. The five samples in each call are deliberately identical, so they cannot inflate the independent sample count. Two-sided interval coverage reached as low as 92.4% at nominal 95%; the method has no exact small-sample guarantee. This check verifies numerical/statistical behavior and is not OpenDDE fidelity evidence. Real stock acceptance and degradation tests remain required on untouched complexes.
 
@@ -73,3 +73,7 @@ The [complete 20-call distinct-seed comparison](distinct-twenty-calls/report.jso
 The unrun eight-call fresh-container plan has therefore been [superseded before inference](fresh-calibration-v16/supersession.json). The [replacement plan](fresh-calibration-v16/README.md) collects up to 20 matched repeats and covers the actual three-, four- and five-complex batch sizes. It will support comparison of 8/12/16/20-call gates using the same calibration data. Its placeholder margins remain unapproved, and all 72 holdout targets remain unopened.
 
 The [complete 8/12/16/20-repeat comparison](distinct-repeat-counts/README.md) finds no feasible common-margin interval at 8, 12 or 16 distinct-seed calls under the declared calibration criteria. Twenty calls have an exploratory interval, but smaller ligand shifts and confidence reassignment often remain undetected. The saved figure and counts make those limits explicit. Fresh-container matched-seed calibration and untouched validation remain separate requirements.
+
+## Completed matched-seed variance analysis
+
+The [20-pair report and graphs](paired-twenty-calls/README.md) cover all 24 calibration complexes and all 19 returned model metrics. Prepared inputs and CPU/CUDA RNG fingerprints match in every one of 480 pairs, yet substantial structure differences remain in many complexes. The report separates call-mean covariance from sample-matched RMSD/RMSE and records every aggregation rule. Its 2.23 GB data-only archive passed [checksum, length and encryption verification](paired-archive.json). This is stock repeatability in reused research processes, not an approved fidelity gate or the fresh-container timing experiment.

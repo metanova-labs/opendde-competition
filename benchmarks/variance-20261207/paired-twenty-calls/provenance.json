@@ -1,0 +1,15 @@
+{
+  "report_sha256": "a177b57401d78696166277848a24af02890306002f2a14f274dafe0ff6058f93",
+  "script_sha256": "465828b18883616e55c4a1a26c420698558d7cb9eb5a7438eaef84bf3f1791a8",
+  "cases": 24,
+  "pairs_per_case": 20,
+  "feature_version": 3,
+  "matched_pair_scope": "Receptor alignment and valid atom symmetry; Hungarian sample assignment minimizes equal-weight protein/ligand RMSD. Confidence does not choose matches. Five matches remain one paired call.",
+  "execution_scope": "One newly loaded candidate process compared with matching seeds from two reference processes; models reused within sessions",
+  "input_fingerprints": {
+    "features_equal": 480,
+    "cpu_rng_equal": 480,
+    "cuda_rng_equal": 480
+  },
+  "scope": "Descriptive stock repeatability; not experimental accuracy, acceptance limits or attribution to GPU arithmetic alone"
+}

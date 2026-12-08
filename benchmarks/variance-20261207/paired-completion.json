@@ -1,0 +1,66 @@
+{
+  "session": {
+    "deterministic": false,
+    "id": "stock-paired",
+    "mode": "stock",
+    "seeds": [
+      1420537147,
+      178931950,
+      1228829254,
+      30798134,
+      699057782,
+      231495284,
+      690809468,
+      2084964954,
+      979792210,
+      397184964,
+      620312318,
+      1414619293,
+      170933025,
+      29499742,
+      151365073,
+      596489056,
+      593011044,
+      638639760,
+      624905585,
+      442056601
+    ],
+    "steps": 200
+  },
+  "attempt": 1,
+  "image": "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "started_utc": "2026-12-08T01:30:41.869682+00:00",
+  "status": "complete",
+  "jobs_completed": 480,
+  "script_sha256": {
+    "run_study.py": "39c939075dc32dc5d04768d419b953e2a165a2781d1cca5504110bc1b5abb05b",
+    "study_inference.py": "66c117664548751fbf6ccce4dfcc2c8e53e9f00ebc6bc2c91036225e1d2649e1"
+  },
+  "protocol_sha256": "a039076ec254e0f28dba13207c1862b0de0e7ba968f94e2b9bbec3be5e2d0f57",
+  "setup_seconds": 39.11503084911965,
+  "runtime": {
+    "type": "ready",
+    "settings": {
+      "model_name": "opendde_v2",
+      "cycle": 10,
+      "step": 200,
+      "sample": 5,
+      "dtype": "bf16",
+      "device": "cuda",
+      "use_msa": false,
+      "use_template": false,
+      "use_rna_msa": false,
+      "use_tfg_guidance": false,
+      "deterministic": false,
+      "enable_tf32": true,
+      "enable_cache": true,
+      "enable_fusion": true,
+      "triatt_kernel": "auto",
+      "trimul_kernel": "auto"
+    },
+    "torch": "2.12.1+cu130",
+    "cuda": "13.0",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "warmup_structures": 5
+  }
+}

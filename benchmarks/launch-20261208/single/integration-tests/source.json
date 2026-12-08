@@ -1,0 +1,27 @@
+{
+  "core_commit": "a9d8f6bc50788714f1c80b46c20af8f8feb09c9a",
+  "api_commit": "183e15a0f241e37986224aa877ca1ffc21b94e9c",
+  "sources": {
+    "src/opendde_competition/single.py": "7a13df29ed71e02f7c533c11d41eaa49fcc93c59a1068fa4bf84de92edd634bc",
+    "src/opendde_competition/single_worker.py": "8b5c1ab68f7d869463c9aa0f973bfb2581f6ac0461617525b07e17cce5747396",
+    "src/opendde_competition/api.py": "f6c043df0d18f0854c6c5ed72213559c532fbeb2923b83c1669122e4fc02b35f",
+    "src/opendde_competition/pool.py": "16396d33291f5ea2d4f5fb9936ae56cef1dc8240f1f3492fd79e09e7f8fc8f30",
+    "../opendde-competition-api/src/opendde_competition_api/single.py": "03f00984d5b6234e1bf27a8f87423a1cc97814978e1ba095a37c12dda9a0079e",
+    "../opendde-competition-api/src/opendde_competition_api/limits.py": "d740411a2a1879814f40f5c3b3d3f638e26b0fdf2904bb6b39e4d702e05e93b2"
+  },
+  "full_suite": {
+    "core": {
+      "passed": 222,
+      "skipped": 6
+    },
+    "api": {
+      "passed": 124,
+      "skipped": 19
+    }
+  },
+  "additional_checks": {
+    "api_single_after_batch_decode_change": 10,
+    "api_client_after_response_limit_tightening": 7
+  },
+  "scope": "Local CPU and isolated PostgreSQL checks; skipped Docker, S3 and real-model tests are not counted as acceptance."
+}

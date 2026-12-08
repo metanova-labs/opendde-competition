@@ -1,0 +1,22 @@
+..........................sss....................s......s............... [ 50%]
+.........................................................ssssssssssssss  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/braydenmiller/Documents/ChatGPT/Open DDE Inference Optimization/opendde-competition-api/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_backup.py:46: Requires the explicitly named disposable PostgreSQL container
+SKIPPED [1] tests/test_backup.py:104: Requires the explicitly named disposable database container and object store
+SKIPPED [1] tests/test_chain_publication.py:24: Requires an explicitly enabled private development chain, PostgreSQL and S3
+SKIPPED [1] tests/test_evaluator_integration.py:773: Requires an explicitly configured disposable Docker engine
+SKIPPED [1] tests/test_model_acceptance.py:81: Actual model acceptance needs explicit opt-in and an idle dedicated GPU
+SKIPPED [1] tests/test_storage.py:26: A disposable opendde-api-test S3 bucket is required
+SKIPPED [1] tests/test_storage.py:45: A disposable opendde-api-test S3 bucket is required
+SKIPPED [1] tests/test_storage.py:56: A disposable opendde-api-test S3 bucket is required
+SKIPPED [1] tests/test_storage.py:76: A disposable opendde-api-test S3 bucket is required
+SKIPPED [1] tests/test_storage_permissions.py:31: Explicit restricted test-object credentials are required
+SKIPPED [1] tests/test_storage_permissions.py:45: Explicit restricted test-object credentials are required
+SKIPPED [8] tests/test_storage_permissions.py:54: Explicit restricted test-object credentials are required
+124 passed, 19 skipped, 1 warning in 31.19s

@@ -193,6 +193,7 @@ def main():
     if not 1 <= minimum <= maximum <= min(len(cases), 5):
         parser.error("Use an explicit batch of 1–5 cases from the registered pool")
     root, private = args.root.resolve(), args.root.resolve() / "private"
+    code = Path(__file__).resolve().parents[2]
     assert root == Path("/workspace/staging"), "This harness requires the isolated test workspace"
     mode = "model" if args.model_panel else "fixture"
     campaign = mode + "-" + uuid.uuid4().hex[:12]
@@ -224,7 +225,7 @@ def main():
         }
     )
     os.environ.pop("AWS_SESSION_TOKEN", None)
-    sys.path.insert(0, str(root / "submission-api"))
+    sys.path.insert(0, str(code / "submission-api"))
     import api as submission
     import competitions
     import storage as uploads
@@ -247,6 +248,7 @@ def main():
     admin = database.create_key("staging admin", ["admin"])["token"]
     ingest = database.create_key("staging delivery", ["ingest"])["token"]
     evaluator_key = database.create_key("staging GPU worker", ["evaluate"])["token"]
+    reviewer_key = database.create_key("staging explicit test approvals", ["review"])
     objects = ObjectStore("opendde-staging-results", "https://127.0.0.1:59000")
     beacon = SubstrateBeacon(["https://entrypoint-finney.opentensor.ai"])
     genesis = beacon.agreement("chain_getBlockHash", [0])
@@ -287,7 +289,7 @@ def main():
     for name in ("reference", "fast", "slow", "bad", "steps20"):
         source = state / name
         if args.model_panel:
-            shutil.copytree(root / "opendde-competition/examples/default_opendde", source)
+            shutil.copytree(code / "opendde-competition/examples/default_opendde", source)
             if name != "reference":
                 (source / "description.txt").write_text(name + " staging control\n")
             program = source / "main.py"
@@ -331,6 +333,24 @@ def main():
         service(submission.app, private) as upload_url,
     ):
         api = ApiClient(api_url, admin, ca_file=str(private / "public.crt"))
+        reviewer = ApiClient(api_url, reviewer_key["token"], ca_file=str(private / "public.crt"))
+        reviews = []
+
+        def approve_test_package(submission_id, artifact):
+            receipt = reviewer.request(
+                "POST",
+                f"/v1/submissions/{submission_id}/review",
+                {
+                    "request_id": str(uuid.uuid4()),
+                    "artifact": artifact,
+                    "expected_status": "pending_review",
+                    "status": "ready",
+                    "reason": "Explicit isolated rehearsal approval of the exact organizer-generated test package; hosted review is not connected",
+                },
+            )
+            reviews.append(receipt)
+            atomic_json(evidence / "test-review-approvals.json", reviews)
+
         reference = api.upload(archives["reference"], "package")
         pool = register_pool(
             api,
@@ -459,6 +479,7 @@ def main():
                 "scope": "Test-only initial incumbent: stock model plus 30 seconds of input-dependent sleep. Reference unchanged; not an optimization result.",
             }
             atomic_json(evidence / "initial-incumbent.json", initial_incumbent)
+            approve_test_package(str(sid), delayed)
         worker_config = {
             "api_url": api_url,
             "ca_file": str(private / "public.crt"),
@@ -504,7 +525,7 @@ def main():
                     "delivery",
                     [
                         sys.executable,
-                        str(root / "submission-api/delivery.py"),
+                        str(code / "submission-api/delivery.py"),
                         "--poll-seconds",
                         "0.2",
                     ],
@@ -572,6 +593,23 @@ def main():
                         "delivery_connection_outage": "accepted uploads remained durable; process restarted"
                     }
                 )
+            deadline = time.monotonic() + 60
+            while time.monotonic() < deadline:
+                pending = reviewer.request("GET", "/v1/submissions")["submissions"]
+                if len(pending) == expected:
+                    break
+                time.sleep(0.2)
+            else:
+                raise AssertionError("Frozen uploads did not reach pending review")
+            time.sleep(1)
+            with database.connect() as conn:
+                assert conn.execute("SELECT count(*) AS n FROM attempts").fetchone()["n"] == 0
+            for row in pending:
+                assert row["artifact"] in {
+                    hashlib.sha256(archives[n].read_bytes()).hexdigest() for n in submission_names
+                }
+                approve_test_package(row["id"], row["artifact"])
+            if args.recovery:
                 deadline = time.monotonic() + 120
                 while time.monotonic() < deadline:
                     with database.connect() as conn:
@@ -663,6 +701,11 @@ def main():
                     else None,
                     "fixture_equivalence": args.equivalence,
                     "recovery_events": recovery_events,
+                    "review": {
+                        "pending_uploads_could_not_run": True,
+                        "exact_package_approvals": len(reviews),
+                        "hosted_review_connected": False,
+                    },
                     "database": database_name,
                     "upload_database": upload_database,
                 },
@@ -702,6 +745,8 @@ def main():
             for log in logs:
                 log.close()
             runner.recover()
+            database.revoke_key(reviewer_key["id"])
+            reviewer.close()
             api.close()
 
 

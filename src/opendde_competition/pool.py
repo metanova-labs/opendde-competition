@@ -10,17 +10,40 @@ from .codec import atomic_json, digest, dumps, loads
 def register_pool(
     api, definitions, expected_sha256, provenance, release, destination, progress=None
 ):
-    raw = Path(definitions).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+    definitions = Path(definitions)
+    with definitions.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+    if actual != expected_sha256:
         raise ValueError("Dataset definitions differ from the pinned digest")
-    rows = loads(gzip.decompress(raw) if Path(definitions).suffix == ".gz" else raw)
-    if not isinstance(rows, list) or not 1 <= len(rows) <= 100000:
-        raise ValueError("A pool needs a bounded nonempty list of case definitions")
-    rows.sort(key=lambda row: row["id"])
-    if len({row["id"] for row in rows}) != len(rows):
-        raise ValueError("Pool case identities must be unique")
-    for row in rows:
+
+    def definitions_iter():
+        opener = gzip.open if definitions.suffix == ".gz" else open
+        with opener(definitions, "rb") as stream:
+            if ".jsonl" in definitions.suffixes:
+                for line in stream:
+                    yield loads(line)
+            else:
+                rows = loads(stream.read())
+                if not isinstance(rows, list):
+                    raise ValueError("A pool needs a list or JSON Lines case definitions")
+                yield from rows
+
+    entries = {}
+    for row in definitions_iter():
         Case.from_dict(row)
+        if row["id"] in entries:
+            raise ValueError("Pool case identities must be unique")
+        entries[row["id"]] = {
+            "id": row["id"],
+            "stratum": row["stratum"],
+            "input_digest": digest(row["model_input"]),
+            "definition_digest": digest(row),
+            "artifact": digest(row),
+        }
+        if len(entries) > 100000:
+            raise ValueError("Pool exceeds the case limit")
+    if not entries:
+        raise ValueError("A pool needs at least one case")
     source = {
         "schema": 1,
         "release": release,
@@ -31,29 +54,29 @@ def register_pool(
         "schema_version": 1,
         "release": release,
         "source_manifest": digest(source),
-        "cases": [
-            {
-                "id": row["id"],
-                "stratum": row["stratum"],
-                "input_digest": digest(row["model_input"]),
-                "definition_digest": digest(row),
-                "artifact": digest(row),
-            }
-            for row in rows
-        ],
+        "cases": [entries[key] for key in sorted(entries)],
     }
-    if len(dumps(manifest)) > 2 * 1024**2:
+    if len(dumps(manifest)) > 8 * 1024**2:
         raise ValueError("Pool index exceeds the API metadata limit")
     with tempfile.TemporaryDirectory(prefix="contest-pool-") as temporary:
         path = Path(temporary) / "artifact.json"
-        for index, row in enumerate([source, *rows]):
+        path.write_bytes(dumps(source))
+        if api.upload(path, "manifest") != digest(source):
+            raise ValueError("API returned an unexpected source identity")
+        seen = set()
+        for index, row in enumerate(definitions_iter(), 1):
+            if row["id"] in seen or digest(row) != entries[row["id"]]["artifact"]:
+                raise ValueError("Dataset changed during registration")
+            seen.add(row["id"])
             path.write_bytes(dumps(row))
             if api.upload(path, "manifest") != digest(row):
                 raise ValueError("API returned an unexpected case identity")
             if progress:
-                progress(index, len(rows))
+                progress(index, len(entries))
+        if seen != entries.keys():
+            raise ValueError("Dataset changed during registration")
     receipt = api.request("POST", "/v1/pools", manifest, timeout=120)
-    if receipt != {"digest": digest(manifest), "cases": len(rows)}:
+    if receipt != {"digest": digest(manifest), "cases": len(entries)}:
         raise ValueError("API did not confirm the complete pool")
     atomic_json(Path(destination), {"manifest": manifest, "receipt": receipt})
     return receipt

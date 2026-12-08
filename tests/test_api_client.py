@@ -29,6 +29,26 @@ def test_client_rejects_unsafe_origins_and_paths():
         client.close()
 
 
+def test_pool_metadata_limit_does_not_relax_other_requests():
+    body = {"large": "x" * (3 * 1024**2)}
+    client = ApiClient(
+        "https://example.com",
+        "key",
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json=body)),
+    )
+    try:
+        assert client.request("POST", "/v1/pools", body) == body
+        assert client.request("GET", "/v1/pools/" + "a" * 64) == body
+        with pytest.raises(ValueError, match="request exceeds"):
+            client.request("POST", "/v1/contracts", body)
+        with pytest.raises(ValueError, match="response exceeds"):
+            client.request("GET", "/v1/state")
+        with pytest.raises(ValueError, match="request exceeds"):
+            client.request("POST", "/v1/pools", {"large": "x" * (9 * 1024**2)})
+    finally:
+        client.close()
+
+
 def test_client_does_not_follow_redirect_or_leak_key():
     seen = []
 

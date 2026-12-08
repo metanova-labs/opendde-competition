@@ -26,7 +26,7 @@ The later [billing checkpoint](billing-progress.json) retains that distinction w
 | Old runtime forecast | `benchmarks/variance-20261207/runtime-forecast/` | Estimate for the superseded ensemble allocation, not measured launch duration |
 | Upload, recovery, isolation, backup tests | `benchmarks/e2e-20261207/` | Executed component/staging evidence; final revised-policy acceptance still required |
 
-Local large artifacts remain under ignored `artifacts/`; source snapshots and logs remain on the test host and selected local evidence folders. Research S3 excludes code, credentials and participant archives. Preserve the verified source snapshots and older Git commits when simplifying code.
+Local large artifacts remain under ignored `artifacts/`; source snapshots and logs remain on the test host and selected local evidence folders. Research S3 excludes code, credentials and participant archives. Preserve the verified source snapshots and older Git commits when simplifying code. A [local storage receipt](local-evidence-storage.json) verifies all 3,753 indexed historical checkpoint files after converting 3,106 duplicate copies to independent APFS copy-on-write clones. No path or prediction byte was removed; logical sharing did not yield material observed free-space recovery. The final private backup will avoid a second local copy of the separately verified public pool.
 
 ## Revised launch work
 

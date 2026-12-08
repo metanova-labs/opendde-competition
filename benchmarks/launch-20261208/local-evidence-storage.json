@@ -1,0 +1,17 @@
+{
+  "completed_at": "2026-12-08T20:53:44.334713+00:00",
+  "scope": "artifacts/study-20261204/checkpoint-* (closed research checkpoints only)",
+  "verified_files": 3753,
+  "cloned_files": 3106,
+  "logical_bytes_shared": 16460494760,
+  "free_bytes_before": 3534757888,
+  "free_bytes_after": 3567058944,
+  "skipped": [],
+  "index_sha256": "49bf2eade662e31538ab43058bf81dc4ddd0cb045070167473c9527ae2a00130",
+  "receipt_sha256": "a5aa3001f1dbadedecdc5414f19b142b8a8a91079b69d32d014314a8f98be5a6",
+  "all_paths_bytes_modes_mtimes_preserved": true,
+  "independent_copy_on_write_inodes": true,
+  "note": "APFS copy-on-write clones preserve distinct writable inodes and all indexed bytes, paths, modes and modification times. Logical shared bytes are not measured disk savings. Filesystem free-space delta was only 32,301,056 bytes and can include unrelated filesystem activity; no claim of reclaiming 16.46 GB is made.",
+  "index_path": "artifacts/e2e-20261207/evidence-storage-duplicates.json",
+  "receipt_path": "artifacts/e2e-20261207/evidence-storage-clones.jsonl"
+}

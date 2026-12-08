@@ -1,0 +1,9 @@
+# Fresh-container calibration, version 16
+
+Frozen before inference: 24 calibration complexes, eight default calibration calls, 20 default-reference calls, 20 common-seed stock-candidate calls and two identical-seed diagnostics per complex. Six fixed batches have sizes 3, 4, 5, 3, 4 and 5, each covering all protein-size strata. This plans **300 containers, 1,200 target calls and 6,000 target structures**, plus five public warm-up structures per container. No holdout predictions are included.
+
+The complete distinct-seed analysis showed separation for all 19 individually altered model metrics at 20 calls, whereas eight-call groups had overlap. Twenty is the calibration collection ceiling, not a selected competition repeat count. The planned analysis compares the first 8, 12, 16 and 20 calls without new inference or selective replacement. The unrun eight-call plan is preserved and its waiting analysis process was stopped before preparing this replacement.
+
+The feature-version-3 gate file contains explicit exploratory placeholders; it cannot approve a competition contract. Resource and CUDA cleanup acceptance must pass before collection starts. The plan binds code hashes, Python/NumPy/SciPy versions, source image, checkpoint-verifying stock package, complete cases, seeds and limits. Each execution starts a new restricted container, including loading and public warm-up before the external prediction interval. The archive containing the full prepared inputs is retained privately with SHA-256 `d788b47f95675eb2879f8527e66e3cf0440ccb5833f19191ec0fa286b17c0087`.
+
+Collection and analysis scripts accompany the plan. The 72 cluster-separated holdout targets remain reserved until the final policy is selected and frozen. This file records the planned experiment, not completed acceptance.

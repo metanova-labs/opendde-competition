@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-08T02:23:32.655045+00:00",
+  "previous_inference_calls": 0,
+  "reason": "Supersede the unrun eight-call plan with a complete twenty-call calibration using the actual 3-5 complex batch schedule; replace the old analysis launcher, which predates that schedule",
+  "previous_protocol_sha256": "f85f9dbf28988ce02a01eaf8f1fa5be739e22879636e6962a281732671cacc11",
+  "stopped_waiter": {
+    "pid": 228095,
+    "children": [
+      228107
+    ]
+  }
+}

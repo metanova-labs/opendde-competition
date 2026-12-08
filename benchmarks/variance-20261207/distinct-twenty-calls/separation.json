@@ -1,0 +1,289 @@
+{
+  "scope": "Calibration diagnostics only; no margin selected. If a single endpoint margin accepts every observed stock upper bound, changed bounds no larger than that maximum cannot be blocked by this endpoint. Other endpoints and support/spread checks are separate.",
+  "report_sha256": "f2632ea85f6d4a286546e6326d0315d9dce63c91294517dad4b634608a7e7ebe",
+  "script_sha256": "c5b070dfc5fbd3d380f0ce96a6e74f5cda1864274e73c8b8b245aedc0ff5e415",
+  "calls_per_group": 20,
+  "cases": 24,
+  "rows": [
+    {
+      "endpoint": "model:atom_plddt",
+      "control": "metric:atom_plddt",
+      "maximum_stock_upper": 0.4313026913384475,
+      "altered_upper_p05_median_p95": [
+        0.7810294874622232,
+        0.9861020148024247,
+        1.0289211807166205
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_gpde",
+      "control": "metric:chain_gpde",
+      "maximum_stock_upper": 0.48230121448894747,
+      "altered_upper_p05_median_p95": [
+        0.9978370494333015,
+        1.0874341453900476,
+        1.1509232200370836
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_iptm",
+      "control": "metric:chain_iptm",
+      "maximum_stock_upper": 0.43194722815078956,
+      "altered_upper_p05_median_p95": [
+        0.6219262963002814,
+        0.8420774300125893,
+        1.070533182026528
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_pair_gpde",
+      "control": "metric:chain_pair_gpde",
+      "maximum_stock_upper": 0.5022179789826551,
+      "altered_upper_p05_median_p95": [
+        0.9968119689551255,
+        1.0467127342219822,
+        1.1485470295621758
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_pair_iptm",
+      "control": "metric:chain_pair_iptm",
+      "maximum_stock_upper": 0.43194722815078956,
+      "altered_upper_p05_median_p95": [
+        0.9033940698044862,
+        1.0185435276731565,
+        1.110806263328277
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_pair_iptm_global",
+      "control": "metric:chain_pair_iptm_global",
+      "maximum_stock_upper": 0.43194722815078956,
+      "altered_upper_p05_median_p95": [
+        0.9033940698044862,
+        1.0185435276731565,
+        1.110806263328277
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_pair_plddt",
+      "control": "metric:chain_pair_plddt",
+      "maximum_stock_upper": 0.515555912914283,
+      "altered_upper_p05_median_p95": [
+        0.9981562438199741,
+        1.0825650515795118,
+        1.1551274237921902
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_plddt",
+      "control": "metric:chain_plddt",
+      "maximum_stock_upper": 0.4582553730271919,
+      "altered_upper_p05_median_p95": [
+        0.8966450234133984,
+        1.0206547752516753,
+        1.1020925827404708
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:chain_ptm",
+      "control": "metric:chain_ptm",
+      "maximum_stock_upper": 0.4748455777072238,
+      "altered_upper_p05_median_p95": [
+        0.9731510408947717,
+        1.0571229269838518,
+        1.1529424907245394
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:contact_probs",
+      "control": "metric:contact_probs",
+      "maximum_stock_upper": 0.46952404447204804,
+      "altered_upper_p05_median_p95": [
+        0.9678026250775423,
+        1.0479053196128711,
+        1.1670941301616646
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:disorder",
+      "control": "metric:disorder",
+      "maximum_stock_upper": 0.0,
+      "altered_upper_p05_median_p95": [
+        1.1243847729568004,
+        1.1243847729568004,
+        1.1243847729568004
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:gpde",
+      "control": "metric:gpde",
+      "maximum_stock_upper": 0.4319440640742395,
+      "altered_upper_p05_median_p95": [
+        1.0038972914210016,
+        1.0748547636695256,
+        1.1499125325335129
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:has_clash",
+      "control": "metric:has_clash",
+      "maximum_stock_upper": 0.0,
+      "altered_upper_p05_median_p95": [
+        1.1243847729568004,
+        1.1243847729568004,
+        1.1243847729568004
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:iptm",
+      "control": "metric:iptm",
+      "maximum_stock_upper": 0.4319472281507895,
+      "altered_upper_p05_median_p95": [
+        0.6219262963002817,
+        0.8420774300125893,
+        1.0705331820265298
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:plddt",
+      "control": "metric:plddt",
+      "maximum_stock_upper": 0.5155558742594404,
+      "altered_upper_p05_median_p95": [
+        0.9351991877433165,
+        1.0452739148372756,
+        1.1489293265411529
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:ptm",
+      "control": "metric:ptm",
+      "maximum_stock_upper": 0.47107569826562734,
+      "altered_upper_p05_median_p95": [
+        0.8338921508842843,
+        1.00639263354413,
+        1.1437761908641382
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:ranking_score",
+      "control": "metric:ranking_score",
+      "maximum_stock_upper": 0.4644556097444673,
+      "altered_upper_p05_median_p95": [
+        0.6408947793432244,
+        0.9098610161940346,
+        1.0883739702873565
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:token_pair_pae",
+      "control": "metric:token_pair_pae",
+      "maximum_stock_upper": 0.4138184147469973,
+      "altered_upper_p05_median_p95": [
+        0.7809790059659993,
+        0.9744384869127091,
+        1.0472978791522018
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "model:token_pair_pde",
+      "control": "metric:token_pair_pde",
+      "maximum_stock_upper": 0.40469772330671483,
+      "altered_upper_p05_median_p95": [
+        0.9737821613578909,
+        1.0259299818130387,
+        1.0677252149997822
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "protein_local",
+      "control": "protein_noise_1",
+      "maximum_stock_upper": 0.27418693221601914,
+      "altered_upper_p05_median_p95": [
+        0.7343282412604802,
+        0.7781778080241213,
+        0.8286597409290902
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "ligand_local",
+      "control": "ligand_noise_1",
+      "maximum_stock_upper": 0.27201650036392727,
+      "altered_upper_p05_median_p95": [
+        0.8885852914512198,
+        0.9439912814600185,
+        0.9589696589709132
+      ],
+      "unseparated_cases": [],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "ligand",
+      "control": "ligand_20",
+      "maximum_stock_upper": 0.3057809899212019,
+      "altered_upper_p05_median_p95": [
+        0.5710450769323798,
+        0.7367209372773749,
+        0.845884617117518
+      ],
+      "unseparated_cases": [
+        "4ib2__1__1.A__1.G"
+      ],
+      "unsupported_stock_cases": []
+    },
+    {
+      "endpoint": "diversity",
+      "control": "collapse",
+      "maximum_stock_upper": 0.5908172653000994,
+      "altered_upper_p05_median_p95": [
+        1.0767143640187886,
+        1.1308811079160388,
+        1.1557108739494275
+      ],
+      "unseparated_cases": [
+        "5nzo__1__1.B__1.D"
+      ],
+      "unsupported_stock_cases": []
+    }
+  ]
+}

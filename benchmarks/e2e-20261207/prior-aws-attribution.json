@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-08T02:21:57.305182+00:00",
+  "campaigns": [
+    "opendde-b7ccac9755df4249",
+    "opendde-b7ccac9755df4249-west"
+  ],
+  "scope": "Read-only campaign-tag attribution; absence or inactive tags does not establish zero cost",
+  "allocation_tags": [
+    {
+      "TagKey": "opendde:campaign",
+      "Type": "UserDefined",
+      "Status": "Inactive",
+      "LastUsedDate": "2026-12-01T00:00:00Z"
+    }
+  ]
+}

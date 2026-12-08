@@ -1,0 +1,3199 @@
+{
+  "scope": "calibration diagnostics only; not a selected margin",
+  "report_sha256": "f2632ea85f6d4a286546e6326d0315d9dce63c91294517dad4b634608a7e7ebe",
+  "script_sha256": "71a9b7a23d1486ba6222f5ddf3b3c1fe2a002e604e91b8ad681b89c1c46e9182",
+  "rows": [
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.31198752012570957,
+      "altered_upper": 0.829678274374037,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.42241827329075093,
+      "altered_upper": 1.014146867339236,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3546389333571066,
+      "altered_upper": 1.0055421266933022,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3435650985434183,
+      "altered_upper": 1.009356341981491,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3701651681341752,
+      "altered_upper": 0.9398238473347306,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3136200574301735,
+      "altered_upper": 1.0230812288760047,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.21055111048299216,
+      "altered_upper": 0.9334650291482292,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3835010089835257,
+      "altered_upper": 0.9653997327335796,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.34972679974106213,
+      "altered_upper": 1.0299517604531998,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.40083547972030886,
+      "altered_upper": 0.9764350207711572,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.2884394274308614,
+      "altered_upper": 0.9643927465619444,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3566033573106924,
+      "altered_upper": 1.0025181079463876,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.2690168615747832,
+      "altered_upper": 0.6329801636624471,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.27520546477662233,
+      "altered_upper": 0.9163050370760603,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.20805772831160546,
+      "altered_upper": 0.8780721579130156,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3569866450728828,
+      "altered_upper": 0.958726582857836,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.26138688317553044,
+      "altered_upper": 0.9981344967719903,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.30814624522115663,
+      "altered_upper": 1.0132246394274014,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.23372912904695153,
+      "altered_upper": 1.0436993430890098,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.4313026913384475,
+      "altered_upper": 0.772444407418962,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.2732300490606935,
+      "altered_upper": 0.995769008833692,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.3928589154650785,
+      "altered_upper": 1.0131337838751215,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.20023670356841658,
+      "altered_upper": 0.9244955279762475,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:atom_plddt",
+      "stock_upper": 0.42532974019668657,
+      "altered_upper": 1.0162740561893233,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.35337497900749876,
+      "altered_upper": 1.0794792164320506,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.42776465590459967,
+      "altered_upper": 1.0275010740814075,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.42719174993644166,
+      "altered_upper": 1.1087855132361761,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.2615001983353557,
+      "altered_upper": 1.076189474987102,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.3799301261113083,
+      "altered_upper": 1.0099373517593575,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.28232835999971123,
+      "altered_upper": 0.9957017019639975,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.016665799671607754,
+      "altered_upper": 1.132628450259923,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.39630874541539785,
+      "altered_upper": 1.0953890743480443,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.35610176155306517,
+      "altered_upper": 1.0659738496030273,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.411994134275095,
+      "altered_upper": 1.1008866637160342,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.3536552982037107,
+      "altered_upper": 1.1263891717006589,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.2846787412241517,
+      "altered_upper": 1.0639438528200706,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.2296122501131379,
+      "altered_upper": 1.180210975497669,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.1983324643501213,
+      "altered_upper": 1.1240352330385701,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.06885548447945739,
+      "altered_upper": 1.152099331162128,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.38137739348056693,
+      "altered_upper": 1.1004125835647818,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.32362659453459125,
+      "altered_upper": 1.060597601223132,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.3893581866382868,
+      "altered_upper": 1.1033429289608618,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.28002288800917696,
+      "altered_upper": 1.0545341825041694,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.42903678667863737,
+      "altered_upper": 1.0656352033909058,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.30285618087853394,
+      "altered_upper": 1.054482868129839,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.44473063132574575,
+      "altered_upper": 0.9439832125780887,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.04012038032389555,
+      "altered_upper": 1.1442585903284987,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_gpde",
+      "stock_upper": 0.48230121448894747,
+      "altered_upper": 1.1172074735518263,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.3079431607771502,
+      "altered_upper": 0.7536906502307242,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.3956561346573517,
+      "altered_upper": 0.8474681275494775,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.2840225924324549,
+      "altered_upper": 0.7899215163704476,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.2602418721525801,
+      "altered_upper": 0.8897973742480201,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.3584504738490836,
+      "altered_upper": 0.9690092242986501,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.19018329260400924,
+      "altered_upper": 0.9246785993473517,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.19098110931023587,
+      "altered_upper": 1.1531342544832384,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.40072207957758815,
+      "altered_upper": 0.7121093555073064,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.22354328480325106,
+      "altered_upper": 0.8634757099451293,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.27316494206019987,
+      "altered_upper": 0.6939932827525142,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.27322121656440845,
+      "altered_upper": 0.7107520371198429,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.2435599157127085,
+      "altered_upper": 0.8973234530677512,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.3081999323881475,
+      "altered_upper": 0.5308796104772342,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.26232671647971223,
+      "altered_upper": 0.6568110171399122,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.15231392426329865,
+      "altered_upper": 1.026785335767921,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.36503726875467996,
+      "altered_upper": 0.6157701690932877,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.3195943517424264,
+      "altered_upper": 0.8866595702331518,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.27346892217621255,
+      "altered_upper": 0.9124342751376942,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.22665238177475588,
+      "altered_upper": 0.8328371744685951,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.43194722815078956,
+      "altered_upper": 0.8616527814708782,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.2890986470896214,
+      "altered_upper": 0.836686732475701,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.4138932913678536,
+      "altered_upper": 0.8179370851577376,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.2665661583495414,
+      "altered_upper": 1.0782533901898117,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_iptm",
+      "stock_upper": 0.22776526202339537,
+      "altered_upper": 0.720027468354954,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.41104870691083795,
+      "altered_upper": 1.0482642674226548,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3590140343861935,
+      "altered_upper": 1.0111089251470402,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3193650772040878,
+      "altered_upper": 1.1301821020960805,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.2913241207053646,
+      "altered_upper": 1.0999931814512809,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3684161485613599,
+      "altered_upper": 1.060537410490339,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.251563838252795,
+      "altered_upper": 1.0451612010213098,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.11255481618068217,
+      "altered_upper": 1.1709451389988692,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.5022179789826551,
+      "altered_upper": 1.0092608531551805,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.2529106186349199,
+      "altered_upper": 0.9979884992297228,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.27165782216861634,
+      "altered_upper": 1.0015202681254487,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.2891932565333876,
+      "altered_upper": 1.0243176622350993,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.31029001980620385,
+      "altered_upper": 1.0197852202006088,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.29504308601391493,
+      "altered_upper": 1.1484246795775146,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.2554189097996292,
+      "altered_upper": 0.9966043459654906,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.1630457891246319,
+      "altered_upper": 1.0534591382756642,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3643369809326238,
+      "altered_upper": 1.107030169202095,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3019504991493134,
+      "altered_upper": 1.005555646621131,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.3769471435110096,
+      "altered_upper": 1.0818115066320182,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.26648335495878506,
+      "altered_upper": 1.0200266467694932,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.4646861777393557,
+      "altered_upper": 1.114939546551319,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.325622509899812,
+      "altered_upper": 1.0114537793437044,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.45042473885574996,
+      "altered_upper": 0.9923420845443875,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.21264117272290625,
+      "altered_upper": 1.1485686207359396,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_pair_gpde",
+      "stock_upper": 0.21485522209873298,
+      "altered_upper": 1.0835896971280143,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.3079431607771501,
+      "altered_upper": 1.0283241682318776,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.39565613465735283,
+      "altered_upper": 1.038558635659995,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.2840225924324549,
+      "altered_upper": 1.0446147967527273,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.2602418721525801,
+      "altered_upper": 1.084607188476945,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.3584504738490836,
+      "altered_upper": 1.0214192519675807,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.1901832926040092,
+      "altered_upper": 1.046367035447561,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.14573679445456103,
+      "altered_upper": 1.168473619213404,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.4007220795775882,
+      "altered_upper": 0.9882623617655064,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.22354328480325106,
+      "altered_upper": 0.9874426627772513,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.2731649420601986,
+      "altered_upper": 0.9747514598631886,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.27322121656440845,
+      "altered_upper": 0.93424987879264,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.24355991571270846,
+      "altered_upper": 1.0188730326320683,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.3081999323881475,
+      "altered_upper": 0.6947563233228574,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.26232671647971223,
+      "altered_upper": 0.902130843536288,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.15231392426329865,
+      "altered_upper": 1.02927252492901,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.3650372687546791,
+      "altered_upper": 0.9105523519909424,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.3195943517424255,
+      "altered_upper": 1.0033696867801614,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.27346892217621155,
+      "altered_upper": 1.0109521630939826,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.22665238177475588,
+      "altered_upper": 1.0182140227142444,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.43194722815078956,
+      "altered_upper": 1.030473323040371,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.2890986470896214,
+      "altered_upper": 1.024313177447676,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.4138932913678536,
+      "altered_upper": 0.9884225830720151,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.2393730582748398,
+      "altered_upper": 1.115429629478512,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm",
+      "stock_upper": 0.22776526202339537,
+      "altered_upper": 0.9848606932715613,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.3079431607771501,
+      "altered_upper": 1.0283241682318776,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.39565613465735283,
+      "altered_upper": 1.038558635659995,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.2840225924324549,
+      "altered_upper": 1.0446147967527273,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.2602418721525801,
+      "altered_upper": 1.084607188476945,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.3584504738490836,
+      "altered_upper": 1.0214192519675807,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.1901832926040092,
+      "altered_upper": 1.046367035447561,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.14573679445456103,
+      "altered_upper": 1.168473619213404,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.4007220795775882,
+      "altered_upper": 0.9882623617655064,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.22354328480325106,
+      "altered_upper": 0.9874426627772513,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.2731649420601986,
+      "altered_upper": 0.9747514598631886,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.27322121656440845,
+      "altered_upper": 0.93424987879264,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.24355991571270846,
+      "altered_upper": 1.0188730326320683,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.3081999323881475,
+      "altered_upper": 0.6947563233228574,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.26232671647971223,
+      "altered_upper": 0.902130843536288,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.15231392426329865,
+      "altered_upper": 1.02927252492901,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.3650372687546791,
+      "altered_upper": 0.9105523519909424,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.3195943517424255,
+      "altered_upper": 1.0033696867801614,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.27346892217621155,
+      "altered_upper": 1.0109521630939826,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.22665238177475588,
+      "altered_upper": 1.0182140227142444,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.43194722815078956,
+      "altered_upper": 1.030473323040371,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.2890986470896214,
+      "altered_upper": 1.024313177447676,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.4138932913678536,
+      "altered_upper": 0.9884225830720151,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.2393730582748398,
+      "altered_upper": 1.115429629478512,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_pair_iptm_global",
+      "stock_upper": 0.22776526202339537,
+      "altered_upper": 0.9848606932715613,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.3535393008208681,
+      "altered_upper": 1.0873208347147574,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.39094098597125626,
+      "altered_upper": 1.0724357228277306,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.38962164749779216,
+      "altered_upper": 1.1113916875064866,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.4246385002497356,
+      "altered_upper": 1.0329120167629386,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.44000462536198903,
+      "altered_upper": 1.0098229294867462,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.3493797325335588,
+      "altered_upper": 1.1034414833003925,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.07232496691838768,
+      "altered_upper": 1.1501125698177421,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.3480500413765451,
+      "altered_upper": 1.1197185325007875,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.36241002259195776,
+      "altered_upper": 1.1069964343628391,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.41390860478073704,
+      "altered_upper": 1.0371559995050772,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.39310865038561804,
+      "altered_upper": 1.1148110002445675,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.2321894792946873,
+      "altered_upper": 1.054954171392274,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.279171068331874,
+      "altered_upper": 1.0778092684442662,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.25347940510587524,
+      "altered_upper": 0.9924825076986757,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.14974670560526565,
+      "altered_upper": 1.1460094483528973,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.40780420094742664,
+      "altered_upper": 1.0706467800928299,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.29395314454547283,
+      "altered_upper": 1.0520478976267644,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.34368571769254974,
+      "altered_upper": 1.0901061066206887,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.20339227237131255,
+      "altered_upper": 1.1560123980229753,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.4837377764110341,
+      "altered_upper": 1.0134956736134297,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.23006903784306854,
+      "altered_upper": 1.0917587365638282,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.4126730001580965,
+      "altered_upper": 0.9960974169376026,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.0779735894187958,
+      "altered_upper": 1.15733986232313,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_pair_plddt",
+      "stock_upper": 0.515555912914283,
+      "altered_upper": 1.0179819497852962,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.3588801336595361,
+      "altered_upper": 1.0755467429086256,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.3562129421242612,
+      "altered_upper": 0.9955464470209244,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.3741462859991683,
+      "altered_upper": 1.098306557434688,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.32812382626989844,
+      "altered_upper": 1.0478715866758925,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.37727985708538503,
+      "altered_upper": 1.0163517691554935,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.33584409097502,
+      "altered_upper": 0.995405149684489,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.24781806381998847,
+      "altered_upper": 1.1354374943008059,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.36795842444202076,
+      "altered_upper": 1.0272397453628268,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.31717315992335515,
+      "altered_upper": 1.0187412501252833,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.34862378861065957,
+      "altered_upper": 1.0001118812141103,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.2868943618179314,
+      "altered_upper": 0.8946652448322773,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.2699803275591678,
+      "altered_upper": 1.0026018140294264,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.29171441068499976,
+      "altered_upper": 0.6221258339664628,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.3007184775149483,
+      "altered_upper": 0.9078637687064178,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.17056278797171992,
+      "altered_upper": 1.0547644579482383,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.33105202768713526,
+      "altered_upper": 1.0263899959702583,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.27544800757746685,
+      "altered_upper": 0.9502264700003329,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.32853200491137435,
+      "altered_upper": 1.024792518266794,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.3079855541492027,
+      "altered_upper": 1.020931464671851,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.4582553730271919,
+      "altered_upper": 1.066878467755997,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.31061755398152713,
+      "altered_upper": 1.0203780858314997,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.4152339097894796,
+      "altered_upper": 0.9623152550670352,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.2650929038262351,
+      "altered_upper": 1.1027607048532562,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_plddt",
+      "stock_upper": 0.36856329615839223,
+      "altered_upper": 1.0593332500007673,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.2960896749589139,
+      "altered_upper": 1.0663886616839744,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.4748455777072238,
+      "altered_upper": 1.006361488075725,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.38632222316972714,
+      "altered_upper": 1.0772886617554067,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.33259263916350296,
+      "altered_upper": 1.0921413198329801,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.29760177821838557,
+      "altered_upper": 1.0528997525294044,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.35478103300991415,
+      "altered_upper": 0.9718191539133363,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.201100898841177,
+      "altered_upper": 1.166942916044996,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.38220749196750203,
+      "altered_upper": 1.104194927890416,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.30640461885546166,
+      "altered_upper": 1.0295177553685377,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.4221343651626279,
+      "altered_upper": 1.0180683222635227,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.361709674008573,
+      "altered_upper": 1.0845320197149533,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.2644328643098139,
+      "altered_upper": 1.0854205349484949,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.2924915087867409,
+      "altered_upper": 1.0593613331947243,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.2689391756284492,
+      "altered_upper": 0.9525013643576612,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.18999898031689133,
+      "altered_upper": 1.0563181708567333,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.3589052168586611,
+      "altered_upper": 1.0716474833805218,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.30904446378179334,
+      "altered_upper": 1.0365372992599098,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.31214658949308133,
+      "altered_upper": 1.1016632589902764,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.24436249046708633,
+      "altered_upper": 0.9806984004562386,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.41007876506006796,
+      "altered_upper": 1.041246814712128,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.31133683545569113,
+      "altered_upper": 1.0579276831109703,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.43612059271865966,
+      "altered_upper": 0.9995648319599073,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.0983423765702653,
+      "altered_upper": 1.1615450018129143,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:chain_ptm",
+      "stock_upper": 0.3931325003898466,
+      "altered_upper": 1.0517320796470964,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.3821709138459523,
+      "altered_upper": 1.124710669376729,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.45183772792289445,
+      "altered_upper": 1.0516213415770685,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4004327532103192,
+      "altered_upper": 1.0505990427011613,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4666391477460193,
+      "altered_upper": 0.9684272546960447,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.42656116365646946,
+      "altered_upper": 1.0652720660922943,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4410046500843544,
+      "altered_upper": 1.0076574560215041,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.07761951899865004,
+      "altered_upper": 1.178271016357186,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.46952404447204804,
+      "altered_upper": 1.0125340165881174,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4421642253682483,
+      "altered_upper": 0.9997602238228664,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.454627355845979,
+      "altered_upper": 1.0315945863979756,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.36521552011273767,
+      "altered_upper": 1.1047165984771676,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4572153569699253,
+      "altered_upper": 0.9851324155764152,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.29154194634019204,
+      "altered_upper": 1.0478576790299035,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.3552918385463946,
+      "altered_upper": 1.1048507439798878,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4176415039046894,
+      "altered_upper": 1.0173777318230184,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.36547944795535003,
+      "altered_upper": 1.0607273818890626,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.409907574388536,
+      "altered_upper": 0.967692396321336,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.43518360538758616,
+      "altered_upper": 0.9376757096341968,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.38517007534389125,
+      "altered_upper": 1.0729420709704907,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4111814821862689,
+      "altered_upper": 0.9913048686754838,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4097987031413364,
+      "altered_upper": 1.0561909163773424,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.4433839985215148,
+      "altered_upper": 1.0321956958416934,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.14486646700106826,
+      "altered_upper": 1.17457356441783,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:contact_probs",
+      "stock_upper": 0.46276086435157204,
+      "altered_upper": 1.0479529601958388,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:disorder",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.33650709854337546,
+      "altered_upper": 1.0917519448620718,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.40731831429728876,
+      "altered_upper": 1.0230396397359962,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.40250094043126194,
+      "altered_upper": 1.1205337445241446,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.25808624526118884,
+      "altered_upper": 1.0826082712100802,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.3829781067874697,
+      "altered_upper": 1.0033843738667894,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.2580412500509062,
+      "altered_upper": 1.0167901812769928,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.02679650223149932,
+      "altered_upper": 1.1384206025038979,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.3882958268670449,
+      "altered_upper": 1.105272298100537,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.34221667954031315,
+      "altered_upper": 1.006803824228205,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.33904504665145363,
+      "altered_upper": 1.0445626045562757,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.3349654520085658,
+      "altered_upper": 1.078868088691441,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.26736456646397644,
+      "altered_upper": 1.068959630624493,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.23487099874559972,
+      "altered_upper": 1.181509482302853,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.2748951774910017,
+      "altered_upper": 1.0089693623698053,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.1281024736951054,
+      "altered_upper": 1.1380777074132666,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.3796167156737077,
+      "altered_upper": 1.1050503212998335,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.31753163377919374,
+      "altered_upper": 1.0239238318390416,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.3933942698718137,
+      "altered_upper": 1.0984416353882913,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.28382770599466206,
+      "altered_upper": 1.0483435992134649,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.4319440640742395,
+      "altered_upper": 1.0708414386476104,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.34806515401860344,
+      "altered_upper": 1.0195252784375575,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.4227524053016774,
+      "altered_upper": 0.9616178316851489,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.04890196051932999,
+      "altered_upper": 1.151940520185798,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:gpde",
+      "stock_upper": 0.38959423798503734,
+      "altered_upper": 1.0966279622799853,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:has_clash",
+      "stock_upper": 0.0,
+      "altered_upper": 1.1243847729568004,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.30794316077715017,
+      "altered_upper": 0.7536906502307242,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.3956561346573528,
+      "altered_upper": 0.8474681275494774,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2840225924324549,
+      "altered_upper": 0.7899215163704478,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2602418721525801,
+      "altered_upper": 0.8897973742480201,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.3584504738490836,
+      "altered_upper": 0.9690092242986499,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.19018329260400912,
+      "altered_upper": 0.9246785993473521,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.19098110931023876,
+      "altered_upper": 1.1531342544832395,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.4007220795775881,
+      "altered_upper": 0.7121093555073063,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.22354328480324928,
+      "altered_upper": 0.8634757099451292,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2731649420601998,
+      "altered_upper": 0.693993282752514,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2732212165644084,
+      "altered_upper": 0.7107520371198431,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.24355991571271157,
+      "altered_upper": 0.8973234530677513,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.30819993238814747,
+      "altered_upper": 0.5308796104772342,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.26232671647971223,
+      "altered_upper": 0.6568110171399122,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.1523139242633031,
+      "altered_upper": 1.026785335767921,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.3650372687546792,
+      "altered_upper": 0.6157701690932881,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.31959435174242645,
+      "altered_upper": 0.8866595702331516,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.27346892217621155,
+      "altered_upper": 0.9124342751376942,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.22665238177475697,
+      "altered_upper": 0.8328371744685952,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.4319472281507895,
+      "altered_upper": 0.8616527814708783,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2890986470896213,
+      "altered_upper": 0.8366867324757011,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.4138932913678535,
+      "altered_upper": 0.8179370851577376,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2665661583495392,
+      "altered_upper": 1.078253390189814,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:iptm",
+      "stock_upper": 0.2277652620233953,
+      "altered_upper": 0.720027468354954,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.35353941707609804,
+      "altered_upper": 0.9547921180508051,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.4183004091552254,
+      "altered_upper": 1.0033649837804257,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.3896215305390856,
+      "altered_upper": 1.1059397715713106,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.4246383300224299,
+      "altered_upper": 1.0328978590707025,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.44000432690725333,
+      "altered_upper": 1.009058681927168,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.3728905882658557,
+      "altered_upper": 1.03234395659193,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.1012367118753507,
+      "altered_upper": 1.1586306389108196,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.3480502046807774,
+      "altered_upper": 1.1196280243608463,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.39287437484827753,
+      "altered_upper": 1.0466007942193287,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.4139088763053842,
+      "altered_upper": 1.0043682295746987,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.3931087624361004,
+      "altered_upper": 1.1142839558355362,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.23218878266467452,
+      "altered_upper": 1.05495422785913,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.27917111351199414,
+      "altered_upper": 0.8725472621180345,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.2718758229074579,
+      "altered_upper": 0.9317416118067008,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.1822072915416993,
+      "altered_upper": 1.1281031807208055,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.4078042367854053,
+      "altered_upper": 1.0487807275819256,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.2939530308667492,
+      "altered_upper": 1.0439470354552227,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.3436855866970466,
+      "altered_upper": 1.0901058352574136,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.2460327355700122,
+      "altered_upper": 1.1325869766154484,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.4837378812296279,
+      "altered_upper": 0.9869590702346527,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.2300692219228297,
+      "altered_upper": 1.0905444549501704,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.41267301607891654,
+      "altered_upper": 0.9960975413534956,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.10234621378904651,
+      "altered_upper": 1.151813270645689,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:plddt",
+      "stock_upper": 0.5155558742594404,
+      "altered_upper": 1.014458939767913,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.30540207366962835,
+      "altered_upper": 0.8463345002941158,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.47107569826562734,
+      "altered_upper": 0.963192871256796,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.36122993384097785,
+      "altered_upper": 0.9525737683641226,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3324968786298348,
+      "altered_upper": 1.0347447049761325,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.30125516845010014,
+      "altered_upper": 1.0225045847932375,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.34860729124624024,
+      "altered_upper": 0.9983343614600845,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.07125202745632916,
+      "altered_upper": 1.1548218390208898,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.40624901122422213,
+      "altered_upper": 1.0656427067793106,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.2892914081127365,
+      "altered_upper": 1.0116019326819465,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.40895667884719883,
+      "altered_upper": 0.7775882883354766,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3607071245512533,
+      "altered_upper": 1.018772017756579,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.296391926275813,
+      "altered_upper": 1.0252298258758257,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.2942725179610672,
+      "altered_upper": 0.8316964421649022,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.22837906953842263,
+      "altered_upper": 1.0010176735749132,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.17962932718684782,
+      "altered_upper": 1.046653088028691,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3605596255539178,
+      "altered_upper": 0.8619153804554028,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3220435073905114,
+      "altered_upper": 1.0011833344063132,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3064710057257972,
+      "altered_upper": 1.0772502662732388,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.26996985048794225,
+      "altered_upper": 0.9655391490170149,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.4203919655443451,
+      "altered_upper": 0.9292419979628529,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3242280224548012,
+      "altered_upper": 1.052971340118899,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.42138548658211705,
+      "altered_upper": 0.9863327452323627,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.09703603358822561,
+      "altered_upper": 1.1594736410763538,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:ptm",
+      "stock_upper": 0.3846088985415849,
+      "altered_upper": 1.081184184642547,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.30318396481175286,
+      "altered_upper": 0.9457218775834795,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.4062985661365531,
+      "altered_upper": 0.8778142394737274,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.28625361703508245,
+      "altered_upper": 0.8990834012581981,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.279943931770031,
+      "altered_upper": 0.9709702735382137,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.3589005713338914,
+      "altered_upper": 0.9841424810503414,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.20113350214285053,
+      "altered_upper": 0.997984918796722,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.16532714872671067,
+      "altered_upper": 1.165363899528407,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.4069084834078205,
+      "altered_upper": 0.9206386311298712,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2272181814858502,
+      "altered_upper": 0.9358843348072923,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2889550880899914,
+      "altered_upper": 0.7856520481832916,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.280103602965175,
+      "altered_upper": 0.6305466740388723,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.25040203232897595,
+      "altered_upper": 0.9211099278796264,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.3052698382992539,
+      "altered_upper": 0.4645986596596912,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2666932251865445,
+      "altered_upper": 0.7291036939848459,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.15134670335549658,
+      "altered_upper": 1.0325741352715585,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.36439907189036,
+      "altered_upper": 0.7547006896942401,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.32785377296292406,
+      "altered_upper": 0.8559258219748813,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.28134373328490514,
+      "altered_upper": 0.9981259516586902,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2180332539621939,
+      "altered_upper": 0.8714804797121932,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.4644556097444673,
+      "altered_upper": 0.6995340427345522,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2939623580816728,
+      "altered_upper": 0.7913991009944079,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.4097692353659781,
+      "altered_upper": 0.9472441249278136,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.2500564274718585,
+      "altered_upper": 1.0982209999960268,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:ranking_score",
+      "stock_upper": 0.22026563704872704,
+      "altered_upper": 0.8696280350014275,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.3062558720287972,
+      "altered_upper": 0.9243772406262374,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.36212625037750407,
+      "altered_upper": 1.0072823716187438,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.3136649268385669,
+      "altered_upper": 0.9363871217546536,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.22419826159890507,
+      "altered_upper": 0.9666944522235397,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.33597523794793027,
+      "altered_upper": 0.9981334916988969,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.20865834306442393,
+      "altered_upper": 0.9657648788450237,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.292677160735335,
+      "altered_upper": 0.9509664415702443,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2954915092009318,
+      "altered_upper": 0.9896686424057184,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.25846435674745216,
+      "altered_upper": 1.0381083625808498,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.35543193525511185,
+      "altered_upper": 0.9150536795929425,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.26209304438999265,
+      "altered_upper": 0.9571877706692008,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2541536501255736,
+      "altered_upper": 1.0008685028186726,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2756042740235017,
+      "altered_upper": 0.7588896756390359,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2541540616719604,
+      "altered_upper": 0.9686676240314823,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.17923290305122846,
+      "altered_upper": 1.0489195585471462,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.3003067257229504,
+      "altered_upper": 0.9061518778187921,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2591448732181105,
+      "altered_upper": 1.0065934156876515,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.26423960995452755,
+      "altered_upper": 0.9921072225100427,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.19078917983863689,
+      "altered_upper": 1.022825915964064,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.4138184147469973,
+      "altered_upper": 0.7294852161913893,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.26510035998120596,
+      "altered_upper": 0.9370795219091625,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.3558177899037671,
+      "altered_upper": 0.9802093497939358,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.21718905539899352,
+      "altered_upper": 1.0643505779919997,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:token_pair_pae",
+      "stock_upper": 0.2754052173072694,
+      "altered_upper": 1.0103680037964176,
+      "reference_supported": true
+    },
+    {
+      "case": "1lwv__1__1.C__1.E",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.266406212935539,
+      "altered_upper": 0.9821784047244648,
+      "reference_supported": true
+    },
+    {
+      "case": "1qw9__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.25610469993860807,
+      "altered_upper": 0.9730809300693456,
+      "reference_supported": true
+    },
+    {
+      "case": "3az1__1__1.A__1.B",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.2642339090358544,
+      "altered_upper": 1.0207438767483157,
+      "reference_supported": true
+    },
+    {
+      "case": "3h82__1__1.B__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.21865833710283217,
+      "altered_upper": 1.0443206104103075,
+      "reference_supported": true
+    },
+    {
+      "case": "3ma0__1__1.A__1.D",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.2517884101918231,
+      "altered_upper": 1.0361442854309282,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvn__2__1.B__1.U",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.20204003449132824,
+      "altered_upper": 1.020043433080473,
+      "reference_supported": true
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.27296085598266695,
+      "altered_upper": 1.0416828124410764,
+      "reference_supported": true
+    },
+    {
+      "case": "4i9h__1__1.A__1.I",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.25296349609638225,
+      "altered_upper": 1.0096849563525931,
+      "reference_supported": true
+    },
+    {
+      "case": "4ib2__1__1.A__1.G",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.21911818211708456,
+      "altered_upper": 1.0343492304508828,
+      "reference_supported": true
+    },
+    {
+      "case": "4j93__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.3139249086698878,
+      "altered_upper": 1.0048340622734513,
+      "reference_supported": true
+    },
+    {
+      "case": "5a0f__1__1.A__1.B",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.26257993157818077,
+      "altered_upper": 1.0645785374920393,
+      "reference_supported": true
+    },
+    {
+      "case": "5am6__1__1.A__1.D",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.21953282039280533,
+      "altered_upper": 1.0177829896305177,
+      "reference_supported": true
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.27094490768230317,
+      "altered_upper": 1.0781505833723557,
+      "reference_supported": true
+    },
+    {
+      "case": "5r4n__1__1.A__1.D",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.24318256110840414,
+      "altered_upper": 0.9777558053263143,
+      "reference_supported": true
+    },
+    {
+      "case": "5ur9__6__1.F__1.CA",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.20310970849570714,
+      "altered_upper": 1.0276808499671426,
+      "reference_supported": true
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.26795752104144804,
+      "altered_upper": 1.0555767375425347,
+      "reference_supported": true
+    },
+    {
+      "case": "6bqa__1__1.A__1.B",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.2607879043190503,
+      "altered_upper": 1.0525043252289414,
+      "reference_supported": true
+    },
+    {
+      "case": "6sj8__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.2289133266501318,
+      "altered_upper": 1.0241791136589349,
+      "reference_supported": true
+    },
+    {
+      "case": "7qk9__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.19417044993131516,
+      "altered_upper": 0.9598053300863951,
+      "reference_supported": true
+    },
+    {
+      "case": "7qty__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.40469772330671483,
+      "altered_upper": 1.0199379916696283,
+      "reference_supported": true
+    },
+    {
+      "case": "8chj__4__1.D__1.J",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.2594239826208989,
+      "altered_upper": 1.038418470264196,
+      "reference_supported": true
+    },
+    {
+      "case": "8hvz__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.28503286867009614,
+      "altered_upper": 0.9993058345198974,
+      "reference_supported": true
+    },
+    {
+      "case": "9hbg__1__1.A__1.B",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.21757159444841084,
+      "altered_upper": 1.062593316525517,
+      "reference_supported": true
+    },
+    {
+      "case": "9rtm__1__1.A__1.C",
+      "endpoint": "model:token_pair_pde",
+      "stock_upper": 0.24934292086144888,
+      "altered_upper": 1.0682805110305604,
+      "reference_supported": true
+    }
+  ]
+}

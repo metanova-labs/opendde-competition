@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "native", "policy", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--chemical-ranking", action="store_true")
     args = parser.parse_args()
     plan = json.loads((args.root / "plan.json").read_text())
     if (
@@ -35,6 +36,7 @@ def main():
     cases = {c["id"]: Case.from_dict(c) for c in json.loads((args.root / "cases.json").read_text())}
     truth = native_subset(args.native, set(cases))
     policy = SinglePolicy(**json.loads(args.policy.read_text())["policy"])
+    counts = sorted({task["samples"] for task in plan["runs"]})
     predictions, observations, timings = {}, [], []
     for task in plan["runs"]:
         folder = args.root / "calls" / task["id"]
@@ -47,7 +49,7 @@ def main():
         batch = Challenge(
             tuple(cases[c] for c in task["cases"]),
             task["samples"],
-            (task["seed"],) * len(cases),
+            (task["seed"],) * len(task["cases"]),
             digest(task),
             schema=2,
         )
@@ -56,7 +58,14 @@ def main():
             task | {key: receipt[key] for key in ("setup_seconds", "prediction_seconds")}
         )
         for key, samples in output.items():
-            index = max(range(len(samples)), key=lambda i: float(samples[i][1]["ranking_score"]))
+            errors = [chemistry(s, cases[key], policy) for s in samples]
+            ranked = max(range(len(samples)), key=lambda i: float(samples[i][1]["ranking_score"]))
+            candidates = [i for i, e in enumerate(errors) if not e] if args.chemical_ranking else []
+            index = (
+                max(candidates, key=lambda i: float(samples[i][1]["ranking_score"]))
+                if candidates
+                else ranked
+            )
             predictions.setdefault((key, task["samples"]), []).append(samples[index])
             observations.append(
                 {
@@ -64,10 +73,11 @@ def main():
                     "samples": task["samples"],
                     "repeat": task["repeat"],
                     "selected_index": index,
+                    "stock_ranked_index": ranked,
                     "ranking_scores": [float(s[1]["ranking_score"]) for s in samples],
-                    "selected_geometry_errors": chemistry(samples[index], cases[key], policy),
+                    "selected_geometry_errors": errors[index],
                     "selected_native": native_agreement(samples[index], cases[key], truth[key]),
-                    "all_geometry_errors": [chemistry(s, cases[key], policy) for s in samples],
+                    "all_geometry_errors": errors,
                     "output_sha256": receipt["output_sha256"],
                 }
             )
@@ -84,7 +94,8 @@ def main():
     ]
     report = {
         "approved": False,
-        "scope": "Six deliberately selected, previously observed targets; three calls per condition. Highest stock ranking_score selects one answer, with original sample order breaking ties. Neither native coordinates nor chemistry select the answer. No untouched validation or competitor ensemble requirement.",
+        "scope": "Previously observed diagnostic targets, not untouched validation or a competitor ensemble requirement. Highest stock ranking_score selects one answer, with original sample order breaking ties. Native coordinates never select the answer. With chemical ranking enabled, choose from chemically admissible answers; if none exist, retain the original invalid answer and failure.",
+        "chemical_ranking": args.chemical_ranking,
         "plan_sha256": digest(plan),
         "policy_sha256": checksum(args.policy),
         "native_sha256": checksum(args.native),
@@ -106,7 +117,7 @@ def main():
                     if row["samples"] == count
                 ),
             }
-            for count in (1, 5)
+            for count in counts
         },
     }
     args.output.mkdir(parents=True, exist_ok=True)
@@ -121,6 +132,8 @@ def main():
     ):
         for i, identity in enumerate(identities):
             for count, offset, color in ((1, -0.16, "#3571b7"), (5, 0.16, "#df8925")):
+                if count not in counts:
+                    continue
                 rows = [r for r in observations if r["case"] == identity and r["samples"] == count]
                 values = [r["selected_native"][key] for r in rows]
                 ax.scatter(
@@ -142,7 +155,7 @@ def main():
     fig.text(
         0.5,
         0.015,
-        "Six deliberately selected prior targets • three independent calls per condition • dots: selected answers; bars: medians\nOne output selected by stock ranking_score; native coordinates never select it. Geometry failures remain in the plotted data.",
+        f"{len(cases)} deliberately selected prior targets • three independent calls per condition • dots: answers; bars: medians\nChemical validity used for ranking: {args.chemical_ranking}. Native coordinates never select answers. Geometry failures remain plotted.",
         ha="center",
         fontsize=9,
     )

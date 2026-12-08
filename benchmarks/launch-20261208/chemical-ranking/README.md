@@ -6,7 +6,24 @@ First, reuse the completed six-case sampling diagnostic rather than buying more 
 
 For those three changed answers, native pocket-aligned ligand RMSD changes from 1.959 to 2.113 Å (6SJ8), 4.408 to 0.396 Å (4J93), and 1.158 to 1.129 Å (4I9H). Chemical validity improves in each; experimental pose agreement does not improve universally. The selection rule never sees these experimental coordinates.
 
-The follow-up probe retains all five outputs on all sixteen release-validation cases excluded for insufficient chemically valid default calls, plus two eligible controls per size stratum, chosen by canonical case-ID digest. It has 22 previously observed complexes, three independent calls each, 330 generated structures and 18 fresh containers. The [plan](plan.json) and [freeze receipt](freeze-receipt.json) bind the inputs, source and package before collection; the case selection was independently replayed locally. This is diagnostic selection after observing a failure, not untouched validation. Candidate structure/metric limits, chemistry requirements, release acceptance criteria and the production reference have not changed.
+The completed follow-up retains all five outputs on all sixteen release-validation cases excluded for insufficient chemically valid default calls, plus two eligible controls per size stratum, chosen by canonical case-ID digest. It has 22 previously observed complexes, three independent calls each, 330 generated structures and 18 fresh containers. The [plan](plan.json) and [freeze receipt](freeze-receipt.json) bind the inputs, source and package before collection; the case selection was independently replayed locally. This is diagnostic selection after observing a failure, not untouched validation. No collection source, chemistry requirement or numerical tolerance changed during the study.
+
+| Size stratum | Cases | Calls | Valid stock-ranked answers | Valid filtered answers | Initial eligible, stock → filtered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small | 5 | 15 | 8 | 12 | 2 → 3 |
+| Medium | 5 | 15 | 8 | 11 | 1 → 1 |
+| Large | 12 | 36 | 10 | 18 | 2 → 4 |
+| Total | 22 | 66 | 26 | 41 | 5 → 8 |
+
+The [paired report](results/report.json) verifies that both analyses use identical predictions, timings and source identities. Fifteen invalid top-ranked answers have a valid alternative; every changed answer originally failed chirality. Twenty-five calls have no valid candidate among their five outputs, so filtering cannot repair them. All 18 cleanup checks passed. Summed externally measured prediction and setup intervals were 1,941.48 and 506.79 seconds, respectively; post-hoc filtering itself was not timed in this diagnostic.
+
+![Paired chemical selection and experimental agreement](results/paired-selection.png)
+
+Experimental ligand agreement improves in ten changed calls and worsens in five. The largest degradation is 9F14, from 4.60 to 16.19 Å pocket-aligned native RMSD in one call; its reference remains ineligible after three calls because the filtered outputs disagree. New initial eligibility is gained for 4HA1, 6Q1P and 7FC4. Even the newly stable 6Q1P has native ligand RMSD around 2.9 Å: chemically valid, repeatable answers are not necessarily experimentally accurate. The report records the atom-mapping convention; these native comparisons never determine selection or eligibility.
+
+Decision: advance chemistry-aware selection as a **candidate reference** for the separately reserved, fresh 72-case validation. It addresses a demonstrated selection failure while preserving the stock generator and all numerical tolerances, chemistry checks and release acceptance criteria. This selected diagnostic does not approve launch or establish full-pool coverage. The failed v1 report remains unchanged.
+
+All predictions, full public inputs, logs and run receipts are preserved in the 638,545,920-byte data-only archive: [inventory](results/archive-files.json), [manifest](results/archive-manifest.json) and [verified private S3 receipt](results/archive-receipt.json). Server-side length, SHA-256 and encryption were checked. The archive has the approved 30-day retention and excludes source code, credentials and submission packages. The paired post-processing report and chart are also committed here.
 
 Proceed only if this clarifies an actual selection failure. A useful result still needs a clear reference-selection contract, appropriate controls and fresh independent validation before release. Do not relax chirality or accuracy limits to force coverage.
 

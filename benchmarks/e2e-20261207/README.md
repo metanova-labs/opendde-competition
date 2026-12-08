@@ -18,7 +18,7 @@ Evidence: [outcomes](fixture-result.json), [full history](fixture-history.json),
 
 Its old fixed-threshold contract was explicitly unapproved. Stock failed against stock and the recorded outcome was `reference_unstable_or_invalid`; no promotion occurred. Both databases and all 44 referenced objects then passed a separate restore/checksum check. [Outcome](model-result.json), [history](model-history.json), [contract](model-contract.json), [backup/restore](model-backup-restore.json).
 
-The frozen 24-target reference-variance collection is now running. Final acceptance must repeat the flow with the validated policy; successful execution under the old gate is not scientific readiness.
+The frozen 24-target reference-variance collection completed 1,200 calls and 6,000 structures; [matched-seed and fresh-container calibration](../variance-20261207/README.md) remain in progress. Final acceptance must repeat the flow with the validated policy; successful execution under the old gate is not scientific readiness.
 
 ## Interrupted worker and delivery outage
 

@@ -1,0 +1,216 @@
+{
+  "bonds": [
+    {
+      "atoms": [
+        "L:1:N",
+        "L:1:CA"
+      ],
+      "declared_bounds": [
+        1.029,
+        1.8375
+      ],
+      "experimental_distance": 1.5001846553008074,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.4446298122406005,
+        1.45746910572052,
+        1.4768236219882964
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:CA",
+        "L:1:C"
+      ],
+      "declared_bounds": [
+        1.0639999999999998,
+        1.9
+      ],
+      "experimental_distance": 1.547660815553588,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.5067048132419587,
+        1.518971025943756,
+        1.531867265701294
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:CA",
+        "L:1:CB"
+      ],
+      "declared_bounds": [
+        1.0639999999999998,
+        1.9
+      ],
+      "experimental_distance": 1.5296466912329805,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.4024919509887694,
+        1.469216763973236,
+        1.5060316562652587
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:C",
+        "L:1:O"
+      ],
+      "declared_bounds": [
+        0.9939999999999999,
+        1.775
+      ],
+      "experimental_distance": 1.2580286165266692,
+      "outside_bounds_samples": 82,
+      "stock_p05_median_p95": [
+        1.2148813366889955,
+        1.2434886693954468,
+        28.48291883468627
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:C",
+        "L:1:OXT"
+      ],
+      "declared_bounds": [
+        0.9939999999999999,
+        1.775
+      ],
+      "experimental_distance": 1.2551657261095046,
+      "outside_bounds_samples": 1,
+      "stock_p05_median_p95": [
+        1.213202804327011,
+        1.2540980577468872,
+        1.3844552040100098
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:CB",
+        "L:1:CG"
+      ],
+      "declared_bounds": [
+        1.0639999999999998,
+        1.9
+      ],
+      "experimental_distance": 1.574470069578967,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.5096425354480743,
+        1.523582398891449,
+        1.535308200120926
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:CG",
+        "L:1:SD"
+      ],
+      "declared_bounds": [
+        1.267,
+        2.2625
+      ],
+      "experimental_distance": 1.7950991616064016,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.793736106157303,
+        1.8082622289657593,
+        1.8203038990497589
+      ]
+    },
+    {
+      "atoms": [
+        "L:1:SD",
+        "L:1:CE"
+      ],
+      "declared_bounds": [
+        1.267,
+        2.2625
+      ],
+      "experimental_distance": 1.8604367766736931,
+      "outside_bounds_samples": 0,
+      "stock_p05_median_p95": [
+        1.7881044685840606,
+        1.8126280903816223,
+        1.8292401254177093
+      ]
+    }
+  ],
+  "case": "4ib2__1__1.A__1.G",
+  "experimental_source_sha256": "25aa32232b5073e92f18cae55f394b4862ec838b8e5a51df3c861f5a8fac6c81",
+  "input_prediction_hashes": [
+    "14b79bf8707406ed159e8a5f37cef522897d6d6203f59bd53085e7992518aaec",
+    "8dbe36ac8be5da4e6d3b8fef748440818db2332da930bfcd38886e3614b61d3b",
+    "84437e68c0c3c00354eb7b0bf43db7f3f7cc9304391914f63363f958d298d8e0",
+    "aaeec177943e6bcd70c818c53b33876ad03a9736cafe04e54b602454425cba1e",
+    "4edc87c6a08ff57cffc1b549725aa62d8d4dbde768a756774f7548141ff9d451",
+    "5aff71400f78cf4b294fbb67caa191d71805ac297014169fd8aed1d636cf3a01",
+    "661e50521d6d43d7c267853dcdd85d9ceb7fb179f87e87fabf7296546ffc07d6",
+    "28e71f944f9c32b86cd44f385d457f4a0020098e018645e7b692b0056d0af177",
+    "ad88575b4c510046b9bb26768a63b71d59cb5bbd2ae9dc971f93a6e88608e650",
+    "756037e4866e48615ac4d7f5c051805924d939fe4f4d4e7fdf3884c03aa415d2",
+    "e31781a2106dc18d6a4989192291b5f10249ebc0f099a1998f73fa4a2c376ee2",
+    "a775c6b9ad6b37de71f2e50ab222caf755d55e130e36dc4fcd5c9d59feb64a06",
+    "5aa4462b44a29437b5352b945d0309cfa421b95ddd4b14c8dd44aa8ac98b1b70",
+    "4ed86e2b0ca0ec261253b7b9a8b468f83a40d7905be777fa0aad6c22e369ec46",
+    "640f11e67aec92546194965cd7c4c58c238d81d506b426649e7b539b0c7f0b55",
+    "8505d8fef98a28d678f5e136b4c857c93ac86bec4ef954b38c65ef23d0748a1d",
+    "72e87533e2e5678982c8f2768b7f09ef10e21ec8f1d85f4b119ae461f6781322",
+    "8cfdf0b87768bd3166d868b18c60dac071c493c87c87a4abf70c9aa4db316159",
+    "65c6ac650108304e06650e3defb4a50fa4817894035e21f2a5bfa8a80d6e6522",
+    "82fc4d8d03c472bd7a19b08126b5da6645887445b05ff4be7dd5f14fa67c34c3",
+    "62814294ae10d6c01efee60b2f56b3d70b04166e4d7a0fb928be7d1bf4f4746d",
+    "7c236ea22d0057ae9c94d03121185f88a25f711e5119f14f7e0388b00a4aba73",
+    "37978682ae2a24558546603396bdeda5e1cbc599342e41e370fd9c4889f9330c",
+    "ef5c0dccae6a839ba21e6becb997afa3bd2b5d007e3d16d428b749f89509d223",
+    "74bf5af1c3c9d9b200a2903cb2de277319520d0a401c21254ec8ed44203077de",
+    "0fa6aaa01bd53251a7e2a94f54085edb0eb2149872741da6c2447cbc022f71a5",
+    "8cd8a6325d7e0b8a43bc04af4607e5350118d2e69b60f23d14379e7f1dba5f57",
+    "18e375af9d9c41c09a87d12c11f473233d865088a0cd56702d27ac300696708c",
+    "e99817e638b878bf43996a47fe05f0b8bb5ae5b7e70e9b3caec193fc15e8b4ee",
+    "712d277046a61f8937d3fa9e9cd97f954a2f6b52383ab40da72133dcb381cb8a",
+    "594082442479a5d13ce728bc3894870a3117380739587ac91f2e301b0e23d16f",
+    "d3cf475cd6209eba291fc8433312d79096ee5d3124a6798e73246d29290d97e9",
+    "bee576e26eefa6a931d648154ce402e0dd39e276d88c7d7d0f97b3e4eff3a56b",
+    "49b2cfd461817afe25b25756ac0bbe8422a69f7b98c65fd4d8bd105ff4106d2c",
+    "13a9fb64cbf15525c5a3df6f458f5b7db81d7664dd625c598093bf91c0c0a8e4",
+    "fa32ab76f491f2f1892e3f63a08737572f34b48529f6c548de262085a61764f0",
+    "901f34b044fd0f710f4896b35faf64603a4106e35efbb98bd92fae3dd5189fae",
+    "2a2167246cda5ef24c2a4ef2f34d9f4cd6109ed66502fd60a0d49c299534281a",
+    "76fd815c73e05d0f8f582788112177019939779d85f0be929f9fcf2561b0b0f8",
+    "a90612092a8252c3003d559228c555dd2d0d7c439c460d5f21a743212be052c1",
+    "7f62a641373615ade09ccb7f283fd7e076a00c00c353885892ac79213c8938e8",
+    "2a279dad5e6beda000096b6f8cecebe5b398da632640b906fcfc32061b65d060",
+    "4d6603f8529fe243859f6898dbffb28d7ecf23d8f613856311ff7382968e2abf",
+    "ffaee55b0544b69a021c0ec42e264fda1206ef5442f6b525de504122b0131ce2",
+    "ec73e8c182240f1a98d6a6ecc3c70d9477b52a0d026754b2e47d1f0ca9f37781",
+    "e59a84142e9345175737067bf3ee174f504e9ac6a8c2f5b0f235b70b14d92f9c",
+    "d9401bf677b216a07e0ad8759255b043f02751b29dc931d6bad6938670aba73e",
+    "58ac5dee9ff95a40b98c9c5c41663bf6ad8ce506259f416e43c600a8e2328fa3"
+  ],
+  "ligand_input": {
+    "ligand": {
+      "count": 1,
+      "id": [
+        "L"
+      ],
+      "ligand": "CCD_MET"
+    }
+  },
+  "ligand_polymer_annotation": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "polymer_annotations_constant": true,
+  "samples": 240,
+  "scope": "48 calls, five correlated samples per call; descriptive bond distances in stock-serialized coordinates, no case replacement or gate approval",
+  "launcher_sha256": "0f8df75c985d2b277fc9c2324b6adfc0e24f60fdecda7fd31007721d88143b7a"
+}

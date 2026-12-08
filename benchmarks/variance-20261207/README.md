@@ -6,6 +6,8 @@
 
 Collection measures stock behavior. Research session timings do not establish competition speed, and repeatability does not establish experimental accuracy.
 
+The [reading guide](reading-the-results.md) explains all 19 model outputs, units, variance versus paired error, the normalized gate distance, and which analyses reuse predictions rather than adding inference runs.
+
 ## First eight calls per target
 
 The first completed descriptive slice contains 192 calls and 960 structures across all 24 calibration cases. The [structural plot](first-eight-calls/structural-variance.png), [27-endpoint plot](first-eight-calls/all-endpoint-variance.png), [variance decomposition](first-eight-calls/variance-decomposition.png), and [numeric table](first-eight-calls/variance.csv) use stock-serialized coordinates. They cover the initial feature version; the subsequent version adds two local protein-geometry endpoints. No held-out predictions are included and these plots are not acceptance limits.

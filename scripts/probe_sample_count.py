@@ -32,7 +32,8 @@ def prepare(args):
             settings = json.loads((CODE / "examples/default_opendde/settings.json").read_text())
             atomic_json(
                 source / "settings.json",
-                settings | {"sample": count, "use_msa": True, "warmup_samples": 0},
+                settings
+                | {"sample": count, "output_samples": count, "use_msa": True, "warmup_samples": 0},
             )
             packages[str(count)] = pack(source, args.root / f"{count}.tar.gz")
     runs = []

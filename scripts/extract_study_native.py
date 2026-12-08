@@ -80,23 +80,39 @@ def main():
     parser.add_argument("candidates", type=Path)
     parser.add_argument("sources", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--jsonl", action="store_true")
     args = parser.parse_args()
     sources = {
         r["system_id"]: r
         for r in json.loads((args.sources / "source-provenance.json").read_text())["sources"]
     }
-    prepared, failures = [], []
-    for row in json.loads(args.candidates.read_text()):
-        source = sources[row["system_id"]]
-        try:
-            if source["status"] != "verified":
-                raise ValueError("Pinned source revision unavailable")
-            prepared.append(extract(row, source, args.sources))
-        except (ValueError, KeyError, RuntimeError) as error:
-            failures.append({"system_id": row["system_id"], "reason": str(error)})
-    report = {"prepared": prepared, "failures": failures, "gemmi_version": gemmi.__version__}
-    args.output.write_text(json.dumps(report, separators=(",", ":"), allow_nan=False) + "\n")
-    print(json.dumps({"prepared": len(prepared), "failures": failures}, indent=2))
+    prepared, failures, count = [], [], 0
+    with args.output.open("w") as stream:
+        for row in json.loads(args.candidates.read_text()):
+            source = sources[row["system_id"]]
+            try:
+                if source["status"] != "verified":
+                    raise ValueError("Pinned source revision unavailable")
+                native = extract(row, source, args.sources)
+                encoded = json.dumps(native, separators=(",", ":"), allow_nan=False) + "\n"
+            except (ValueError, KeyError, RuntimeError) as error:
+                failures.append({"system_id": row["system_id"], "reason": str(error)})
+                continue
+            if args.jsonl:
+                stream.write(encoded)
+            else:
+                prepared.append(native)
+            count += 1
+        report = {
+            "prepared": count if args.jsonl else prepared,
+            "failures": failures,
+            "gemmi_version": gemmi.__version__,
+        }
+        if not args.jsonl:
+            stream.write(json.dumps(report, separators=(",", ":"), allow_nan=False) + "\n")
+    if args.jsonl:
+        args.output.with_suffix(".report.json").write_text(json.dumps(report) + "\n")
+    print(json.dumps({"prepared": count, "failures": failures}, indent=2))
 
 
 if __name__ == "__main__":

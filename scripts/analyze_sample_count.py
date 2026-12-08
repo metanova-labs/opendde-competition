@@ -6,6 +6,8 @@ import itertools
 import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import numpy as np
 from analyze_msa_probe import native_agreement
 from analyze_single_calibration import checksum, native_subset
 
@@ -109,6 +111,44 @@ def main():
     }
     args.output.mkdir(parents=True, exist_ok=True)
     atomic_json(args.output / "report.json", report)
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
+    identities = sorted(cases)
+    for ax, key, label in zip(
+        axes,
+        ("protein_rmsd", "pocket_aligned_ligand_rmsd"),
+        ("Protein after protein alignment", "Ligand after pocket alignment"),
+        strict=True,
+    ):
+        for i, identity in enumerate(identities):
+            for count, offset, color in ((1, -0.16, "#3571b7"), (5, 0.16, "#df8925")):
+                rows = [r for r in observations if r["case"] == identity and r["samples"] == count]
+                values = [r["selected_native"][key] for r in rows]
+                ax.scatter(
+                    i + offset + np.linspace(-0.04, 0.04, len(rows)),
+                    values,
+                    c=color,
+                    s=30,
+                    label=f"Best of {count}" if i == 0 else None,
+                )
+                ax.plot(
+                    [i + offset - 0.08, i + offset + 0.08], [np.median(values)] * 2, c=color, lw=3
+                )
+        ax.set(ylabel="Native heavy-atom RMSD (Å)", title=label, ylim=(0, None))
+        ax.grid(axis="y", alpha=0.2)
+        ax.legend()
+    axes[1].axhline(2, color="#a74545", ls="--", lw=1)
+    axes[1].set_xticks(range(len(identities)), [i.split("__")[0].upper() for i in identities])
+    fig.suptitle("Stock ranking changes the answer; stability alone does not establish accuracy")
+    fig.text(
+        0.5,
+        0.015,
+        "Six deliberately selected prior targets • three independent calls per condition • dots: selected answers; bars: medians\nOne output selected by stock ranking_score; native coordinates never select it. Geometry failures remain in the plotted data.",
+        ha="center",
+        fontsize=9,
+    )
+    fig.tight_layout(rect=(0, 0.07, 1, 0.95))
+    fig.savefig(args.output / "ranked-native-comparison.png", dpi=170)
+    plt.close(fig)
     print(json.dumps(report["summary"], indent=2))
 
 

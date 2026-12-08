@@ -7,6 +7,20 @@ from .challenge import Case
 from .codec import atomic_json, digest, dumps, loads
 
 
+def iter_definitions(path):
+    path = Path(path)
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rb") as stream:
+        if ".jsonl" in path.suffixes:
+            for line in stream:
+                yield loads(line)
+        else:
+            rows = loads(stream.read())
+            if not isinstance(rows, list):
+                raise ValueError("A pool needs a list or JSON Lines case definitions")
+            yield from rows
+
+
 def register_pool(
     api, definitions, expected_sha256, provenance, release, destination, progress=None
 ):
@@ -16,20 +30,8 @@ def register_pool(
     if actual != expected_sha256:
         raise ValueError("Dataset definitions differ from the pinned digest")
 
-    def definitions_iter():
-        opener = gzip.open if definitions.suffix == ".gz" else open
-        with opener(definitions, "rb") as stream:
-            if ".jsonl" in definitions.suffixes:
-                for line in stream:
-                    yield loads(line)
-            else:
-                rows = loads(stream.read())
-                if not isinstance(rows, list):
-                    raise ValueError("A pool needs a list or JSON Lines case definitions")
-                yield from rows
-
     entries = {}
-    for row in definitions_iter():
+    for row in iter_definitions(definitions):
         Case.from_dict(row)
         if row["id"] in entries:
             raise ValueError("Pool case identities must be unique")
@@ -64,7 +66,7 @@ def register_pool(
         if api.upload(path, "manifest") != digest(source):
             raise ValueError("API returned an unexpected source identity")
         seen = set()
-        for index, row in enumerate(definitions_iter(), 1):
+        for index, row in enumerate(iter_definitions(definitions), 1):
             if row["id"] in seen or digest(row) != entries[row["id"]]["artifact"]:
                 raise ValueError("Dataset changed during registration")
             seen.add(row["id"])

@@ -5,8 +5,8 @@ Only the generated hotkey's ownership lookup is a fixture. Never run against liv
 
 import argparse
 import base64
-import gzip
 import hashlib
+import heapq
 import json
 import os
 import shutil
@@ -40,7 +40,7 @@ from opendde_competition.codec import atomic_json, digest, dumps
 from opendde_competition.engine import Policy
 from opendde_competition.equivalence import EquivalencePolicy
 from opendde_competition.fidelity import Thresholds
-from opendde_competition.pool import register_pool
+from opendde_competition.pool import iter_definitions, register_pool
 from opendde_competition.runner import DockerConfig, DockerRunner, Limits
 from opendde_competition.single import SinglePolicy
 
@@ -213,18 +213,14 @@ def main():
     submission_names = args.model_submissions if args.model_panel else ["fast", "slow", "bad"]
     if len(submission_names) != len(set(submission_names)):
         parser.error("Do not duplicate a submission control")
-    if args.model_panel:
-        raw = args.model_panel.read_bytes()
-        cases = json.loads(gzip.decompress(raw) if args.model_panel.suffix == ".gz" else raw)
-    else:
-        cases = [asdict(fixture_case())]
-    minimum, maximum = args.batch or (len(cases), len(cases))
-    if not 1 <= minimum <= maximum <= min(len(cases), 16 if single else 5):
-        parser.error("Batch exceeds the declared rehearsal envelope")
-    input_bytes = (256 if single else 8) * 1024**2
-    largest = sorted(
-        cases,
-        key=lambda row: len(
+    rows = iter_definitions(args.model_panel) if args.model_panel else [asdict(fixture_case())]
+    largest, identities, metric_names = [], set(), set()
+    for row in rows:
+        if row["id"] in identities:
+            parser.error("The release pool contains duplicate case identities")
+        identities.add(row["id"])
+        metric_names.update(row["metric_shapes"])
+        size = len(
             dumps(
                 {
                     "id": row["id"],
@@ -234,9 +230,15 @@ def main():
                     "metric_shapes": row["metric_shapes"],
                 }
             )
-        ),
-        reverse=True,
-    )[:maximum]
+        )
+        heapq.heappush(largest, (size, row["id"], row))
+        if len(largest) > 16:
+            heapq.heappop(largest)
+    minimum, maximum = args.batch or (len(identities), len(identities))
+    if not 1 <= minimum <= maximum <= min(len(identities), 16 if single else 5):
+        parser.error("Batch exceeds the declared rehearsal envelope; use --batch for larger pools")
+    input_bytes = (256 if single else 8) * 1024**2
+    largest = [row for _, _, row in sorted(largest, reverse=True)[:maximum]]
     envelope = Challenge(
         tuple(Case.from_dict(row) for row in largest),
         1 if single else 5,
@@ -338,20 +340,32 @@ def main():
     state = root / "private" / campaign
     state.mkdir()
     runner = DockerRunner(docker, state / "runtime")
-    definitions = evidence / "cases.json"
-    atomic_json(definitions, cases)
+    definitions = args.model_panel
+    if definitions is None:
+        definitions = evidence / "cases.json"
+        atomic_json(definitions, [asdict(fixture_case())])
+    with definitions.open("rb") as stream:
+        definitions_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    atomic_json(
+        evidence / "input-source.json",
+        {"path": str(definitions), "sha256": definitions_sha256, "cases": len(identities)},
+    )
     archives = {}
     for name in ("reference", "fast", "slow", "bad", "steps20"):
         source = state / name
         if args.model_panel:
             shutil.copytree(code / "opendde-competition/examples/default_opendde", source)
-            if single:
-                settings = source / "settings.json"
-                atomic_json(
-                    settings,
-                    json.loads(settings.read_text())
-                    | {"sample": 1, "warmup_samples": 0, "use_msa": True},
-                )
+            settings = source / "settings.json"
+            atomic_json(
+                settings,
+                json.loads(settings.read_text())
+                | {
+                    "sample": 5,
+                    "output_samples": 1 if single else 5,
+                    "warmup_samples": 0 if single else 5,
+                    "use_msa": single,
+                },
+            )
             if name != "reference":
                 (source / "description.txt").write_text(name + " staging control\n")
             program = source / "main.py"
@@ -390,7 +404,7 @@ def main():
             gate,
             runner.profile,
             hashlib.sha256(archives["reference"].read_bytes()).hexdigest(),
-            hashlib.sha256(args.model_panel.read_bytes()).hexdigest(),
+            definitions_sha256,
         )
     receipts = []
     with (
@@ -420,15 +434,13 @@ def main():
         pool = register_pool(
             api,
             definitions,
-            hashlib.sha256(definitions.read_bytes()).hexdigest(),
+            definitions_sha256,
             {"campaign": campaign, "fixture_ownership_only": True},
             campaign,
             evidence / "pool.json",
         )
         thresholds = Thresholds(
-            metric_absolute={
-                k: 2.0 if k == "plddt" else 0.05 for c in cases for k in c["metric_shapes"]
-            }
+            metric_absolute={k: 2.0 if k == "plddt" else 0.05 for k in sorted(metric_names)}
         )
         specification = {
             "reference": reference,

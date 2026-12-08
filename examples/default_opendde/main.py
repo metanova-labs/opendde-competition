@@ -45,8 +45,11 @@ def identities(atoms):
 def main():
     settings = json.loads(Path("/submission/settings.json").read_text())
     warmup_samples = settings.pop("warmup_samples", settings["sample"])
+    output_samples = settings.pop("output_samples", settings["sample"])
     if type(warmup_samples) is not int or warmup_samples not in (0, 1, 5):
         raise ValueError("Unsupported public warm-up sample count")
+    if type(output_samples) is not int or output_samples not in (1, settings["sample"]):
+        raise ValueError("Return all internal samples or the single stock-ranked answer")
     started = time.perf_counter()
     checkpoint = Path("/assets/opendde/checkpoint/opendde_v2.pt")
     with checkpoint.open("rb") as stream:
@@ -97,6 +100,7 @@ def main():
                     "warmup_seconds": warmup_seconds,
                     "warmup_samples": warmup_samples,
                     "target_samples": settings["sample"],
+                    "output_samples": output_samples,
                 }
             ),
             file=sys.stderr,
@@ -104,7 +108,7 @@ def main():
         )
         print(json.dumps({"type": "ready", "schema": 1}), file=protocol, flush=True)
         challenge = json.loads(sys.stdin.readline())
-        if challenge["samples"] != settings["sample"]:
+        if challenge["samples"] != output_samples:
             raise ValueError("Reference sample count differs from challenge")
         collected = {}
         stock_dump = runner.dumper.dump
@@ -118,7 +122,14 @@ def main():
             if names != job["atoms"]:
                 raise ValueError("Reference atom topology differs from challenge contract")
             samples = []
-            for index, coordinates in enumerate(prediction["coordinate"]):
+            indices = range(len(prediction["coordinate"]))
+            if output_samples == 1:
+                scores = [float(s["ranking_score"]) for s in prediction["summary_confidence"]]
+                if len(scores) != len(indices) or not all(np.isfinite(scores)):
+                    raise ValueError("Invalid stock sample ranking")
+                indices = [max(indices, key=scores.__getitem__)]
+            for index in indices:
+                coordinates = prediction["coordinate"][index]
                 structure = atoms.copy()
                 structure.coord = coordinates.detach().float().cpu().numpy().copy()
                 _repair_terminal_oxt_coordinates(structure)

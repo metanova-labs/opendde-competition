@@ -10,6 +10,7 @@ import threading
 import time
 from dataclasses import asdict
 from datetime import datetime
+from itertools import islice
 from pathlib import Path
 
 from analyze_study import read_json
@@ -30,13 +31,27 @@ def jobs(plan, cases):
     groups = {}
     for case in sorted(cases, key=lambda c: digest([plan["gate_sha256"], c.id])):
         groups.setdefault(case.stratum, []).append(case)
-    count = math.ceil(len(cases) / plan["batch_size"])
-    if len(groups) > plan["batch_size"] or any(len(group) < count for group in groups.values()):
+    sizes = plan.get("batch_sizes")
+    if sizes is not None and (
+        not sizes
+        or any(type(size) is not int or size < len(groups) for size in sizes)
+        or sum(sizes) != len(cases)
+    ):
+        raise ValueError("Frozen batch sizes must cover every case and workload stratum")
+    count = len(sizes) if sizes else math.ceil(len(cases) / plan["batch_size"])
+    if (not sizes and len(groups) > plan["batch_size"]) or any(
+        len(group) < count for group in groups.values()
+    ):
         raise ValueError("Validation batches must cover every workload stratum")
     batches = [[group[i] for group in groups.values()] for i in range(count)]
     remaining = [case for group in groups.values() for case in group[count:]]
-    for i, case in enumerate(remaining):
-        batches[i % count].append(case)
+    if sizes:
+        extra = iter(remaining)
+        for batch, size in zip(batches, sizes, strict=True):
+            batch.extend(islice(extra, size - len(batch)))
+    else:
+        for i, case in enumerate(remaining):
+            batches[i % count].append(case)
 
     def assignments():
         schedule = plan.get("schedule", "interleaved-v1")
@@ -66,7 +81,7 @@ def jobs(plan, cases):
                         yield batch_index, repeat, session
 
     for batch_index, repeat, session in assignments():
-        offset = batch_index * plan["batch_size"]
+        offset = sum(sizes[:batch_index]) if sizes else batch_index * plan["batch_size"]
         batch = tuple(batches[batch_index])
         identity = f"{session['id']}-{repeat:02d}-{offset:03d}"
         seeds = tuple(session["case_seeds"][c.id][repeat] for c in batch)

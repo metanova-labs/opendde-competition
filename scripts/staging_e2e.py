@@ -119,6 +119,7 @@ def main():
     parser.add_argument("--recovery", action="store_true")
     parser.add_argument("--gate", type=Path)
     parser.add_argument("--validation-report", type=Path)
+    parser.add_argument("--slow-incumbent", action="store_true")
     parser.add_argument(
         "--model-submissions", nargs="+", choices=("fast", "slow", "bad"), default=["fast"]
     )
@@ -128,6 +129,8 @@ def main():
         parser.error("Fixture options cannot label a real-model campaign")
     if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
         parser.error("A real-model gate requires its corresponding validation report")
+    if args.slow_incumbent and (not args.gate or args.model_submissions != ["fast"]):
+        parser.error("The delayed-incumbent control requires a validated gate and one stock upload")
     gate, validation = None, None
     if args.gate:
         gate = json.loads(args.gate.read_text())
@@ -141,6 +144,8 @@ def main():
             parser.error("Validation report does not bind a sufficient repeated-call gate")
         if gate["coordinates"] != "stock-serialized-before-cif-rounding":
             parser.error("Gate does not match the stock structure adapter")
+        if validation.get("accepted") is not True:
+            parser.error("Final-gate staging requires passing untouched validation")
     submission_names = args.model_submissions if args.model_panel else ["fast", "slow", "bad"]
     if len(submission_names) != len(set(submission_names)):
         parser.error("Do not duplicate a submission control")
@@ -248,7 +253,8 @@ def main():
         source = state / name
         if args.model_panel:
             shutil.copytree(root / "opendde-competition/examples/default_opendde", source)
-            (source / "description.txt").write_text(name + " staging control\n")
+            if name != "reference":
+                (source / "description.txt").write_text(name + " staging control\n")
             program = source / "main.py"
             if name == "slow":
                 program.write_text(
@@ -271,6 +277,16 @@ def main():
         archive = state / (name + ".tar.gz")
         pack(source, archive)
         archives[name] = archive
+    if validation:
+        from validate_equivalence import verify_release
+
+        verify_release(
+            validation,
+            gate,
+            runner.profile,
+            hashlib.sha256(archives["reference"].read_bytes()).hexdigest(),
+            hashlib.sha256(args.model_panel.read_bytes()).hexdigest(),
+        )
     receipts = []
     with (
         service(create_app(database, objects, beacon), private) as api_url,
@@ -388,6 +404,23 @@ def main():
         api.request("POST", "/v1/contracts", contract)
         api.request("POST", "/v1/contracts/activate", {"digest": contract["digest"]})
         atomic_json(evidence / "contract.json", contract)
+        initial_incumbent = None
+        if args.slow_incumbent:
+            delayed = api.upload(archives["slow"], "package")
+            sid = uuid.uuid4()
+            with database.connect() as conn:
+                conn.execute("INSERT INTO participants(id) VALUES (%s)", ("timing-fixture",))
+                conn.execute(
+                    "INSERT INTO submissions(id,owner,artifact) VALUES (%s,%s,%s)",
+                    (sid, "timing-fixture", delayed),
+                )
+                conn.execute("UPDATE competition SET incumbent=%s", (sid,))
+            initial_incumbent = {
+                "submission": str(sid),
+                "artifact": delayed,
+                "scope": "Test-only initial incumbent: stock model plus 30 seconds of input-dependent sleep. Reference unchanged; not an optimization result.",
+            }
+            atomic_json(evidence / "initial-incumbent.json", initial_incumbent)
         worker_config = {
             "api_url": api_url,
             "ca_file": str(private / "public.crt"),
@@ -524,7 +557,9 @@ def main():
                     }
                 )
                 atomic_json(evidence / "recovery-events.json", recovery_events)
-            deadline = time.monotonic() + (21600 if args.model_panel else 600)
+            deadline = time.monotonic() + (
+                21600 * specification["timing"]["repeats"] / 8 if args.model_panel else 600
+            )
             while time.monotonic() < deadline:
                 if any(p.poll() is not None for p in processes):
                     raise RuntimeError("Worker or delivery process exited; inspect evidence logs")
@@ -575,12 +610,25 @@ def main():
                     "scientific_gate_validated": validation.get("accepted") is True
                     if validation
                     else False,
+                    "initial_incumbent_fixture": initial_incumbent,
                     "fixture_equivalence": args.equivalence,
                     "recovery_events": recovery_events,
                     "database": database_name,
                     "upload_database": upload_database,
                 },
             )
+            if args.slow_incumbent:
+                assert outcomes == ["promoted"], outcomes
+                current = database.state()
+                promoted = history[0]["submission"]
+                assert str(current["incumbent"]) == str(promoted)
+                assert current["generation"] == 1
+            if validation:
+                by_artifact = {h["artifact"]: h["attempts"][-1]["decision"] for h in history}
+                for name in ("slow", "bad"):
+                    if name in submission_names:
+                        sha = hashlib.sha256(archives[name].read_bytes()).hexdigest()
+                        assert not by_artifact[sha]["promoted"], (name, by_artifact[sha])
             print(json.dumps({"evidence": str(evidence), "outcomes": outcomes}), flush=True)
         finally:
             for process in processes:

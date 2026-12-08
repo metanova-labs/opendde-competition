@@ -46,6 +46,19 @@ def sources():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
+def verify_release(report, gate, runtime, reference_archive, pool_sha256):
+    if (
+        report.get("accepted") is not True
+        or report.get("collection") != "fresh-stock-containers-v1"
+        or report.get("gate_sha256") != digest(gate)
+        or report.get("analysis_sources") != sources()
+        or report.get("reference_archive_sha256") != reference_archive
+        or report.get("pool_sha256") != pool_sha256
+        or report.get("execution", {}).get("runtime") != runtime
+    ):
+        raise ValueError("Acceptance does not bind the current gate, code, model, pool and runtime")
+
+
 def prepare(args):
     partition = getattr(args, "partition", "validation")
     gate = read_json(args.gate)
@@ -246,6 +259,10 @@ def assess(args):
             "coordinates": gate["coordinates"],
             "analysis_sources": sources(),
             "collection": plan["collection"],
+            "reference_archive_sha256": plan["reference_archive_sha256"],
+            "pool_sha256": plan["pool_sha256"],
+            "batch_size": plan["batch_size"],
+            "samples_per_job": plan["samples_per_job"],
             "execution": read_json(args.root / "complete.json"),
             "cases": outcomes,
             "counts": counts,

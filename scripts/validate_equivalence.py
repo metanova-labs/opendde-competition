@@ -4,11 +4,13 @@ import argparse
 import hashlib
 import inspect
 import json
+import platform
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
+import scipy
 from analyze_equivalence import altered
 from analyze_study import read_json
 from run_study import IMAGE
@@ -43,9 +45,19 @@ def sources():
         DockerRunner,
         speed_decision,
         ApiEvaluator,
+        Case,
+        dumps,
     )
     paths = {Path(inspect.getfile(f)) for f in functions} | {Path(__file__)}
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def numerical_environment():
+    return {
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+    }
 
 
 def verify_release(report, gate, runtime, reference_archive, pool_sha256):
@@ -54,6 +66,7 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256):
         or report.get("collection") != "fresh-stock-containers-v1"
         or report.get("gate_sha256") != digest(gate)
         or report.get("analysis_sources") != sources()
+        or report.get("numerical_environment") != numerical_environment()
         or report.get("reference_archive_sha256") != reference_archive
         or report.get("pool_sha256") != pool_sha256
         or report.get("execution", {}).get("runtime") != runtime
@@ -193,6 +206,7 @@ def prepare(args):
         + (["ligand_noise_1"] if policy.feature_version >= 3 else []),
         "criteria": CRITERIA if partition == "validation" else None,
         "analysis_sources": sources(),
+        "numerical_environment": numerical_environment(),
         "collection": "fresh-stock-containers-v1",
         "schedule": "calibration-then-paired-v1",
         "image": IMAGE,
@@ -225,8 +239,14 @@ def assess(args):
         raise ValueError("Calibration data cannot approve a fidelity policy")
     gate = read_json(args.root / "prepared/gate.json")
     policy = EquivalencePolicy(**gate["policy"])
-    if sources() != plan["analysis_sources"] or digest(gate) != plan["gate_sha256"]:
-        raise ValueError("Validation code or policy changed after the panel was frozen")
+    if (
+        sources() != plan["analysis_sources"]
+        or numerical_environment() != plan["numerical_environment"]
+        or digest(gate) != plan["gate_sha256"]
+    ):
+        raise ValueError(
+            "Validation code, numerical environment or policy changed after the panel was frozen"
+        )
     raw = (args.root / "prepared/cases.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != plan["cases_sha256"]:
         raise ValueError("Validation cases changed")
@@ -292,6 +312,7 @@ def assess(args):
             ).hexdigest(),
             "coordinates": gate["coordinates"],
             "analysis_sources": sources(),
+            "numerical_environment": numerical_environment(),
             "collection": plan["collection"],
             "reference_archive_sha256": plan["reference_archive_sha256"],
             "pool_sha256": plan["pool_sha256"],

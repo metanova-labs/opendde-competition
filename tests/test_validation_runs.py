@@ -29,6 +29,7 @@ def test_fresh_validation_collection_replays_pairs_and_checks_corruption(
         "cases_sha256": module.hashlib.sha256(raw).hexdigest(),
         "gate_sha256": "a" * 64,
         "analysis_sources": validation.sources(),
+        "numerical_environment": validation.numerical_environment(),
         "collection": "fresh-stock-containers-v1",
         "image": validation.IMAGE,
         "limits": asdict(module.LIMITS),
@@ -78,6 +79,12 @@ def test_fresh_validation_collection_replays_pairs_and_checks_corruption(
         assets=tmp_path / "assets",
         deadline=(datetime.now(UTC) + timedelta(minutes=5)).isoformat(),
     )
+    changed = plan | {"numerical_environment": plan["numerical_environment"] | {"scipy": "0.0.0"}}
+    atomic_json(prepared / "protocol.json", changed)
+    with pytest.raises(ValueError, match="numerical environment changed"):
+        module.collect(args)
+    assert not seen and not (tmp_path / "calls").exists()
+    atomic_json(prepared / "protocol.json", plan)
     module.collect(args)
     assert len(seen) == 8
     assert all(not directory.exists() for directory, _ in seen)

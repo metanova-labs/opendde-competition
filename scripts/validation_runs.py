@@ -91,10 +91,12 @@ def read_plan(root):
 def collect(args):
     root = args.root.resolve()
     plan, cases = read_plan(root)
-    from validate_equivalence import sources
+    from validate_equivalence import numerical_environment, sources
 
-    if sources() != plan["analysis_sources"]:
-        raise ValueError("Validation code changed after preparation")
+    if sources() != plan["analysis_sources"] or numerical_environment() != plan.get(
+        "numerical_environment"
+    ):
+        raise ValueError("Validation code or numerical environment changed after preparation")
     if plan["collection"] != "fresh-stock-containers-v1" or plan["limits"] != asdict(LIMITS):
         raise ValueError("Validation execution contract changed")
     deadline = datetime.fromisoformat(args.deadline)

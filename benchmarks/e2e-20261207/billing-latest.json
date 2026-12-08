@@ -2,19 +2,19 @@
   "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
   "gpu_name": "NVIDIA A100-SXM4-80GB",
   "created_at": "2026-12-07T19:57:50.902097",
-  "billed_until": "2026-12-08T05:30:14.202307",
-  "billed_seconds": 34332.378807,
-  "total": 8.296991545025001,
+  "billed_until": "2026-12-08T07:25:09.986101",
+  "billed_seconds": 41228.162601,
+  "total": 9.963472628575001,
   "removed": false,
   "price_segments": [
     {
       "price_per_hour": 0.87,
-      "billed_seconds": 34332.378807,
-      "amount": 8.296991545025001
+      "billed_seconds": 41228.162601,
+      "amount": 9.963472628575001
     }
   ],
   "prior_lium_reported_usd": 10.666075847133333,
-  "combined_lium_reported_usd": 18.963067392158337,
+  "combined_lium_reported_usd": 20.629548475708333,
   "prior_aws_reserved_usd": 35,
   "research_storage_reserved_usd": 7,
   "cumulative_ceiling_usd": 87.46607584719095,

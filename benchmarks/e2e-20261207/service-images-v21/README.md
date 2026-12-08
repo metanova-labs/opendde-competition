@@ -1,0 +1,5 @@
+# Updated API image acceptance queue
+
+The competition API gained the version-four within-call separation contract after the earlier version-12 image checks. This queued check builds its current pinned dependency image from the verified version-21 source snapshot, verifies the exact installed model source hash and positive separation-ratio requirement, and tests health plus unauthenticated state rejection as a non-root, read-only container. It uses an already-restored isolated test database. The unchanged submission API image retains its earlier executed evidence.
+
+The [launcher](run-after-calibration.sh) waits for the complete calibration selection report and successful Linux regression receipts, then requires an idle GPU before starting. This avoids build activity during timed inference. The [launch receipt](launch.json) proves scheduling only; image build and probes have not passed merely because the queue is running. The final holdout launcher must wait for this check to finish too.

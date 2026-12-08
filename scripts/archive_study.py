@@ -1,4 +1,4 @@
-"""Preserve a completed research session as data-only, checksum-addressed tar chunks."""
+"""Preserve verified research data as checksum-addressed tar chunks."""
 
 import argparse
 import hashlib
@@ -78,13 +78,59 @@ def fresh_files(root):
 
 
 def inventory(root, session):
-    files = fresh_files(root) if session == "fresh-containers" else research_files(root, session)
+    if session == "fresh-partial-containers":
+        files = partial_files(root)
+    elif session == "fresh-containers":
+        files = fresh_files(root)
+    else:
+        files = research_files(root, session)
     if any(
         p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(root.resolve())
         for p in files
     ):
         raise ValueError("Research data must be regular files within the study")
     return sorted(files)
+
+
+def partial_files(root):
+    stop = json.loads((root / "administrative-stop.json").read_text())
+    if (
+        (root / "complete.json").exists()
+        or stop["status"] != "administratively_stopped_at_completed_execution_boundary"
+        or not stop["gpu_idle"]
+        or not stop["worker_containers_removed"]
+        or stop["completed_executions"] != len(stop["outputs"])
+        or hashlib.sha256((root / "prepared/protocol.json").read_bytes()).hexdigest()
+        != stop["protocol_sha256"]
+    ):
+        raise ValueError("Partial collection needs a verified administrative checkpoint")
+    files = {
+        root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")
+    } | {root / "administrative-stop.json", root / "environment.json", root / "progress.json"}
+    for row in stop["outputs"]:
+        for name, sha in (
+            (row["receipt"], row["receipt_sha256"]),
+            (row["output"], row["output_sha256"]),
+        ):
+            if Path(name).name != name:
+                raise ValueError("Invalid checkpoint filename")
+            path = root / "calls" / name
+            with path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != sha:
+                    raise ValueError("Partial research data changed after checkpoint")
+            files.add(path)
+        files.add(root / "calls" / Path(row["receipt"]).with_suffix(".started.json"))
+    for row in stop["administrative_failure"]:
+        name = row["name"]
+        if Path(name).name != name or not name.endswith(".failure.json"):
+            raise ValueError("Invalid administrative failure filename")
+        path = root / "calls" / name
+        if json.loads(path.read_text()) != {k: v for k, v in row.items() if k != "name"}:
+            raise ValueError("Administrative failure changed after checkpoint")
+        files.update((path, path.with_name(name.removesuffix(".failure.json") + ".started.json")))
+    if set((root / "calls").iterdir()) != {p for p in files if p.parent == root / "calls"}:
+        raise ValueError("Unindexed partial research files")
+    return files
 
 
 class Chunks:

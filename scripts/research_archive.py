@@ -53,7 +53,7 @@ def main():
     if args.action == "provision" and not state_path.exists():
         ledger_path = Path(__file__).resolve().parents[1] / "benchmarks/e2e-20261207/budget.json"
         ledger = json.loads(ledger_path.read_text())
-        if ledger["cumulative_ceiling_usd"] + 7 > min(100, ledger["cap_usd"]):
+        if ledger["cumulative_ceiling_usd"] + 7 > min(300, ledger["cap_usd"]):
             raise ValueError("Insufficient cumulative budget for a $7 archive reservation")
         state = {
             "bucket": "opendde-research-20261207-" + uuid.uuid4().hex[:16],

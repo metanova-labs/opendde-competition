@@ -1,5 +1,5 @@
 {
-  "cap_usd": 100,
+  "cap_usd": 300,
   "prior_lium_reported_usd": 10.666075847133333,
   "prior_aws_reserved_usd": 35,
   "new_rental": {
@@ -28,5 +28,12 @@
     "maximum_bytes": 51539607552,
     "retention_days": 30,
     "reserved_usd": 7
-  }
+  },
+  "authorization": {
+    "source": "https://chatgpt.com/space/page_80bb3b2a56c8819193005c9a0a286529",
+    "scope": "Cumulative testing including all prior spending; replaces $100, not $300 additional",
+    "recorded_at": "2026-12-08T08:35:10+00:00"
+  },
+  "latest_reported_lium_usd": 21.644728790216668,
+  "latest_billed_until": "2026-12-08T08:35:10.732230"
 }

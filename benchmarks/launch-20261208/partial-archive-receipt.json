@@ -1,0 +1,23 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "cf25d7718a78c3ce82eca02daa7d88c2480b3dc21106a90b3363042bbb22dd49",
+  "chunks": [
+    {
+      "name": "archive.part0000",
+      "sha256": "01066f4af0062929c08ed4bc37734e4097d80363347ba6d9e6bb12c228553fbb",
+      "bytes": 1073741824
+    },
+    {
+      "name": "archive.part0001",
+      "sha256": "d13b5720ae720a8cf294a455196e1190f26d162380dbad454af6712d910cc7c2",
+      "bytes": 1073741824
+    },
+    {
+      "name": "archive.part0002",
+      "sha256": "e1eed171827285cb9a10ebabb3346701f7859945824347fe24f2c61499d9c272",
+      "bytes": 465334272
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

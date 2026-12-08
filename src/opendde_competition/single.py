@@ -49,6 +49,34 @@ def chemistry(sample, case, policy):
     return errors
 
 
+def metric_error(value, target, key, case):
+    delta = np.abs(value - target)
+    errors = [float(np.mean(delta))]
+    atom_groups = (case.receptor, case.ligand)
+    token_groups = (
+        tuple(tuple(sorted({case.atom_to_token[i] for i in group})) for group in atom_groups)
+        if case.atom_to_token
+        else ()
+    )
+    chain_groups = tuple((i,) for i in range(len(case.chain_order)))
+    for axes, groups in (
+        (case.metric_atom_axes.get(key, ()), atom_groups),
+        (case.metric_chain_axes.get(key, ()), chain_groups),
+        (case.metric_token_axes.get(key, ()), token_groups),
+    ):
+        for chosen in itertools.product(groups, repeat=len(axes)) if axes else ():
+            block = delta
+            for axis, indices in zip(axes, chosen, strict=True):
+                block = np.take(block, indices, axis=axis)
+            errors.append(float(np.mean(block)))
+    if key == "contact_probs":
+        contacts = np.maximum(value, target) >= 0.5
+        np.fill_diagonal(contacts, False)
+        if contacts.any():
+            errors.append(float(np.mean(delta[contacts])))
+    return max(errors)
+
+
 def pair(candidate, reference, case, policy, limits=None):
     if set(policy.metric_mae) != set(case.metric_shapes):
         raise ValueError("Every required output needs an explicit tolerance")
@@ -82,7 +110,7 @@ def pair(candidate, reference, case, policy, limits=None):
             ):
                 for axis in axes:
                     value = np.take(value, mapping, axis=axis)
-            distances["model:" + key] = float(np.mean(np.abs(value - target_metrics[key])))
+            distances["model:" + key] = metric_error(value, target_metrics[key], key, case)
         normalized = max(value / limits[key] for key, value in distances.items())
         row = {"distances": distances, "symmetry": symmetry, "normalized": normalized}
         if best is None or normalized < best["normalized"]:

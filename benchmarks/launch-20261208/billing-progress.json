@@ -1,8 +1,8 @@
 {
-  "current_rental_reported_usd": 20.548689387624993,
+  "current_rental_reported_usd": 21.41829081863333,
   "prior_lium_reported_usd": 10.666075847133333,
-  "combined_reported_lium_usd": 31.214765234758325,
-  "reported_through": "2026-12-08T19:35:10.883035",
+  "combined_reported_lium_usd": 32.084366665766666,
+  "reported_through": "2026-12-08T20:35:09.233784",
   "aws_reserve_usd": 35,
   "s3_reserve_usd": 7,
   "cumulative_existing_resource_ceiling_usd": 87.46607584719095,

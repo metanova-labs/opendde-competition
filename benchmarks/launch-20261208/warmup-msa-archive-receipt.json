@@ -1,0 +1,18 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "bb4b174c5e3b76f84fec26f4c8d20c531454ca145dfac2d5ad38c79d078bf0df",
+  "chunks": [
+    {
+      "name": "warmup-data.tar.gz",
+      "sha256": "7fa2b5177206278b36ff02420c12c06cadea02e584de0a68891df5d46a98eaea",
+      "bytes": 49999733
+    },
+    {
+      "name": "msa-data.tar.gz",
+      "sha256": "fb5970f4d8122b29981b9dc9bff2ceb2131faa72159caa238d4003a9dad5b3c1",
+      "bytes": 19952649
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

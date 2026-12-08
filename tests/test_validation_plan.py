@@ -99,3 +99,12 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     with pytest.raises(ValueError, match="every structural and model endpoint"):
         validation.prepare(args)
     assert not args.root.exists()
+    gate["policy"]["margins"]["protein_local"] = 0.5
+    gate["policy"]["scale_bounds"]["protein_local"] = [1, 1]
+    args.gate.write_text(json.dumps(gate))
+    args.partition = "calibration"
+    selected = [*selection[:8], *selection[24:32], *selection[48:56]]
+    args.selection.write_text(json.dumps([r | {"partition": "calibration"} for r in selected]))
+    validation.prepare(args)
+    with pytest.raises(ValueError, match="Calibration data cannot approve"):
+        validation.assess(args)

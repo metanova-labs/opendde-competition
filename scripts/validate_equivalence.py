@@ -47,6 +47,7 @@ def sources():
 
 
 def prepare(args):
+    partition = getattr(args, "partition", "validation")
     gate = read_json(args.gate)
     policy = EquivalencePolicy(**gate["policy"])
     repeats = gate["timing"]["repeats"]
@@ -62,12 +63,13 @@ def prepare(args):
     ):
         raise ValueError("Final validation requires the complete paired stock-serialization gate")
     original = read_json(args.selection)
-    selected = [r for r in original if r["partition"] == "validation"]
+    selected = [r for r in original if r["partition"] == partition]
     pool = {row["id"]: row for row in read_json(args.pool)}
-    if len({r["system_id"] for r in selected}) != 72 or Counter(
+    count = 72 if partition == "validation" else 24
+    if len({r["system_id"] for r in selected}) != count or Counter(
         r["stratum"] for r in selected
-    ) != dict.fromkeys(("small", "medium", "large"), 24):
-        raise ValueError("Use all 72 reserved validation cases with no replacements")
+    ) != dict.fromkeys(("small", "medium", "large"), count // 3):
+        raise ValueError(f"Use all {count} reserved {partition} cases with no replacements")
     cases = [pool[r["system_id"]] for r in selected]
     endpoints = sorted(cases[0]["metric_shapes"])
     if any(sorted(row["metric_shapes"]) != endpoints for row in cases):
@@ -128,7 +130,10 @@ def prepare(args):
     archive_hash = pack(reference, args.root / "reference.tar.gz")
     protocol = {
         "schema": 1,
-        "purpose": "untouched scientific validation; never refit this policy on these outputs",
+        "partition": partition,
+        "purpose": "untouched scientific validation; never refit this policy on these outputs"
+        if partition == "validation"
+        else "calibration in fresh competition containers; exploratory data cannot approve a policy",
         "gate_sha256": gate_hash,
         "cases_sha256": hashlib.sha256(raw).hexdigest(),
         "selection_sha256": hashlib.sha256(args.selection.read_bytes()).hexdigest(),
@@ -137,7 +142,7 @@ def prepare(args):
         "sessions": [r | {"mode": "stock", "steps": 200, "deterministic": False} for r in sessions],
         "samples_per_job": 5,
         "controls": [*CONTROLS, *["metric:" + key for key in endpoints]],
-        "criteria": CRITERIA,
+        "criteria": CRITERIA if partition == "validation" else None,
         "analysis_sources": sources(),
         "collection": "fresh-stock-containers-v1",
         "image": IMAGE,
@@ -145,7 +150,9 @@ def prepare(args):
         "limits": asdict(LIMITS),
         "reference_archive_sha256": archive_hash,
         "failure_policy": "Preserve every attempt; no replacement cases or favorable reruns. Infrastructure recovery must retain the original plan.",
-        "stopping_rule": "Assess once after all planned calls complete. Failed criteria require a new policy and a new untouched panel, not relabeling this panel.",
+        "stopping_rule": "Assess once after all planned calls complete. Failed criteria require a new policy and a new untouched panel, not relabeling this panel."
+        if partition == "validation"
+        else "Complete the fixed calibration panel. Explore repeat counts and margins without opening reserved validation predictions.",
         "claim_scope": "Stock reproduction and specified perturbation sensitivity, not biological noninferiority or a universal anti-cheating guarantee",
     }
     atomic_json(prepared / "protocol.json", protocol)
@@ -164,6 +171,8 @@ def prepare(args):
 
 def assess(args):
     plan = read_json(args.root / "prepared/protocol.json")
+    if plan["partition"] != "validation":
+        raise ValueError("Calibration data cannot approve a fidelity policy")
     gate = read_json(args.root / "prepared/gate.json")
     policy = EquivalencePolicy(**gate["policy"])
     if sources() != plan["analysis_sources"] or digest(gate) != plan["gate_sha256"]:
@@ -258,6 +267,7 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--deadline")
+    parser.add_argument("--partition", choices=("calibration", "validation"), default="validation")
     args = parser.parse_args()
     if args.command == "prepare":
         if not all((args.gate, args.selection, args.pool)):

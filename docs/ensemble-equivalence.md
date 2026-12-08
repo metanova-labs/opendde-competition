@@ -4,6 +4,8 @@
 
 The worker runs additional stock calls for reference calibration, then the same evaluation seed list for stock, incumbent and challenger. Two further stock calls repeat a diagnostic seed. The diagnostic differences are saved but do not impose a fixed coordinate cutoff. Seed lists are derived from the recorded challenge; retries cannot redraw them. Five samples from a call are not treated as five independent calls.
 
+Calibration calls precede the evaluated triples. Each triple uses one common seed list, with incumbent/challenger order alternating and stock alternating before or after them; diagnostics run last. Completed predictions are saved immediately. Scoring verifies those saved bytes and reloads one complex at a time, rather than retaining every raw batch and decoded tensor throughout the run.
+
 Each endpoint compares distributions of complete five-sample ensembles. Coordinates are aligned on the receptor with permitted atom/chain symmetries. Protein, ligand, pocket, full interface distances, contacts, chemistry, ensemble diversity and every configured model output are included. Ligand displacement cannot disappear merely because both structures have empty contact sets. Atom, token and chain output arrays follow the same symmetry mapping.
 
 Feature version 2 also compares within-residue heavy-atom distances, successive peptide C–N distances, and signed normalized N/CA/C/CB volumes. These preserve sensitivity to local protein damage and chirality when whole-protein folding varies widely. Version 1 remains available for replay of earlier development contracts. Production validation must bind the feature version together with every endpoint margin and bandwidth range.

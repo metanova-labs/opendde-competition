@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--calls", type=int, default=8)
     parser.add_argument("--native", type=Path)
     parser.add_argument("--structures", type=Path)
+    parser.add_argument("--feature-version", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     if not 2 <= args.calls <= 48:
         parser.error("Use 2–48 calls per case")
@@ -50,7 +51,7 @@ def main():
     report = {
         "scope": "Descriptive calibration data only; no tolerances or equivalence claims",
         "coordinate_scope": "stock serialization" if args.structures else "raw model tensor",
-        "feature_version": 2,
+        "feature_version": args.feature_version,
         "analysis": analysis_provenance(),
         "protocol_sha256": hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
         "analysis_sha256": {
@@ -83,7 +84,7 @@ def main():
                     anchor,
                     case,
                     Thresholds(metric_absolute={k: 1 for k in case.metric_shapes}),
-                    version=2,
+                    version=args.feature_version,
                 )
             )
             if case.id in truths:

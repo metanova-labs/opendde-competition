@@ -1,0 +1,15 @@
+{
+  "observed_before_any_decision": {
+    "observed_at": "2026-12-08T23:57:02.380763+00:00",
+    "campaign": "model-bb7ef721bc7c",
+    "generation": 1,
+    "decisions": 0,
+    "executions_started": 1
+  },
+  "cause": "Contract activation increments generation before the first promotion. The harness incorrectly asserted an absolute final generation of 1.",
+  "correction": "Capture initial generation and require exactly one increment after the expected promotion. Production competition logic and numerical policy are unchanged.",
+  "running_harness_sha256": "5537d767632e687a0faa1cc0c53755d173b40bfd6794fd09748ee4d036c340ef",
+  "corrected_harness_sha256": "68b4b1c28808ed4758f91a04c8c63c0621ea8e3725e14f38e233597544a41e5b",
+  "running_source_modified": false,
+  "verification": "Syntax and lint passed. Existing API regression checks use the same initial_generation + 1 invariant. Corrected assertion will be checked against the persisted real campaign; no inference rerun or state rewrite is authorized by this correction."
+}

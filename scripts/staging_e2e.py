@@ -568,6 +568,7 @@ def main():
             initial_incumbent = {
                 "submission": str(sid),
                 "artifact": delayed,
+                "generation": database.state()["generation"],
                 "scope": "Test-only initial incumbent: stock model plus at least 30 seconds or half its input-dependent job-processing time in sleep, whichever is larger. Reference unchanged; not an optimization result.",
             }
             atomic_json(evidence / "initial-incumbent.json", initial_incumbent)
@@ -874,7 +875,7 @@ def main():
                 fast = hashlib.sha256(archives["fast"].read_bytes()).hexdigest()
                 promoted = by_artifact[fast]["submission"]
                 assert str(current["incumbent"]) == str(promoted)
-                assert current["generation"] == 1
+                assert current["generation"] == initial_incumbent["generation"] + 1
             if validation:
                 by_artifact = {h["artifact"]: h["attempts"][-1]["decision"] for h in history}
                 for name in ("slow", "bad"):

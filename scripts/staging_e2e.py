@@ -354,7 +354,12 @@ def main():
     for name in ("reference", "fast", "slow", "bad", "steps20"):
         source = state / name
         if args.model_panel:
-            shutil.copytree(code / "opendde-competition/examples/default_opendde", source)
+            source.mkdir()
+            for filename in ("main.py", "submission.json", "settings.json"):
+                shutil.copyfile(
+                    code / "opendde-competition/examples/default_opendde" / filename,
+                    source / filename,
+                )
             settings = source / "settings.json"
             atomic_json(
                 settings,

@@ -1,0 +1,13 @@
+{
+  "bucket": "opendde-research-20261207-5ca996d71ea74837",
+  "manifest_sha256": "39bad0178b538739b09f3c5853884eee7a5509402e4a6a5034716c8ba15f475c",
+  "chunks": [
+    {
+      "bytes": 7255186,
+      "name": "ranked-adapter-data.tar.gz",
+      "sha256": "acb088bb1e5754d6509bf47dc5eec1098dd3d05bffaaf24e64b2d6c270e03ec9"
+    }
+  ],
+  "server_checksums_verified": true,
+  "retention_days": 30
+}

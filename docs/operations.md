@@ -38,9 +38,9 @@ Watch queue age, delivery retries, lease expiry, cleanup failures, object quota 
 ## Verify changes
 
 ```sh
-uv sync --frozen --group dev
-uv run pytest -q
-uv run ruff check src tests scripts examples
+uv sync --frozen --group dev --group research --extra aws
+uv run --no-sync pytest -q
+uv run --no-sync ruff check src tests scripts examples
 ```
 
 Docker checks are opt-in on isolated Linux hardware via `CONTEST_DOCKER_IMAGE`; skipped hardware tests do not count as passes. The [acceptance record](acceptance.md) distinguishes fixture tests, real inference, calibration and outstanding validation. The GitHub Actions template is in `deploy/github-tests.yml`; activation requires repository credentials with workflow scope.

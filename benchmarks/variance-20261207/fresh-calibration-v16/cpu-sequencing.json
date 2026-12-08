@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-08T03:23:37.528034+00:00",
+  "terminated_waiting_launcher": 264848,
+  "children": [
+    {
+      "pid": 264850,
+      "program": "python3 waiting preflight"
+    }
+  ],
+  "inference_started": false,
+  "reason": "Wait for paired CPU analyses as well as hardware acceptance before timed fresh-container calibration; frozen protocol unchanged"
+}

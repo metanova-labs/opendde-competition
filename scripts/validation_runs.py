@@ -37,28 +37,47 @@ def jobs(plan, cases):
     remaining = [case for group in groups.values() for case in group[count:]]
     for i, case in enumerate(remaining):
         batches[i % count].append(case)
-    for repeat in range(max(len(s["seeds"]) for s in plan["sessions"])):
-        for batch_index, cases_in_batch in enumerate(batches):
-            offset = batch_index * plan["batch_size"]
-            batch = tuple(cases_in_batch)
-            sessions = [s for s in plan["sessions"] if repeat < len(s["seeds"])]
-            if (repeat + offset // plan["batch_size"]) % 2:
-                sessions.reverse()
-            for session in sessions:
-                identity = f"{session['id']}-{repeat:02d}-{offset:03d}"
-                seeds = tuple(session["case_seeds"][c.id][repeat] for c in batch)
-                yield (
-                    identity,
-                    session["id"],
-                    repeat,
-                    Challenge(
-                        batch,
-                        plan["samples_per_job"],
-                        seeds,
-                        digest([digest(plan), identity]),
-                        schema=2,
-                    ),
-                )
+
+    def assignments():
+        schedule = plan.get("schedule", "interleaved-v1")
+        if schedule == "interleaved-v1":
+            groups = [(range(count), plan["sessions"])]
+        elif schedule == "calibration-then-paired-v1":
+            sessions = {s["id"]: s for s in plan["sessions"]}
+            phases = (
+                ("stock-calibration",),
+                ("stock-reference", "stock-candidate"),
+                ("stock-diagnostic",),
+            )
+            if set(sessions) != {name for phase in phases for name in phase}:
+                raise ValueError("Phased validation requires every stock session")
+            groups = [
+                ([i], [sessions[name] for name in phase]) for i in range(count) for phase in phases
+            ]
+        else:
+            raise ValueError("Unknown frozen execution schedule")
+        for indices, sessions in groups:
+            for repeat in range(max(len(s["seeds"]) for s in sessions)):
+                for batch_index in indices:
+                    current = [s for s in sessions if repeat < len(s["seeds"])]
+                    if (repeat + batch_index) % 2:
+                        current.reverse()
+                    for session in current:
+                        yield batch_index, repeat, session
+
+    for batch_index, repeat, session in assignments():
+        offset = batch_index * plan["batch_size"]
+        batch = tuple(batches[batch_index])
+        identity = f"{session['id']}-{repeat:02d}-{offset:03d}"
+        seeds = tuple(session["case_seeds"][c.id][repeat] for c in batch)
+        yield (
+            identity,
+            session["id"],
+            repeat,
+            Challenge(
+                batch, plan["samples_per_job"], seeds, digest([digest(plan), identity]), schema=2
+            ),
+        )
 
 
 def read_plan(root):

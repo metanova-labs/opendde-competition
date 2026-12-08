@@ -163,6 +163,7 @@ def prepare(args):
         "criteria": CRITERIA if partition == "validation" else None,
         "analysis_sources": sources(),
         "collection": "fresh-stock-containers-v1",
+        "schedule": "calibration-then-paired-v1",
         "image": IMAGE,
         "batch_size": 4,
         "limits": asdict(LIMITS),

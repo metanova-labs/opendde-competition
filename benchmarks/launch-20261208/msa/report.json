@@ -1,0 +1,1532 @@
+{
+  "approved": false,
+  "scope": "Three deliberately selected prior calibration cases; three seeds per condition; one structure per actual inference call. No untouched cases. Higher confidence, repeatability and native accuracy are distinct findings.",
+  "native_source": "25aa32232b5073e92f18cae55f394b4862ec838b8e5a51df3c861f5a8fac6c81",
+  "native_coverage": {
+    "5wid__2__1.B__1.G": {
+      "source_sha256": "48be242fba072a7c15be1bcc4f6d6c5748ae7bb1d8f9fe2af7c1f3b390d9b823",
+      "protein_atoms": 1143,
+      "observed_protein_atoms": 1099,
+      "ligand_atoms": 31
+    },
+    "5nzo__1__1.B__1.D": {
+      "source_sha256": "f855556571e803438e6614993e068ba6ffb594f0f2e568ca4934ab3990046ece",
+      "protein_atoms": 1461,
+      "observed_protein_atoms": 1460,
+      "ligand_atoms": 13
+    },
+    "4dvw__1__1.A__1.N": {
+      "source_sha256": "f0403759a4d3d0b11d3256686c402d2490db79e3761e4d6623c84a5a3e999295",
+      "protein_atoms": 2738,
+      "observed_protein_atoms": 2654,
+      "ligand_atoms": 23
+    }
+  },
+  "plan_sha256": "1ac8fe129707b969f4ddf365092b9b6735e9ee5ea742c8462c81c9de671ce253",
+  "observations": [
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "no_msa",
+      "id": "0-5wid__2__1.B__1.G-no_msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 38.116790771484375,
+      "iptm": 0.34805911779403687,
+      "native_agreement": {
+        "protein_rmsd": 13.526261149215179,
+        "ligand_rmsd": 14.284545395666793,
+        "pocket_aligned_ligand_rmsd": 9.080158038420576
+      },
+      "geometry_errors": [],
+      "setup_seconds": 27.20451986603439,
+      "prediction_seconds": 25.486537584103644,
+      "output_sha256": "0af2d24e301fcf7b0adaeb0b2488615b41a9fe155c0ae1c51699125bf6f15886"
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "msa",
+      "id": "0-5wid__2__1.B__1.G-msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 92.90387725830078,
+      "iptm": 0.9695618748664856,
+      "native_agreement": {
+        "protein_rmsd": 1.037700338052555,
+        "ligand_rmsd": 0.709474421152811,
+        "pocket_aligned_ligand_rmsd": 0.70846518521811
+      },
+      "geometry_errors": [],
+      "setup_seconds": 26.859501333907247,
+      "prediction_seconds": 24.64004479208961,
+      "output_sha256": "c59077defd23c7e1b653f6cd6fa7b03dc569b28db8ea51e630b3b2390be3fd37"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "msa",
+      "id": "0-5nzo__1__1.B__1.D-msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 96.86478424072266,
+      "iptm": 0.9076361060142517,
+      "native_agreement": {
+        "protein_rmsd": 1.020853501536089,
+        "ligand_rmsd": 0.6187396539805743,
+        "pocket_aligned_ligand_rmsd": 0.5775111567262631
+      },
+      "geometry_errors": [],
+      "setup_seconds": 29.52951071294956,
+      "prediction_seconds": 29.43292781803757,
+      "output_sha256": "cc1a14c341dfcd8e484c4689bc7d11fbac3b2396300d5c3cf9377439bf3c3d9e"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "no_msa",
+      "id": "0-5nzo__1__1.B__1.D-no_msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 71.10848236083984,
+      "iptm": 0.5856503844261169,
+      "native_agreement": {
+        "protein_rmsd": 7.018679522439434,
+        "ligand_rmsd": 2.937552827249336,
+        "pocket_aligned_ligand_rmsd": 0.8888499283763298
+      },
+      "geometry_errors": [],
+      "setup_seconds": 26.911344781983644,
+      "prediction_seconds": 26.579087734920904,
+      "output_sha256": "71dc85e992422ecd319468ce439f40460f52ba854e660300be25bdf149f25a1f"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "no_msa",
+      "id": "0-4dvw__1__1.A__1.N-no_msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 94.13893127441406,
+      "iptm": 0.9332820773124695,
+      "native_agreement": {
+        "protein_rmsd": 0.9572413641651476,
+        "ligand_rmsd": 2.757684420243999,
+        "pocket_aligned_ligand_rmsd": 2.6947972320402207
+      },
+      "geometry_errors": [
+        "chirality"
+      ],
+      "setup_seconds": 26.753840576158836,
+      "prediction_seconds": 36.0355590749532,
+      "output_sha256": "614218926d624dada0b2485725fbfcd4a0772b177403af565f4cee566713cd36"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "msa",
+      "id": "0-4dvw__1__1.A__1.N-msa",
+      "repeat": 0,
+      "seed": 20261208,
+      "plddt": 91.81327819824219,
+      "iptm": 0.9360029697418213,
+      "native_agreement": {
+        "protein_rmsd": 0.9440700990640599,
+        "ligand_rmsd": 0.3951621978436603,
+        "pocket_aligned_ligand_rmsd": 0.3551115411791054
+      },
+      "geometry_errors": [],
+      "setup_seconds": 27.921936901984736,
+      "prediction_seconds": 39.5882380339317,
+      "output_sha256": "ba8ad825c71cd4c58c3c9d631e1cc125789d01e8b5875dae19f490f0c3cd48a5"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "msa",
+      "id": "1-5nzo__1__1.B__1.D-msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 96.89436340332031,
+      "iptm": 0.9095755219459534,
+      "native_agreement": {
+        "protein_rmsd": 1.0875286096508425,
+        "ligand_rmsd": 0.4103617969198419,
+        "pocket_aligned_ligand_rmsd": 0.393979677478415
+      },
+      "geometry_errors": [],
+      "setup_seconds": 26.657164094038308,
+      "prediction_seconds": 26.909625374013558,
+      "output_sha256": "ab5f9a411ab815bc90ce85bf0f8b3437c938e23c76603cd4fa20f2656de0c95c"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "no_msa",
+      "id": "1-5nzo__1__1.B__1.D-no_msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 73.38479614257812,
+      "iptm": 0.6976123452186584,
+      "native_agreement": {
+        "protein_rmsd": 6.638188643133012,
+        "ligand_rmsd": 1.1405929871140645,
+        "pocket_aligned_ligand_rmsd": 0.6369458627822836
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.707543232943863,
+      "prediction_seconds": 29.419896273873746,
+      "output_sha256": "bac2ac20d1c1f99d7c36c343af928eb8696b3a4e8e7ac305b5b583c5cef83640"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "no_msa",
+      "id": "1-4dvw__1__1.A__1.N-no_msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 94.14537811279297,
+      "iptm": 0.935173511505127,
+      "native_agreement": {
+        "protein_rmsd": 0.9810283159097405,
+        "ligand_rmsd": 1.4684839297499135,
+        "pocket_aligned_ligand_rmsd": 1.4413341939867235
+      },
+      "geometry_errors": [],
+      "setup_seconds": 27.734895545989275,
+      "prediction_seconds": 37.19680232508108,
+      "output_sha256": "09e782e39e4eedce2b7920ab87831cdd883f00a9b02c75a6ef1afcb4ba70bf82"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "msa",
+      "id": "1-4dvw__1__1.A__1.N-msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 91.72704315185547,
+      "iptm": 0.9363894462585449,
+      "native_agreement": {
+        "protein_rmsd": 0.9597596423328487,
+        "ligand_rmsd": 0.6428004689817802,
+        "pocket_aligned_ligand_rmsd": 0.6029196568331616
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.04350793804042,
+      "prediction_seconds": 38.65408495999873,
+      "output_sha256": "07338913494c0fc267dc7218bcb93fe9dff1ffee29a83baae9139d3d9ba947c9"
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "msa",
+      "id": "1-5wid__2__1.B__1.G-msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 92.45429992675781,
+      "iptm": 0.9656317830085754,
+      "native_agreement": {
+        "protein_rmsd": 1.2028732632784513,
+        "ligand_rmsd": 0.7598936664930558,
+        "pocket_aligned_ligand_rmsd": 0.7074474272603005
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.091373972129077,
+      "prediction_seconds": 25.523533277912065,
+      "output_sha256": "c93ae278bff7d7dee951a6986a34c324213dca507c543b564d09f78fe218c162"
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "no_msa",
+      "id": "1-5wid__2__1.B__1.G-no_msa",
+      "repeat": 1,
+      "seed": 20261209,
+      "plddt": 40.248016357421875,
+      "iptm": 0.4009920060634613,
+      "native_agreement": {
+        "protein_rmsd": 16.04638081799085,
+        "ligand_rmsd": 19.797012584927224,
+        "pocket_aligned_ligand_rmsd": 9.638281821112775
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.03151523717679,
+      "prediction_seconds": 25.47287700884044,
+      "output_sha256": "e2227e946fae709c31c239fadfb3d17abc4d54a09edcddfb9ae1598f14f3403f"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "no_msa",
+      "id": "2-4dvw__1__1.A__1.N-no_msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 94.20014190673828,
+      "iptm": 0.9421958327293396,
+      "native_agreement": {
+        "protein_rmsd": 0.9096990489141444,
+        "ligand_rmsd": 2.1870399542167,
+        "pocket_aligned_ligand_rmsd": 2.133784211525607
+      },
+      "geometry_errors": [
+        "chirality"
+      ],
+      "setup_seconds": 28.133514267159626,
+      "prediction_seconds": 38.27892027585767,
+      "output_sha256": "5870dbd95de40c651a0e837339d3c4a4a2bc632c3100c477aad3dcf82bc7f2f3"
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "msa",
+      "id": "2-4dvw__1__1.A__1.N-msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 91.87055206298828,
+      "iptm": 0.9360141754150391,
+      "native_agreement": {
+        "protein_rmsd": 0.9307617272223154,
+        "ligand_rmsd": 0.4251090363722358,
+        "pocket_aligned_ligand_rmsd": 0.4378538377052463
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.505307921906933,
+      "prediction_seconds": 39.42035973095335,
+      "output_sha256": "129386a9869fdcb3794b2c6e49a5800a389e25fac617a09533cedfceaa2cc4d8"
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "msa",
+      "id": "2-5wid__2__1.B__1.G-msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 92.88556671142578,
+      "iptm": 0.9701792597770691,
+      "native_agreement": {
+        "protein_rmsd": 1.0807069955738686,
+        "ligand_rmsd": 0.48111117844500906,
+        "pocket_aligned_ligand_rmsd": 0.37651623038999915
+      },
+      "geometry_errors": [],
+      "setup_seconds": 27.942209433065727,
+      "prediction_seconds": 26.826431902125478,
+      "output_sha256": "78d2e4fd407f460ddeebddeafe3afeb23d5d6af650a0f1424f6029bcf3fe1c53"
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "no_msa",
+      "id": "2-5wid__2__1.B__1.G-no_msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 43.462257385253906,
+      "iptm": 0.48595747351646423,
+      "native_agreement": {
+        "protein_rmsd": 15.28883994812566,
+        "ligand_rmsd": 12.088120787921987,
+        "pocket_aligned_ligand_rmsd": 4.888165140046793
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.323384926188737,
+      "prediction_seconds": 26.562991147860885,
+      "output_sha256": "f0ab0cd5fa2c6f6c1baa3ed48d1eeb74da9e2294aec9b871a6cb0f416d39ede8"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "no_msa",
+      "id": "2-5nzo__1__1.B__1.D-no_msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 65.04972076416016,
+      "iptm": 0.42731761932373047,
+      "native_agreement": {
+        "protein_rmsd": 12.164610704552686,
+        "ligand_rmsd": 5.27831622290521,
+        "pocket_aligned_ligand_rmsd": 6.536160626695191
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.033561498159543,
+      "prediction_seconds": 28.643043643794954,
+      "output_sha256": "d7bf5eda89b51a18c57c5517402e01ad1b7607c8e4f8d9edc36b58d1deaee4d5"
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "msa",
+      "id": "2-5nzo__1__1.B__1.D-msa",
+      "repeat": 2,
+      "seed": 20261210,
+      "plddt": 96.955810546875,
+      "iptm": 0.9144360423088074,
+      "native_agreement": {
+        "protein_rmsd": 1.0862070281561693,
+        "ligand_rmsd": 0.6492100737678695,
+        "pocket_aligned_ligand_rmsd": 0.6415431595596348
+      },
+      "geometry_errors": [],
+      "setup_seconds": 28.66008276795037,
+      "prediction_seconds": 28.585539364954457,
+      "output_sha256": "d1d0f1b7a490e66715aeacc57fc101898d0c4022972d8d0f552d70389b19473d"
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "no_msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 14.25434777532996,
+            "ligand_rmsd": 9.264862785271871,
+            "model:atom_plddt": 0.027193963883073408,
+            "model:chain_gpde": 0.11293871700763702,
+            "model:chain_iptm": 0.05293288826942444,
+            "model:chain_pair_gpde": 0.0653829574584961,
+            "model:chain_pair_iptm": 0.02646644413471222,
+            "model:chain_pair_iptm_global": 0.02646644413471222,
+            "model:chain_pair_plddt": 0.01065613329410553,
+            "model:chain_plddt": 0.013900279998779297,
+            "model:chain_ptm": 0.030500248074531555,
+            "model:contact_probs": 0.007445725501612388,
+            "model:disorder": 0.0,
+            "model:gpde": 0.1435706615447998,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.05293288826942444,
+            "model:plddt": 2.1312255859375,
+            "model:ptm": 0.024137377738952637,
+            "model:ranking_score": 0.04717379808425903,
+            "model:token_pair_pae": 1.835903797586575,
+            "model:token_pair_pde": 0.9529256139658852
+          },
+          "symmetry": 0,
+          "normalized": 4.75144925844332
+        },
+        {
+          "distances": {
+            "protein_rmsd": 11.566821815486156,
+            "ligand_rmsd": 8.066441561058003,
+            "model:atom_plddt": 0.05511562794040781,
+            "model:chain_gpde": 0.2903188318014145,
+            "model:chain_iptm": 0.13789835572242737,
+            "model:chain_pair_gpde": 0.37104201316833496,
+            "model:chain_pair_iptm": 0.06894917786121368,
+            "model:chain_pair_iptm_global": 0.06894917786121368,
+            "model:chain_pair_plddt": 0.026727333664894104,
+            "model:chain_plddt": 0.03285011649131775,
+            "model:chain_ptm": 0.05676278471946716,
+            "model:contact_probs": 0.019416756626022578,
+            "model:disorder": 0.0,
+            "model:gpde": 0.4446902275085449,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.13789835572242737,
+            "model:plddt": 5.345466613769531,
+            "model:ptm": 0.06304675340652466,
+            "model:ranking_score": 0.12292805314064026,
+            "model:token_pair_pae": 2.4837860709713935,
+            "model:token_pair_pde": 1.24301776462499
+          },
+          "symmetry": 1,
+          "normalized": 4.0332207805290015
+        },
+        {
+          "distances": {
+            "protein_rmsd": 16.609939761648736,
+            "ligand_rmsd": 13.751143116712573,
+            "model:atom_plddt": 0.03914642992732472,
+            "model:chain_gpde": 0.17738011479377747,
+            "model:chain_iptm": 0.08496546745300293,
+            "model:chain_pair_gpde": 0.30565905570983887,
+            "model:chain_pair_iptm": 0.042482733726501465,
+            "model:chain_pair_iptm_global": 0.042482733726501465,
+            "model:chain_pair_plddt": 0.016071200370788574,
+            "model:chain_plddt": 0.025024890899658203,
+            "model:chain_ptm": 0.02716226875782013,
+            "model:contact_probs": 0.015148124161893671,
+            "model:disorder": 0.0,
+            "model:gpde": 0.3011195659637451,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.08496546745300293,
+            "model:plddt": 3.2142410278320312,
+            "model:ptm": 0.03890937566757202,
+            "model:ranking_score": 0.07575425505638123,
+            "model:token_pair_pae": 2.6204675527671237,
+            "model:token_pair_pde": 1.0907378497149474
+          },
+          "symmetry": 0,
+          "normalized": 6.875571558356286
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [],
+          [],
+          []
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 14.25434777532996,
+              "ligand_rmsd": 9.264862785271871,
+              "model:atom_plddt": 0.027193963883073408,
+              "model:chain_gpde": 0.11293871700763702,
+              "model:chain_iptm": 0.05293288826942444,
+              "model:chain_pair_gpde": 0.0653829574584961,
+              "model:chain_pair_iptm": 0.02646644413471222,
+              "model:chain_pair_iptm_global": 0.02646644413471222,
+              "model:chain_pair_plddt": 0.01065613329410553,
+              "model:chain_plddt": 0.013900279998779297,
+              "model:chain_ptm": 0.030500248074531555,
+              "model:contact_probs": 0.007445725501612388,
+              "model:disorder": 0.0,
+              "model:gpde": 0.1435706615447998,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.05293288826942444,
+              "model:plddt": 2.1312255859375,
+              "model:ptm": 0.024137377738952637,
+              "model:ranking_score": 0.04717379808425903,
+              "model:token_pair_pae": 1.835903797586575,
+              "model:token_pair_pde": 0.9529256139658852
+            },
+            "symmetry": 0,
+            "normalized": 4.75144925844332
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 11.566821815486156,
+              "ligand_rmsd": 8.066441561058003,
+              "model:atom_plddt": 0.05511562794040781,
+              "model:chain_gpde": 0.2903188318014145,
+              "model:chain_iptm": 0.13789835572242737,
+              "model:chain_pair_gpde": 0.37104201316833496,
+              "model:chain_pair_iptm": 0.06894917786121368,
+              "model:chain_pair_iptm_global": 0.06894917786121368,
+              "model:chain_pair_plddt": 0.026727333664894104,
+              "model:chain_plddt": 0.03285011649131775,
+              "model:chain_ptm": 0.05676278471946716,
+              "model:contact_probs": 0.019416756626022578,
+              "model:disorder": 0.0,
+              "model:gpde": 0.4446902275085449,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.13789835572242737,
+              "model:plddt": 5.345466613769531,
+              "model:ptm": 0.06304675340652466,
+              "model:ranking_score": 0.12292805314064026,
+              "model:token_pair_pae": 2.4837860709713935,
+              "model:token_pair_pde": 1.24301776462499
+            },
+            "symmetry": 1,
+            "normalized": 4.0332207805290015
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 16.609939761648736,
+              "ligand_rmsd": 13.751143116712573,
+              "model:atom_plddt": 0.03914642992732472,
+              "model:chain_gpde": 0.17738011479377747,
+              "model:chain_iptm": 0.08496546745300293,
+              "model:chain_pair_gpde": 0.30565905570983887,
+              "model:chain_pair_iptm": 0.042482733726501465,
+              "model:chain_pair_iptm_global": 0.042482733726501465,
+              "model:chain_pair_plddt": 0.016071200370788574,
+              "model:chain_plddt": 0.025024890899658203,
+              "model:chain_ptm": 0.02716226875782013,
+              "model:contact_probs": 0.015148124161893671,
+              "model:disorder": 0.0,
+              "model:gpde": 0.3011195659637451,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.08496546745300293,
+              "model:plddt": 3.2142410278320312,
+              "model:ptm": 0.03890937566757202,
+              "model:ranking_score": 0.07575425505638123,
+              "model:token_pair_pae": 2.6204675527671237,
+              "model:token_pair_pde": 1.0907378497149474
+            },
+            "symmetry": 0,
+            "normalized": 6.875571558356286
+          }
+        ],
+        "status": "need_more",
+        "reason": "default_reference_unstable_or_invalid"
+      }
+    },
+    {
+      "case": "5wid__2__1.B__1.G",
+      "condition": "msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 2.2649343357090355,
+            "ligand_rmsd": 0.6387422659279693,
+            "model:atom_plddt": 0.005633441740853214,
+            "model:chain_gpde": 0.008745655417442322,
+            "model:chain_iptm": 0.003930091857910156,
+            "model:chain_pair_gpde": 0.010989874601364136,
+            "model:chain_pair_iptm": 0.001965045928955078,
+            "model:chain_pair_iptm_global": 0.001965045928955078,
+            "model:chain_pair_plddt": 0.0022478699684143066,
+            "model:chain_plddt": 0.0059964656829833984,
+            "model:chain_ptm": 0.0045815110206604,
+            "model:contact_probs": 0.0031312495527445797,
+            "model:disorder": 0.0,
+            "model:gpde": 0.012738615274429321,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.003930091857910156,
+            "model:plddt": 0.44957733154296875,
+            "model:ptm": 0.003939807415008545,
+            "model:ranking_score": 0.003931999206542969,
+            "model:token_pair_pae": 0.21356057146265184,
+            "model:token_pair_pde": 0.06985762663185596
+          },
+          "symmetry": 0,
+          "normalized": 0.7549781119030118
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.9798338958173968,
+            "ligand_rmsd": 0.6477270478081998,
+            "model:atom_plddt": 0.0017002862854345083,
+            "model:chain_gpde": 0.001156732439994812,
+            "model:chain_iptm": 0.0006173849105834961,
+            "model:chain_pair_gpde": 0.002833619713783264,
+            "model:chain_pair_iptm": 0.00030869245529174805,
+            "model:chain_pair_iptm_global": 0.00030869245529174805,
+            "model:chain_pair_plddt": 9.15825366973877e-05,
+            "model:chain_plddt": 0.000522613525390625,
+            "model:chain_ptm": 0.0006490647792816162,
+            "model:contact_probs": 0.00127152481752839,
+            "model:disorder": 0.0,
+            "model:gpde": 0.002313077449798584,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0006173849105834961,
+            "model:plddt": 0.018310546875,
+            "model:ptm": 0.0007779598236083984,
+            "model:ranking_score": 0.0006495118141174316,
+            "model:token_pair_pae": 0.0696409449018078,
+            "model:token_pair_pde": 0.015109620185361968
+          },
+          "symmetry": 1,
+          "normalized": 0.3266112986057989
+        },
+        {
+          "distances": {
+            "protein_rmsd": 1.9138313713715853,
+            "ligand_rmsd": 0.6573347919759913,
+            "model:atom_plddt": 0.005235980377489704,
+            "model:chain_gpde": 0.009902387857437134,
+            "model:chain_iptm": 0.004547476768493652,
+            "model:chain_pair_gpde": 0.0138234943151474,
+            "model:chain_pair_iptm": 0.002273738384246826,
+            "model:chain_pair_iptm_global": 0.002273738384246826,
+            "model:chain_pair_plddt": 0.002156287431716919,
+            "model:chain_plddt": 0.0054738521575927734,
+            "model:chain_ptm": 0.0046641528606414795,
+            "model:contact_probs": 0.0029143266583515296,
+            "model:disorder": 0.0,
+            "model:gpde": 0.015051692724227905,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.004547476768493652,
+            "model:plddt": 0.43126678466796875,
+            "model:ptm": 0.004717767238616943,
+            "model:ranking_score": 0.0045815110206604,
+            "model:token_pair_pae": 0.2293179740490001,
+            "model:token_pair_pde": 0.07227870734569466
+          },
+          "symmetry": 0,
+          "normalized": 0.6379437904571951
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [],
+          [],
+          []
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 2.2649343357090355,
+              "ligand_rmsd": 0.6387422659279693,
+              "model:atom_plddt": 0.005633441740853214,
+              "model:chain_gpde": 0.008745655417442322,
+              "model:chain_iptm": 0.003930091857910156,
+              "model:chain_pair_gpde": 0.010989874601364136,
+              "model:chain_pair_iptm": 0.001965045928955078,
+              "model:chain_pair_iptm_global": 0.001965045928955078,
+              "model:chain_pair_plddt": 0.0022478699684143066,
+              "model:chain_plddt": 0.0059964656829833984,
+              "model:chain_ptm": 0.0045815110206604,
+              "model:contact_probs": 0.0031312495527445797,
+              "model:disorder": 0.0,
+              "model:gpde": 0.012738615274429321,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.003930091857910156,
+              "model:plddt": 0.44957733154296875,
+              "model:ptm": 0.003939807415008545,
+              "model:ranking_score": 0.003931999206542969,
+              "model:token_pair_pae": 0.21356057146265184,
+              "model:token_pair_pde": 0.06985762663185596
+            },
+            "symmetry": 0,
+            "normalized": 0.7549781119030118
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.9798338958173968,
+              "ligand_rmsd": 0.6477270478081998,
+              "model:atom_plddt": 0.0017002862854345083,
+              "model:chain_gpde": 0.001156732439994812,
+              "model:chain_iptm": 0.0006173849105834961,
+              "model:chain_pair_gpde": 0.002833619713783264,
+              "model:chain_pair_iptm": 0.00030869245529174805,
+              "model:chain_pair_iptm_global": 0.00030869245529174805,
+              "model:chain_pair_plddt": 9.15825366973877e-05,
+              "model:chain_plddt": 0.000522613525390625,
+              "model:chain_ptm": 0.0006490647792816162,
+              "model:contact_probs": 0.00127152481752839,
+              "model:disorder": 0.0,
+              "model:gpde": 0.002313077449798584,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0006173849105834961,
+              "model:plddt": 0.018310546875,
+              "model:ptm": 0.0007779598236083984,
+              "model:ranking_score": 0.0006495118141174316,
+              "model:token_pair_pae": 0.0696409449018078,
+              "model:token_pair_pde": 0.015109620185361968
+            },
+            "symmetry": 1,
+            "normalized": 0.3266112986057989
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 1.9138313713715853,
+              "ligand_rmsd": 0.6573347919759913,
+              "model:atom_plddt": 0.005235980377489704,
+              "model:chain_gpde": 0.009902387857437134,
+              "model:chain_iptm": 0.004547476768493652,
+              "model:chain_pair_gpde": 0.0138234943151474,
+              "model:chain_pair_iptm": 0.002273738384246826,
+              "model:chain_pair_iptm_global": 0.002273738384246826,
+              "model:chain_pair_plddt": 0.002156287431716919,
+              "model:chain_plddt": 0.0054738521575927734,
+              "model:chain_ptm": 0.0046641528606414795,
+              "model:contact_probs": 0.0029143266583515296,
+              "model:disorder": 0.0,
+              "model:gpde": 0.015051692724227905,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.004547476768493652,
+              "model:plddt": 0.43126678466796875,
+              "model:ptm": 0.004717767238616943,
+              "model:ranking_score": 0.0045815110206604,
+              "model:token_pair_pae": 0.2293179740490001,
+              "model:token_pair_pde": 0.07227870734569466
+            },
+            "symmetry": 0,
+            "normalized": 0.6379437904571951
+          }
+        ],
+        "status": "need_more",
+        "reason": "default_reference_unstable_or_invalid"
+      }
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 0.495794882533496,
+            "ligand_rmsd": 0.25147765944358297,
+            "model:atom_plddt": 0.0011422694780771573,
+            "model:chain_gpde": 0.0007261186838150024,
+            "model:chain_iptm": 0.0019394159317016602,
+            "model:chain_pair_gpde": 0.005230814218521118,
+            "model:chain_pair_iptm": 0.0009697079658508301,
+            "model:chain_pair_iptm_global": 0.0009697079658508301,
+            "model:chain_pair_plddt": 0.00014793872833251953,
+            "model:chain_plddt": 0.0012950599193572998,
+            "model:chain_ptm": 0.0004038810729980469,
+            "model:contact_probs": 0.0004199769301433725,
+            "model:disorder": 0.0,
+            "model:gpde": 0.002163708209991455,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0019394159317016602,
+            "model:plddt": 0.02957916259765625,
+            "model:ptm": 0.0005529522895812988,
+            "model:ranking_score": 0.0016620755195617676,
+            "model:token_pair_pae": 0.05129763582162008,
+            "model:token_pair_pde": 0.004604392379147591
+          },
+          "symmetry": 0,
+          "normalized": 0.16526496084449868
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.4702748753697798,
+            "ligand_rmsd": 0.36135138511903364,
+            "model:atom_plddt": 0.0014764226194637926,
+            "model:chain_gpde": 0.0006583184003829956,
+            "model:chain_iptm": 0.006799936294555664,
+            "model:chain_pair_gpde": 0.021445155143737793,
+            "model:chain_pair_iptm": 0.003399968147277832,
+            "model:chain_pair_iptm_global": 0.003399968147277832,
+            "model:chain_pair_plddt": 0.0004551410675048828,
+            "model:chain_plddt": 0.006859719753265381,
+            "model:chain_ptm": 0.001000046730041504,
+            "model:contact_probs": 0.00043818514541819496,
+            "model:disorder": 0.0,
+            "model:gpde": 0.0048139095306396484,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.006799936294555664,
+            "model:plddt": 0.09102630615234375,
+            "model:ptm": 0.0011040568351745605,
+            "model:ranking_score": 0.005660712718963623,
+            "model:token_pair_pae": 0.06937162347892906,
+            "model:token_pair_pde": 0.008207482515872848
+          },
+          "symmetry": 0,
+          "normalized": 0.18067569255951682
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.3807845335882494,
+            "ligand_rmsd": 0.4619179773066674,
+            "model:atom_plddt": 0.001417716007219726,
+            "model:chain_gpde": 0.00016427040100097656,
+            "model:chain_iptm": 0.004860520362854004,
+            "model:chain_pair_gpde": 0.016214340925216675,
+            "model:chain_pair_iptm": 0.002430260181427002,
+            "model:chain_pair_iptm_global": 0.002430260181427002,
+            "model:chain_pair_plddt": 0.0003072023391723633,
+            "model:chain_plddt": 0.005564659833908081,
+            "model:chain_ptm": 0.000596165657043457,
+            "model:contact_probs": 0.0004584553098102437,
+            "model:disorder": 0.0,
+            "model:gpde": 0.0026502013206481934,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.004860520362854004,
+            "model:plddt": 0.0614471435546875,
+            "model:ptm": 0.0005511045455932617,
+            "model:ranking_score": 0.0039986371994018555,
+            "model:token_pair_pae": 0.060854253234457464,
+            "model:token_pair_pde": 0.007107775005341105
+          },
+          "symmetry": 0,
+          "normalized": 0.2309589886533337
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [],
+          [],
+          []
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 0.495794882533496,
+              "ligand_rmsd": 0.25147765944358297,
+              "model:atom_plddt": 0.0011422694780771573,
+              "model:chain_gpde": 0.0007261186838150024,
+              "model:chain_iptm": 0.0019394159317016602,
+              "model:chain_pair_gpde": 0.005230814218521118,
+              "model:chain_pair_iptm": 0.0009697079658508301,
+              "model:chain_pair_iptm_global": 0.0009697079658508301,
+              "model:chain_pair_plddt": 0.00014793872833251953,
+              "model:chain_plddt": 0.0012950599193572998,
+              "model:chain_ptm": 0.0004038810729980469,
+              "model:contact_probs": 0.0004199769301433725,
+              "model:disorder": 0.0,
+              "model:gpde": 0.002163708209991455,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0019394159317016602,
+              "model:plddt": 0.02957916259765625,
+              "model:ptm": 0.0005529522895812988,
+              "model:ranking_score": 0.0016620755195617676,
+              "model:token_pair_pae": 0.05129763582162008,
+              "model:token_pair_pde": 0.004604392379147591
+            },
+            "symmetry": 0,
+            "normalized": 0.16526496084449868
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.4702748753697798,
+              "ligand_rmsd": 0.36135138511903364,
+              "model:atom_plddt": 0.0014764226194637926,
+              "model:chain_gpde": 0.0006583184003829956,
+              "model:chain_iptm": 0.006799936294555664,
+              "model:chain_pair_gpde": 0.021445155143737793,
+              "model:chain_pair_iptm": 0.003399968147277832,
+              "model:chain_pair_iptm_global": 0.003399968147277832,
+              "model:chain_pair_plddt": 0.0004551410675048828,
+              "model:chain_plddt": 0.006859719753265381,
+              "model:chain_ptm": 0.001000046730041504,
+              "model:contact_probs": 0.00043818514541819496,
+              "model:disorder": 0.0,
+              "model:gpde": 0.0048139095306396484,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.006799936294555664,
+              "model:plddt": 0.09102630615234375,
+              "model:ptm": 0.0011040568351745605,
+              "model:ranking_score": 0.005660712718963623,
+              "model:token_pair_pae": 0.06937162347892906,
+              "model:token_pair_pde": 0.008207482515872848
+            },
+            "symmetry": 0,
+            "normalized": 0.18067569255951682
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.3807845335882494,
+              "ligand_rmsd": 0.4619179773066674,
+              "model:atom_plddt": 0.001417716007219726,
+              "model:chain_gpde": 0.00016427040100097656,
+              "model:chain_iptm": 0.004860520362854004,
+              "model:chain_pair_gpde": 0.016214340925216675,
+              "model:chain_pair_iptm": 0.002430260181427002,
+              "model:chain_pair_iptm_global": 0.002430260181427002,
+              "model:chain_pair_plddt": 0.0003072023391723633,
+              "model:chain_plddt": 0.005564659833908081,
+              "model:chain_ptm": 0.000596165657043457,
+              "model:contact_probs": 0.0004584553098102437,
+              "model:disorder": 0.0,
+              "model:gpde": 0.0026502013206481934,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.004860520362854004,
+              "model:plddt": 0.0614471435546875,
+              "model:ptm": 0.0005511045455932617,
+              "model:ranking_score": 0.0039986371994018555,
+              "model:token_pair_pae": 0.060854253234457464,
+              "model:token_pair_pde": 0.007107775005341105
+            },
+            "symmetry": 0,
+            "normalized": 0.2309589886533337
+          }
+        ],
+        "status": "eligible",
+        "reference_indices": [
+          0,
+          1,
+          2
+        ],
+        "limits": {
+          "protein_rmsd": 1,
+          "ligand_rmsd": 0.9238359546133348,
+          "model:atom_plddt": 0.05,
+          "model:chain_gpde": 1.5,
+          "model:chain_iptm": 0.05,
+          "model:chain_pair_gpde": 1.5,
+          "model:chain_pair_iptm": 0.05,
+          "model:chain_pair_iptm_global": 0.05,
+          "model:chain_pair_plddt": 0.05,
+          "model:chain_plddt": 0.05,
+          "model:chain_ptm": 0.05,
+          "model:contact_probs": 0.05,
+          "model:disorder": 0.05,
+          "model:gpde": 1.5,
+          "model:has_clash": 0.01,
+          "model:iptm": 0.05,
+          "model:plddt": 5,
+          "model:ptm": 0.05,
+          "model:ranking_score": 0.05,
+          "model:token_pair_pae": 1.5,
+          "model:token_pair_pde": 1.5
+        }
+      }
+    },
+    {
+      "case": "5nzo__1__1.B__1.D",
+      "condition": "no_msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 7.7349705139614375,
+            "ligand_rmsd": 1.3752392188947018,
+            "model:atom_plddt": 0.05385741104183559,
+            "model:chain_gpde": 0.10184547305107117,
+            "model:chain_iptm": 0.1119619607925415,
+            "model:chain_pair_gpde": 0.7237861156463623,
+            "model:chain_pair_iptm": 0.05598098039627075,
+            "model:chain_pair_iptm_global": 0.05598098039627075,
+            "model:chain_pair_plddt": 0.011381566524505615,
+            "model:chain_plddt": 0.07550299167633057,
+            "model:chain_ptm": 0.01034671813249588,
+            "model:contact_probs": 0.008887467161715581,
+            "model:disorder": 0.0,
+            "model:gpde": 0.2718466520309448,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.1119619607925415,
+            "model:plddt": 2.2763137817382812,
+            "model:ptm": 0.021687805652618408,
+            "model:ranking_score": 0.0939071774482727,
+            "model:token_pair_pae": 2.5183667774793013,
+            "model:token_pair_pde": 1.263320824187855
+          },
+          "symmetry": 0,
+          "normalized": 2.5783235046538127
+        },
+        {
+          "distances": {
+            "protein_rmsd": 12.77201464976625,
+            "ligand_rmsd": 7.1753693090134965,
+            "model:atom_plddt": 0.12006870403461249,
+            "model:chain_gpde": 0.19214247167110443,
+            "model:chain_iptm": 0.15833276510238647,
+            "model:chain_pair_gpde": 0.5957827568054199,
+            "model:chain_pair_iptm": 0.07916638255119324,
+            "model:chain_pair_iptm_global": 0.07916638255119324,
+            "model:chain_pair_plddt": 0.030293822288513184,
+            "model:chain_plddt": 0.10546274483203888,
+            "model:chain_ptm": 0.041955724358558655,
+            "model:contact_probs": 0.013537695779227869,
+            "model:disorder": 0.0,
+            "model:gpde": 0.3577309846878052,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.15833276510238647,
+            "model:plddt": 6.0587615966796875,
+            "model:ptm": 0.08419257402420044,
+            "model:ranking_score": 0.14350473880767822,
+            "model:token_pair_pae": 4.584637546015644,
+            "model:token_pair_pde": 1.728769865576536
+          },
+          "symmetry": 0,
+          "normalized": 4.25733821658875
+        },
+        {
+          "distances": {
+            "protein_rmsd": 9.94911268549894,
+            "ligand_rmsd": 6.979346923076909,
+            "model:atom_plddt": 0.08468601168253367,
+            "model:chain_gpde": 0.2939879447221756,
+            "model:chain_iptm": 0.270294725894928,
+            "model:chain_pair_gpde": 1.3195688724517822,
+            "model:chain_pair_iptm": 0.135147362947464,
+            "model:chain_pair_iptm_global": 0.135147362947464,
+            "model:chain_pair_plddt": 0.0416753888130188,
+            "model:chain_plddt": 0.18096573650836945,
+            "model:chain_ptm": 0.052302442491054535,
+            "model:contact_probs": 0.012697212890864572,
+            "model:disorder": 0.0,
+            "model:gpde": 0.62957763671875,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.270294725894928,
+            "model:plddt": 8.335075378417969,
+            "model:ptm": 0.10588037967681885,
+            "model:ranking_score": 0.23741191625595093,
+            "model:token_pair_pae": 3.336231852207917,
+            "model:token_pair_pde": 1.5034115129837922
+          },
+          "symmetry": 1,
+          "normalized": 3.4896734615384544
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [],
+          [],
+          []
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 7.7349705139614375,
+              "ligand_rmsd": 1.3752392188947018,
+              "model:atom_plddt": 0.05385741104183559,
+              "model:chain_gpde": 0.10184547305107117,
+              "model:chain_iptm": 0.1119619607925415,
+              "model:chain_pair_gpde": 0.7237861156463623,
+              "model:chain_pair_iptm": 0.05598098039627075,
+              "model:chain_pair_iptm_global": 0.05598098039627075,
+              "model:chain_pair_plddt": 0.011381566524505615,
+              "model:chain_plddt": 0.07550299167633057,
+              "model:chain_ptm": 0.01034671813249588,
+              "model:contact_probs": 0.008887467161715581,
+              "model:disorder": 0.0,
+              "model:gpde": 0.2718466520309448,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.1119619607925415,
+              "model:plddt": 2.2763137817382812,
+              "model:ptm": 0.021687805652618408,
+              "model:ranking_score": 0.0939071774482727,
+              "model:token_pair_pae": 2.5183667774793013,
+              "model:token_pair_pde": 1.263320824187855
+            },
+            "symmetry": 0,
+            "normalized": 2.5783235046538127
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 12.77201464976625,
+              "ligand_rmsd": 7.1753693090134965,
+              "model:atom_plddt": 0.12006870403461249,
+              "model:chain_gpde": 0.19214247167110443,
+              "model:chain_iptm": 0.15833276510238647,
+              "model:chain_pair_gpde": 0.5957827568054199,
+              "model:chain_pair_iptm": 0.07916638255119324,
+              "model:chain_pair_iptm_global": 0.07916638255119324,
+              "model:chain_pair_plddt": 0.030293822288513184,
+              "model:chain_plddt": 0.10546274483203888,
+              "model:chain_ptm": 0.041955724358558655,
+              "model:contact_probs": 0.013537695779227869,
+              "model:disorder": 0.0,
+              "model:gpde": 0.3577309846878052,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.15833276510238647,
+              "model:plddt": 6.0587615966796875,
+              "model:ptm": 0.08419257402420044,
+              "model:ranking_score": 0.14350473880767822,
+              "model:token_pair_pae": 4.584637546015644,
+              "model:token_pair_pde": 1.728769865576536
+            },
+            "symmetry": 0,
+            "normalized": 4.25733821658875
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 9.94911268549894,
+              "ligand_rmsd": 6.979346923076909,
+              "model:atom_plddt": 0.08468601168253367,
+              "model:chain_gpde": 0.2939879447221756,
+              "model:chain_iptm": 0.270294725894928,
+              "model:chain_pair_gpde": 1.3195688724517822,
+              "model:chain_pair_iptm": 0.135147362947464,
+              "model:chain_pair_iptm_global": 0.135147362947464,
+              "model:chain_pair_plddt": 0.0416753888130188,
+              "model:chain_plddt": 0.18096573650836945,
+              "model:chain_ptm": 0.052302442491054535,
+              "model:contact_probs": 0.012697212890864572,
+              "model:disorder": 0.0,
+              "model:gpde": 0.62957763671875,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.270294725894928,
+              "model:plddt": 8.335075378417969,
+              "model:ptm": 0.10588037967681885,
+              "model:ranking_score": 0.23741191625595093,
+              "model:token_pair_pae": 3.336231852207917,
+              "model:token_pair_pde": 1.5034115129837922
+            },
+            "symmetry": 1,
+            "normalized": 3.4896734615384544
+          }
+        ],
+        "status": "need_more",
+        "reason": "default_reference_unstable_or_invalid"
+      }
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "no_msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 0.579544871220968,
+            "ligand_rmsd": 2.5810273163992377,
+            "model:atom_plddt": 0.0010508686703471592,
+            "model:chain_gpde": 0.0004368126392364502,
+            "model:chain_iptm": 0.0018914341926574707,
+            "model:chain_pair_gpde": 0.008355051279067993,
+            "model:chain_pair_iptm": 0.0009457170963287354,
+            "model:chain_pair_iptm_global": 0.0009457170963287354,
+            "model:chain_pair_plddt": 3.2275915145874023e-05,
+            "model:chain_plddt": 0.0033479034900665283,
+            "model:chain_ptm": 0.0019263923168182373,
+            "model:contact_probs": 8.955808768905414e-05,
+            "model:disorder": 0.0,
+            "model:gpde": 0.001550823450088501,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0018914341926574707,
+            "model:plddt": 0.00644683837890625,
+            "model:ptm": 0.0004342198371887207,
+            "model:ranking_score": 0.001600027084350586,
+            "model:token_pair_pae": 0.05738818810914587,
+            "model:token_pair_pde": 0.008260165087182214
+          },
+          "symmetry": 0,
+          "normalized": 1.2905136581996188
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.5399115114874808,
+            "ligand_rmsd": 1.5461971305952706,
+            "model:atom_plddt": 0.0010883840086321087,
+            "model:chain_gpde": 0.0041768550872802734,
+            "model:chain_iptm": 0.008913755416870117,
+            "model:chain_pair_gpde": 0.025576531887054443,
+            "model:chain_pair_iptm": 0.004456877708435059,
+            "model:chain_pair_iptm_global": 0.004456877708435059,
+            "model:chain_pair_plddt": 0.00030606985092163086,
+            "model:chain_plddt": 0.00833272933959961,
+            "model:chain_ptm": 0.0035922229290008545,
+            "model:contact_probs": 5.703019450204823e-05,
+            "model:disorder": 0.0,
+            "model:gpde": 0.005845218896865845,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.008913755416870117,
+            "model:plddt": 0.06121063232421875,
+            "model:ptm": 0.0007086992263793945,
+            "model:ranking_score": 0.007272779941558838,
+            "model:token_pair_pae": 0.06510543781861784,
+            "model:token_pair_pde": 0.012291069863251954
+          },
+          "symmetry": 0,
+          "normalized": 0.7730985652976353
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.48187020374358697,
+            "ligand_rmsd": 2.1789474202229044,
+            "model:atom_plddt": 0.0007863390471614906,
+            "model:chain_gpde": 0.0037775933742523193,
+            "model:chain_iptm": 0.0070223212242126465,
+            "model:chain_pair_gpde": 0.01722148060798645,
+            "model:chain_pair_iptm": 0.0035111606121063232,
+            "model:chain_pair_iptm_global": 0.0035111606121063232,
+            "model:chain_pair_plddt": 0.00027379393577575684,
+            "model:chain_plddt": 0.004984825849533081,
+            "model:chain_ptm": 0.001768350601196289,
+            "model:contact_probs": 7.721745905661746e-05,
+            "model:disorder": 0.0,
+            "model:gpde": 0.004294395446777344,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0070223212242126465,
+            "model:plddt": 0.0547637939453125,
+            "model:ptm": 0.00027447938919067383,
+            "model:ranking_score": 0.005672752857208252,
+            "model:token_pair_pae": 0.059963669135260966,
+            "model:token_pair_pde": 0.00942950760637907
+          },
+          "symmetry": 0,
+          "normalized": 1.0894737101114522
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [
+            "chirality"
+          ],
+          [],
+          [
+            "chirality"
+          ]
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 0.579544871220968,
+              "ligand_rmsd": 2.5810273163992377,
+              "model:atom_plddt": 0.0010508686703471592,
+              "model:chain_gpde": 0.0004368126392364502,
+              "model:chain_iptm": 0.0018914341926574707,
+              "model:chain_pair_gpde": 0.008355051279067993,
+              "model:chain_pair_iptm": 0.0009457170963287354,
+              "model:chain_pair_iptm_global": 0.0009457170963287354,
+              "model:chain_pair_plddt": 3.2275915145874023e-05,
+              "model:chain_plddt": 0.0033479034900665283,
+              "model:chain_ptm": 0.0019263923168182373,
+              "model:contact_probs": 8.955808768905414e-05,
+              "model:disorder": 0.0,
+              "model:gpde": 0.001550823450088501,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0018914341926574707,
+              "model:plddt": 0.00644683837890625,
+              "model:ptm": 0.0004342198371887207,
+              "model:ranking_score": 0.001600027084350586,
+              "model:token_pair_pae": 0.05738818810914587,
+              "model:token_pair_pde": 0.008260165087182214
+            },
+            "symmetry": 0,
+            "normalized": 1.2905136581996188
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.5399115114874808,
+              "ligand_rmsd": 1.5461971305952706,
+              "model:atom_plddt": 0.0010883840086321087,
+              "model:chain_gpde": 0.0041768550872802734,
+              "model:chain_iptm": 0.008913755416870117,
+              "model:chain_pair_gpde": 0.025576531887054443,
+              "model:chain_pair_iptm": 0.004456877708435059,
+              "model:chain_pair_iptm_global": 0.004456877708435059,
+              "model:chain_pair_plddt": 0.00030606985092163086,
+              "model:chain_plddt": 0.00833272933959961,
+              "model:chain_ptm": 0.0035922229290008545,
+              "model:contact_probs": 5.703019450204823e-05,
+              "model:disorder": 0.0,
+              "model:gpde": 0.005845218896865845,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.008913755416870117,
+              "model:plddt": 0.06121063232421875,
+              "model:ptm": 0.0007086992263793945,
+              "model:ranking_score": 0.007272779941558838,
+              "model:token_pair_pae": 0.06510543781861784,
+              "model:token_pair_pde": 0.012291069863251954
+            },
+            "symmetry": 0,
+            "normalized": 0.7730985652976353
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.48187020374358697,
+              "ligand_rmsd": 2.1789474202229044,
+              "model:atom_plddt": 0.0007863390471614906,
+              "model:chain_gpde": 0.0037775933742523193,
+              "model:chain_iptm": 0.0070223212242126465,
+              "model:chain_pair_gpde": 0.01722148060798645,
+              "model:chain_pair_iptm": 0.0035111606121063232,
+              "model:chain_pair_iptm_global": 0.0035111606121063232,
+              "model:chain_pair_plddt": 0.00027379393577575684,
+              "model:chain_plddt": 0.004984825849533081,
+              "model:chain_ptm": 0.001768350601196289,
+              "model:contact_probs": 7.721745905661746e-05,
+              "model:disorder": 0.0,
+              "model:gpde": 0.004294395446777344,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0070223212242126465,
+              "model:plddt": 0.0547637939453125,
+              "model:ptm": 0.00027447938919067383,
+              "model:ranking_score": 0.005672752857208252,
+              "model:token_pair_pae": 0.059963669135260966,
+              "model:token_pair_pde": 0.00942950760637907
+            },
+            "symmetry": 0,
+            "normalized": 1.0894737101114522
+          }
+        ],
+        "status": "need_more",
+        "reason": "default_reference_unstable_or_invalid"
+      }
+    },
+    {
+      "case": "4dvw__1__1.A__1.N",
+      "condition": "msa",
+      "pairs": [
+        {
+          "distances": {
+            "protein_rmsd": 0.6504763027799783,
+            "ligand_rmsd": 0.4705284919228762,
+            "model:atom_plddt": 0.002872861141918449,
+            "model:chain_gpde": 0.0014880895614624023,
+            "model:chain_iptm": 0.0003864765167236328,
+            "model:chain_pair_gpde": 0.006003677845001221,
+            "model:chain_pair_iptm": 0.0001932382583618164,
+            "model:chain_pair_iptm_global": 0.0001932382583618164,
+            "model:chain_pair_plddt": 0.0004311501979827881,
+            "model:chain_plddt": 0.0008522570133209229,
+            "model:chain_ptm": 0.0004774928092956543,
+            "model:contact_probs": 0.00023401134920201925,
+            "model:disorder": 0.0,
+            "model:gpde": 0.0023284554481506348,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0003864765167236328,
+            "model:plddt": 0.08623504638671875,
+            "model:ptm": 0.0005169510841369629,
+            "model:ranking_score": 0.0004125833511352539,
+            "model:token_pair_pae": 0.12460671055846122,
+            "model:token_pair_pde": 0.019927720590707482
+          },
+          "symmetry": 0,
+          "normalized": 0.2352642459614381
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.5539086365157677,
+            "ligand_rmsd": 0.30780819817335764,
+            "model:atom_plddt": 0.003024309366261428,
+            "model:chain_gpde": 0.001050412654876709,
+            "model:chain_iptm": 1.1205673217773438e-05,
+            "model:chain_pair_gpde": 0.0044158101081848145,
+            "model:chain_pair_iptm": 5.602836608886719e-06,
+            "model:chain_pair_iptm_global": 5.602836608886719e-06,
+            "model:chain_pair_plddt": 0.00028640031814575195,
+            "model:chain_plddt": 0.0006226599216461182,
+            "model:chain_ptm": 0.0006990730762481689,
+            "model:contact_probs": 0.00023793691795078638,
+            "model:disorder": 0.0,
+            "model:gpde": 0.0009948313236236572,
+            "model:has_clash": 0.0,
+            "model:iptm": 1.1205673217773438e-05,
+            "model:plddt": 0.05727386474609375,
+            "model:ptm": 0.0007185935974121094,
+            "model:ranking_score": 0.00015270709991455078,
+            "model:token_pair_pae": 0.12766674439784945,
+            "model:token_pair_pde": 0.024411698086368533
+          },
+          "symmetry": 0,
+          "normalized": 0.18463621217192258
+        },
+        {
+          "distances": {
+            "protein_rmsd": 0.6015120271615861,
+            "ligand_rmsd": 0.5414501973108136,
+            "model:atom_plddt": 0.0032881233559186717,
+            "model:chain_gpde": 0.002537637948989868,
+            "model:chain_iptm": 0.0003752708435058594,
+            "model:chain_pair_gpde": 0.0015878677368164062,
+            "model:chain_pair_iptm": 0.0001876354217529297,
+            "model:chain_pair_iptm_global": 0.0001876354217529297,
+            "model:chain_pair_plddt": 0.00071755051612854,
+            "model:chain_plddt": 0.0008127689361572266,
+            "model:chain_ptm": 0.0006939470767974854,
+            "model:contact_probs": 0.00028834187471807153,
+            "model:disorder": 0.0,
+            "model:gpde": 0.003323286771774292,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0003752708435058594,
+            "model:plddt": 0.1435089111328125,
+            "model:ptm": 0.00020164251327514648,
+            "model:ranking_score": 0.0002598762512207031,
+            "model:token_pair_pae": 0.16071942130410635,
+            "model:token_pair_pde": 0.027437933902148683
+          },
+          "symmetry": 0,
+          "normalized": 0.2707250986554068
+        }
+      ],
+      "exploratory_calibration": {
+        "calls": 3,
+        "geometry_errors": [
+          [],
+          [],
+          []
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "distances": {
+              "protein_rmsd": 0.6504763027799783,
+              "ligand_rmsd": 0.4705284919228762,
+              "model:atom_plddt": 0.002872861141918449,
+              "model:chain_gpde": 0.0014880895614624023,
+              "model:chain_iptm": 0.0003864765167236328,
+              "model:chain_pair_gpde": 0.006003677845001221,
+              "model:chain_pair_iptm": 0.0001932382583618164,
+              "model:chain_pair_iptm_global": 0.0001932382583618164,
+              "model:chain_pair_plddt": 0.0004311501979827881,
+              "model:chain_plddt": 0.0008522570133209229,
+              "model:chain_ptm": 0.0004774928092956543,
+              "model:contact_probs": 0.00023401134920201925,
+              "model:disorder": 0.0,
+              "model:gpde": 0.0023284554481506348,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0003864765167236328,
+              "model:plddt": 0.08623504638671875,
+              "model:ptm": 0.0005169510841369629,
+              "model:ranking_score": 0.0004125833511352539,
+              "model:token_pair_pae": 0.12460671055846122,
+              "model:token_pair_pde": 0.019927720590707482
+            },
+            "symmetry": 0,
+            "normalized": 0.2352642459614381
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.5539086365157677,
+              "ligand_rmsd": 0.30780819817335764,
+              "model:atom_plddt": 0.003024309366261428,
+              "model:chain_gpde": 0.001050412654876709,
+              "model:chain_iptm": 1.1205673217773438e-05,
+              "model:chain_pair_gpde": 0.0044158101081848145,
+              "model:chain_pair_iptm": 5.602836608886719e-06,
+              "model:chain_pair_iptm_global": 5.602836608886719e-06,
+              "model:chain_pair_plddt": 0.00028640031814575195,
+              "model:chain_plddt": 0.0006226599216461182,
+              "model:chain_ptm": 0.0006990730762481689,
+              "model:contact_probs": 0.00023793691795078638,
+              "model:disorder": 0.0,
+              "model:gpde": 0.0009948313236236572,
+              "model:has_clash": 0.0,
+              "model:iptm": 1.1205673217773438e-05,
+              "model:plddt": 0.05727386474609375,
+              "model:ptm": 0.0007185935974121094,
+              "model:ranking_score": 0.00015270709991455078,
+              "model:token_pair_pae": 0.12766674439784945,
+              "model:token_pair_pde": 0.024411698086368533
+            },
+            "symmetry": 0,
+            "normalized": 0.18463621217192258
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "distances": {
+              "protein_rmsd": 0.6015120271615861,
+              "ligand_rmsd": 0.5414501973108136,
+              "model:atom_plddt": 0.0032881233559186717,
+              "model:chain_gpde": 0.002537637948989868,
+              "model:chain_iptm": 0.0003752708435058594,
+              "model:chain_pair_gpde": 0.0015878677368164062,
+              "model:chain_pair_iptm": 0.0001876354217529297,
+              "model:chain_pair_iptm_global": 0.0001876354217529297,
+              "model:chain_pair_plddt": 0.00071755051612854,
+              "model:chain_plddt": 0.0008127689361572266,
+              "model:chain_ptm": 0.0006939470767974854,
+              "model:contact_probs": 0.00028834187471807153,
+              "model:disorder": 0.0,
+              "model:gpde": 0.003323286771774292,
+              "model:has_clash": 0.0,
+              "model:iptm": 0.0003752708435058594,
+              "model:plddt": 0.1435089111328125,
+              "model:ptm": 0.00020164251327514648,
+              "model:ranking_score": 0.0002598762512207031,
+              "model:token_pair_pae": 0.16071942130410635,
+              "model:token_pair_pde": 0.027437933902148683
+            },
+            "symmetry": 0,
+            "normalized": 0.2707250986554068
+          }
+        ],
+        "status": "eligible",
+        "reference_indices": [
+          0,
+          1,
+          2
+        ],
+        "limits": {
+          "protein_rmsd": 1.3009526055599565,
+          "ligand_rmsd": 1.0829003946216271,
+          "model:atom_plddt": 0.05,
+          "model:chain_gpde": 1.5,
+          "model:chain_iptm": 0.05,
+          "model:chain_pair_gpde": 1.5,
+          "model:chain_pair_iptm": 0.05,
+          "model:chain_pair_iptm_global": 0.05,
+          "model:chain_pair_plddt": 0.05,
+          "model:chain_plddt": 0.05,
+          "model:chain_ptm": 0.05,
+          "model:contact_probs": 0.05,
+          "model:disorder": 0.05,
+          "model:gpde": 1.5,
+          "model:has_clash": 0.01,
+          "model:iptm": 0.05,
+          "model:plddt": 5,
+          "model:ptm": 0.05,
+          "model:ranking_score": 0.05,
+          "model:token_pair_pae": 1.5,
+          "model:token_pair_pde": 1.5
+        }
+      }
+    }
+  ]
+}

@@ -160,8 +160,12 @@ def main():
         parser.error("Fixture options cannot label a real-model campaign")
     if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
         parser.error("A real-model gate requires its corresponding validation report")
-    if args.slow_incumbent and (not args.gate or args.model_submissions != ["fast"]):
-        parser.error("The delayed-incumbent control requires a validated gate and one stock upload")
+    if args.slow_incumbent and (
+        not args.gate
+        or args.model_submissions[0] != "fast"
+        or not set(args.model_submissions) <= {"fast", "slow", "bad"}
+    ):
+        parser.error("The delayed-incumbent control needs a validated gate and stock upload first")
     gate, validation = None, None
     if args.gate:
         gate = json.loads(args.gate.read_text())
@@ -664,9 +668,19 @@ def main():
                 },
             )
             if args.slow_incumbent:
-                assert outcomes == ["promoted"], outcomes
+                by_artifact = {h["artifact"]: h for h in history}
+                expected_outcomes = {
+                    "fast": {"promoted"},
+                    "slow": {"not_faster"},
+                    "bad": {"challenger_fidelity_failed", "challenger_fidelity_inconclusive"},
+                }
+                for name in submission_names:
+                    sha = hashlib.sha256(archives[name].read_bytes()).hexdigest()
+                    actual = by_artifact[sha]["attempts"][-1]["decision"]["outcome"]
+                    assert actual in expected_outcomes[name], (name, actual)
                 current = database.state()
-                promoted = history[0]["submission"]
+                fast = hashlib.sha256(archives["fast"].read_bytes()).hexdigest()
+                promoted = by_artifact[fast]["submission"]
                 assert str(current["incumbent"]) == str(promoted)
                 assert current["generation"] == 1
             if validation:

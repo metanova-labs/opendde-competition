@@ -17,5 +17,5 @@
     }
   ],
   "verification": "All local chunk byte counts and SHA-256 hashes match the GPU archive manifest. Full extraction was not repeated.",
-  "s3_upload": "not performed; automatic approval review requires explicit payload and destination approval"
+  "s3_upload": "Completed after explicit user approval for data-only backups; server checksums and encryption verified."
 }

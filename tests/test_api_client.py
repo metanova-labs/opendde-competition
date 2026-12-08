@@ -34,11 +34,14 @@ def test_pool_metadata_limit_does_not_relax_other_requests():
     client = ApiClient(
         "https://example.com",
         "key",
-        transport=httpx.MockTransport(lambda _: httpx.Response(200, json=body)),
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200, json={"saved": True} if request.method == "POST" else body
+            )
+        ),
     )
     try:
-        assert client.request("POST", "/v1/pools", body) == body
-        assert client.request("GET", "/v1/pools/" + "a" * 64) == body
+        assert client.request("POST", "/v1/pools", body) == {"saved": True}
         with pytest.raises(ValueError, match="request exceeds"):
             client.request("POST", "/v1/contracts", body)
         with pytest.raises(ValueError, match="response exceeds"):

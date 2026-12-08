@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -48,6 +48,12 @@ def prepare(args):
             key=lambda c: (len(set(c["atom_to_token"])), c["id"]),
         )
         selected.append(group[len(group) // 2])
+    if args.msa and any(
+        not case["model_input"]["sequences"][0]["proteinChain"].get("unpairedMsa")
+        for case in selected
+    ):
+        raise ValueError("MSA timing requires frozen alignments in every selected input")
+    limits = replace(LIMITS, input_bytes=64 * 1024**2) if args.msa else LIMITS
     args.root.mkdir(parents=True, exist_ok=False)
     atomic_json(args.root / "cases.json", selected)
     packages = {}
@@ -57,7 +63,10 @@ def prepare(args):
             for name in ("main.py", "submission.json"):
                 (source / name).write_bytes((CODE / "examples/default_opendde" / name).read_bytes())
             settings = json.loads((CODE / "examples/default_opendde/settings.json").read_text())
-            atomic_json(source / "settings.json", settings | {"sample": 1, "warmup_samples": count})
+            atomic_json(
+                source / "settings.json",
+                settings | {"sample": 1, "warmup_samples": count, "use_msa": args.msa},
+            )
             packages[str(count)] = pack(source, args.root / f"warmup-{count}.tar.gz")
     orders = list(itertools.permutations((0, 1, 5)))
     case_orders = list(itertools.permutations([c["id"] for c in selected]))
@@ -82,7 +91,8 @@ def prepare(args):
             "source_cases_sha256": sha(args.cases),
             "sources": sources(),
             "packages": packages,
-            "limits": asdict(LIMITS),
+            "limits": asdict(limits),
+            "use_msa": args.msa,
             "image": args.image,
             "runs": runs,
             "target_samples": 1,
@@ -95,8 +105,7 @@ def collect(args):
     plan = json.loads((args.root / "plan.json").read_text())
     if plan["sources"] != sources() or plan["cases_sha256"] != sha(args.root / "cases.json"):
         raise ValueError("Frozen warm-up study source or inputs changed")
-    if plan["limits"] != asdict(LIMITS):
-        raise ValueError("Execution limits changed")
+    limits = Limits(**plan["limits"])
     deadline = datetime.fromisoformat(args.deadline)
     if deadline.tzinfo is None or deadline.timestamp() <= time.time():
         raise ValueError("Use a future timezone-aware collection deadline")
@@ -108,7 +117,7 @@ def collect(args):
         raise ValueError("Study requires a single exclusive GPU")
     runner = DockerRunner(
         DockerConfig(
-            plan["image"], LIMITS, gpu_uuid=gpu, assets=((args.assets, "/assets/opendde"),)
+            plan["image"], limits, gpu_uuid=gpu, assets=((args.assets, "/assets/opendde"),)
         ),
         args.root / "runtime",
     )
@@ -226,6 +235,7 @@ def main():
     prep.add_argument("root", type=Path)
     prep.add_argument("--cases", type=Path, required=True)
     prep.add_argument("--image", required=True)
+    prep.add_argument("--msa", action="store_true")
     run = commands.add_parser("collect")
     run.add_argument("root", type=Path)
     run.add_argument("--assets", type=Path, required=True)

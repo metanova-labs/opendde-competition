@@ -42,9 +42,9 @@ def samples(values, case):
 def scale_bounds(endpoint):
     if endpoint == "joint":
         return 1.0, 1.0
-    if endpoint == "protein_local":
+    if endpoint in {"protein_local", "ligand_local"}:
         return 0.05, 5.0
-    if endpoint == "protein_chirality":
+    if endpoint in {"protein_chirality", "ligand_chirality"}:
         return 0.01, 2.0
     if endpoint in {"complex", "protein", "pocket"}:
         return 0.05, 50.0
@@ -70,7 +70,9 @@ def altered(call, case, kind, rng):
     for coordinates, metrics in call:
         x = coordinates.copy()
         metrics = {key: value.copy() for key, value in metrics.items()}
-        if kind.startswith("ligand_"):
+        if kind == "ligand_noise_1":
+            x[list(case.ligand)] += rng.normal(size=(len(case.ligand), 3)) / 3**0.5
+        elif kind.startswith("ligand_"):
             x[list(case.ligand)] += [float(kind.split("_")[1]), 0, 0]
         elif kind == "protein_noise_1":
             x[list(case.receptor)] += rng.normal(size=(len(case.receptor), 3)) / 3**0.5
@@ -161,6 +163,7 @@ def main():
     parser.add_argument("--candidate-structures", type=Path)
     parser.add_argument("--minimum-spread-ratio", type=float, default=0.1)
     parser.add_argument("--individual-metrics", action="store_true")
+    parser.add_argument("--feature-version", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     if not 4 <= args.calls <= 20:
         parser.error("Use 4–20 independent calls per compared group")
@@ -199,7 +202,7 @@ def main():
         {
             "approved": False,
             "partition": "calibration",
-            "feature_version": 2,
+            "feature_version": args.feature_version,
             "paired_bootstrap": args.paired,
             "minimum_spread_ratio": args.minimum_spread_ratio,
             "individual_metric_controls": args.individual_metrics,
@@ -274,14 +277,15 @@ def main():
         alignment = Thresholds(metric_absolute={key: 1 for key in case.metric_shapes})
         anchor = calls[0][0]
         reference_features = [
-            features(call, anchor, case, alignment, version=2) for call in calls[: 8 + args.calls]
+            features(call, anchor, case, alignment, version=args.feature_version)
+            for call in calls[: 8 + args.calls]
         ]
         endpoints = [*reference_features[0], "joint"]
         policy = EquivalencePolicy(
             {key: 1 for key in endpoints},
             {key: scale_bounds(key) for key in endpoints},
             minimum_calls=args.calls,
-            feature_version=2,
+            feature_version=args.feature_version,
             paired=args.paired,
             minimum_spread_ratio=args.minimum_spread_ratio,
         )
@@ -326,6 +330,8 @@ def main():
         ]
         if args.individual_metrics:
             controls.extend("metric:" + key for key in case.metric_shapes)
+        if args.feature_version >= 3:
+            controls.append("ligand_noise_1")
         for kind in controls:
             rng = np.random.default_rng(seed)
             candidate = calls[8 + args.calls :]
@@ -334,7 +340,8 @@ def main():
             elif kind != "stock":
                 candidate = [altered(call, case, kind, rng) for call in candidate]
             candidate_features = [
-                features(call, anchor, case, alignment, version=2) for call in candidate
+                features(call, anchor, case, alignment, version=args.feature_version)
+                for call in candidate
             ]
             results = {}
             for endpoint in endpoints:

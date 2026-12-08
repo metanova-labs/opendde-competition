@@ -7,8 +7,9 @@ from types import SimpleNamespace
 import pytest
 
 
+@pytest.mark.parametrize("feature_version", (2, 3))
 def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evidence(
-    tmp_path, case, monkeypatch
+    tmp_path, case, monkeypatch, feature_version
 ):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
     validation = importlib.import_module("validate_equivalence")
@@ -33,12 +34,14 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
         "joint",
         "model:confidence",
     ]
+    if feature_version == 3:
+        endpoints.extend(("ligand_local", "ligand_chirality"))
     gate = {
         "policy": {
             "margins": dict.fromkeys(endpoints, 0.5),
             "scale_bounds": dict.fromkeys(endpoints, [1, 1]),
             "paired": True,
-            "feature_version": 2,
+            "feature_version": feature_version,
             "minimum_spread_ratio": 0.1,
         },
         "timing": {
@@ -70,6 +73,7 @@ def test_validation_freezes_policy_pairs_and_refuses_incomplete_or_changed_evide
     assert plan["collection"] == "fresh-stock-containers-v1"
     assert plan["batch_size"] == 4
     assert "metric:confidence" in plan["controls"]
+    assert ("ligand_noise_1" in plan["controls"]) == (feature_version == 3)
     collection = importlib.import_module("validation_runs")
     assignments = {}
     for _, _, _, challenge in collection.jobs(plan, [case.from_dict(row) for row in rows]):

@@ -301,6 +301,65 @@ def test_different_chemical_defects_and_severity_cannot_cancel(output, challenge
         assert result["endpoints"]["chemistry"]["status"] == "fail"
 
 
+def test_local_ligand_damage_cannot_hide_behind_an_existing_worse_bond(output, challenge, case):
+    from opendde_competition.equivalence import features
+
+    baseline = validate_output(output, challenge)[case.id]
+    for coordinates, _ in baseline:
+        coordinates[5] = coordinates[4] + [10, 0, 0]
+    changed = copy.deepcopy(baseline)
+    for coordinates, _ in changed:
+        coordinates[6] = coordinates[4] + [0, 5, 0]
+    original = features(baseline, baseline[0], case, Thresholds(), version=3)
+    damaged = features(changed, baseline[0], case, Thresholds(), version=3)
+    assert np.array_equal(original["chemistry"], damaged["chemistry"])
+    assert not np.allclose(original["ligand_local"], damaged["ligand_local"])
+    legacy = features(baseline, baseline[0], case, Thresholds(), version=2)
+    assert set(original) - set(legacy) == {"ligand_local", "ligand_chirality"}
+    for key in legacy:
+        np.testing.assert_array_equal(original[key], legacy[key])
+    names = set(original) - set(policy().margins)
+    settings = replace(
+        policy(),
+        feature_version=3,
+        paired=True,
+        margins=policy().margins | dict.fromkeys(names, 0.15),
+        scale_bounds=policy().scale_bounds | dict.fromkeys(names, (0.01, 5)),
+    )
+    report = compare_calls(
+        [baseline] * 4, [baseline] * 8, [changed] * 8, case, settings, Thresholds()
+    )
+    assert report["endpoints"]["ligand_local"]["status"] == "fail"
+
+
+def test_ligand_local_geometry_is_rigid_invariant_and_chirality_sensitive(output, case):
+    from opendde_competition.equivalence import features
+
+    case = replace(
+        case,
+        atoms=(*case.atoms, "L:4:N"),
+        elements=(*case.elements, "N"),
+        ligand=(*case.ligand, 7),
+        permutations=(tuple(range(8)),),
+        bonds=(*case.bonds, (4, 7, 0.8, 1.8)),
+        chirality=((4, 5, 6, 7, 1),),
+    )
+    x = np.array(output["predictions"][case.id][0]["coordinates"] + [[3, 3, 4]], dtype=float)
+    sample = (x, {"confidence": np.array(0.8)})
+    original = features([sample] * 2, sample, case, Thresholds(), version=3)
+    shifted = x.copy()
+    shifted[list(case.ligand)] = shifted[list(case.ligand)] @ np.array(
+        [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    ) + [20, -10, 3]
+    moved = features([(shifted, sample[1])] * 2, sample, case, Thresholds(), version=3)
+    for key in ("ligand_local", "ligand_chirality"):
+        np.testing.assert_allclose(original[key], moved[key])
+    shifted[list(case.ligand)] *= [-1, 1, 1]
+    mirrored = features([(shifted, sample[1])] * 2, sample, case, Thresholds(), version=3)
+    np.testing.assert_allclose(original["ligand_local"], mirrored["ligand_local"])
+    np.testing.assert_allclose(original["ligand_chirality"], -mirrored["ligand_chirality"])
+
+
 @pytest.mark.parametrize(
     "field,value", [("minimum_calls", True), ("calibration_calls", 8.0), ("bootstrap", 1999.0)]
 )

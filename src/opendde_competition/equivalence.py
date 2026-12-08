@@ -25,7 +25,7 @@ class EquivalencePolicy:
     minimum_spread_ratio: float = 0
 
     def __post_init__(self):
-        if type(self.feature_version) is not int or self.feature_version not in (1, 2):
+        if type(self.feature_version) is not int or self.feature_version not in (1, 2, 3):
             raise ValueError("Unsupported ensemble feature version")
         if type(self.paired) is not bool:
             raise ValueError("Paired resampling must be explicit")
@@ -95,12 +95,42 @@ def local_indices(atoms, receptor):
     return tuple(pairs), tuple(centers)
 
 
+@lru_cache(maxsize=16)
+def ligand_indices(bonds, ligand):
+    neighbors = {atom: set() for atom in ligand}
+    pairs = set()
+    for a, b, *_ in bonds:
+        if a in neighbors and b in neighbors:
+            neighbors[a].add(b)
+            neighbors[b].add(a)
+            pairs.add(tuple(sorted((a, b))))
+    for group in neighbors.values():
+        pairs.update(combinations(sorted(group), 2))
+    return tuple(sorted(pairs))
+
+
+def local_geometry(coordinates, pairs, centers):
+    distances = (
+        np.linalg.norm(
+            coordinates[np.asarray(pairs)[:, 0]] - coordinates[np.asarray(pairs)[:, 1]], axis=1
+        )
+        if pairs
+        else np.zeros(1)
+    )
+    if not centers:
+        return distances, np.zeros(1)
+    x = coordinates[np.asarray(centers)]
+    vectors = x[:, 1:] - x[:, :1]
+    normalized = vectors / np.maximum(np.linalg.norm(vectors, axis=2, keepdims=True), 1e-12)
+    return distances, np.linalg.det(normalized)
+
+
 def features(samples, anchor, case, alignment_limits, version=1):
     if len(samples) < 2:
         raise ValueError("Ensemble fidelity requires at least two samples per call")
     result = {}
     for sample in samples:
-        if version == 2:
+        if version >= 2:
             candidates = [
                 (p, aligned(sample[0][list(p)], anchor[0], case.receptor))
                 for p in case.permutations
@@ -138,25 +168,17 @@ def features(samples, anchor, case, alignment_limits, version=1):
                 ]
             ),
         } | permuted_metrics(sample, case, permutation)
-        if version == 2:
+        if version >= 2:
             pairs, centers = local_indices(case.atoms, case.receptor)
-            values["protein_local"] = (
-                np.linalg.norm(
-                    coordinates[np.asarray(pairs)[:, 0]] - coordinates[np.asarray(pairs)[:, 1]],
-                    axis=1,
-                )
-                if pairs
-                else np.zeros(1)
+            values["protein_local"], values["protein_chirality"] = local_geometry(
+                coordinates, pairs, centers
             )
-            if centers:
-                x = coordinates[np.asarray(centers)]
-                vectors = x[:, 1:] - x[:, :1]
-                normalized = vectors / np.maximum(
-                    np.linalg.norm(vectors, axis=2, keepdims=True), 1e-12
-                )
-                values["protein_chirality"] = np.linalg.det(normalized)
-            else:
-                values["protein_chirality"] = np.zeros(1)
+        if version >= 3:
+            pairs = ligand_indices(case.bonds, case.ligand)
+            centers = tuple(row[:4] for row in case.chirality if set(row[:4]) <= set(case.ligand))
+            values["ligand_local"], values["ligand_chirality"] = local_geometry(
+                coordinates, pairs, centers
+            )
         for endpoint, value in values.items():
             result.setdefault(endpoint, []).append(value)
     result = {key: np.stack(value) for key, value in result.items()}
@@ -303,7 +325,7 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
             kernel,
             len(reference),
             policy,
-            np.random.default_rng(seed) if policy.feature_version == 2 else rng,
+            np.random.default_rng(seed) if policy.feature_version >= 2 else rng,
         )
         status = (
             "inconclusive"
@@ -326,7 +348,7 @@ def compare_calls(calibration, reference, candidate, case, policy, alignment_lim
                 kernel,
                 len(reference),
                 policy,
-                np.random.default_rng(seed) if policy.feature_version == 2 else rng,
+                np.random.default_rng(seed) if policy.feature_version >= 2 else rng,
             )
             if reference_supported and (status == "pass" or spread["status"] == "fail"):
                 status = spread["status"]

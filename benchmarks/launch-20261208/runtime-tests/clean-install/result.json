@@ -1,0 +1,7 @@
+{
+  "install_passed": true,
+  "tests_passed": true,
+  "lint_passed": true,
+  "lock_sha256": "c3443e25a9d0bd6eab28f3c183926c50db01feef916d77bab6213ce08f7b7cdd",
+  "scope": "Fresh .venv from the frozen lock, including the research and AWS dependencies required by the complete test suite"
+}

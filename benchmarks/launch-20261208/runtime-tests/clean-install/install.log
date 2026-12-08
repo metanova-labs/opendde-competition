@@ -1,0 +1,46 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+   Building opendde-competition @ file:///workspace/release-code-v31/opendde-competition
+Downloading botocore (16.7MiB)
+Downloading ruff (10.2MiB)
+ Downloaded ruff
+      Built opendde-competition @ file:///workspace/release-code-v31/opendde-competition
+ Downloaded botocore
+Prepared 4 packages in 1.21s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 33 packages in 907ms
+ + anyio==4.16.0
+ + biopython==1.88
+ + boto3==1.44.18
+ + botocore==1.44.18
+ + certifi==2026.11.20
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + gemmi==0.7.5
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.21
+ + iniconfig==2.3.1
+ + jmespath==1.1.0
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.5.5
+ + opendde-competition==0.1.0 (from file:///workspace/release-code-v31/opendde-competition)
+ + packaging==26.4
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==2.9.0.post0
+ + rdkit==2025.9.6
+ + ruff==0.17.6
+ + s3transfer==0.19.3
+ + scipy==1.18.1
+ + six==1.17.0
+ + typing-extensions==4.16.0
+ + urllib3==2.8.0

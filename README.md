@@ -19,9 +19,9 @@ The expanded work prepared a [4,091-case complex pool](benchmarks/pool-20261204/
 Use a dedicated persistent Docker-capable GPU host with fresh containers for each execution. The [optional disposable-worker guide](docs/disposable-workers.md) records the earlier EC2 alternative; it is not a prerequisite for this workflow. Current upload-to-decision evidence is in [the staging report](benchmarks/e2e-20261207/README.md).
 
 ```sh
-uv sync --frozen --group dev
-uv run pytest -q
-uv run ruff check src tests scripts examples
+uv sync --frozen --group dev --group research --extra aws
+uv run --no-sync pytest -q
+uv run --no-sync ruff check src tests scripts examples
 ```
 
 Docker tests require an explicitly enabled isolated Linux worker. The ordinary test command skips them if `CONTEST_DOCKER_IMAGE` is unset. Real inference uses the pinned adapter in `examples/default_opendde`; `examples/mock_submission` is synthetic and only tests orchestration.

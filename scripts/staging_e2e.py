@@ -17,6 +17,7 @@ import sys
 import threading
 import time
 import uuid
+from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -27,6 +28,7 @@ import uvicorn
 from opendde_competition_api.app import create_app
 from opendde_competition_api.beacon import SubstrateBeacon
 from opendde_competition_api.database import Database
+from opendde_competition_api.models import repetition_count
 from opendde_competition_api.storage import ObjectStore
 from psycopg import sql
 from substrateinterface import Keypair
@@ -40,6 +42,32 @@ from opendde_competition.equivalence import EquivalencePolicy
 from opendde_competition.fidelity import Thresholds
 from opendde_competition.pool import register_pool
 from opendde_competition.runner import DockerConfig, DockerRunner, Limits
+
+
+def verify_completed_runs(history, specification):
+    expected = {
+        role: repetition_count(specification, role)
+        for role in ("reference", "incumbent", "challenger")
+    }
+    for evaluation in history:
+        if evaluation["state"] != "finished":
+            continue
+        attempt = evaluation["attempts"][-1]
+        runs, executions = attempt["runs"], attempt["executions"]
+        if (
+            Counter(r["role"] for r in runs) != expected
+            or len(executions) != sum(expected.values())
+            or {r["execution"] for r in runs} != {e["id"] for e in executions}
+            or not all(e["cleaned_at"] for e in executions)
+            or not all(
+                r["status"] == "succeeded" and r["output"] and r["assessment"] and r["measurements"]
+                for r in runs
+            )
+            or not {"speed", "fidelity_passed"} <= attempt["decision"]["result"].keys()
+        ):
+            raise ValueError(
+                "Acceptance requires every planned prediction, assessment and verified cleanup"
+            )
 
 
 @contextmanager
@@ -602,6 +630,7 @@ def main():
                 assert sorted(outcomes) == sorted(
                     ["promoted", "not_faster", "challenger_fidelity_failed"]
                 ), outcomes
+            verify_completed_runs(history, specification)
             atomic_json(
                 evidence / "result.json",
                 {

@@ -1,0 +1,15 @@
+{
+  "scope": "Replay of a completed staging history with deliberate evidence omissions; not new inference",
+  "campaign": "fixture-9cd21a6dec88",
+  "complete_history_accepted": true,
+  "incomplete_evidence_rejected": [
+    "missing_run",
+    "missing_cleanup",
+    "failed_prediction",
+    "missing_assessment",
+    "missing_decision_metrics"
+  ],
+  "source_sha256": "fe8dacba43aad3fc12c29c0e370af4b0ef20204888635a4165510bfdd4d3d7d4",
+  "check_sha256": "108106070dd4a4e1b89eafa41d89d61c0aa14e78fd175078cb5f111efa05942d",
+  "history_sha256": "d89543cba59036dbb32e9457903ae22e1e0aed84b8249695fbf9c479ca2e16dc"
+}

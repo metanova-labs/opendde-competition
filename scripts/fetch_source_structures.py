@@ -5,7 +5,9 @@ import io
 import json
 import os
 import re
+import shutil
 import tempfile
+import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -94,6 +96,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("candidates", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--maximum-cache-bytes", type=int)
+    parser.add_argument("--minimum-free-bytes", type=int, default=0)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = json.loads(args.candidates.read_text())
@@ -120,10 +124,37 @@ def main():
         filename = f"{row['entry_pdb_id'].lower()}_v{row['source_mmcif_major_revision']}-{row['source_mmcif_minor_revision']}.cif.gz"
         return previous.get(filename)
 
+    lock, stopped = threading.Lock(), threading.Event()
+    sizes = {p.name: p.stat().st_size for p in args.output.glob("*.cif.gz")}
+    occupied = sum(sizes.values())
+
+    def bounded(group):
+        nonlocal occupied
+        row = group[0]
+        with lock:
+            if (
+                stopped.is_set()
+                or shutil.disk_usage(args.output).free < args.minimum_free_bytes + 100 * 1024**2
+                or (
+                    args.maximum_cache_bytes is not None
+                    and occupied + 100 * 1024**2 > args.maximum_cache_bytes
+                )
+            ):
+                stopped.set()
+                return {
+                    "system_id": row["system_id"],
+                    "status": "failed",
+                    "errors": [{"error": "Frozen source-cache or free-disk bound reached"}],
+                }
+        result = fetch(row, args.output, cached(row))
+        if result["status"] == "verified":
+            with lock:
+                occupied += result["bytes"] - sizes.get(result["path"], 0)
+                sizes[result["path"]] = result["bytes"]
+        return result
+
     with ThreadPoolExecutor(max_workers=4) as pool:
-        unique = list(
-            pool.map(lambda group: fetch(group[0], args.output, cached(group[0])), groups.values())
-        )
+        unique = list(pool.map(bounded, groups.values()))
     by_system = {
         row["system_id"]: result | {"system_id": row["system_id"]}
         for group, result in zip(groups.values(), unique, strict=True)

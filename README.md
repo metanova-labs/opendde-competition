@@ -1,8 +1,8 @@
 # OpenDDE Competition
 
-Private Meta Nova Labs workspace for a submission-triggered inference-speed competition with fidelity to organizer-controlled default OpenDDE.
+A submission-triggered inference-speed competition with fidelity to organizer-controlled default OpenDDE.
 
-The scaffold runs: immutable package ingestion, a durable queue, fresh hidden batches, external timing, restricted Docker execution, reference fidelity, incumbent promotion, recovery, and a continuously polling API worker. It has been exercised on a rented A100 with actual stock OpenDDE predictions and deliberately adversarial test submissions.
+The evaluator runs: immutable package ingestion, a durable queue, fresh hidden batches, external timing, restricted Docker execution, reference fidelity, incumbent promotion, recovery, and a continuously polling API worker. It has been exercised on a rented A100 with actual stock OpenDDE predictions and deliberately adversarial test submissions.
 
 **Competitive promotion remains disabled by default.** The initial protein-ligand repeatability campaign found that stock OpenDDE can disagree substantially with itself. Its proposed fidelity limits failed held-out repeat comparisons. This repository does not contain an approved production calibration or a live submission-service connection.
 
@@ -10,7 +10,7 @@ Participants may change any implementation detail, weights, precision, sampling,
 
 The [submission protocol](docs/submission-protocol.md) defines the entrypoint, readiness handshake, externally timed interval and complete prediction outputs. Version 2 supports bounded compact arrays for full confidence matrices.
 
-Start with the [measured validation report](docs/validation.md), then the [architecture](docs/architecture.md), [security boundaries](docs/security.md), and [operating guide](docs/operations.md). The [requirements](docs/requirements.md) and [acceptance evidence](docs/acceptance.md) preserve scope and remaining work.
+Start with the [current upload-to-decision evidence](benchmarks/e2e-20261207/README.md) and [reference-variance study](benchmarks/variance-20261207/README.md), then the [architecture](docs/architecture.md), [security boundaries](docs/security.md), and [operating guide](docs/operations.md). The [requirements](docs/requirements.md) and [acceptance evidence](docs/acceptance.md) preserve scope and remaining work.
 
 The [API-backed coordinator](docs/api-worker.md) connects to the separate PostgreSQL/object-store service and persists each run before assessment. The original local SQLite controller remains a development fixture.
 

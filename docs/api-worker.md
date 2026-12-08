@@ -38,6 +38,8 @@ opendde-worker once --config /etc/opendde/worker.json
 opendde-worker serve --config /etc/opendde/worker.json
 ```
 
+The profile includes the observed GPU model, UUID, driver, memory, compute mode, power limit and application clocks. Changing these requires runtime requalification; a driver update cannot silently reuse a scientific acceptance bound only to an unchanged device UUID.
+
 Use the API's [`public-block-v2` selection contract](https://github.com/metanova-labs/opendde-competition-api/blob/codex/end-to-end/docs/public-block-draw.md). The worker prepares the fixed future block receipt, waits for finality, and replays the resulting selection. No publication executable or signer is needed. Legacy anchored contracts still accept an explicit `publication_command`.
 
 ## Execution and recovery

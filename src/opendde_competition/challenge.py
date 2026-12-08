@@ -158,7 +158,11 @@ class Challenge:
             raise ValueError("Unsupported output protocol version")
         if not self.cases or len({c.id for c in self.cases}) != len(self.cases):
             raise ValueError("Challenge cases must be nonempty and unique")
-        if not 2 <= self.samples <= 20 or len(self.seeds) != len(self.cases):
+        if (
+            type(self.samples) is not int
+            or not 1 <= self.samples <= 20
+            or len(self.seeds) != len(self.cases)
+        ):
             raise ValueError("Invalid sampling contract")
 
     def payload(self):

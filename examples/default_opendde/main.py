@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 protocol = os.fdopen(os.dup(sys.stdout.fileno()), "w", buffering=1)
@@ -43,6 +44,10 @@ def identities(atoms):
 
 def main():
     settings = json.loads(Path("/submission/settings.json").read_text())
+    warmup_samples = settings.pop("warmup_samples", settings["sample"])
+    if type(warmup_samples) is not int or warmup_samples not in (0, 1, 5):
+        raise ValueError("Unsupported public warm-up sample count")
+    started = time.perf_counter()
     checkpoint = Path("/assets/opendde/checkpoint/opendde_v2.pt")
     with checkpoint.open("rb") as stream:
         if (
@@ -50,28 +55,53 @@ def main():
             != "7befb64c6007abc3c76bad105e9bb9ab44130eab937e82b85d4f65d4662fe492"
         ):
             raise ValueError("Wrong reference checkpoint")
+    checkpoint_seconds = time.perf_counter() - started
     config = build_predict_config(
         out_dir="/tmp/predictions", load_checkpoint_path=str(checkpoint), **settings
     )
     with opendde_kernel_inference_context(config):
+        started = time.perf_counter()
         runner = InferenceRunner(config)
-        runner.run_jobs(
-            [
-                {
-                    "name": "public_warmup",
-                    "modelSeeds": [101],
-                    "sequences": [
-                        {
-                            "proteinChain": {
-                                "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
-                                "count": 1,
-                            }
-                        }
-                    ],
-                }
-            ]
-        )
         torch.cuda.synchronize()
+        loading_seconds = time.perf_counter() - started
+        started = time.perf_counter()
+        if warmup_samples:
+            runner.configs.sample_diffusion.N_sample = warmup_samples
+            runner.run_jobs(
+                [
+                    {
+                        "name": "public_warmup",
+                        "modelSeeds": [101],
+                        "sequences": [
+                            {
+                                "proteinChain": {
+                                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+                                    "count": 1,
+                                }
+                            }
+                        ],
+                    }
+                ]
+            )
+        torch.cuda.synchronize()
+        warmup_seconds = time.perf_counter() - started
+        runner.configs.sample_diffusion.N_sample = settings["sample"]
+        if runner.model.configs.sample_diffusion.N_sample != settings["sample"]:
+            raise ValueError("Target sample count did not update")
+        print(
+            json.dumps(
+                {
+                    "event": "opendde_prepare",
+                    "checkpoint_seconds": checkpoint_seconds,
+                    "loading_seconds": loading_seconds,
+                    "warmup_seconds": warmup_seconds,
+                    "warmup_samples": warmup_samples,
+                    "target_samples": settings["sample"],
+                }
+            ),
+            file=sys.stderr,
+            flush=True,
+        )
         print(json.dumps({"type": "ready", "schema": 1}), file=protocol, flush=True)
         challenge = json.loads(sys.stdin.readline())
         if challenge["samples"] != settings["sample"]:
@@ -108,8 +138,21 @@ def main():
 
         runner.dumper.dump = capture
         for job in challenge["jobs"]:
+            started = time.perf_counter()
             model_input = dict(job["input"]) | {"name": job["id"], "modelSeeds": [job["seed"]]}
             runner.run_jobs([model_input])
+            torch.cuda.synchronize()
+            print(
+                json.dumps(
+                    {
+                        "event": "opendde_job",
+                        "case": job["id"],
+                        "seconds": time.perf_counter() - started,
+                    }
+                ),
+                file=sys.stderr,
+                flush=True,
+            )
         torch.cuda.synchronize()
         output = {
             "schema": challenge["schema"],

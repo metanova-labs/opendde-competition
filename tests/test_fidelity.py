@@ -9,6 +9,18 @@ from opendde_competition.fidelity import Thresholds, compare, pair_metrics, vali
 from opendde_competition.worker import measurements
 
 
+def test_one_prediction_contract_validates_exactly_one_output(output, challenge):
+    single = replace(challenge, samples=1)
+    candidate = copy.deepcopy(output)
+    candidate["predictions"]["case-a"] = candidate["predictions"]["case-a"][:1]
+    assert len(validate_output(candidate, single)["case-a"]) == 1
+    with pytest.raises(ValueError, match="ensemble size"):
+        validate_output(output, single)
+    for count in (0, True, 1.5, 21):
+        with pytest.raises(ValueError, match="sampling contract"):
+            replace(challenge, samples=count)
+
+
 def test_rigid_alignment_symmetry_and_sample_order(output, challenge):
     candidate = copy.deepcopy(output)
     rotation = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])

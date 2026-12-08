@@ -731,7 +731,12 @@ def main():
                 )
                 atomic_json(evidence / "recovery-events.json", recovery_events)
             deadline = time.monotonic() + (
-                (2700 * expected if single else 21600 * specification["timing"]["repeats"] / 8)
+                expected
+                * sum(
+                    repetition_count(specification, role)
+                    for role in ("reference", "incumbent", "challenger")
+                )
+                * (limits.setup_seconds + limits.prediction_seconds + 60)
                 if args.model_panel
                 else 600
             )

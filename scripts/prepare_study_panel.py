@@ -177,12 +177,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--jsonl", action="store_true")
     args = parser.parse_args()
     root = args.root
     output = args.output or root
     output.mkdir(parents=True, exist_ok=True)
-    native_report = json.loads((root / "native.json").read_text())
-    native = {row["system_id"]: row for row in native_report["prepared"]}
+    native_report = json.loads(
+        (root / ("native.report.json" if args.jsonl else "native.json")).read_text()
+    )
+    native = {} if args.jsonl else {row["system_id"]: row for row in native_report["prepared"]}
     cases, truth, failures = [], [], list(native_report["failures"])
     config = build_predict_config(
         out_dir="/tmp/study",
@@ -193,27 +196,55 @@ def main():
         device="cpu",
     )
     featurizer = InferenceFeaturizer(config)
-    for row in json.loads((root / "study-candidates.json").read_text()):
-        if row["system_id"] not in native:
-            continue
-        try:
-            case, reference = prepare(row, native[row["system_id"]], featurizer)
-            cases.append(case)
-            truth.append(reference)
-        except Exception as error:
-            failures.append(
-                {"system_id": row["system_id"], "reason": f"{type(error).__name__}: {error}"}
-            )
-    for name, data in [("cases.json", cases), ("experimental.json", truth)]:
-        (output / name).write_text(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n")
+    candidates = {
+        r["system_id"]: r for r in json.loads((root / "study-candidates.json").read_text())
+    }
+
+    def natives():
+        if args.jsonl:
+            with (root / "native.jsonl").open() as stream:
+                for line in stream:
+                    yield json.loads(line)
+        else:
+            yield from native.values()
+
+    suffix, count = ("jsonl" if args.jsonl else "json"), 0
+    with (
+        (output / f"cases.{suffix}").open("w") as case_stream,
+        (output / f"experimental.{suffix}").open("w") as truth_stream,
+    ):
+        for observed in natives():
+            row = candidates[observed["system_id"]]
+            try:
+                case, reference = prepare(row, observed, featurizer)
+                encoded_case = json.dumps(case, separators=(",", ":"), allow_nan=False) + "\n"
+                encoded_truth = json.dumps(reference, separators=(",", ":"), allow_nan=False) + "\n"
+            except Exception as error:
+                failures.append(
+                    {"system_id": row["system_id"], "reason": f"{type(error).__name__}: {error}"}
+                )
+                continue
+            if args.jsonl:
+                case_stream.write(encoded_case)
+                truth_stream.write(encoded_truth)
+            else:
+                cases.append(case)
+                truth.append(reference)
+            count += 1
+        if not args.jsonl:
+            case_stream.write(json.dumps(cases, separators=(",", ":"), allow_nan=False) + "\n")
+            truth_stream.write(json.dumps(truth, separators=(",", ":"), allow_nan=False) + "\n")
+
+    def sha(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
     report = {
-        "prepared": len(cases),
+        "prepared": count,
         "failures": failures,
         "rdkit_version": rdkit.__version__,
-        "case_sha256": hashlib.sha256((output / "cases.json").read_bytes()).hexdigest(),
-        "experimental_sha256": hashlib.sha256(
-            (output / "experimental.json").read_bytes()
-        ).hexdigest(),
+        "case_sha256": sha(output / f"cases.{suffix}"),
+        "experimental_sha256": sha(output / f"experimental.{suffix}"),
         "chemical_bounds_status": "covalent radius bounds are provisional diagnostics, not approved fidelity limits",
     }
     (output / "preparation.json").write_text(json.dumps(report, indent=2) + "\n")

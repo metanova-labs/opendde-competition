@@ -2,6 +2,8 @@
 
 `single-structure-v1` implements the revised launch direction. Its numerical policy is still a research candidate; an approved contract must bind a passing validation report. Earlier ensemble contracts remain replayable and are not silently converted.
 
+The organizer default retains stock five-sample generation and returns the highest `ranking_score` answer, breaking ties by original sample index. It uses frozen public alignments and no mandatory prediction warm-up. Native coordinates and chemistry never select that answer. Competitors may compute one answer directly. The [sample-count diagnostic](../benchmarks/launch-20261208/sample-count/README.md) explains this choice and its limits.
+
 The future-block draw selects a candidate batch, including reserves, from the frozen pool. The competitor workload contains half that count, rounded down, with at least one case per workload stratum. In original draw order, select the first eligible case in each stratum, then fill the remaining places with the first remaining eligible cases. No discretionary redraw is allowed.
 
 Launch contracts use the versioned `sha256-balanced-v2` draw: independently shuffle every stratum and its case order using domain-separated streams from the committed future-block hash, then draw in round-robin stratum order. Counts differ by at most one, so every size group receives reserves. The complete chosen batch is then shuffled as before. A stratum must contain enough cases for the maximum declared draw. Historical `sha256-stratified-v1` receipts retain their original algorithm and replay unchanged. Balance is a workload choice; it does not guarantee reference eligibility.

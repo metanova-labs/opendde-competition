@@ -42,10 +42,13 @@ def main():
     parser.add_argument("--command-file", type=Path)
     parser.add_argument("--local", type=Path)
     parser.add_argument("--remote")
+    parser.add_argument("--transfer-timeout", type=int, default=120)
     parser.add_argument("--until")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--detach", action="store_true")
     args = parser.parse_args()
+    if not 1 <= args.transfer_timeout <= 1800:
+        parser.error("--transfer-timeout must be between 1 and 1800 seconds")
     ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
     if args.action in {"preview", "rent"} and not KEY.exists():
         subprocess.run(
@@ -282,7 +285,7 @@ def main():
             )
         )
     elif args.action == "upload":
-        client.upload(pod, local=str(args.local), remote=args.remote, timeout=120)
+        client.upload(pod, local=str(args.local), remote=args.remote, timeout=args.transfer_timeout)
         print("Uploaded test artifact")
     elif args.action == "download":
         client.download(pod, remote=args.remote, local=str(args.local))

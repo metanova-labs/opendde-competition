@@ -75,13 +75,18 @@ def prepare(args):
         raise ValueError("A frozen single-answer gate is required")
     rows = json.loads(args.cases.read_text())
     selection = json.loads(args.selection.read_text())
-    expected = {r["system_id"] for r in selection if r["partition"] == "validation"}
+    entries = selection["cases"] if isinstance(selection, dict) else selection
+    expected = {r["system_id"] for r in entries if r["partition"] == "validation"}
     if (
         len(expected) != 72
         or {r["id"] for r in rows} != expected
         or Counter(r["stratum"] for r in rows) != dict.fromkeys(("small", "medium", "large"), 24)
     ):
         raise ValueError("Use all 72 reserved validation cases, without substitutions")
+    if isinstance(selection, dict):
+        definitions = {r["system_id"]: r["definition_sha256"] for r in entries}
+        if any(digest(row) != definitions[row["id"]] for row in rows):
+            raise ValueError("Validation inputs differ from the frozen release-pool selection")
     cases = {row["id"]: Case.from_dict(row) for row in rows}
     if any(set(case.metric_shapes) != set(policy.metric_mae) for case in cases.values()):
         raise ValueError("Every required output needs a declared tolerance")
@@ -132,6 +137,7 @@ def prepare(args):
             raise ValueError("Frozen validation batch exceeds its input bound")
     args.root.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(args.cases, args.root / "cases.json")
+    shutil.copyfile(args.selection, args.root / "selection.json")
     atomic_json(args.root / "gate.json", gate)
     packages = {}
     for name, path in (("reference", args.reference), ("replay", args.replay)):
@@ -145,6 +151,9 @@ def prepare(args):
             "purpose": "Untouched validation. Do not refit policy or acceptance criteria after opening predictions. All targets, failures and exclusions are retained.",
             "cases_sha256": checksum(args.cases),
             "selection_sha256": checksum(args.selection),
+            "pool_sha256": selection["pool_sha256"]
+            if isinstance(selection, dict)
+            else checksum(args.cases),
             "gate_sha256": digest(gate),
             "sources": sources(),
             "numerical_environment": numerical_environment(),
@@ -168,6 +177,7 @@ def analyze(args):
         or plan["gate_sha256"] != digest(gate)
         or plan["criteria"] != CRITERIA
         or checksum(root / "cases.json") != plan["cases_sha256"]
+        or checksum(root / "selection.json") != plan["selection_sha256"]
         or json.loads((root / "complete.json").read_text())
         != {"runs": len(plan["runs"]), "plan_sha256": digest(plan)}
     ):
@@ -282,7 +292,7 @@ def analyze(args):
         "analysis_sources": sources(),
         "numerical_environment": numerical_environment(),
         "reference_archive_sha256": plan["packages"]["reference"],
-        "pool_sha256": plan["cases_sha256"],
+        "pool_sha256": plan["pool_sha256"],
         "runtime": json.loads((root / "environment.json").read_text()),
         "native_sha256": checksum(args.native),
         "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Native agreement is reported, never used to remove a failed replay. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",

@@ -378,10 +378,18 @@ def main():
                 settings = source / "settings.json"
                 atomic_json(settings, json.loads(settings.read_text()) | {"step": 20})
             if name == "slow":
+                text = program.read_text()
+                if text.count("challenge = json.loads(sys.stdin.readline())") != 1 or text.count(
+                    "        output = {"
+                ) != 1:
+                    raise ValueError("The delayed control no longer matches the stock adapter")
                 program.write_text(
-                    program.read_text().replace(
+                    text.replace(
                         "challenge = json.loads(sys.stdin.readline())",
-                        'challenge = json.loads(sys.stdin.readline())\n        __import__("time").sleep(30)',
+                        'challenge = json.loads(sys.stdin.readline())\n        _staging_started = __import__("time").perf_counter()',
+                    ).replace(
+                        "        output = {",
+                        '        __import__("time").sleep(max(30, (__import__("time").perf_counter() - _staging_started) * 0.5))\n        output = {',
                     )
                 )
             if name == "bad":
@@ -565,7 +573,7 @@ def main():
             initial_incumbent = {
                 "submission": str(sid),
                 "artifact": delayed,
-                "scope": "Test-only initial incumbent: stock model plus 30 seconds of input-dependent sleep. Reference unchanged; not an optimization result.",
+                "scope": "Test-only initial incumbent: stock model plus at least 30 seconds or half its input-dependent job-processing time in sleep, whichever is larger. Reference unchanged; not an optimization result.",
             }
             atomic_json(evidence / "initial-incumbent.json", initial_incumbent)
             approve_test_package(str(sid), delayed)
@@ -805,7 +813,7 @@ def main():
                     "submission_controls": {
                         name: {
                             "fast": "unchanged stock model",
-                            "slow": "stock model with 30 seconds of input-dependent delay",
+                            "slow": "stock model with input-dependent delay of at least 30 seconds or half its job-processing time, whichever is larger",
                             "bad": "stock with a 20 angstrom ligand shift",
                             "steps20": "20 instead of 200 diffusion steps; changed-compute comparison, not assumed biologically worse",
                         }[name]

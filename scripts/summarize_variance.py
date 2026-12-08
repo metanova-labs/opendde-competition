@@ -54,6 +54,9 @@ def main():
         "feature_version": args.feature_version,
         "analysis": analysis_provenance(),
         "protocol_sha256": hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
+        "experimental_source_sha256": hashlib.sha256(args.native.read_bytes()).hexdigest()
+        if args.native
+        else None,
         "analysis_sha256": {
             name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
             for name in ("summarize_variance.py", "analyze_equivalence.py", "analyze_study.py")

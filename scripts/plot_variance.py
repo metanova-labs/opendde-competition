@@ -127,6 +127,56 @@ def main():
     fig.savefig(args.output / "variance-decomposition.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    if all(len(c.get("experimental", [])) == n for c in cases):
+        experimental = [
+            {
+                "case": c["id"],
+                "call": index,
+                **{key: float(np.median([sample[key] for sample in call])) for key in call[0]},
+            }
+            for c in cases
+            for index, call in enumerate(c["experimental"])
+        ]
+        fig, ax = plt.subplots(figsize=(14, 6), layout="constrained")
+        for offset, endpoint, label, color in (
+            (-0.18, "observed_protein_rmsd", "Observed protein atoms", "#2877a8"),
+            (0.18, "ligand_rmsd", "Ligand", "#e39635"),
+        ):
+            values = np.array(
+                [[r[endpoint] for r in experimental if r["case"] == c["id"]] for c in cases]
+            )
+            low, median, high = np.quantile(values, [0.05, 0.5, 0.95], axis=1)
+            ax.errorbar(
+                x + offset,
+                median,
+                yerr=[median - low, high - median],
+                fmt="o",
+                capsize=3,
+                label=label,
+                color=color,
+            )
+        ax.set(
+            xticks=x,
+            xticklabels=labels,
+            ylabel="RMSD to experimental structure (Å)",
+            title="Stock repeatability does not establish experimental accuracy\n" + context,
+        )
+        ax.tick_params(axis="x", labelrotation=65)
+        ax.legend()
+        ax.text(
+            0,
+            -0.40,
+            "Points: median of each call's five-sample median error. Whiskers: 5th–95th percentile across calls, not confidence intervals.\nAlignment uses experimentally observed receptor atoms; unresolved atoms are excluded. Allowed symmetry minimizes ligand error.\nNo MSA, templates or pocket guidance. Descriptive only: this is not an additional competition gate.",
+            transform=ax.transAxes,
+            fontsize=9,
+        )
+        fig.savefig(args.output / "experimental-context.png", dpi=160, bbox_inches="tight")
+        plt.close(fig)
+        with (args.output / "experimental-call-medians.csv").open("w") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(experimental[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(experimental)
+
     rows = [
         {
             "case": c["id"],
@@ -156,6 +206,10 @@ def main():
         "uncertainty": "descriptive figures, not confidence intervals or fidelity acceptance limits",
         "coordinate_scope": report["coordinate_scope"],
         "feature_version": report.get("feature_version", 1),
+        "experimental_source_sha256": report.get("experimental_source_sha256"),
+        "experimental_aggregation": "median of five sample errors within each call, then median and 5th–95th percentiles across calls; observed receptor atoms and allowed ligand symmetry"
+        if all(len(c.get("experimental", [])) == n for c in cases)
+        else None,
         "inputs": "one protein chain plus CCD ligand; stock v2 bf16, 10 cycles, 200 steps; no MSA, templates or site guidance",
     }
     (args.output / "provenance.json").write_text(json.dumps(metadata, indent=2) + "\n")

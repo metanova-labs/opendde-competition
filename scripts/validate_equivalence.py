@@ -22,6 +22,7 @@ from opendde_competition.engine import Policy, speed_decision
 from opendde_competition.equivalence import EquivalencePolicy, compare_calls
 from opendde_competition.fidelity import Thresholds, validate_output
 from opendde_competition.runner import DockerRunner
+from opendde_competition.worker import ApiEvaluator
 
 CONTROLS = ("stock", "ligand_20", "protein_noise_1", "confidence", "collapse", "cached_call")
 CRITERIA = {
@@ -41,6 +42,7 @@ def sources():
         collect,
         DockerRunner,
         speed_decision,
+        ApiEvaluator,
     )
     paths = {Path(inspect.getfile(f)) for f in functions} | {Path(__file__)}
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}

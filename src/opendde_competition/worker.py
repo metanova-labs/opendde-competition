@@ -7,7 +7,7 @@ import tempfile
 import threading
 import time
 import uuid
-from dataclasses import asdict, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import httpx
@@ -19,6 +19,43 @@ from .engine import Policy, speed_decision
 from .equivalence import EquivalencePolicy, compare_calls
 from .fidelity import Thresholds, compare, validate_output
 from .runner import InfrastructureUnavailable, Quarantined, RunFailure
+
+
+@dataclass(frozen=True)
+class SavedRun:
+    path: Path
+    sha256: str
+    prediction_seconds: float
+    setup_seconds: float
+
+    @property
+    def output(self):
+        raw = self.path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != self.sha256:
+            raise ValueError("Saved prediction changed before scoring")
+        return loads(raw)
+
+    def samples(self, case, challenge):
+        output = self.output
+        output["predictions"] = {case.id: output["predictions"][case.id]}
+        single = replace(
+            challenge, cases=(case,), seeds=(challenge.seeds[challenge.cases.index(case)],)
+        )
+        return validate_output(output, single)[case.id]
+
+
+def execution_order(repeats, calibration_calls, reverse):
+    for repeat in range(calibration_calls):
+        yield "reference", repeat
+    for repeat in range(repeats):
+        pair = [("incumbent", repeat), ("challenger", repeat)]
+        if (repeat + reverse) % 2:
+            pair.reverse()
+        reference = ("reference", calibration_calls + repeat)
+        yield from [reference, *pair] if repeat % 2 == 0 else [*pair, reference]
+    if calibration_calls:
+        for repeat in range(calibration_calls + repeats, calibration_calls + repeats + 2):
+            yield "reference", repeat
 
 
 class LeaseGuard:
@@ -407,7 +444,7 @@ class ApiEvaluator:
                 "log": self.api.upload(path, "log", job),
                 "provenance": execution.get("provenance", {}),
             }
-        return self.call(job, "runs", record)
+        return self.call(job, "runs", record) | {"output_sha256": record.get("output")}
 
     def execute(self, job, role, repeat, artifact_sha, challenge, directory, guard):
         local = directory / f"{repeat}-{role}"
@@ -469,7 +506,14 @@ class ApiEvaluator:
             raise Quarantined("Execution cleanup remains unconfirmed")
         if failure:
             raise failure
-        return run, saved["id"], local
+        path = local / "output.json"
+        retained = SavedRun(
+            path,
+            saved["output_sha256"],
+            run.prediction_seconds,
+            run.setup_seconds,
+        )
+        return retained, saved["id"], local
 
     def evaluate(self, job, directory):
         specification = job["contract"]["specification"]
@@ -518,29 +562,27 @@ class ApiEvaluator:
             role = "reference"
             result = {"competitive": job["contract"]["approved"], "promoted": False, "order": order}
             try:
-                reference_repeats = policy.repeats + (
-                    equivalence.calibration_calls + 2 if statistical else 0
+                schedule = execution_order(
+                    policy.repeats,
+                    equivalence.calibration_calls if statistical else 0,
+                    selected["initial_timing_reverse"],
                 )
-                for repeat in range(reference_repeats):
-                    pair = ["incumbent", "challenger"] if repeat < policy.repeats else []
-                    if (repeat + selected["initial_timing_reverse"]) % 2:
-                        pair.reverse()
-                    for role in ["reference", *pair] if repeat % 2 == 0 else [*pair, "reference"]:
-                        guard.require()
-                        order.append({"role": role, "repeat": repeat})
-                        runs[role].append(
-                            self.execute(
-                                job,
-                                role,
-                                repeat,
-                                roles[role],
-                                self.replicate(challenge, role, repeat, policy.repeats, equivalence)
-                                if statistical
-                                else challenge,
-                                directory,
-                                guard,
-                            )
+                for role, repeat in schedule:
+                    guard.require()
+                    order.append({"role": role, "repeat": repeat})
+                    runs[role].append(
+                        self.execute(
+                            job,
+                            role,
+                            repeat,
+                            roles[role],
+                            self.replicate(challenge, role, repeat, policy.repeats, equivalence)
+                            if statistical
+                            else challenge,
+                            directory,
+                            guard,
                         )
+                    )
                 if statistical:
                     assessments = self.assess_ensembles(
                         job, runs, challenge, equivalence, thresholds, guard
@@ -634,13 +676,7 @@ class ApiEvaluator:
         return replace(challenge, seeds=seeds)
 
     def assess_ensembles(self, job, runs, challenge, policy, alignment, guard):
-        checked = {
-            role: [validate_output(run.output, challenge) for run, _, _ in values]
-            for role, values in runs.items()
-        }
         n = policy.calibration_calls
-        calibration = checked["reference"][:n]
-        reference = checked["reference"][n:-2]
         diagnostic = compare(
             runs["reference"][-1][0].output,
             runs["reference"][-2][0].output,
@@ -660,22 +696,28 @@ class ApiEvaluator:
                 "diagnostic_scope": "Descriptive only; no fixed-coordinate gate is applied",
             }
         }
-        for role in ("incumbent", "challenger"):
-            cases = {}
-            for case in challenge.cases:
+        results |= {role: {"cases": {}} for role in ("incumbent", "challenger")}
+        for case in challenge.cases:
+            stock = [run.samples(case, challenge) for run, _, _ in runs["reference"][:-2]]
+            for role in ("incumbent", "challenger"):
                 guard.require()
                 seed = int.from_bytes(
                     hashlib.sha256(f"{challenge.nonce}:{case.id}".encode()).digest()[:8], "big"
                 )
-                cases[case.id] = compare_calls(
-                    [v[case.id] for v in calibration],
-                    [v[case.id] for v in reference],
-                    [v[case.id] for v in checked[role]],
+                candidate = [run.samples(case, challenge) for run, _, _ in runs[role]]
+                results[role]["cases"][case.id] = compare_calls(
+                    stock[:n],
+                    stock[n:],
+                    candidate,
                     case,
                     policy,
                     alignment,
                     seed,
                 )
+                del candidate
+            del stock
+        for role in ("incumbent", "challenger"):
+            cases = results[role]["cases"]
             statuses = [value["status"] for value in cases.values()]
             results[role] = {
                 "status": "fail"

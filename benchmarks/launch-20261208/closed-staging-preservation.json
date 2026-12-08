@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "237fe5781c5aa989a7b911d45d3dcfe7960bbbeca43301ae6855334026e894a6",
+  "archive_bytes": 252947663,
+  "raw_bytes": 418077521,
+  "files": 834,
+  "campaigns": 36,
+  "private_local_preservation_only": true,
+  "verified_at": "2026-12-08T23:47:03.150423+00:00",
+  "all_members_verified": true,
+  "archive_path": "artifacts/e2e-20261207/closed-staging-preservation/private-closed-staging.tar.gz",
+  "inventory_sha256": "4826e6952566aaf22b8b0b31de8325d77649eba3aa6d9807dd85d343f7347888",
+  "excluded_active_campaign": "model-bb7ef721bc7c"
+}

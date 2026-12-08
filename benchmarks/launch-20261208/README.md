@@ -14,6 +14,8 @@ The authoritative execution scope is [docs/launch-plan.md](../../docs/launch-pla
 
 The later [billing checkpoint](billing-progress.json) retains that distinction while validation runs. A [read-only AWS cleanup recheck](aws-cleanup-recheck.json) confirmed no remaining nonterminated instances, tagged disks/snapshots, recorded worker images/snapshots or billable capacity reservations in the two retired test campaigns. The earlier $35 AWS allocation remains a reserve, not a claimed settled charge.
 
+A [verified private local archive](closed-staging-preservation.json) preserves 834 saved files from 36 closed staging evidence folders, including their existing test-database backups, logs and organizer test packages. Every member was checked against its original SHA-256 without extraction. This archive is separate from research S3; the active final rehearsal and any unsaved live test-database state remain outside this checkpoint and must be preserved before host cleanup.
+
 ## Existing evidence retained
 
 | Evidence | Location | Interpretation |

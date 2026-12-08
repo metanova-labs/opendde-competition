@@ -5,7 +5,13 @@ import numpy as np
 import pytest
 
 from opendde_competition.fidelity import validate_output
-from opendde_competition.single import SinglePolicy, assess, calibrate
+from opendde_competition.single import (
+    SinglePolicy,
+    assess,
+    calibrate,
+    qualified_cases,
+    speed_decision,
+)
 
 
 @pytest.fixture
@@ -117,3 +123,23 @@ def test_partial_calibration_and_missing_endpoint_policy_rejected(case, samples,
         calibrate(samples, case, replace(policy, metric_mae={"wrong": (0.1, 0.2)}))
     with pytest.raises(ValueError, match="finite cap"):
         replace(policy, ligand_rmsd=(1, float("inf")))
+
+
+def test_fixed_reserve_order_preserves_each_stratum_and_never_redraws():
+    jobs = [{"id": str(i), "stratum": "large" if i == 5 else "small"} for i in range(6)]
+    eligible = {str(i): i not in (0, 3) for i in range(6)}
+    assert qualified_cases(jobs, eligible) == ["1", "2", "5"]
+    with pytest.raises(ValueError, match="stratum"):
+        qualified_cases(jobs, eligible | {"5": False})
+    with pytest.raises(ValueError, match="Insufficient"):
+        qualified_cases(jobs, eligible | {"1": False, "2": False})
+
+
+def test_one_trial_timing_does_not_claim_competitor_variance():
+    timing = {"relative_margin": 0.1, "absolute_margin": 1, "maximum_cv": 0.1}
+    result = speed_decision(8, 10, [20, 20, 20], timing)
+    assert result["faster"] and result["competitor_timing_cv"] is None
+    assert not speed_decision(9, 10, [20, 20, 20], timing)["faster"]
+    assert not speed_decision(8, 10, [20, 30, 20], timing)["stable"]
+    with pytest.raises(ValueError):
+        speed_decision(float("nan"), 10, [20, 20, 20], timing)

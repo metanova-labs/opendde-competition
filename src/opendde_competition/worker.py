@@ -458,6 +458,7 @@ class ApiEvaluator:
                 "executor": self.runner.profile,
                 "package": artifact_sha,
                 "challenge": challenge.sha256,
+                "cases": [case.id for case in challenge.cases],
             },
         }
         atomic_json(local / "execution.json", execution)
@@ -523,16 +524,25 @@ class ApiEvaluator:
             raise ValueError("Worker runtime differs from the frozen competition contract")
         scoring = specification.get("evaluator", {})
         statistical = scoring.get("name") == "ensemble-equivalence-v1"
-        if scoring.get("name") not in {"fixed-thresholds-v1", "ensemble-equivalence-v1"}:
+        single = scoring.get("name") == "single-structure-v1"
+        if scoring.get("name") not in {
+            "fixed-thresholds-v1",
+            "ensemble-equivalence-v1",
+            "single-structure-v1",
+        }:
             raise ValueError("Unsupported evaluator contract")
-        thresholds = Thresholds(**scoring["thresholds"])
+        thresholds = Thresholds(**scoring["thresholds"]) if not single else None
         equivalence = EquivalencePolicy(**scoring["policy"]) if statistical else None
         timing = specification["timing"]
-        policy = Policy(
-            timing["repeats"],
-            timing["relative_margin"],
-            timing["absolute_margin"],
-            timing["maximum_cv"],
+        policy = (
+            None
+            if single
+            else Policy(
+                timing["repeats"],
+                timing["relative_margin"],
+                timing["absolute_margin"],
+                timing["maximum_cv"],
+            )
         )
         roles = {
             "reference": job["contract"]["reference"],
@@ -557,6 +567,12 @@ class ApiEvaluator:
                         },
                     )
             challenge, selected = self.draw(job, directory, guard)
+            if single:
+                from .single_worker import evaluate
+
+                result = evaluate(self, job, directory, challenge, selected, roles, guard)
+                guard.require()
+                return self.finish(job, directory, result)
             runs = {role: [] for role in roles}
             order = []
             role = "reference"

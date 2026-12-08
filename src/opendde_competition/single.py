@@ -1,6 +1,7 @@
 """Single-structure agreement with bounded, default-only reference calibration."""
 
 import itertools
+import statistics
 from dataclasses import dataclass
 from math import isfinite
 
@@ -148,4 +149,49 @@ def assess(candidate, reference, calibration, case, policy):
         "match": best,
         "limits": limits,
         "failures": [key for key, value in best["distances"].items() if value > limits[key]],
+    }
+
+
+def qualified_cases(jobs, eligible):
+    if set(eligible) != {job["id"] for job in jobs} or any(
+        type(v) is not bool for v in eligible.values()
+    ):
+        raise ValueError("Eligibility must cover every drawn case")
+    strata = sorted({job["stratum"] for job in jobs})
+    target = max(len(strata), len(jobs) // 2)
+    chosen = set()
+    for stratum in strata:
+        first = next((j["id"] for j in jobs if j["stratum"] == stratum and eligible[j["id"]]), None)
+        if first is None:
+            raise ValueError("Reference eligibility does not cover every workload stratum")
+        chosen.add(first)
+    for job in jobs:
+        if len(chosen) >= target:
+            break
+        if eligible[job["id"]]:
+            chosen.add(job["id"])
+    if len(chosen) < target:
+        raise ValueError("Insufficient eligible reference cases in the fixed draw")
+    return [job["id"] for job in jobs if job["id"] in chosen]
+
+
+def speed_decision(challenger, incumbent, reference, timing):
+    if len(reference) != 3 or any(
+        type(t) not in (float, int) or not isfinite(t) or t <= 0
+        for t in (challenger, incumbent, *reference)
+    ):
+        raise ValueError("Positive observed times and three matched default calls are required")
+    cv = statistics.stdev(reference) / statistics.mean(reference)
+    margin = max(timing["absolute_margin"], incumbent * timing["relative_margin"])
+    stable = cv <= timing["maximum_cv"]
+    return {
+        "faster": stable and incumbent - challenger > margin,
+        "stable": stable,
+        "reference_timing_cv": cv,
+        "competitor_timing_cv": None,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "challenger_seconds": challenger,
+        "incumbent_seconds": incumbent,
+        "speedup": incumbent / challenger,
+        "required_improvement_seconds": margin,
     }

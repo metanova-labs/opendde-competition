@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "e5f9e1d1d3ca6ff5e3423dc35e437d24c43907061bc163826afda4ed4de5c2aa",
+  "commits": {
+    "opendde-competition": "ff884ec73cff20c7d2b4a3f14adf794f3740be22",
+    "opendde-competition-api": "1243036e2f45a7d1814c1024b61493501d6a82cb",
+    "submission-api": "e7d226c6ba3f54230ea6ce2dd006a2642d993b17"
+  }
+}

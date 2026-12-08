@@ -1,0 +1,104 @@
+........................................................................ [ 37%]
+...........................................................EEEEEEE...... [ 74%]
+.................................................                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[null] _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[rigid_transform] _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[reverse_samples] _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+_ ERROR at setup of test_translation_and_bond_corruption_have_declared_magnitudes _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+__ ERROR at setup of test_noise_is_replayable_and_does_not_change_confidence ___
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+_ ERROR at setup of test_confidence_corruption_is_scaled_clipped_and_independent _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+_ ERROR at setup of test_ensemble_collapse_copies_complete_samples_and_loses_diversity _
+tests/test_perturbation_analysis.py:16: in plan
+    return analysis.read_json(
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v14/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+=========================== short test summary info ============================
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[null]
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[rigid_transform]
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[reverse_samples]
+ERROR tests/test_perturbation_analysis.py::test_translation_and_bond_corruption_have_declared_magnitudes
+ERROR tests/test_perturbation_analysis.py::test_noise_is_replayable_and_does_not_change_confidence
+ERROR tests/test_perturbation_analysis.py::test_confidence_corruption_is_scaled_clipped_and_independent
+ERROR tests/test_perturbation_analysis.py::test_ensemble_collapse_copies_complete_samples_and_loses_diversity
+186 passed, 1 skipped, 7 errors in 15.70s

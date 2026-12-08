@@ -40,13 +40,9 @@ The eight non-reference calls are compared to the first stock ensemble. Each plo
 
 ## Current regression checks
 
-- Submission branch: nine PostgreSQL/signature tests and 60 legacy credit checks passed.
-- Competition API: 83 tests passed, 19 opt-in tests skipped, with PostgreSQL and evaluator integration enabled.
-- Evaluator: 148 tests passed, six Docker opt-in tests skipped locally.
+The latest complete Linux evaluator run passed **197 tests with no skips**, including six real Docker boundary checks and the research comparison tests. The competition API passed **109 tests with three explicit opt-in skips**, using PostgreSQL, verified-TLS MinIO, scoped storage permissions, evaluator integration and backup/restore. The submission image passed **11 competition/upload tests and 60 legacy credit checks**. Counts describe separate invocations and are not additive.
 
-Counts refer to these particular invocations; overlapping suites must not be added together. Current [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
-
-The separate Linux service invocation passed 99 tests and explicitly skipped three opt-in tests. It exercised PostgreSQL, verified-TLS object storage, scoped storage credentials, restricted database permissions, evaluator integration and backup/restore. Six real Docker boundary tests also passed. [Logs and source fingerprints](service-checks/) preserve exactly what was run; overlapping counts are not additive. Real GPU abuse/cleanup acceptance will be repeated after scientific collection releases the GPU.
+[Exact source identities, logs and earlier test-bundle failures](service-regression-v16/README.md) are retained. These checks do not approve the scientific policy. Real GPU abuse/cleanup acceptance is queued after scientific collection releases the GPU. The [budget reserve](budget.json) includes prior testing and the full unreconciled prior cloud envelope.
 
 ## Recovery rerun with current reference assessment
 

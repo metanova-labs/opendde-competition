@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "benchmarks/launch-20261208/validation/results/report.json": "5aa3a9c2955715b6d9e8b89380d8bfbc838f9aeb8b9d2f5648628e3681f3e4fe",
+    "benchmarks/launch-20261208/validation/gate.json": "491a42de817a780c3441367f981649108ff93dfc10b099c496f6a2fe205e0744"
+  },
+  "source_sha256": "f180ec82916988d1e96275683be869a29d3cd4cecfe1021825aad30d900832af",
+  "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. Native accuracy is a separate diagnostic."
+}

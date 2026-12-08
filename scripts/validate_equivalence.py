@@ -61,6 +61,37 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256):
         raise ValueError("Acceptance does not bind the current gate, code, model, pool and runtime")
 
 
+def outcome_rates(outcomes, timing):
+    def rate(successes, total):
+        return {
+            "count": successes,
+            "total": total,
+            "fraction": successes / total,
+            "binomial_95_interval": list(binomtest(successes, total).proportion_ci()),
+        }
+
+    total = len(outcomes)
+    controls = {}
+    for kind in outcomes[0]["controls"]:
+        counts = Counter(row["controls"][kind] for row in outcomes)
+        controls[kind] = {
+            status: rate(counts[status], total) for status in ("pass", "fail", "inconclusive")
+        } | {"blocked": rate(total - counts["pass"], total)}
+    passed = {row["case"] for row in outcomes if row["controls"]["stock"] == "pass"}
+    batches = timing["controls"]
+    return {
+        "scope": "Descriptive binomial intervals over this fixed panel; not simultaneous guarantees or independent perturbation trials",
+        "per_control": controls,
+        "stock_batch_pass": rate(
+            sum(set(batch["cases"]) <= passed for batch in batches), len(batches)
+        ),
+        "stable_timing": rate(sum(batch["stable"] for batch in batches), len(batches)),
+        "unchanged_speed_qualification": rate(
+            sum(batch["faster"] for batch in batches), len(batches)
+        ),
+    }
+
+
 def prepare(args):
     partition = getattr(args, "partition", "validation")
     gate = read_json(args.gate)
@@ -269,6 +300,7 @@ def assess(args):
             "execution": read_json(args.root / "complete.json"),
             "cases": outcomes,
             "counts": counts,
+            "outcome_rates": outcome_rates(outcomes, timing),
             "criteria": plan["criteria"],
             "stock_pass_interval": list(
                 binomtest(counts["stock"].get("pass", 0), len(cases)).proportion_ci()

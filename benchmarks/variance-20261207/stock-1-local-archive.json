@@ -1,0 +1,21 @@
+{
+  "session": "stock-1",
+  "independent_calls": 384,
+  "structures": 1920,
+  "storage": "local verified archive; remote source retained",
+  "complete_archive_bytes": 1783336960,
+  "parts": [
+    {
+      "name": "archive.part0000",
+      "sha256": "52d1c5b0edcd200e7bcc68b419fb9d05cf894047dfa5c7f17feeec4ba3781f40",
+      "bytes": 1073741824
+    },
+    {
+      "name": "archive.part0001",
+      "sha256": "47c0a80e0c3daa39d7903df3f45ab7b308076a1fa4b37c16418ecb4d856c4535",
+      "bytes": 709595136
+    }
+  ],
+  "verification": "All local chunk byte counts and SHA-256 hashes match the GPU archive manifest. Full extraction was not repeated.",
+  "s3_upload": "not performed; automatic approval review requires explicit payload and destination approval"
+}

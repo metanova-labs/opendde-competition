@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-08T03:15:48.298047+00:00",
+  "scope": "Isolated loopback staging only; existing private key reused; no active API campaign interrupted",
+  "old_certificate_sha256": "57cf2fbcd3dd1218ea24c84041d8c8422de0d8f92223f08b20625117c28dafc1",
+  "new_certificate_sha256": "0f58e292f5e8868efa9f0f61cbe8290141e3db054173c4803fc6e89d4655f3a9",
+  "certificate_dates": [
+    "notBefore=Dec  8 03:15:46 2026 GMT",
+    "notAfter=Dec 15 03:15:46 2026 GMT"
+  ],
+  "verified_https_health": 200,
+  "authenticated_bucket_listing": true,
+  "bucket_count": 9
+}

@@ -1,0 +1,37 @@
+{
+  "analyses": [
+    {
+      "analysis": "paired-8-v3",
+      "cases": 24,
+      "scope_written": 1796700586.06227,
+      "last_case_written": 1796701202.4876554,
+      "elapsed_seconds": 616.4253854751587
+    },
+    {
+      "analysis": "paired-12-v3",
+      "cases": 24,
+      "scope_written": 1796700586.2812643,
+      "last_case_written": 1796701540.690218,
+      "elapsed_seconds": 954.408953666687
+    },
+    {
+      "analysis": "paired-16-v3",
+      "cases": 24,
+      "scope_written": 1796701203.667626,
+      "last_case_written": 1796702506.3555434,
+      "elapsed_seconds": 1302.687917470932
+    },
+    {
+      "analysis": "paired-20-v3",
+      "cases": 24,
+      "scope_written": 1796701541.9141874,
+      "last_case_written": 1796703103.5576558,
+      "elapsed_seconds": 1561.6434683799744
+    }
+  ],
+  "resources": {
+    "affinity_cpus": 14,
+    "cpu.max": "1300000 100000",
+    "memory.max": "94489280512"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "release": "2026-09",
+  "source_manifest_sha256": "3537e0d8324fb712279ec9d64d7b0dbfc3969d46a83195926a5625d1f8610196",
+  "filters": [
+    [
+      "single_protein_single_ligand",
+      "system_receptor_type='protein' AND system_num_protein_chains=1 AND system_num_ligand_chains=1 AND len(system_protein_chains_asym_id)=1"
+    ],
+    [
+      "noncovalent_small_molecule",
+      "ligand_is_proper IS TRUE AND ligand_is_ion IS FALSE AND ligand_is_artifact IS FALSE AND ligand_is_invalid IS FALSE AND ligand_is_covalent IS FALSE AND system_num_covalent_ligands=0 AND ligand__is_multi_residue IS FALSE"
+    ],
+    [
+      "bounded_workload",
+      "chain_length BETWEEN 50 AND 600 AND ligand_num_heavy_atoms BETWEEN 8 AND 100"
+    ],
+    [
+      "standard_complete_sequence",
+      "regexp_full_match(chain_sequence,'[ACDEFGHIKLMNPQRSTVWY]+') AND coalesce(len(chain_modified_residues),0)=0 AND chain_num_unresolved_residues<=0.05*chain_length"
+    ],
+    [
+      "resolved_ligand",
+      "ligand_num_unresolved_heavy_atoms=0 AND ligand_resolved_stereo_matches_template IS TRUE AND ligand_num_interacting_residues>=3"
+    ],
+    [
+      "identified_chemistry_and_clusters",
+      "ligand_ccd_code IS NOT NULL AND ligand_smiles IS NOT NULL AND protein_cluster IS NOT NULL AND ligand_cluster IS NOT NULL"
+    ]
+  ],
+  "stages": [
+    {
+      "ligand_rows": 1076340,
+      "systems": 611929,
+      "pdb_entries": 141761,
+      "protein_sequences": 63233,
+      "ligand_smiles": 64220,
+      "protein_clusters": 18376,
+      "ligand_clusters": 18740,
+      "stage": "unfiltered"
+    },
+    {
+      "ligand_rows": 279100,
+      "systems": 279100,
+      "pdb_entries": 73360,
+      "protein_sequences": 34912,
+      "ligand_smiles": 32864,
+      "protein_clusters": 11897,
+      "ligand_clusters": 12229,
+      "stage": "single_protein_single_ligand"
+    },
+    {
+      "ligand_rows": 115028,
+      "systems": 115028,
+      "pdb_entries": 49732,
+      "protein_sequences": 22429,
+      "ligand_smiles": 22317,
+      "protein_clusters": 8373,
+      "ligand_clusters": 11068,
+      "stage": "noncovalent_small_molecule"
+    },
+    {
+      "ligand_rows": 95918,
+      "systems": 95918,
+      "pdb_entries": 42775,
+      "protein_sequences": 19003,
+      "ligand_smiles": 20508,
+      "protein_clusters": 6970,
+      "ligand_clusters": 10164,
+      "stage": "bounded_workload"
+    },
+    {
+      "ligand_rows": 49241,
+      "systems": 49241,
+      "pdb_entries": 22365,
+      "protein_sequences": 10248,
+      "ligand_smiles": 10862,
+      "protein_clusters": 4192,
+      "ligand_clusters": 5848,
+      "stage": "standard_complete_sequence"
+    },
+    {
+      "ligand_rows": 27881,
+      "systems": 27881,
+      "pdb_entries": 15056,
+      "protein_sequences": 7042,
+      "ligand_smiles": 8107,
+      "protein_clusters": 2975,
+      "ligand_clusters": 4416,
+      "stage": "resolved_ligand"
+    },
+    {
+      "ligand_rows": 27881,
+      "systems": 27881,
+      "pdb_entries": 15056,
+      "protein_sequences": 7042,
+      "ligand_smiles": 8107,
+      "protein_clusters": 2975,
+      "ligand_clusters": 4416,
+      "stage": "identified_chemistry_and_clusters"
+    }
+  ],
+  "deduplicated_candidates": 13463,
+  "pool_sha256": "2bf8348fce851c88b7e8aa43ca9fb380d9dd4e44a64bf657195c8f5953978eef",
+  "strata": {
+    "large": 5591,
+    "medium": 5523,
+    "small": 2349
+  },
+  "status": "metadata candidates; model preparation and source structure verification pending"
+}

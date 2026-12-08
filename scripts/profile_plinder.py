@@ -46,8 +46,18 @@ def main():
         description="Profile a pinned PLINDER release before preparing model inputs"
     )
     parser.add_argument("root", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--omit-experimental-quality", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
+    output = args.output.resolve() if args.output else root
+    if args.output:
+        output.mkdir(parents=True, exist_ok=False)
+    filters = [
+        (name, condition)
+        for name, condition in FILTERS
+        if not (args.omit_experimental_quality and name == "experimental_quality")
+    ]
     manifest = json.loads((root / "manifest.json").read_text())
     for item in manifest:
         path = root / item["path"]
@@ -57,7 +67,14 @@ def main():
             checksum = hashlib.file_digest(stream, "sha256").hexdigest()
         if checksum != item["sha256"]:
             raise ValueError("Dataset file does not match the pinned source manifest")
-    db = duckdb.connect()
+    db = duckdb.connect(
+        config={
+            "memory_limit": "4GB",
+            "threads": 2,
+            "temp_directory": str(output / ".spill"),
+            "max_temp_directory_size": "2GB",
+        }
+    )
     for view, name in {
         "annotation": "annotation_table",
         "entries": "entry_metadata",
@@ -82,7 +99,7 @@ def main():
         LEFT JOIN ligands l ON l.ligand_id=a.ligand_id
     """)
     stages, predicates = [], []
-    for name, condition in [("unfiltered", "TRUE"), *FILTERS]:
+    for name, condition in [("unfiltered", "TRUE"), *filters]:
         predicates.append(condition)
         row = db.sql(
             "SELECT count(*) AS ligand_rows,count(DISTINCT system_id) AS systems,count(DISTINCT entry_pdb_id) AS pdb_entries,count(DISTINCT chain_sequence) AS protein_sequences,count(DISTINCT ligand_smiles) AS ligand_smiles,count(DISTINCT protein_cluster) AS protein_clusters,count(DISTINCT ligand_cluster) AS ligand_clusters FROM joined WHERE "
@@ -119,11 +136,11 @@ def main():
         .to_arrow_table()
         .to_pylist()
     )
-    (root / "eligible.json").write_bytes(canonical(pool) + b"\n")
+    (output / "eligible.json").write_bytes(canonical(pool) + b"\n")
     profile = {
         "release": "2026-09",
         "source_manifest_sha256": hashlib.sha256(canonical(manifest)).hexdigest(),
-        "filters": FILTERS,
+        "filters": filters,
         "stages": stages,
         "deduplicated_candidates": len(pool),
         "pool_sha256": hashlib.sha256(canonical(pool)).hexdigest(),
@@ -134,7 +151,7 @@ def main():
         ),
         "status": "metadata candidates; model preparation and source structure verification pending",
     }
-    (root / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
+    (output / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
     print(json.dumps(profile, indent=2))
 
 

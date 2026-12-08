@@ -5,6 +5,7 @@ import httpx
 
 from .api import ApiError, ApiUnavailable
 from .codec import atomic_json
+from .fidelity import validate_output
 from .runner import InfrastructureUnavailable, Quarantined
 from .single import SinglePolicy, assess, calibrate, qualified_cases, speed_decision
 
@@ -64,8 +65,9 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
         for repeat in range(5):
             batch = subset(challenge, ids, repeat)
             run = execute("reference", repeat, batch)
+            samples = validate_output(run.output, batch)
             for case in batch.cases:
-                references[case.id].append(run.samples(case, batch)[0])
+                references[case.id].append(samples[case.id][0])
             if repeat not in (2, 4):
                 continue
             for case in batch.cases:
@@ -112,10 +114,11 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
         passes = {}
         for role in order:
             run = execute(role, 0, batch)
+            samples = validate_output(run.output, batch)
             checks, measurements = {}, []
             for case in batch.cases:
                 check = assess(
-                    run.samples(case, batch)[0],
+                    samples[case.id][0],
                     references[case.id],
                     calibration[case.id],
                     case,

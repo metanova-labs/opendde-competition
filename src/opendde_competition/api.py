@@ -88,7 +88,7 @@ class ApiClient:
 
     def request(self, method, path, value=None, *, headers=None, retry=True, timeout=15):
         self._path(path)
-        limit = (8 if re.fullmatch(r"/v1/pools(?:/[0-9a-f]{64})?", path) else 2) * 1024**2
+        limit = (8 if method == "POST" and path == "/v1/pools" else 2) * 1024**2
         content = dumps(value) if value is not None else None
         if content is not None and len(content) > limit:
             raise ValueError("API JSON request exceeds limit")
@@ -104,7 +104,7 @@ class ApiClient:
                 body = bytearray()
                 for chunk in response.iter_bytes():
                     body.extend(chunk)
-                    if len(body) > limit:
+                    if len(body) > 2 * 1024**2:
                         raise ValueError("API JSON response exceeds limit")
                 self._status(response, body)
                 return loads(body)

@@ -8,6 +8,8 @@ The feature-version-3 gate file contains explicit exploratory placeholders; it c
 
 Collection and analysis scripts accompany the plan. The 72 cluster-separated holdout targets remain reserved until the final policy is selected and frozen. This file records the planned experiment, not completed acceptance.
 
+Collection [started at 04:13:40 UTC on December 8](timing-start.json), after all paired CPU analyses and their off-host preservation completed. The [observed runtime](environment.json) records the image, resource limits and GPU configuration. Initial batches returned complete predictions with verified cleanup; the full collection and its assessment are still pending.
+
 Before any inference began, the waiting launcher was [stopped and sequenced after the paired CPU analyses](cpu-sequencing.json). The current [collection launcher](collect-after-analysis.sh) verifies all four paired analyses are complete and no analysis process remains before starting timed collection. This prevents organizer analysis load from contaminating timing calibration. It does not change the frozen protocol, case selection, seeds or policy. The original launcher is retained as historical evidence.
 
 A subsequent [pre-inference launcher update](analysis-preservation-sequencing.json) also packages the completed analysis reports and waits for their checksum-verified local preservation. Report compression and transfer therefore finish before timed GPU collection. The scientific source, prepared protocol and execution schedule remain unchanged.

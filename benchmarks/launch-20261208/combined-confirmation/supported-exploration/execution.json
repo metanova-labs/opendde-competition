@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-09T13:09:32.301486+00:00",
+  "source_sha256": "ae64d2d04606fb1b5edc13ac26b0739d98066cac3dcc55b68253203719ff30ed",
+  "scope": "CPU-only assessment of saved predictions, no inference or policy change",
+  "stages": [
+    {
+      "study": "confirmation",
+      "exit_code": 0
+    },
+    {
+      "study": "v3",
+      "exit_code": 0
+    },
+    {
+      "study": "v2",
+      "exit_code": 0
+    },
+    {
+      "study": "v1",
+      "exit_code": 0
+    }
+  ],
+  "complete": true,
+  "finished_at": "2026-12-09T13:12:19.192351+00:00"
+}

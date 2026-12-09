@@ -414,5 +414,11 @@
         }
       ]
     }
-  ]
+  ],
+  "time_breakdown_seconds": {
+    "input_to_exit": 2816.184730147943,
+    "preparation": 197.9891415219754,
+    "other_orchestration": 152.32637933008164,
+    "analysis": 236.793093
+  }
 }

@@ -27,5 +27,11 @@
       },
       "within_2A_distinct_competitor_cases": 10
     }
+  },
+  "frozen_report_hashes_verified_against_private_backup": {
+    "combined-confirmation/history.json": "db9c98b821b4c078aec4186fd8358f130e3507df8246e35eab5c80995075ea75",
+    "combined-confirmation/numerical-confirmation.json": "0145e899f55929922c2484c585fc6fb56d5995dc53d28295f4c04693e25cbc8d",
+    "supported-confirmation/history.json": "dccd68a71f014931b96ca92fa309cda98f96d9bd411b64f386df4b0629b4ea31",
+    "supported-confirmation/numerical-confirmation.json": "405397056aec255236a33619a99fefc8d484c43d62c871726493c2b2e757d585"
   }
 }

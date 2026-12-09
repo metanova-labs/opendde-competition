@@ -1,0 +1,19 @@
+[
+  {
+    "role": "competition",
+    "image": "sha256:85753008de63acc5146163b9617da2398b398bb3d7c0a2e0f576dfaf29893570",
+    "probes": {
+      "/healthz": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "/v1/state": {
+        "status": 401
+      }
+    },
+    "nonroot_readonly": true,
+    "source_snapshot": "code-v42"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "single_settings": true,
+  "experimental_pool_and_evaluator": true,
+  "review_schema": true,
+  "review_migration_packaged": true,
+  "models_sha256": "04e597e4d22b42b16123018354b7e1766ada8a47e662a918a01258cbb90dec08"
+}

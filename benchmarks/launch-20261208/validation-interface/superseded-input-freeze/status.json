@@ -1,0 +1,4 @@
+{
+  "predictions_started": false,
+  "reason": "Ligand-symmetry witness regression found and corrected before inference. Preserve this source/input freeze; use the subsequent corrected freeze for collection."
+}

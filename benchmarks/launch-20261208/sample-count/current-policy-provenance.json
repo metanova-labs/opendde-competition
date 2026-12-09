@@ -1,0 +1,20 @@
+{
+  "scope": "CPU-only diagnostic reuse; no new predictions and no change to the frozen confirmation.",
+  "numerical_environment": {
+    "python": "3.12.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "report_sha256": "7b8b568b7c729dfb1d70bd9fb98bae3358338d7a0e23383d365ddd650bdd4a78",
+  "report_bytes": 131483,
+  "compressed_sha256": "9d763838fd84d30e379b18e0a0db98b2e9350e08571bc6bb32cf52d15e6fef3b",
+  "analysis_sha256": "276aaa1629071a2a3c64a4b412fd44a48b00834f384ce98e17a6a459c8a99ecb",
+  "gate_sha256": "30f765f9dc886bc4f63dae0962d060c5a7b12215a429d91dfc1ab69af430047f",
+  "source_plan_sha256": "0a721cfa07b154d631f0c83965a5b5b9fbcb710687d041f8ad445eb211b03607",
+  "summary": {
+    "assessed": 9,
+    "cases": 6,
+    "eligible": 3,
+    "passed": 6
+  }
+}

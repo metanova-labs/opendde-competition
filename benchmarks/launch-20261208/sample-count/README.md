@@ -13,3 +13,17 @@ The six-case timed batches were 104.03, 105.21 and 105.93 seconds with one inter
 Decision: retain stock five-sample generation for the organizer default, returning its highest-ranked single answer. Competitors still return one answer and may use fewer samples or a replacement model. Validate the frozen candidate gate separately on unseen release-pool cases; do not infer success from this selected six-case diagnostic.
 
 `plan.json` and `report.json` retain every case, seed, output checksum, geometry finding, native comparison and timing. The 143,493,120-byte data archive is preserved locally and verified in the approved private research bucket; see the manifest and receipt. It contains generated predictions, inputs and receipts, not source code, credentials or submission packages.
+
+## Current-policy diagnostic reuse
+
+The frozen consensus candidate was also applied to these saved predictions, without new inference or changes to its rules. Reference selection now uses the highest-ranked chemically valid answer among the five saved candidates, as in the current reference. Three of six cases qualify from the three available default calls; the other three remain unresolved, without buying additional calibration.
+
+| Case | One-sample answers passing | Failures |
+| --- | --- | --- |
+| 6SJ8 | 1/3 | Two stereochemistry failures |
+| 4DVW | 3/3 | None |
+| 5AM6 | 2/3 | One ligand-placement failure |
+
+This checks a real reduced-compute method, rather than just deliberately corrupted coordinates. It is a small diagnostic on previously observed subjects, not a new validation set or a successful competitive submission. The historical batch times above include all generated output samples (one versus five), so they must not be presented as a matched one-output launch promotion trial. The final fresh confirmation remains separate and unchanged.
+
+[Assessment](current-policy-assessment.json.gz), [source and environment](current-policy-provenance.json), and [reproduction script](assess-current-policy.py) preserve the nine assessed answers and all unresolved cases. Reproduce with the six-case collection, its pinned native references, and the combined confirmation's gate; the script checks every saved prediction checksum before assessment.

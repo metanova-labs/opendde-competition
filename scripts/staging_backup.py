@@ -1,8 +1,9 @@
-"""Back up and restore a completed, isolated staging campaign and all its artifacts."""
+"""Back up and restore a closed, isolated staging campaign and all its artifacts."""
 
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -32,11 +33,17 @@ def fingerprint(connection):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign")
+    parser.add_argument("--failed-rehearsal", action="store_true")
     args = parser.parse_args()
     root = Path("/workspace/staging")
     source = root / "evidence" / args.campaign
     assert source.parent == root / "evidence" and source.is_dir()
-    result = json.loads((source / "result.json").read_text())
+    if args.failed_rehearsal:
+        assert re.fullmatch(r"(?:fixture|model)-[0-9a-f]{12}", args.campaign)
+        name = "e2e_" + args.campaign.replace("-", "_")
+        result = {"database": name, "upload_database": name + "_uploads"}
+    else:
+        result = json.loads((source / "result.json").read_text())
     credentials = json.loads((root / "private/credentials.json").read_text())
     dsn = f"postgresql://contest:{credentials['POSTGRES_PASSWORD']}@127.0.0.1:55437/"
     client = boto3.client(
@@ -50,7 +57,12 @@ def main():
     )
     output = source / "backup"
     output.mkdir(exist_ok=False)
-    manifest = {"campaign": args.campaign, "databases": {}, "objects": []}
+    manifest = {
+        "campaign": args.campaign,
+        "failed_rehearsal": args.failed_rehearsal,
+        "databases": {},
+        "objects": [],
+    }
     restored_bucket = "restore-" + args.campaign
     client.create_bucket(Bucket=restored_bucket)
     objects = []
@@ -62,6 +74,12 @@ def main():
         with psycopg.connect(dsn + name, row_factory=dict_row) as connection:
             before = fingerprint(connection)
             if key == "database":
+                assert not connection.execute(
+                    "SELECT id FROM evaluations WHERE state IN ('queued','running') LIMIT 1"
+                ).fetchone(), "Stop active work before the staging restore drill"
+                assert not connection.execute(
+                    "SELECT id FROM executions WHERE cleaned_at IS NULL LIMIT 1"
+                ).fetchone(), "Confirm execution cleanup before the staging restore drill"
                 objects.extend(
                     ("opendde-staging-results", row["storage_key"], row["sha256"])
                     for row in connection.execute(
@@ -119,12 +137,15 @@ def main():
             "backup_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
             "restored_contents_equal": True,
         }
+    restored_keys = {}
     for bucket, key, checksum in sorted(set(objects)):
+        assert restored_keys.get(key, checksum) == checksum, "Conflicting restored object key"
+        restored_keys[key] = checksum
         destination = output / "objects" / bucket / key
         destination.parent.mkdir(parents=True, exist_ok=True)
         client.download_file(bucket, key, str(destination))
         assert hashlib.sha256(destination.read_bytes()).hexdigest() == checksum
-        restored_key = bucket + "/" + key
+        restored_key = key
         client.upload_file(str(destination), restored_bucket, restored_key)
         with client.get_object(Bucket=restored_bucket, Key=restored_key)["Body"] as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == checksum
@@ -133,6 +154,7 @@ def main():
                 "bucket": bucket,
                 "key": key,
                 "sha256": checksum,
+                "restored_key": restored_key,
                 "bytes": destination.stat().st_size,
                 "restored_checksum_equal": True,
             }

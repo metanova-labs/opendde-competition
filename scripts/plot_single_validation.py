@@ -21,6 +21,7 @@ def main():
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
+    confirmation = report["collection"] == "single-answer-confirmation-v1"
     gate = json.loads(args.gate.read_text())
     experimental = gate.get("evaluator") in {"single-structure-v2", "single-structure-v3"}
     policy = SinglePolicy(**gate["policy"])
@@ -49,7 +50,7 @@ def main():
         eligible = [r for r in rows if r["calibration"]["status"] == "eligible"]
         passed = sum(v["passed"] for r in eligible for v in r["replays"])
         ax.set_title(
-            f"{stratum}: {len(eligible)}/{len(rows)} eligible; {passed}/{2 * len(eligible)} replays pass"
+            f"{stratum}: {len(eligible)}/{len(rows)} eligible; {passed}/{sum(len(r['replays']) for r in eligible)} replays pass"
         )
         ax.set_yticks(
             range(len(endpoints)), [k.removeprefix("model:") for k in endpoints], fontsize=9
@@ -118,13 +119,24 @@ def main():
         bins[
             ("Neither passes", "One passes", "Both pass")[sum(r["passed"] for r in row["replays"])]
         ] += 1
+    if confirmation:
+        bins = {
+            "Replay passes": sum(r["replays"][0]["passed"] for r in eligible),
+            "Replay fails": sum(not r["replays"][0]["passed"] for r in eligible),
+            "Reference excluded": len(report["cases"]) - len(eligible),
+        }
     bars = axes[1].barh(
-        list(bins), list(bins.values()), color=["#167c72", "#e1ac49", "#bf5b42", "#8b9299"]
+        list(bins),
+        list(bins.values()),
+        color=["#167c72", "#bf5b42", "#8b9299"]
+        if confirmation
+        else ["#167c72", "#e1ac49", "#bf5b42", "#8b9299"],
     )
     axes[1].bar_label(bars, padding=4)
     axes[1].set(
         xlabel="Distinct complexes",
-        title="Two independent stock replay answers per eligible complex",
+        title=("One" if confirmation else "Two")
+        + " independent stock replay answers per eligible complex",
     )
     fig.suptitle(
         "Symmetry-aware heavy-atom ligand RMSD after protein-pocket alignment\n"
@@ -141,9 +153,10 @@ def main():
     if report.get("timing"):
         fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout="constrained")
         timing = report["timing"]
-        batches = np.arange(1, len(timing) + 1)
+        health = report.get("current_reference_timing_health", timing)
+        batches = np.arange(1, len(health) + 1)
         axes[0].plot(
-            batches, [100 * r["reference_timing_cv"] for r in timing], "o-", color="#167c72"
+            batches, [100 * r["reference_timing_cv"] for r in health], "o-", color="#167c72"
         )
         axes[0].axhline(
             100 * gate["timing"]["maximum_cv"],
@@ -169,7 +182,12 @@ def main():
             xlabel="Unchanged stock replay 1 (seconds)", ylabel="Unchanged stock replay 2 (seconds)"
         )
         fig.suptitle(
-            "External elapsed time: input delivery through complete output and exit\nThree default calls per timing-health estimate; one execution per replay",
+            (
+                "Current default timing health (left); reused prior paired-stock timing (right)\n"
+                if confirmation
+                else "External elapsed time: input delivery through complete output and exit\n"
+            )
+            + "Three default calls per timing-health estimate; one execution per replay",
             fontsize=12,
         )
         fig.savefig(args.output / "timing.png", dpi=160)
@@ -184,6 +202,7 @@ def main():
                 "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "evaluator": gate["evaluator"],
                 "experimental_acceptance": experimental,
+                "reused_timing_report_sha256": report.get("reused_timing_report_sha256"),
                 "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. The native scatter uses the separate mapping documented here; versions 2 and 3 replay acceptance include their explicitly recorded experimental alternatives. Version 3 uses probability-weighted per-molecular-block contact errors.",
                 "native_symmetry": "The saved native diagnostic selects one permitted atom mapping by minimum ligand RMSD after whole-protein alignment, then reports both whole-protein and pocket-aligned distances under that same mapping. The plotted pocket distance is not independently minimized over mappings.",
             },

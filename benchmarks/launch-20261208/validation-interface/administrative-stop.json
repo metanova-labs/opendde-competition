@@ -1,0 +1,191 @@
+{
+  "status": "administratively_stopped_at_completed_execution_boundary",
+  "requested_at": "2026-12-09T08:55:16.088544+00:00",
+  "lock_acquired_at": "2026-12-09T08:57:33.326105+00:00",
+  "recorded_at": "2026-12-09T08:57:34.172761+00:00",
+  "reason": "User requested shorter validation and greater reuse. Stop redundant future calls while preserving every completed answer; freeze a smaller validation workload before inspecting outcomes. No numerical threshold, model or input changes.",
+  "plan_sha256": "6a2bbfe4786ce5bfe77e9663e77ffe4838bf1925fbcef173784d2f00d9ac1c7b",
+  "collector_pid": 1220669,
+  "completed_executions": 11,
+  "returned_answers": 66,
+  "internal_stock_candidates": 330,
+  "outputs": [
+    {
+      "id": "batch-00-call-0",
+      "cases": [
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D"
+      ],
+      "receipt_sha256": "fa7e41d0317974a76b694b509a362d1868300323aa09b7240653554be87e3195",
+      "output_sha256": "0692734926af2d738c3fd465145f4bf6dd098fd0ec20dedad6b97edaaf037caa",
+      "bytes": 5905916
+    },
+    {
+      "id": "batch-00-call-1",
+      "cases": [
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D",
+        "7aen__1__1.A__1.C"
+      ],
+      "receipt_sha256": "4d6fc99ae88304c517bcc2b77540e7a60ebf07a1e922937cbff7406291a631db",
+      "output_sha256": "54a117e62e9e37386b0dde813aa1bcca4eef67f9c0757606804c287e2aacc9a9",
+      "bytes": 5907499
+    },
+    {
+      "id": "batch-00-call-2",
+      "cases": [
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D",
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D"
+      ],
+      "receipt_sha256": "3c92c3492383cac41f39fb3716fdd514f2d90e52a97f7cdf7cf00ac1d6ca6964",
+      "output_sha256": "a64b2b51c2a1d13e703184274ac12a318b6003b7b2cb91aa95966512e0b97413",
+      "bytes": 5906110
+    },
+    {
+      "id": "batch-00-call-3",
+      "cases": [
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D",
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B"
+      ],
+      "receipt_sha256": "bb2f0fab5dea22d74cb67e456fd95523950ccaf84465da6756c9da729ebb63c6",
+      "output_sha256": "ca1ba89ad5f66d72e9c35d69bf93a7ecdb2a3a9617a0a7f174bbe913009e0917",
+      "bytes": 5907011
+    },
+    {
+      "id": "batch-00-call-4",
+      "cases": [
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D",
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B"
+      ],
+      "receipt_sha256": "d4e68268b192dfeef32b4257143f83e1864f2cf6fda3c53b2097e37eaa6185cb",
+      "output_sha256": "f624a2ebd7391cb81cb07fc04e414329bd787d709b493b48f02e357d0ec2da61",
+      "bytes": 5905662
+    },
+    {
+      "id": "batch-00-call-5",
+      "cases": [
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D"
+      ],
+      "receipt_sha256": "64b0d2f0bcaedc2057a34ef1a47e01c46203a7091842ebb9e12aa5bf3504dfff",
+      "output_sha256": "6f8541dd641224405b8e785e872fe7ee2a4cdfc05dc592ac493693424d7c5cca",
+      "bytes": 5904143
+    },
+    {
+      "id": "batch-00-call-6",
+      "cases": [
+        "7aen__1__1.A__1.C",
+        "5y8c__1__1.A__1.D",
+        "3uj9__1__1.A__1.B",
+        "4e1z__1__1.A__1.B",
+        "6zez__1__1.A__1.B",
+        "3tge__1__1.A__1.D"
+      ],
+      "receipt_sha256": "94aee52e83ba9325f434e30b9ddfe89e875621fdb0b055b6d6f6167bf5f5cec6",
+      "output_sha256": "fa56a756f6fbb2d96378a2eae5486710cc79d56fdb730b510bcac3d87627b225",
+      "bytes": 5908726
+    },
+    {
+      "id": "batch-01-call-0",
+      "cases": [
+        "3e3c__1__1.A__1.C",
+        "1n5v__1__1.A__1.C",
+        "3i9l__1__1.A__1.C",
+        "5mgi__1__1.A__1.B",
+        "4az5__1__1.A__1.B",
+        "6i5y__1__1.A__1.C"
+      ],
+      "receipt_sha256": "dfd43a170f603deb3b9922f501f0a8c4b45138ca355274a491b153fa239b07c2",
+      "output_sha256": "edc19baedab97a187b47ff93f061b33c1bd20fef873ae81d2cb75bb248e5b466",
+      "bytes": 7439362
+    },
+    {
+      "id": "batch-01-call-1",
+      "cases": [
+        "1n5v__1__1.A__1.C",
+        "3i9l__1__1.A__1.C",
+        "5mgi__1__1.A__1.B",
+        "4az5__1__1.A__1.B",
+        "6i5y__1__1.A__1.C",
+        "3e3c__1__1.A__1.C"
+      ],
+      "receipt_sha256": "067af6d7c3d815b4fadbd61bf2af6c0c2b94c5711bbed7a1c08a2019fc3f90a8",
+      "output_sha256": "e0e9c34ba357a16707f5953e5c32ea22ae0da5e856b44887685bfddffe81c615",
+      "bytes": 7440944
+    },
+    {
+      "id": "batch-01-call-2",
+      "cases": [
+        "3i9l__1__1.A__1.C",
+        "5mgi__1__1.A__1.B",
+        "4az5__1__1.A__1.B",
+        "6i5y__1__1.A__1.C",
+        "3e3c__1__1.A__1.C",
+        "1n5v__1__1.A__1.C"
+      ],
+      "receipt_sha256": "13763b54219c79e4fcea753e45f5e389f04f8c1cf9bca93e21a42d01857ce7bd",
+      "output_sha256": "7b424143a3ee4dbd7ac2e4b08f47f7eae06e4eec16c1b166ecbdf9b764d0d4a0",
+      "bytes": 7441107
+    },
+    {
+      "id": "batch-01-call-3",
+      "cases": [
+        "5mgi__1__1.A__1.B",
+        "4az5__1__1.A__1.B",
+        "6i5y__1__1.A__1.C",
+        "3e3c__1__1.A__1.C",
+        "1n5v__1__1.A__1.C",
+        "3i9l__1__1.A__1.C"
+      ],
+      "receipt_sha256": "42015e5e75934ad7aedd64947f14ab6d2e59ad032be67ad26950cf8708628ad9",
+      "output_sha256": "548810fa69f4948785534f701685b994970d0805d271e92d6c14ac15dd7583ba",
+      "bytes": 7443229
+    }
+  ],
+  "gpu_idle": true,
+  "worker_containers_removed": true,
+  "original_sources_unchanged": true,
+  "original_study_complete": false,
+  "administrative_failure": {
+    "cleanup": {
+      "absence_verified": true,
+      "checked_at": "2026-12-09T08:57:33.239415+00:00",
+      "container": "opendde-eval-5507d898f6324dd68365c1043c7baf97",
+      "gpu_idle_verified": true,
+      "gpu_readiness": {
+        "cooldown_seconds": 0.02291558706201613,
+        "temperature_c": 29.0
+      },
+      "method": "sandbox_destroyed",
+      "removed_ids": [
+        "512d47d0b921"
+      ],
+      "schema": 1
+    },
+    "reason": "Another process owns the Docker evaluation worker",
+    "stderr": ""
+  }
+}

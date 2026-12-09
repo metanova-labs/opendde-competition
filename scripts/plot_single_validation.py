@@ -68,7 +68,7 @@ def main():
         "Default variation by complex and endpoint\nAll observed calibration pairs shown; eligibility also requires chemistry and "
         + (
             "three compatible references"
-            if policy.reference_mode == "consensus"
+            if policy.reference_mode != "adaptive"
             else "three of three or four of five compatible references"
         ),
         fontsize=15,

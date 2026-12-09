@@ -154,6 +154,30 @@ def test_unknown_reference_mode_cannot_change_contract_behavior(policy):
         replace(policy, reference_mode="typo")
 
 
+def test_supported_default_may_witness_without_expanding_eligibility(case, samples, policy):
+    base = samples[0]
+    outside_core = (base[0], {"confidence": base[1]["confidence"] - 0.15})
+    unsupported = (base[0], {"confidence": base[1]["confidence"] - 0.30})
+    reference = [base, base, base, outside_core, unsupported]
+    consensus = replace(policy, reference_mode="consensus")
+    before = calibrate(reference, case, consensus)
+    policy = replace(policy, reference_mode="supported")
+    after = calibrate(reference, case, policy)
+    assert after["core_reference_indices"] == before["reference_indices"] == (0, 1, 2)
+    assert after["reference_indices"] == (0, 1, 2, 3)
+    assert after["limits"] == before["limits"]
+    assert after["pairs"] == before["pairs"]
+    assert not assess(unsupported, reference, before, case, consensus)["passed"]
+    assert assess(unsupported, reference, after, case, policy)["passed"]
+    assert calibrate([base, outside_core, unsupported], case, policy)["status"] == "need_more"
+    broken = moved(outside_core, [case.ligand[-1]], [20, 0, 0])
+    reference[3] = broken
+    after = calibrate(reference, case, policy)
+    assert after["reference_indices"] == (0, 1, 2)
+    assert after["geometry_errors"][3]
+    assert not assess(broken, reference, after, case, policy)["passed"]
+
+
 def test_confidence_tracks_the_same_chemical_symmetry(case, samples, policy):
     case = replace(case, metric_shapes={"atom": (7,)}, metric_atom_axes={"atom": (0,)})
     policy = replace(policy, metric_mae={"atom": (0.001, 0.01)})

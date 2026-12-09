@@ -5,20 +5,20 @@
   "new_rental": {
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
     "rate_usd_per_hour": 0.87,
-    "hours": 40.00000000006623,
-    "max_usd": 34.80000000005762
+    "hours": 42.03603801588218,
+    "max_usd": 36.57135307381749
   },
-  "cumulative_ceiling_usd": 87.46607584719095,
+  "cumulative_ceiling_usd": 89.23742892095083,
   "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project.",
   "extension": {
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
-    "previous_termination": "2026-12-08T19:57:50.263143",
-    "verified_termination": "2026-12-09T11:57:50.263143+00:00",
+    "previous_termination": "2026-12-09T11:57:50.263143",
+    "verified_termination": "2026-12-09T14:00:00+00:00",
     "hourly_rate": 0.87,
-    "projected_rental_charge": 34.80000000005762,
+    "projected_rental_charge": 36.57135307381749,
     "prior_closed_rental_charge": 10.666075847133333,
-    "projected_cumulative_charge": 87.46607584719095,
-    "authorized_cap": 100,
+    "projected_cumulative_charge": 89.23742892095083,
+    "authorized_cap": 300,
     "estimate_not_final_billing": true
   },
   "additional_reserved_usd": 7,
@@ -34,6 +34,6 @@
     "scope": "Cumulative testing including all prior spending; replaces $100, not $300 additional",
     "recorded_at": "2026-12-08T08:35:10+00:00"
   },
-  "latest_reported_lium_usd": 34.549955954708324,
-  "latest_billed_until": "2026-12-08T23:25:11.672221"
+  "latest_reported_lium_usd": 37.44972770561665,
+  "latest_billed_until": "2026-12-09T02:45:10.727742"
 }

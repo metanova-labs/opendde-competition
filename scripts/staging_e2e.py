@@ -56,7 +56,7 @@ def verify_completed_runs(history, specification):
             for role in ("reference", "incumbent", "challenger")
         }
         insufficient = attempt["decision"]["outcome"] == "reference_coverage_insufficient"
-        if specification["evaluator"]["name"] == "single-structure-v1":
+        if specification["evaluator"]["name"] in {"single-structure-v1", "single-structure-v2"}:
             count = sum(r["role"] == "reference" for r in runs)
             if count not in (3, 5):
                 raise ValueError("Single-output acceptance requires complete default calibration")
@@ -154,6 +154,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("/workspace/staging"))
     parser.add_argument("--model-panel", type=Path)
+    parser.add_argument("--experimental", type=Path)
     parser.add_argument("--cpu-fixture", action="store_true")
     parser.add_argument("--equivalence", action="store_true")
     parser.add_argument("--recovery", action="store_true")
@@ -187,7 +188,9 @@ def main():
     single = False
     if args.gate or args.candidate_gate:
         gate = json.loads((args.gate or args.candidate_gate).read_text())
-        single = gate.get("evaluator") == "single-structure-v1"
+        single = gate.get("evaluator") in {"single-structure-v1", "single-structure-v2"}
+        if (gate.get("evaluator") == "single-structure-v2") != bool(args.experimental):
+            parser.error("Only the experimental evaluator requires a pinned native source")
         validation = (
             json.loads(args.validation_report.read_text()) if args.validation_report else None
         )
@@ -411,6 +414,11 @@ def main():
             runner.profile,
             hashlib.sha256(archives["reference"].read_bytes()).hexdigest(),
             definitions_sha256,
+            **(
+                {"native_sha256": hashlib.sha256(args.experimental.read_bytes()).hexdigest()}
+                if args.experimental
+                else {}
+            ),
         )
     receipts = []
     with (
@@ -444,6 +452,10 @@ def main():
             {"campaign": campaign, "fixture_ownership_only": True},
             campaign,
             evidence / "pool.json",
+            experimental=args.experimental,
+            experimental_sha256=hashlib.sha256(args.experimental.read_bytes()).hexdigest()
+            if args.experimental
+            else None,
         )
         thresholds = Thresholds(
             metric_absolute={k: 2.0 if k == "plddt" else 0.05 for k in sorted(metric_names)}
@@ -510,7 +522,7 @@ def main():
         if gate:
             specification["evaluator"] = {
                 **({} if single else {"thresholds": asdict(thresholds)}),
-                "name": "single-structure-v1" if single else "ensemble-equivalence-v1",
+                "name": gate["evaluator"] if single else "ensemble-equivalence-v1",
                 "policy": gate["policy"],
             }
             specification["timing"] = gate["timing"]

@@ -1,0 +1,81 @@
+import re
+from dataclasses import dataclass
+
+import numpy as np
+
+from .codec import digest
+from .fidelity import aligned, rmsd
+
+
+def reference_document(case, definition_digest, truth):
+    if truth["id"] != case.id:
+        raise ValueError("Experimental case identity differs")
+    value = {key: truth[key] for key in ("id", "source_sha256", "indices", "coordinates")}
+    value |= {"schema": 1, "definition_digest": definition_digest}
+    ExperimentalReference.from_dict(value, case, definition_digest)
+    return value
+
+
+@dataclass(frozen=True)
+class ExperimentalReference:
+    target: np.ndarray
+    observed: frozenset[int]
+    sha256: str
+
+    @classmethod
+    def from_dict(cls, value, case, definition_digest):
+        if (
+            set(value)
+            != {"schema", "id", "definition_digest", "source_sha256", "indices", "coordinates"}
+            or type(value["schema"]) is not int
+            or value["schema"] != 1
+            or value["id"] != case.id
+            or value["definition_digest"] != definition_digest
+            or not isinstance(value["source_sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", value["source_sha256"])
+        ):
+            raise ValueError("Experimental reference must bind the exact input and source")
+        indices = value["indices"]
+        if (
+            not isinstance(indices, list)
+            or any(type(i) is not int or not 0 <= i < len(case.atoms) for i in indices)
+            or indices != sorted(set(indices))
+            or not set(case.ligand) <= set(indices)
+        ):
+            raise ValueError("Experimental atom mapping is incomplete or invalid")
+        coordinates = np.asarray(value["coordinates"], dtype=np.float64)
+        if coordinates.shape != (len(indices), 3) or not np.isfinite(coordinates).all():
+            raise ValueError("Experimental coordinates must be complete and finite")
+        target = np.zeros((len(case.atoms), 3), dtype=np.float64)
+        target[indices] = coordinates
+        pocket = sorted(set(case.pocket) & set(indices))
+        if len(pocket) < 3 or np.linalg.matrix_rank(target[pocket] - target[pocket].mean(0)) < 2:
+            raise ValueError("Experimental pocket needs three noncollinear observed anchors")
+        if any({p[i] for i in indices} != set(indices) for p in case.permutations):
+            raise ValueError("Chemical symmetry must preserve the observed experimental atoms")
+        return cls(target, frozenset(indices), digest(value))
+
+    def alternatives(self, sample, case, policy):
+        protein = sorted(set(case.receptor) & self.observed)
+        pocket = sorted(set(case.pocket) & self.observed)
+        alternatives = {}
+        for symmetry, permutation in enumerate(case.permutations):
+            moving = sample[0][list(permutation)]
+            whole = aligned(moving, self.target, protein)
+            local = aligned(moving, self.target, pocket)
+            errors = {
+                "protein_rmsd": rmsd(whole[protein], self.target[protein]),
+                "ligand_rmsd": rmsd(local[list(case.ligand)], self.target[list(case.ligand)]),
+            }
+            accepted = frozenset(
+                key
+                for key, value in errors.items()
+                if value <= policy.bounds[key][0]
+                and (key != "protein_rmsd" or len(protein) == len(case.receptor))
+            )
+            alternatives.setdefault(accepted, {"symmetry": symmetry, "distances": errors})
+        return [
+            (accepted, row)
+            for accepted, row in alternatives.items()
+            if not any(accepted < other for other in alternatives)
+        ]

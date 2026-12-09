@@ -147,7 +147,7 @@ def calibrate(reference, case, policy):
     return evidence | {"status": "eligible", "reference_indices": indices, "limits": tolerances}
 
 
-def assess(candidate, reference, calibration, case, policy):
+def assess(candidate, reference, calibration, case, policy, experimental=None):
     if calibration["status"] != "eligible":
         raise ValueError("A candidate cannot make its own reference eligible")
     limits = calibration["limits"]
@@ -157,18 +157,47 @@ def assess(candidate, reference, calibration, case, policy):
         raise ValueError("Calibrated tolerances exceed their frozen bounds")
     errors = chemistry(candidate, case, policy)
     matches = []
-    for index in calibration["reference_indices"]:
-        measured = pair(candidate, reference[index], case, policy, limits)
-        normalized = max(value / limits[key] for key, value in measured["distances"].items())
-        matches.append({**measured, "reference": index, "normalized": normalized})
+    alternatives = (
+        experimental.alternatives(candidate, case, policy) if experimental else [((), None)]
+    )
+    for accepted, native in alternatives:
+        selection_limits = limits | dict.fromkeys(accepted, 1e300)
+        for index in calibration["reference_indices"]:
+            measured = pair(candidate, reference[index], case, policy, selection_limits)
+            default_distances = measured["distances"]
+            distances, thresholds = default_distances.copy(), limits.copy()
+            basis = {key: "default" for key in ("protein_rmsd", "ligand_rmsd")}
+            for key in accepted:
+                if distances[key] > thresholds[key]:
+                    distances[key], thresholds[key] = (
+                        native["distances"][key],
+                        policy.bounds[key][0],
+                    )
+                    basis[key] = "experimental"
+            measured |= {"reference": index, "distances": distances}
+            if experimental:
+                measured |= {
+                    "default_distances": default_distances,
+                    "experimental": native,
+                    "basis": basis,
+                    "thresholds": thresholds,
+                }
+            measured["normalized"] = max(
+                value / thresholds[key] for key, value in distances.items()
+            )
+            matches.append(measured)
     best = min(matches, key=lambda row: (row["normalized"], row["reference"]))
-    return {
+    limits = best.get("thresholds", limits)
+    result = {
         "passed": not errors and best["normalized"] <= 1,
         "geometry_errors": errors,
         "match": best,
         "limits": limits,
         "failures": [key for key, value in best["distances"].items() if value > limits[key]],
     }
+    if experimental:
+        result["experimental_reference"] = experimental.sha256
+    return result
 
 
 def qualified_cases(jobs, eligible):

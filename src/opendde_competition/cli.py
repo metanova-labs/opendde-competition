@@ -78,6 +78,8 @@ def main():
     pool = commands.add_parser("register-pool")
     pool.add_argument("--definitions", type=Path, required=True)
     pool.add_argument("--sha256", required=True)
+    pool.add_argument("--experimental", type=Path)
+    pool.add_argument("--experimental-sha256")
     pool.add_argument("--provenance", type=Path, required=True)
     pool.add_argument("--release", required=True)
     pool.add_argument("--receipt", type=Path, required=True)
@@ -115,6 +117,8 @@ def main():
                 loads(args.provenance.read_bytes()),
                 args.release,
                 args.receipt,
+                experimental=args.experimental,
+                experimental_sha256=args.experimental_sha256,
                 progress=lambda done, total: (
                     print(
                         dumps({"event": "pool_upload", "completed": done, "cases": total}).decode(),

@@ -41,7 +41,8 @@ def native_subset(path, wanted):
         if set(result) != wanted:
             raise ValueError("Native archive lacks selected cases")
         return result
-    with gzip.open(path, "rt") as stream:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as stream:
         while chunk := stream.read(1024**2):
             buffer += chunk
             while True:
@@ -51,6 +52,8 @@ def native_subset(path, wanted):
                 except json.JSONDecodeError:
                     break
                 if row["id"] in wanted:
+                    if row["id"] in result:
+                        raise ValueError("Duplicate native case identity")
                     result[row["id"]] = row
                 buffer = buffer[end:]
         if buffer.strip() != "]" or set(result) != wanted:

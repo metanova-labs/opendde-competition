@@ -14,8 +14,11 @@ def validation(monkeypatch):
     return importlib.import_module("validate_single")
 
 
-def test_single_release_binds_science_code_runtime_and_inputs(validation):
-    gate, runtime = {"policy": "frozen"}, {"gpu": "one-a100"}
+@pytest.mark.parametrize("experimental", [False, True])
+def test_single_release_binds_science_code_runtime_and_inputs(validation, experimental):
+    gate = {"evaluator": "single-structure-v2" if experimental else "single-structure-v1"}
+    runtime = {"gpu": "one-a100"}
+    native = "c" * 64 if experimental else None
     report = {
         "accepted": True,
         "collection": "single-answer-untouched-v1",
@@ -25,16 +28,24 @@ def test_single_release_binds_science_code_runtime_and_inputs(validation):
         "reference_archive_sha256": "a" * 64,
         "pool_sha256": "b" * 64,
         "runtime": runtime,
+        **({"native_sha256": native} if experimental else {}),
     }
-    validation.verify_release(report, gate, runtime, "a" * 64, "b" * 64)
+    validation.verify_release(report, gate, runtime, "a" * 64, "b" * 64, native)
     for key in report:
         with pytest.raises(ValueError, match="does not bind"):
-            validation.verify_release(report | {key: None}, gate, runtime, "a" * 64, "b" * 64)
+            validation.verify_release(
+                report | {key: None}, gate, runtime, "a" * 64, "b" * 64, native
+            )
+    if experimental:
+        for changed in (None, "d" * 64):
+            with pytest.raises(ValueError, match="does not bind"):
+                validation.verify_release(report, gate, runtime, "a" * 64, "b" * 64, changed)
 
 
 @pytest.mark.parametrize("release_pool", [False, True])
+@pytest.mark.parametrize("experimental", [False, True])
 def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
-    validation, tmp_path, case, release_pool
+    validation, tmp_path, case, output, release_pool, experimental
 ):
     rows = [
         asdict(replace(case, id=f"case-{i}", stratum=("small", "medium", "large")[i // 24]))
@@ -50,7 +61,7 @@ def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
             ],
         }
     gate = {
-        "evaluator": "single-structure-v1",
+        "evaluator": "single-structure-v2" if experimental else "single-structure-v1",
         "policy": {
             "protein_rmsd": [1, 3],
             "ligand_rmsd": [2, 2],
@@ -76,6 +87,23 @@ def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
         path.write_text(json.dumps(value))
     args.reference.write_bytes(b"reference-package")
     args.replay.write_bytes(b"independent-stock-package")
+    if experimental:
+        with pytest.raises(ValueError, match="freeze its native"):
+            validation.prepare(args)
+        args.native = tmp_path / "native.json"
+        args.native.write_text(
+            json.dumps(
+                [
+                    {
+                        "id": row["id"],
+                        "source_sha256": "a" * 64,
+                        "indices": list(range(len(case.atoms))),
+                        "coordinates": output["predictions"][case.id][0]["coordinates"],
+                    }
+                    for row in rows
+                ]
+            )
+        )
     validation.prepare(args)
     plan = json.loads((args.root / "plan.json").read_text())
     assert len(plan["runs"]) == 84
@@ -89,6 +117,8 @@ def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
         assert calls[-1]["cases"] == calls[-2]["cases"]
     assert plan["criteria"] == validation.CRITERIA
     assert plan["sources"] == validation.sources()
+    if experimental:
+        assert plan["native_sha256"] == validation.checksum(args.native)
     assert plan["packages"]["reference"] != plan["packages"]["replay"]
     args.root = tmp_path / "replacement"
     if release_pool:
@@ -132,7 +162,7 @@ def test_streamed_pool_and_native_records_preserve_definitions(validation, tmp_p
 
     rows = [{"id": str(i), "coordinates": [[i, 0, 0]]} for i in range(4)]
     native = importlib.import_module("analyze_single_calibration")
-    for suffix in ("jsonl", "jsonl.gz", "json.gz"):
+    for suffix in ("jsonl", "jsonl.gz", "json", "json.gz"):
         path = tmp_path / ("cases." + suffix)
         raw = (
             "\n".join(json.dumps(r) for r in rows) + "\n" if "jsonl" in suffix else json.dumps(rows)

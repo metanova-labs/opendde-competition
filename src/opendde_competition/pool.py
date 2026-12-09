@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .challenge import Case
 from .codec import atomic_json, digest, dumps, loads
+from .experimental import reference_document
 
 
 def iter_definitions(path):
@@ -22,7 +23,16 @@ def iter_definitions(path):
 
 
 def register_pool(
-    api, definitions, expected_sha256, provenance, release, destination, progress=None
+    api,
+    definitions,
+    expected_sha256,
+    provenance,
+    release,
+    destination,
+    progress=None,
+    *,
+    experimental=None,
+    experimental_sha256=None,
 ):
     definitions = Path(definitions)
     with definitions.open("rb") as stream:
@@ -30,9 +40,24 @@ def register_pool(
     if actual != expected_sha256:
         raise ValueError("Dataset definitions differ from the pinned digest")
 
+    native, experimental_documents = {}, {}
+    if (experimental is None) != (experimental_sha256 is None):
+        raise ValueError("Pin both the experimental file and its checksum")
+    if experimental is not None:
+        with Path(experimental).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != experimental_sha256:
+                raise ValueError("Experimental source differs from its pinned digest")
+        for row in iter_definitions(experimental):
+            if row["id"] in native or len(native) >= 100000:
+                raise ValueError("Experimental identities must be unique and bounded")
+            native[row["id"]] = row
+        with Path(experimental).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != experimental_sha256:
+                raise ValueError("Experimental source changed during registration")
+
     entries = {}
     for row in iter_definitions(definitions):
-        Case.from_dict(row)
+        case = Case.from_dict(row)
         if row["id"] in entries:
             raise ValueError("Pool case identities must be unique")
         entries[row["id"]] = {
@@ -42,6 +67,12 @@ def register_pool(
             "definition_digest": digest(row),
             "artifact": digest(row),
         }
+        if experimental is not None:
+            if row["id"] not in native:
+                raise ValueError("Every pool case needs its experimental reference")
+            document = reference_document(case, digest(row), native[row["id"]])
+            experimental_documents[row["id"]] = document
+            entries[row["id"]]["experimental"] = digest(document)
         if len(entries) > 100000:
             raise ValueError("Pool exceeds the case limit")
     if not entries:
@@ -52,8 +83,10 @@ def register_pool(
         "definitions_sha256": expected_sha256,
         "provenance": provenance,
     }
+    if experimental is not None:
+        source["experimental_sha256"] = experimental_sha256
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2 if experimental is not None else 1,
         "release": release,
         "source_manifest": digest(source),
         "cases": [entries[key] for key in sorted(entries)],
@@ -73,6 +106,10 @@ def register_pool(
             path.write_bytes(dumps(row))
             if api.upload(path, "manifest") != digest(row):
                 raise ValueError("API returned an unexpected case identity")
+            if experimental is not None:
+                path.write_bytes(dumps(experimental_documents[row["id"]]))
+                if api.upload(path, "manifest") != entries[row["id"]]["experimental"]:
+                    raise ValueError("API returned an unexpected experimental identity")
             if progress:
                 progress(index, len(entries))
         if seen != entries.keys():

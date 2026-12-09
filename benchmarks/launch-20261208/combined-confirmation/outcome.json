@@ -1,0 +1,418 @@
+{
+  "campaign": "model-51e4ea4945fe",
+  "execution_wall_seconds": 3166.500251,
+  "analysis_wall_seconds": 236.793093,
+  "runs": [
+    {
+      "role": "reference",
+      "repeat": 0,
+      "setup_seconds": 28.756206786027178,
+      "prediction_seconds": 490.32123383693397
+    },
+    {
+      "role": "reference",
+      "repeat": 1,
+      "setup_seconds": 26.846691871993244,
+      "prediction_seconds": 480.6895317460876
+    },
+    {
+      "role": "reference",
+      "repeat": 2,
+      "setup_seconds": 28.186150485882536,
+      "prediction_seconds": 479.2506327771116
+    },
+    {
+      "role": "reference",
+      "repeat": 3,
+      "setup_seconds": 29.901207400951535,
+      "prediction_seconds": 373.2347089969553
+    },
+    {
+      "role": "reference",
+      "repeat": 4,
+      "setup_seconds": 27.9401621541474,
+      "prediction_seconds": 367.1573925309349
+    },
+    {
+      "role": "incumbent",
+      "repeat": 0,
+      "setup_seconds": 27.4402223280631,
+      "prediction_seconds": 370.6517509899568
+    },
+    {
+      "role": "challenger",
+      "repeat": 0,
+      "setup_seconds": 28.918500494910404,
+      "prediction_seconds": 254.87947926996276
+    }
+  ],
+  "returned_predictions": 130,
+  "internal_stock_candidates": 650,
+  "required_damage_rejections": 324,
+  "decision": {
+    "attempt": "9ebde425-068a-4771-90d5-28ecef87fc49",
+    "created_at": "2026-12-09T12:55:02.633198+00:00",
+    "outcome": "incumbent_ineligible",
+    "payload_hash": "a5af48209554c0624528caeb50bab5a4bebe9530bfdb3bd2ad5b5c04fbc6c5cf",
+    "promoted": false,
+    "result": {
+      "competitive": true,
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": false
+      },
+      "order": [
+        {
+          "cases": [
+            "5nsa__1__1.A__1.B",
+            "2w3l__1__1.A__1.C",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "4krv__1__1.A__1.E",
+            "7ac8__1__1.A__1.G",
+            "6v52__1__1.A__1.C",
+            "6xuf__1__1.A__1.C",
+            "5vck__1__1.A__1.D",
+            "5tbj__1__1.B__1.J",
+            "4wh9__1__1.A__1.B",
+            "3bxf__1__1.A__1.C",
+            "4msh__1__1.A__1.C",
+            "2wnv__1__1.C__1.I",
+            "2o2m__1__1.A__1.B",
+            "4w4w__1__1.A__1.B",
+            "3n1a__1__1.A__1.B",
+            "2b5j__1__1.A__1.D",
+            "4lde__1__1.A__1.C",
+            "6eb3__2__1.B__1.J",
+            "4v0s__1__1.A__1.C",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C",
+            "4l7y__1__1.C__1.H"
+          ],
+          "repeat": 0,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "5nsa__1__1.A__1.B",
+            "2w3l__1__1.A__1.C",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "4krv__1__1.A__1.E",
+            "7ac8__1__1.A__1.G",
+            "6v52__1__1.A__1.C",
+            "6xuf__1__1.A__1.C",
+            "5vck__1__1.A__1.D",
+            "5tbj__1__1.B__1.J",
+            "4wh9__1__1.A__1.B",
+            "3bxf__1__1.A__1.C",
+            "4msh__1__1.A__1.C",
+            "2wnv__1__1.C__1.I",
+            "2o2m__1__1.A__1.B",
+            "4w4w__1__1.A__1.B",
+            "3n1a__1__1.A__1.B",
+            "2b5j__1__1.A__1.D",
+            "4lde__1__1.A__1.C",
+            "6eb3__2__1.B__1.J",
+            "4v0s__1__1.A__1.C",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C",
+            "4l7y__1__1.C__1.H"
+          ],
+          "repeat": 1,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "5nsa__1__1.A__1.B",
+            "2w3l__1__1.A__1.C",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "4krv__1__1.A__1.E",
+            "7ac8__1__1.A__1.G",
+            "6v52__1__1.A__1.C",
+            "6xuf__1__1.A__1.C",
+            "5vck__1__1.A__1.D",
+            "5tbj__1__1.B__1.J",
+            "4wh9__1__1.A__1.B",
+            "3bxf__1__1.A__1.C",
+            "4msh__1__1.A__1.C",
+            "2wnv__1__1.C__1.I",
+            "2o2m__1__1.A__1.B",
+            "4w4w__1__1.A__1.B",
+            "3n1a__1__1.A__1.B",
+            "2b5j__1__1.A__1.D",
+            "4lde__1__1.A__1.C",
+            "6eb3__2__1.B__1.J",
+            "4v0s__1__1.A__1.C",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C",
+            "4l7y__1__1.C__1.H"
+          ],
+          "repeat": 2,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "5nsa__1__1.A__1.B",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "4krv__1__1.A__1.E",
+            "7ac8__1__1.A__1.G",
+            "6xuf__1__1.A__1.C",
+            "5vck__1__1.A__1.D",
+            "5tbj__1__1.B__1.J",
+            "2wnv__1__1.C__1.I",
+            "2o2m__1__1.A__1.B",
+            "3n1a__1__1.A__1.B",
+            "2b5j__1__1.A__1.D",
+            "4lde__1__1.A__1.C",
+            "6eb3__2__1.B__1.J",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C",
+            "4l7y__1__1.C__1.H"
+          ],
+          "repeat": 3,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "5nsa__1__1.A__1.B",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "4krv__1__1.A__1.E",
+            "7ac8__1__1.A__1.G",
+            "6xuf__1__1.A__1.C",
+            "5vck__1__1.A__1.D",
+            "5tbj__1__1.B__1.J",
+            "2wnv__1__1.C__1.I",
+            "2o2m__1__1.A__1.B",
+            "3n1a__1__1.A__1.B",
+            "2b5j__1__1.A__1.D",
+            "4lde__1__1.A__1.C",
+            "6eb3__2__1.B__1.J",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C",
+            "4l7y__1__1.C__1.H"
+          ],
+          "repeat": 4,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "2w3l__1__1.A__1.C",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "6v52__1__1.A__1.C",
+            "4wh9__1__1.A__1.B",
+            "3bxf__1__1.A__1.C",
+            "4msh__1__1.A__1.C",
+            "2o2m__1__1.A__1.B",
+            "4w4w__1__1.A__1.B",
+            "4v0s__1__1.A__1.C",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C"
+          ],
+          "repeat": 0,
+          "role": "incumbent"
+        },
+        {
+          "cases": [
+            "2w3l__1__1.A__1.C",
+            "7d7u__1__1.A__1.D",
+            "5j3z__2__1.B__1.S",
+            "6v52__1__1.A__1.C",
+            "4wh9__1__1.A__1.B",
+            "3bxf__1__1.A__1.C",
+            "4msh__1__1.A__1.C",
+            "2o2m__1__1.A__1.B",
+            "4w4w__1__1.A__1.B",
+            "4v0s__1__1.A__1.C",
+            "7b02__1__1.A__1.F",
+            "5ota__1__1.A__1.C"
+          ],
+          "repeat": 0,
+          "role": "challenger"
+        }
+      ],
+      "outcome": "incumbent_ineligible",
+      "promoted": false,
+      "reference_qualification": {
+        "drawn": 24,
+        "eligible": 12,
+        "report": "2ceb559bc44500e01494aa7f20bccbe4bbe7d026d9c4d5c2d2737ea200200797",
+        "selected": [
+          "2w3l__1__1.A__1.C",
+          "7d7u__1__1.A__1.D",
+          "5j3z__2__1.B__1.S",
+          "6v52__1__1.A__1.C",
+          "4wh9__1__1.A__1.B",
+          "3bxf__1__1.A__1.C",
+          "4msh__1__1.A__1.C",
+          "2o2m__1__1.A__1.B",
+          "4w4w__1__1.A__1.B",
+          "4v0s__1__1.A__1.C",
+          "7b02__1__1.A__1.F",
+          "5ota__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 254.87947926996276,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 370.6517509899568,
+        "reference_timing_cv": 0.012451665263399837,
+        "required_improvement_seconds": 37.06517509899568,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.4542235885430799,
+        "stable": true
+      }
+    },
+    "score": null,
+    "speedup": 1.4542235885430799
+  },
+  "numerical_accepted": false,
+  "checks": {
+    "admissible_stock": false,
+    "controls": true,
+    "coverage": true,
+    "selected_stock_cases": true,
+    "stock": true,
+    "strata": true,
+    "timing": true
+  },
+  "coverage": {
+    "binomial_95_interval": [
+      0.29124177983621197,
+      0.7087582201637879
+    ],
+    "count": 12,
+    "fraction": 0.5,
+    "total": 24
+  },
+  "stock": {
+    "binomial_95_interval": [
+      0.7300271984423964,
+      0.9897436587187498
+    ],
+    "count": 22,
+    "fraction": 0.9166666666666666,
+    "total": 24
+  },
+  "failures": [
+    {
+      "case": "7b02__1__1.A__1.F",
+      "stratum": "large",
+      "replays": [
+        {
+          "failures": [
+            "model:atom_plddt",
+            "model:chain_plddt",
+            "model:contact_probs"
+          ],
+          "geometry_errors": [],
+          "distances": {
+            "ligand_rmsd": 0.28327613965105897,
+            "model:atom_plddt": 0.10164292057355245,
+            "model:chain_gpde": 0.004024982452392578,
+            "model:chain_iptm": 0.09014004468917847,
+            "model:chain_pair_gpde": 1.1205658912658691,
+            "model:chain_pair_iptm": 0.09014004468917847,
+            "model:chain_pair_iptm_global": 0.09014004468917847,
+            "model:chain_pair_plddt": 0.003471076488494873,
+            "model:chain_plddt": 0.10164293646812439,
+            "model:chain_ptm": 0.0030657947063446045,
+            "model:contact_probs": 0.07270329801306721,
+            "model:disorder": 0.0,
+            "model:gpde": 0.0358317494392395,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.09014004468917847,
+            "model:plddt": 0.34710693359375,
+            "model:ptm": 0.004679977893829346,
+            "model:ranking_score": 0.07304799556732178,
+            "model:token_pair_pae": 2.7829439064332075,
+            "model:token_pair_pde": 1.3502874126136635,
+            "protein_rmsd": 1.1917026161422954
+          },
+          "limits": {
+            "ligand_rmsd": 2,
+            "model:atom_plddt": 0.1,
+            "model:chain_gpde": 3,
+            "model:chain_iptm": 0.1,
+            "model:chain_pair_gpde": 3,
+            "model:chain_pair_iptm": 0.1,
+            "model:chain_pair_iptm_global": 0.1,
+            "model:chain_pair_plddt": 0.1,
+            "model:chain_plddt": 0.1,
+            "model:chain_ptm": 0.1,
+            "model:contact_probs": 0.0661468089043132,
+            "model:disorder": 0.1,
+            "model:gpde": 3,
+            "model:has_clash": 0.1,
+            "model:iptm": 0.1,
+            "model:plddt": 10,
+            "model:ptm": 0.1,
+            "model:ranking_score": 0.1,
+            "model:token_pair_pae": 3,
+            "model:token_pair_pde": 3,
+            "protein_rmsd": 3
+          }
+        },
+        {
+          "failures": [
+            "model:atom_plddt",
+            "model:chain_plddt",
+            "model:contact_probs"
+          ],
+          "geometry_errors": [],
+          "distances": {
+            "ligand_rmsd": 0.8931348301331279,
+            "model:atom_plddt": 0.10087479750315348,
+            "model:chain_gpde": 0.003020167350769043,
+            "model:chain_iptm": 0.0889325737953186,
+            "model:chain_pair_gpde": 1.1171188354492188,
+            "model:chain_pair_iptm": 0.0889325737953186,
+            "model:chain_pair_iptm_global": 0.0889325737953186,
+            "model:chain_pair_plddt": 0.003484666347503662,
+            "model:chain_plddt": 0.10087481141090393,
+            "model:chain_ptm": 0.002930283546447754,
+            "model:contact_probs": 0.07035381900637189,
+            "model:disorder": 0.0,
+            "model:gpde": 0.03583282232284546,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0889325737953186,
+            "model:plddt": 0.34847259521484375,
+            "model:ptm": 0.004775643348693848,
+            "model:ranking_score": 0.0721011757850647,
+            "model:token_pair_pae": 2.741093959191704,
+            "model:token_pair_pde": 1.339158349292334,
+            "protein_rmsd": 1.1978344268950782
+          },
+          "limits": {
+            "ligand_rmsd": 2,
+            "model:atom_plddt": 0.1,
+            "model:chain_gpde": 3,
+            "model:chain_iptm": 0.1,
+            "model:chain_pair_gpde": 3,
+            "model:chain_pair_iptm": 0.1,
+            "model:chain_pair_iptm_global": 0.1,
+            "model:chain_pair_plddt": 0.1,
+            "model:chain_plddt": 0.1,
+            "model:chain_ptm": 0.1,
+            "model:contact_probs": 0.0661468089043132,
+            "model:disorder": 0.1,
+            "model:gpde": 3,
+            "model:has_clash": 0.1,
+            "model:iptm": 0.1,
+            "model:plddt": 10,
+            "model:ptm": 0.1,
+            "model:ranking_score": 0.1,
+            "model:token_pair_pae": 3,
+            "model:token_pair_pde": 3,
+            "protein_rmsd": 3
+          }
+        }
+      ]
+    }
+  ]
+}

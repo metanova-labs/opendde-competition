@@ -1,0 +1,10 @@
+{
+  "campaign": "model-51e4ea4945fe",
+  "archive_sha256": "9ed5b8682f48e9adea118e5339029bf9529bd2f41eacc91aea902e6998558b15",
+  "archive_bytes": 246139340,
+  "files": 150,
+  "private_local_backup_only": true,
+  "all_pool_and_native_objects_included": true,
+  "every_member_verified": true,
+  "receipt_archive_sha256": "b4a201c3c415dcf890e71eb12dcf4b90c142f11a4d8c85b40a7f6337be495c81"
+}

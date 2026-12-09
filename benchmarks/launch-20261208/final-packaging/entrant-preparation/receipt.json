@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-09T13:01:01.336798+00:00",
+  "scope": "Restricted Docker fixture installs a bundled wheel offline into its private temporary virtual environment, loads packaged model weights before READY, and predicts on delivered input. This proves preparation mechanics, not protein-model fidelity. No molecular inference or new image download.",
+  "image": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+  "test_source_sha256": "0ad0bf7a30e768d9a24c7e594ad6b623fc38b7b4fbc4a073c970db7597a6df98",
+  "exit_code": 0,
+  "finished_at": "2026-12-09T13:01:05.508389+00:00"
+}

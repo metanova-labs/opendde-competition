@@ -1,6 +1,26 @@
 # One combined launch confirmation
 
-Frozen before inference at **2026-12-09 11:57:42 UTC**. This run has not completed; no numerical approval is claimed.
+Frozen before inference at **2026-12-09 11:57:42 UTC**. Completed with **numerical acceptance failed** and **no promotion**. The first outcome is retained; no redraw or inference retry followed it.
+
+## Measured outcome
+
+Seven executions completed and cleaned in **52 minutes 46.5 seconds**. The frozen CPU analysis then took **3 minutes 56.8 seconds**. Three default batches covered all 24 cases; two additional batches covered only the 17 unresolved cases. Incumbent and challenger each predicted the 12 eligible cases once. This produced **130 returned answers / 650 internal stock candidates**, with no warm-up predictions. This measured duration includes preparation, inference, transfer and worker processing; it is not pure GPU kernel time.
+
+Default-only eligibility was **12/24**, including **4/8 in every size stratum**. **22/24** competitor answers passed, but this missed the frozen **95% chemically admissible stock acceptance** criterion. Both failures were the same complex, **7B02**; the two role executions share seed metadata and are not independent population samples. All **324 required damage controls** were rejected. Exact-copy and rigid-transform controls passed. Timing health passed, with **1.25%** CV over the first three default batches. The twelve historical paired timing controls were reused under the frozen provenance checks.
+
+7B02's structures passed: incumbent/challenger protein RMSD was **1.192/1.198 Å** against a **3 Å** cap; pocket-aligned ligand RMSD was **0.283/0.893 Å** against **2 Å**. The failures were atom/chain pLDDT errors of approximately **0.1016/0.1009** against **0.1**, and contact-probability errors **0.0727/0.0704** against the default-calibrated **0.06615**. Chemical validity passed. These are the stored best joint matches, not independently chosen favorable references per endpoint. Default agreement does not establish biological accuracy: the same poses are about **34.7 Å** from the pinned experimental ligand reference under the evaluator's pocket alignment.
+
+The challenger was faster (**254.88 vs 370.65 seconds**) than the deliberately delayed stock incumbent, but neither passed fidelity. The persisted outcome was `incumbent_ineligible`; generation remained unchanged. The strict faster-control expectation therefore failed. The software did not crash or bypass the gate.
+
+The normal upload path recorded **one debit**, one duplicate without another charge, exact-package review, seven cleaned executions, durable results and no repeat claim of completed work. Both databases and every stored object were restored and verified; authenticated restore readback checked **30 artifacts**, including prepared input and experimental reference. The complete **246,139,340-byte private backup** was verified locally, including all **150 members**. It was not uploaded to research storage. A separate **232,345,600-byte data-only archive** passed S3 checksum/encryption verification. See `integration-audit.json`, `outcome.json`, the compressed original reports and backup receipts.
+
+![Default variation by endpoint and complex](plots/endpoint-variation.png)
+
+![Structural variation and competitor outcomes](plots/structure-and-replays.png)
+
+![Current timing health and reused paired controls](plots/timing.png)
+
+## Frozen design
 
 - Pool: all 48 remaining cases from batches 4–11 of the stopped frozen parent study, 16 per size stratum. The audit finds no overlap with 311 previously executed case identities across 378 saved starts and real-model histories. No case was removed based on a prediction outcome.
 - Normal public-block selection draws 24 cases, eight per stratum. The ordinary worker qualifies references using three calls, at most five. It selects 12 cases under the existing reserve rule, then runs the stock incumbent and one uploaded stock challenger once each. The incumbent has the existing input-dependent delay control. Maximum: seven executions, no mandatory warm-up.

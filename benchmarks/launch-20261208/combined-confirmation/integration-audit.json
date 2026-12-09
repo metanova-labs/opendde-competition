@@ -1,0 +1,63 @@
+{
+  "audited_at": "2026-12-09T12:59:11.570244+00:00",
+  "campaign": "model-51e4ea4945fe",
+  "workflow_records_verified": true,
+  "strict_control_suite_passed": false,
+  "scientific_gate_validated": false,
+  "previously_unexecuted_panel": true,
+  "controls": {
+    "fast": {
+      "evaluation": "cd9653fa-0eb0-4dd3-9d34-c6d6845ac1ff",
+      "outcome": "incumbent_ineligible",
+      "control_passed": false,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 24,
+        "eligible": 12,
+        "report": "2ceb559bc44500e01494aa7f20bccbe4bbe7d026d9c4d5c2d2737ea200200797",
+        "selected": [
+          "2w3l__1__1.A__1.C",
+          "7d7u__1__1.A__1.D",
+          "5j3z__2__1.B__1.S",
+          "6v52__1__1.A__1.C",
+          "4wh9__1__1.A__1.B",
+          "3bxf__1__1.A__1.C",
+          "4msh__1__1.A__1.C",
+          "2o2m__1__1.A__1.B",
+          "4w4w__1__1.A__1.B",
+          "4v0s__1__1.A__1.C",
+          "7b02__1__1.A__1.F",
+          "5ota__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 254.87947926996276,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 370.6517509899568,
+        "reference_timing_cv": 0.012451665263399837,
+        "required_improvement_seconds": 37.06517509899568,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.4542235885430799,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": false
+      },
+      "promoted": false
+    }
+  },
+  "credit_debits": 1,
+  "duplicate_requests": 1,
+  "remaining_test_credits": 9,
+  "exact_package_review_approvals": 2,
+  "api_retrieved_artifacts_verified": 17,
+  "completed_jobs_not_reclaimable": true,
+  "review_key_revoked": true,
+  "promotions": 0,
+  "initial_generation": 1,
+  "final_generation": 1,
+  "source_sha256": "5b407b3e6e1f877fa056c2ca037f3ce6f4b4bccc18293ae6a49f26d35349f8a9",
+  "history_sha256": "db9c98b821b4c078aec4186fd8358f130e3507df8246e35eab5c80995075ea75"
+}

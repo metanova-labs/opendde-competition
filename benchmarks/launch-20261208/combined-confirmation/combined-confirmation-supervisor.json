@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-09T12:02:19.731097+00:00",
+  "plan_sha256": "41625373118d9d0b3b4b226c2617e10ff77e24b3744d30ca1763810e7e73a21b",
+  "source_sha256": "bb825dbb6fca3b7ffa7e0827a6f898d84eeee46101c5a883f3538f579a6d158b",
+  "scope": "One real test-credit upload serves both fresh numerical confirmation and current-code end-to-end acceptance. Preserve the first draw and every outcome. No additional standalone inference study or repetition of the completed three-control suite.",
+  "scientific_gate_validated_before_rehearsal": false,
+  "campaign": "model-51e4ea4945fe",
+  "created_campaigns": [
+    "model-51e4ea4945fe"
+  ],
+  "execution_finished_at": "2026-12-09T12:55:06.231348+00:00",
+  "execution_exit_code": 1,
+  "deadline_exceeded": false,
+  "analysis_exit_code": 0,
+  "numerical_accepted": false,
+  "finished_at": "2026-12-09T12:59:03.024441+00:00"
+}

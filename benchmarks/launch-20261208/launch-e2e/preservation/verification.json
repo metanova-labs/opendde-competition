@@ -1,0 +1,87 @@
+{
+  "scope": "Closed isolated test campaigns. Database dumps and test packages are preserved privately on the local workstation; only generated predictions, input references and run receipts go to the approved expiring research bucket. Source deployment and real accounts unchanged. Restored API tests use normal HTTP handlers in-process with real PostgreSQL and TLS object storage, not a deployed failover. Restored upload intake bucket configuration still needs remapping before service recovery.",
+  "campaigns": [
+    {
+      "name": "final-preservation",
+      "private_archive": {
+        "campaign": "model-bb7ef721bc7c",
+        "archive_sha256": "3096352e8305f43ad1d533316871e927721826d32c09ea82a291b80f2e6ad17e",
+        "archive_bytes": 220252594,
+        "non_pool_bytes": 305275822,
+        "pool_reconstruction_verified": 10412,
+        "pool_backup_manifest_sha256": "40a0b6254ed0185c4988ff7842d5ca13115341be5267366554bfaf23050ec209",
+        "private_local_backup_only": true,
+        "verified_local_members": 85
+      },
+      "restored_databases": 2,
+      "objects": 10473,
+      "bytes": 53342080864,
+      "all_database_contents_equal": true,
+      "all_object_checksums_equal": true,
+      "restored_api_readback": {
+        "verified_at": "2026-12-09T01:40:11.778179+00:00",
+        "campaign": "model-bb7ef721bc7c",
+        "scope": "Normal HTTP API handlers in-process against the separate restored PostgreSQL database and real TLS object bucket. Full history equality and readback of every non-manifest artifact plus one prepared input. Every object also passed direct restore/hash verification. No mock storage or key-prefix adapter.",
+        "restored_database": "restore_e2e_model_bb7ef721bc7c",
+        "restored_bucket": "restore-model-bb7ef721bc7c",
+        "histories_verified": 3,
+        "artifacts_verified": 58,
+        "historical_keys_revoked": 3,
+        "temporary_read_key_revoked": true,
+        "read_key_cannot_claim": true,
+        "source_sha256": "cfcc6b2530cf3ac919fa41a26647e9ad855ac338568403ce993b3961c9519def"
+      }
+    },
+    {
+      "name": "focused-preservation",
+      "private_archive": {
+        "campaign": "model-af87414e8ac7",
+        "archive_sha256": "3167b58e913b680d2888a2263c02147d0661f414dcaec460397b7a6d9e5a9f95",
+        "archive_bytes": 80837253,
+        "files": 83,
+        "private_local_backup_only": true,
+        "verified_local_members": 83
+      },
+      "restored_databases": 2,
+      "objects": 65,
+      "bytes": 186572525,
+      "all_database_contents_equal": true,
+      "all_object_checksums_equal": true,
+      "restored_api_readback": {
+        "verified_at": "2026-12-09T01:48:37.448987+00:00",
+        "campaign": "model-af87414e8ac7",
+        "scope": "Normal HTTP API handlers in-process against the separate restored PostgreSQL database and real TLS object bucket. Full history equality and readback of every non-manifest artifact plus one prepared input. Every object also passed direct restore/hash verification. No mock storage or key-prefix adapter.",
+        "restored_database": "restore_e2e_model_af87414e8ac7",
+        "restored_bucket": "restore-model-af87414e8ac7",
+        "histories_verified": 1,
+        "artifacts_verified": 22,
+        "historical_keys_revoked": 3,
+        "temporary_read_key_revoked": true,
+        "read_key_cannot_claim": true,
+        "source_sha256": "cfcc6b2530cf3ac919fa41a26647e9ad855ac338568403ce993b3961c9519def"
+      }
+    },
+    {
+      "name": "closed-db-preservation",
+      "private_archive": {
+        "created_at": "2026-12-09T01:48:31.745690+00:00",
+        "archive_sha256": "85bd1c33932ff9ae0dbd8babb29ac057eabbbf279aa0b8675eaa52d55b9c354c",
+        "archive_bytes": 68801,
+        "restored_databases": 4,
+        "verified_objects": 45,
+        "private_local_preservation_only": true,
+        "verified_local_members": 51
+      },
+      "restored_databases": 4,
+      "objects": 45,
+      "bytes": 19986,
+      "all_database_contents_equal": true,
+      "all_object_checksums_equal": true,
+      "restored_api_readback": null
+    }
+  ],
+  "research_archive_manifests": [
+    "9c629adf6ef8f0b0a8997ba4890efee8faa63398716701db19948ccfa07e59d9",
+    "9f49f0b8e3b0fff8d342944fe40afd021bf03b55f98d6254ff0be307676a95b8"
+  ]
+}

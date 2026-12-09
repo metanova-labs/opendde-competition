@@ -1,0 +1,34 @@
+{
+  "frozen_at": "2026-12-09T10:17:47.333680+00:00",
+  "scope": "One isolated real-model integration campaign on the existing known-case panel. Test-only administrative contract approval; not numerical approval or an untouched population study. Preserve first outcomes without discretionary redraws.",
+  "source_sha256": "1c63c3c0833410e19d457248d90b3c74c1fa0982e9311bb75bd8db20d12c4695",
+  "source_commits": {
+    "opendde-competition": "3673ad9c1071e1b7c6a7d77749a369db2e2b55e8",
+    "opendde-competition-api": "90de4a3616a402ec26aa6882fd1a2bc75efe86ff",
+    "submission-api": "e7d226c6ba3f54230ea6ce2dd006a2642d993b17"
+  },
+  "panel_sha256": "92254e012c7d30de94e4d6dd0c46b705ef02be567b1646710bbd0e4290259425",
+  "gate_sha256": "8320c2c10954168e84a5cd5af2b4fbf203becdc1e0717dbde3cec135fd9cf20d",
+  "native_sha256": "15bdf04e51acacffcdf657379c51bafac9841a8be012bce742bc4a08e7689dd0",
+  "known_cases": 42,
+  "batch": [
+    6,
+    6
+  ],
+  "submissions": [
+    "fast",
+    "slow",
+    "bad"
+  ],
+  "maximum_executions": 21,
+  "mandatory_warmup_samples": 0,
+  "competitor_repeats": 1,
+  "default_calls": {
+    "initial": 3,
+    "cap": 5
+  },
+  "scientific_gate_validated": false,
+  "deadline_seconds": 5400,
+  "rental_termination": "2026-12-09T18:00:00+00:00",
+  "readback_and_restore_required": true
+}

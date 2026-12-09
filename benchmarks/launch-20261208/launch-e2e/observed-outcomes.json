@@ -1,0 +1,133 @@
+{
+  "history_sha256": "98e7891a8d52fdaa577ff323a145edcd5f70fa1e672e4e55275972714646d153",
+  "rows": [
+    {
+      "submission": "fast",
+      "outcome": "promoted",
+      "drawn": 14,
+      "eligible": 10,
+      "required": 7,
+      "selected": 7,
+      "executions": 5,
+      "returned_answers": 56,
+      "reference_calls": 3,
+      "prediction_seconds": {
+        "reference": 761.6652145097032,
+        "incumbent": 162.27007762598805,
+        "challenger": 111.23527829791419
+      },
+      "setup_seconds": 143.22201271285303,
+      "failures": []
+    },
+    {
+      "submission": "slow",
+      "outcome": "reference_coverage_insufficient",
+      "drawn": 15,
+      "eligible": 3,
+      "required": 7,
+      "selected": 0,
+      "executions": 5,
+      "returned_answers": 69,
+      "reference_calls": 5,
+      "prediction_seconds": {
+        "reference": 1510.419576113578,
+        "incumbent": 0,
+        "challenger": 0
+      },
+      "setup_seconds": 142.3506592910271,
+      "failures": []
+    },
+    {
+      "submission": "bad",
+      "outcome": "incumbent_ineligible",
+      "drawn": 16,
+      "eligible": 9,
+      "required": 8,
+      "selected": 8,
+      "executions": 5,
+      "returned_answers": 64,
+      "reference_calls": 3,
+      "prediction_seconds": {
+        "reference": 877.1931087840348,
+        "incumbent": 127.38326712604612,
+        "challenger": 125.95212612184696
+      },
+      "setup_seconds": 138.81463195895776,
+      "failures": [
+        {
+          "role": "incumbent",
+          "case": "5soq__1__1.A__1.C",
+          "endpoint": "ligand_rmsd",
+          "value": 4.42652539005691,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "1fx1__1__1.A__1.B",
+          "endpoint": "ligand_rmsd",
+          "value": 19.93208047473416,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "3asz__1__1.A__1.C",
+          "endpoint": "ligand_rmsd",
+          "value": 20.056587763964092,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "4jsz__1__1.A__1.C",
+          "endpoint": "ligand_rmsd",
+          "value": 19.990744821151484,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "5acl__1__1.A__1.B",
+          "endpoint": "ligand_rmsd",
+          "value": 19.737050406041913,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "5l4y__1__1.A__1.C",
+          "endpoint": "ligand_rmsd",
+          "value": 19.91497060837323,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "5owm__1__1.A__1.B",
+          "endpoint": "ligand_rmsd",
+          "value": 19.964772438343587,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "5soq__1__1.A__1.C",
+          "endpoint": "ligand_rmsd",
+          "value": 20.23169787410399,
+          "limit": 2.0
+        },
+        {
+          "role": "challenger",
+          "case": "6zg4__1__1.A__1.B",
+          "endpoint": "ligand_rmsd",
+          "value": 19.87497712196091,
+          "limit": 2.0
+        }
+      ]
+    }
+  ],
+  "distinct_drawn_complexes": 45,
+  "drawn_complex_slots": 45,
+  "executions": 15,
+  "returned_answers": 189,
+  "internal_stock_candidates": 945,
+  "setup_seconds": 424.3873039628379,
+  "prediction_seconds": 3676.1186485791113,
+  "campaign_seconds_including_initial_registration": 7217.980286,
+  "initialization_seconds_until_first_queued_upload": 2860.6323,
+  "scope": "Three first public-block draws from 10,412 cases. One prediction per selected complex and competitor. Not independent evidence of a production success rate. The initial incumbent contains deliberate delay; no model optimization is demonstrated."
+}

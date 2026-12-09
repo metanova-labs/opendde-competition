@@ -1,0 +1,119 @@
+{
+  "audited_at": "2026-12-09T01:09:24.657431+00:00",
+  "campaign": "model-bb7ef721bc7c",
+  "workflow_records_verified": true,
+  "strict_control_suite_passed": false,
+  "scope": "Read-only verification of actual full-pool history. Insufficient references remain inconclusive; missing competitor controls are not counted as passes. No redraw, database mutation or numerical-policy change.",
+  "original_harness": {
+    "started_at": "2026-12-08T23:08:08.269587+00:00",
+    "finished_at": "2026-12-09T01:08:26.249873+00:00",
+    "exit_code": 1,
+    "deadline_exceeded": false,
+    "deadline": "2026-12-09T08:30:00+00:00",
+    "plan_sha256": "b82b5da5193f40625f10bc1b12e9e2bbbb73e6b10d0d91e6a886a000448e614e"
+  },
+  "original_failure": "The frozen harness incorrectly required competitor runs after a valid insufficient-reference disposition. Its later strict slower-control assertion would also fail because that control did not execute.",
+  "controls": {
+    "fast": {
+      "evaluation": "a0804ee8-722f-42c1-94bc-85da55ef7757",
+      "outcome": "promoted",
+      "expected_control_outcome": "promoted",
+      "control_passed": true,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 14,
+        "eligible": 10,
+        "report": "557da0d5fed97b2df0e6999b9f3d6fb9eef63436a2b80cb1cdd9996434dae228",
+        "selected": [
+          "1ws4__1__1.C__1.J",
+          "7h0o__1__1.A__1.B",
+          "1vjy__1__1.A__1.B",
+          "3ccp__1__1.A__1.B",
+          "3r7x__1__1.A__1.C",
+          "3hf7__1__1.A__1.B",
+          "2qeb__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 111.23527829791419,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 162.27007762598805,
+        "reference_timing_cv": 0.009674252293952275,
+        "required_improvement_seconds": 16.227007762598806,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.458800482265983,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": true,
+        "incumbent": true
+      }
+    },
+    "slow": {
+      "evaluation": "522b7e00-7977-4a0e-a776-9c5ee027f796",
+      "outcome": "reference_coverage_insufficient",
+      "expected_control_outcome": "not_faster",
+      "control_passed": false,
+      "competitors_executed": false,
+      "reference_qualification": {
+        "drawn": 15,
+        "eligible": 3,
+        "report": "e93a02604e959bb3084a1ec3ce937e444ba8f38f6381c4bee34e6a317dd095f6",
+        "selected": []
+      },
+      "speed": null,
+      "fidelity_passed": null
+    },
+    "bad": {
+      "evaluation": "cbb3fe25-c2a8-495d-af72-36375e4ccaa0",
+      "outcome": "incumbent_ineligible",
+      "expected_control_outcome": "challenger_fidelity_failed",
+      "control_passed": false,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 16,
+        "eligible": 9,
+        "report": "b407f4dd8cff2c8cfb38b1c87ad53edf7f5b43938d527ebac8eb9af44dbad77e",
+        "selected": [
+          "5soq__1__1.A__1.C",
+          "1fx1__1__1.A__1.B",
+          "5owm__1__1.A__1.B",
+          "6zg4__1__1.A__1.B",
+          "3asz__1__1.A__1.C",
+          "5l4y__1__1.A__1.C",
+          "5acl__1__1.A__1.B",
+          "4jsz__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 125.95212612184696,
+        "competitor_timing_cv": null,
+        "faster": false,
+        "incumbent_seconds": 127.38326712604612,
+        "reference_timing_cv": 0.014783836354607366,
+        "required_improvement_seconds": 12.738326712604612,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.0113625791661085,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": false
+      }
+    }
+  },
+  "credit_debits": 3,
+  "duplicate_requests": 3,
+  "remaining_test_credits": 7,
+  "exact_package_review_approvals": 4,
+  "api_retrieved_artifacts_verified": 37,
+  "completed_jobs_not_reclaimable": true,
+  "review_key_revoked": true,
+  "initial_generation": 1,
+  "final_generation": 2,
+  "promotions": 1,
+  "history_sha256": "98e7891a8d52fdaa577ff323a145edcd5f70fa1e672e4e55275972714646d153",
+  "source_sha256": "b11672b11be68d2752890dcd3588b11fef3c1c00ba1b0a9711528bdfac957ff6",
+  "harness_sha256": "6f34954bd332deadf7995f8b364e4cea22d235facd96d228996c986bed61a94f"
+}

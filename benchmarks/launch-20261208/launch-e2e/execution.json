@@ -1,6 +1,6 @@
 {
   "launched_at": "2026-12-08T23:08:07Z",
-  "state": "running",
+  "state": "finished_with_unmet_controls",
   "source_snapshot": "release-code-v38",
   "source_archive_sha256": "da6a4805cf76370c89e69c4295d2f798153779cd3781a3051856b0490946957d",
   "validation_report_sha256": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d",
@@ -8,5 +8,9 @@
   "staging_harness_sha256": "5537d767632e687a0faa1cc0c53755d173b40bfd6794fd09748ee4d036c340ef",
   "supervisor_pid": 835518,
   "deadline": "2026-12-09T08:30:00Z",
-  "scope": "Isolated test credits, normal package review and real-model execution. Not a completion receipt."
+  "scope": "Isolated test credits, normal package review and real-model execution. Not a completion receipt.",
+  "finished_at": "2026-12-09T01:08:26.249873+00:00",
+  "exit_code": 1,
+  "workflow_records_verified": true,
+  "strict_control_suite_passed": false
 }

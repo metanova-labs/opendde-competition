@@ -189,10 +189,14 @@ def assess(
     ):
         raise ValueError("Calibrated tolerances exceed their frozen bounds")
     errors = chemistry(candidate, case, policy)
-    matches = []
+    matches, comparisons_by_reference = [], {}
     alternatives = (
-        experimental.alternatives(candidate, case, policy) if experimental else [((), None)]
+        experimental.alternatives(candidate, case, policy, all_symmetries=interface)
+        if experimental
+        else [((), None)]
     )
+    if interface and not alternatives:
+        return original
     for accepted, native in alternatives:
         selection_limits = limits | dict.fromkeys(accepted, 1e300)
         for index in calibration["reference_indices"]:
@@ -203,23 +207,25 @@ def assess(
                 if interface and experimental and "ligand_rmsd" in accepted
                 else None
             )
-            comparisons = (
-                pair_matches(
-                    candidate, reference[index], case, policy, selection_limits, weighted_contacts
-                )
-                if contact
-                else (
-                    pair(
+            if interface and not contact:
+                continue
+            cache_key = index, frozenset(accepted)
+            if cache_key not in comparisons_by_reference:
+                comparisons_by_reference[cache_key] = tuple(
+                    pair_matches(
                         candidate,
                         reference[index],
                         case,
                         policy,
                         selection_limits,
                         weighted_contacts,
-                    ),
+                    )
                 )
-            )
-            for measured in comparisons:
+            comparisons = comparisons_by_reference[cache_key]
+            if not contact:
+                comparisons = (min(comparisons, key=lambda row: row["normalized"]),)
+            for comparison in comparisons:
+                measured = comparison.copy()
                 default_distances = measured["distances"]
                 distances, thresholds = default_distances.copy(), limits.copy()
                 basis = {key: "default" for key in ("protein_rmsd", "ligand_rmsd")}
@@ -273,6 +279,8 @@ def assess(
                     value / thresholds[key] for key, value in distances.items()
                 )
                 matches.append(measured)
+    if interface and not matches:
+        return original
     best = min(matches, key=lambda row: (row["normalized"], row["reference"]))
     limits = best.get("thresholds", limits)
     result = {

@@ -93,7 +93,8 @@ def compare(sample, reference, calibration, case, policy, native, weighted=False
     if values.min() < -1e-6 or values.max() > 1 + 1e-6:
         return result
     limits = calibration["limits"]
-    for accepted, witness in native.alternatives(sample, case, policy):
+    comparisons = {}
+    for accepted, witness in native.alternatives(sample, case, policy, all_symmetries=weighted):
         if "ligand_rmsd" not in accepted:
             continue
         candidate_errors = errors(contact_value(sample, case, witness["symmetry"]), known, contacts)
@@ -106,14 +107,17 @@ def compare(sample, reference, calibration, case, policy, native, weighted=False
             for si, permutation in enumerate(case.permutations):
                 single = replace(case, permutations=(tuple(range(len(case.atoms))),))
                 selection = limits | dict.fromkeys(accepted | {"model:contact_probs"}, 1e300)
-                measured = pair(
-                    mapped_sample(sample, case, permutation),
-                    ref,
-                    single,
-                    policy,
-                    selection,
-                    weighted,
-                )
+                cache_key = index, accepted, si
+                if cache_key not in comparisons:
+                    comparisons[cache_key] = pair(
+                        mapped_sample(sample, case, permutation),
+                        ref,
+                        single,
+                        policy,
+                        selection,
+                        weighted,
+                    )
+                measured = comparisons[cache_key]
                 value = contact_value(sample, case, si)
                 target = ref[1]["contact_probs"]
                 remaining = metric_error(

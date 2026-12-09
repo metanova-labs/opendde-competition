@@ -99,6 +99,31 @@ def test_missing_experimental_contacts_still_require_default_agreement(system):
     assert not assess(sample, refs, calibration, case, policy, native, interface=True)["passed"]
 
 
+def test_native_contact_alternative_is_invariant_to_ligand_atom_symmetry(system):
+    case, sample, _, policy, _, _, cross, document = system
+    coordinates = sample[0].copy()
+    coordinates[3] = [11.1, 3, 3]
+    labels = np.linalg.norm(coordinates[:, None] - coordinates[None, :], axis=-1) < 8
+    baseline = labels.astype(float)
+    baseline[cross] = np.where(labels[cross], 0.7, 0.2)
+    wrong = coordinates.copy()
+    wrong[list(case.ligand)] += [0, 0, 8]
+    refs = [(wrong, {"confidence": np.array(0.8), "contact_probs": baseline})] * 3
+    policy = replace(policy, ligand_rmsd=(2, 2))
+    calibration = calibrate(refs, case, policy, weighted_contacts=True)
+    document |= {"coordinates": coordinates.tolist()}
+    native = ExperimentalReference.from_dict(document, case, "d" * 64)
+    for permutation in case.permutations:
+        candidate = (
+            coordinates[list(permutation)],
+            {
+                "confidence": np.array(0.8),
+                "contact_probs": labels[np.ix_(permutation, permutation)].astype(float),
+            },
+        )
+        assert assess(candidate, refs, calibration, case, policy, native, interface=True)["passed"]
+
+
 def test_interface_approval_needs_both_classes_from_one_reference(system):
     case, sample, refs, policy, calibration, native, cross, _ = system
     sample = copy.deepcopy(sample)

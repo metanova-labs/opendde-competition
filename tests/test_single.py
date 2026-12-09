@@ -106,6 +106,54 @@ def test_calibration_is_bounded_and_responds_to_reference_variation(case, sample
         assess(samples[0], reference, calibration, case, policy)
 
 
+def test_consensus_requires_three_valid_compatible_defaults(case, samples, policy):
+    reference = [
+        samples[0],
+        moved(samples[0], case.ligand, [10, 0, 0]),
+        samples[1],
+        moved(samples[0], case.ligand, [20, 0, 0]),
+        samples[2],
+    ]
+    assert calibrate(reference, case, policy)["status"] == "excluded"
+    policy = replace(policy, reference_mode="consensus")
+    assert calibrate(reference[:3], case, policy)["status"] == "need_more"
+    result = calibrate(reference, case, policy)
+    assert result["reference_indices"] == (0, 2, 4)
+    assert result["limits"]["protein_rmsd"] == 1
+    assert result["limits"]["ligand_rmsd"] == 2
+    reference[4] = moved(samples[0], case.ligand, -samples[0][0][4])
+    assert calibrate(reference, case, policy)["status"] == "excluded"
+
+
+def test_consensus_preserves_weak_interface_signal(case, samples, policy):
+    case = replace(
+        case,
+        atom_to_token=tuple(range(7)),
+        metric_shapes={"confidence": (), "contact_probs": (7, 7)},
+        metric_token_axes={"contact_probs": (0, 1)},
+    )
+    policy = replace(
+        policy,
+        reference_mode="consensus",
+        metric_mae=policy.metric_mae | {"contact_probs": (0.05, 0.1)},
+    )
+    contacts = np.zeros((7, 7))
+    contacts[:4, 4:] = contacts[4:, :4] = 0.08
+    reference = [(x, metrics | {"contact_probs": contacts}) for x, metrics in samples]
+    result = calibrate(reference, case, policy, weighted_contacts=True)
+    assert result["limits"]["model:contact_probs"] == 0.05
+    candidate = (reference[0][0], reference[0][1] | {"confidence": np.array(0.65)})
+    assert assess(candidate, reference, result, case, policy, weighted_contacts=True)["passed"]
+    erased = (candidate[0], candidate[1] | {"contact_probs": np.zeros((7, 7))})
+    check = assess(erased, reference, result, case, policy, weighted_contacts=True)
+    assert check["failures"] == ["model:contact_probs"]
+
+
+def test_unknown_reference_mode_cannot_change_contract_behavior(policy):
+    with pytest.raises(ValueError, match="reference calibration"):
+        replace(policy, reference_mode="typo")
+
+
 def test_confidence_tracks_the_same_chemical_symmetry(case, samples, policy):
     case = replace(case, metric_shapes={"atom": (7,)}, metric_atom_axes={"atom": (0,)})
     policy = replace(policy, metric_mae={"atom": (0.001, 0.01)})

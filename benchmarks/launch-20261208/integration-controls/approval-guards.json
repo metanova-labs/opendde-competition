@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-09T10:15:43.968544+00:00",
+  "source_sha256": "158e9b1031cfc769a77016775298e5e69822b4bc64186d2f71aa9ca852605de6",
+  "checks": [
+    {
+      "name": "requires_actual_model",
+      "exit_code": 2,
+      "expected_rejection": "Test approval requires"
+    },
+    {
+      "name": "requires_isolated_workspace",
+      "exit_code": 2,
+      "expected_rejection": "Test approval requires"
+    },
+    {
+      "name": "cannot_relabel_validation",
+      "exit_code": 2,
+      "expected_rejection": "Test approval requires"
+    },
+    {
+      "name": "cannot_override_validated_gate",
+      "exit_code": 2,
+      "expected_rejection": "Test approval requires"
+    },
+    {
+      "name": "failed_report_still_rejected",
+      "exit_code": 2,
+      "expected_rejection": "Final-gate staging requires passing untouched validation"
+    },
+    {
+      "name": "candidate_does_not_implicitly_approve",
+      "exit_code": 2,
+      "expected_rejection": "needs explicit gate approval"
+    },
+    {
+      "name": "requires_actual_predictions",
+      "exit_code": 2,
+      "expected_rejection": "Fixture options cannot label"
+    }
+  ],
+  "all_passed": true,
+  "scope": "Seven CLI rejection paths, before database or storage setup. Positive real-model integration tested separately."
+}

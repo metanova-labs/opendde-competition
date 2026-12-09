@@ -1,0 +1,27 @@
+{
+  "scope": "Post-hoc exploration of a simpler constant three-reference minimum, using all 240 already observed cases. No inference or production mutation. Keep existing eligible calibration exactly; assess only newly eligible cases and retain all failures. No numerical bound changes. Not independent confirmation or contract approval.",
+  "source_sha256": "8a0dc3759e6a0654f8c172c900698b249a9ed6fe6dc53793bb1d9cc3cc3181ce",
+  "minimum_compatible_calls": 3,
+  "studies": [
+    {
+      "name": "confirmation",
+      "path": "/workspace/release-confirmation-v1",
+      "expected_baseline_eligible": 10
+    },
+    {
+      "name": "v3",
+      "path": "/workspace/release-validation-v3",
+      "expected_baseline_eligible": 39
+    },
+    {
+      "name": "v2",
+      "path": "/workspace/release-validation-v2",
+      "expected_baseline_eligible": 41
+    },
+    {
+      "name": "v1",
+      "path": "/workspace/release-validation",
+      "expected_baseline_eligible": 34
+    }
+  ]
+}

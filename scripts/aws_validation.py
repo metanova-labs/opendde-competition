@@ -255,10 +255,16 @@ def cleanup(state):
                 raise RuntimeError("Campaign cleanup operation was only partly accepted")
         except ClientError as error:
             if error.response["Error"]["Code"] not in {
-                "InvalidAMIID.NotFound", "InvalidSnapshot.NotFound", "InvalidGroup.NotFound",
-                "InvalidSubnetID.NotFound", "InvalidInternetGatewayID.NotFound",
-                "InvalidVpcID.NotFound", "InvalidKeyPair.NotFound", "Gateway.NotAttached",
-                "ResourceNotFoundException", "NoSuchEntity",
+                "InvalidAMIID.NotFound",
+                "InvalidSnapshot.NotFound",
+                "InvalidGroup.NotFound",
+                "InvalidSubnetID.NotFound",
+                "InvalidInternetGatewayID.NotFound",
+                "InvalidVpcID.NotFound",
+                "InvalidKeyPair.NotFound",
+                "Gateway.NotAttached",
+                "ResourceNotFoundException",
+                "NoSuchEntity",
             }:
                 raise
         state.setdefault("cleanup_steps", {})[name] = time.time()
@@ -268,12 +274,15 @@ def cleanup(state):
         rows = ec2.describe_capacity_reservations(CapacityReservationIds=[reservation])[
             "CapacityReservations"
         ]
-        if len(rows) != 1 or {t["Key"]: t["Value"] for t in rows[0].get("Tags", [])}.get(
-            "opendde:campaign"
-        ) != state["name"]:
+        if (
+            len(rows) != 1
+            or {t["Key"]: t["Value"] for t in rows[0].get("Tags", [])}.get("opendde:campaign")
+            != state["name"]
+        ):
             raise RuntimeError("Capacity reservation ownership differs; refusing cancellation")
-        if rows[0]["State"] in {"active", "pending", "assessing", "scheduled"} and not (
-            ec2.cancel_capacity_reservation(CapacityReservationId=reservation)["Return"]
+        if (
+            rows[0]["State"] in {"active", "pending", "assessing", "scheduled"}
+            and not (ec2.cancel_capacity_reservation(CapacityReservationId=reservation)["Return"])
         ):
             raise RuntimeError("Capacity reservation cancellation was not accepted")
         for _ in range(20):
@@ -282,7 +291,9 @@ def cleanup(state):
             ][0]
             if row["State"] in {"cancelled", "expired", "failed"}:
                 state["capacity_cleanup"] = {
-                    "id": reservation, "state": row["State"], "verified_at": time.time()
+                    "id": reservation,
+                    "state": row["State"],
+                    "verified_at": time.time(),
                 }
                 save(state)
                 break
@@ -297,13 +308,17 @@ def cleanup(state):
         if state.get(role + "_group"):
             remove(role + "_group", ec2.delete_security_group, GroupId=state[role + "_group"])
     if state.get("legacy_worker_group"):
-        remove("legacy_worker_group", ec2.delete_security_group, GroupId=state["legacy_worker_group"])
+        remove(
+            "legacy_worker_group", ec2.delete_security_group, GroupId=state["legacy_worker_group"]
+        )
     if state.get("worker_subnet"):
         remove("subnet", ec2.delete_subnet, SubnetId=state["worker_subnet"])
     if state.get("worker_gateway"):
         remove(
-            "gateway_detached", ec2.detach_internet_gateway,
-            InternetGatewayId=state["worker_gateway"], VpcId=state["worker_vpc"]
+            "gateway_detached",
+            ec2.detach_internet_gateway,
+            InternetGatewayId=state["worker_gateway"],
+            VpcId=state["worker_vpc"],
         )
         remove("gateway", ec2.delete_internet_gateway, InternetGatewayId=state["worker_gateway"])
     if state.get("worker_vpc"):
@@ -315,7 +330,12 @@ def cleanup(state):
     if state.get("watchdog_function"):
         remove("watchdog_function", functions.delete_function, FunctionName=state["name"])
     if state.get("watchdog_role"):
-        remove("watchdog_policy", iam.delete_role_policy, RoleName=state["name"], PolicyName="expire-own-instances")
+        remove(
+            "watchdog_policy",
+            iam.delete_role_policy,
+            RoleName=state["name"],
+            PolicyName="expire-own-instances",
+        )
         remove("watchdog_role", iam.delete_role, RoleName=state["name"])
     state |= {"phase": "cleaned", "cleaned_at": time.time(), "cleanup": receipts}
     save(state)

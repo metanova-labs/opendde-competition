@@ -20,9 +20,7 @@ def test_saved_prediction_preserves_values_and_checks_the_uploaded_bytes(
     saved = SavedRun(path, hashlib.sha256(path.read_bytes()).hexdigest(), 12.3, 45.6)
     selected = saved.samples(other, challenge)
     assert len(selected) == challenge.samples
-    np.testing.assert_array_equal(
-        selected[0][0], output["predictions"][other.id][0]["coordinates"]
-    )
+    np.testing.assert_array_equal(selected[0][0], output["predictions"][other.id][0]["coordinates"])
     assert selected[0][1]["confidence"] == 0.8
     first = saved.output
     first["predictions"].clear()
@@ -41,14 +39,16 @@ def test_common_seed_triples_are_adjacent_after_reference_calibration(challenge,
     for repeat in range(8):
         group = schedule[8 + 3 * repeat : 11 + 3 * repeat]
         assert {role for role, _ in group} == {"reference", "incumbent", "challenger"}
-        assert len(
-            {
-                ApiEvaluator.replicate(challenge, role, index, 8, policy).seeds
-                for role, index in group
-            }
-        ) == 1
+        assert (
+            len(
+                {
+                    ApiEvaluator.replicate(challenge, role, index, 8, policy).seeds
+                    for role, index in group
+                }
+            )
+            == 1
+        )
         pair = [role for role, _ in group if role != "reference"]
         assert pair == (
             ["challenger", "incumbent"] if (repeat + reverse) % 2 else ["incumbent", "challenger"]
         )
-

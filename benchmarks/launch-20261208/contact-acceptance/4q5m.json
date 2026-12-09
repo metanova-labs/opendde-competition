@@ -1,0 +1,11 @@
+{
+  "diagnostic_sha256": "90d2b499cb301d49131e9f87fba988ded4d2011d9200ebeb9ff8bdb2a782ebda",
+  "plot_source_sha256": "87a0a374ec41b4e818f9e4f47fd75f7437a9c898794a9bdf967b91969085c5e6",
+  "case": "4q5m__1__1.A__1.B",
+  "calls": 7,
+  "contact_pairs": 515,
+  "noncontact_pairs": 9187,
+  "metric": "Mean absolute probability error versus the observed experimental CB/CA-to-ligand <8 A contact labels; missing representative atoms excluded.",
+  "alignment": "Ligand heavy-atom RMSD after observed-pocket alignment with one shared protein/ligand symmetry witness, as recorded in the diagnostic.",
+  "scope": "One selected counterexample, no population estimate or newly fitted cutoff."
+}

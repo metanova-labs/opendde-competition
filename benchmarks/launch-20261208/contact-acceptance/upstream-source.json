@@ -1,0 +1,46 @@
+{
+  "image": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+  "pair_output_space": "residue",
+  "files": {
+    "model/sample_confidence.py": {
+      "sha256": "22b640c5ab83de56fce5bb862954a0ed2728ed9367fca46f9abce0684ae33dee",
+      "excerpts": [
+        {
+          "first_line": 261,
+          "last_line": 295,
+          "text": "def compute_contact_prob(\n    distogram_logits: torch.Tensor,\n    min_bin: float,\n    max_bin: float,\n    no_bins: int,\n    thres=8.0,\n) -> torch.Tensor:\n    \"\"\"\n    Compute the contact probability from distogram logits.\n\n    Args:\n        distogram_logits (torch.Tensor): Logits for the distogram.\n            Shape: [N_token, N_token, N_bins]\n        min_bin (float): Minimum bin value.\n        max_bin (float): Maximum bin value.\n        no_bins (int): Number of bins.\n        thres (float): Threshold distance for contact probability. Defaults to 8.0.\n\n    Returns:\n        torch.Tensor: Contact probability.\n            Shape: [N_token, N_token]\n    \"\"\"\n    distogram_prob = torch.nn.functional.softmax(\n        distogram_logits, dim=-1\n    )  # [N_token, N_token, N_bins]\n    bin_tops = distogram_bin_tops(\n        min_bin=min_bin,\n        max_bin=max_bin,\n        no_bins=no_bins,\n        device=distogram_logits.device,\n        dtype=distogram_logits.dtype,\n    )\n    contact_prob = distogram_prob[..., bin_tops <= thres].sum(-1)\n    del distogram_prob\n    return contact_prob"
+        }
+      ]
+    },
+    "data/core/parser.py": {
+      "sha256": "3e2d449b4580a81842fbe9691400ece0c549d314fb05002773c68ad479e20589",
+      "excerpts": [
+        {
+          "first_line": 1307,
+          "last_line": 1353,
+          "text": "    def add_distogram_rep_atom_mask(atom_array: AtomArray) -> AtomArray:\n        \"\"\"\n        Ref: AlphaFold3 SI Chapter 4.4\n        the representative atom mask for each token for distogram head\n        \u2022 C\u03b2 for protein residues (C\u03b1 for glycine),\n        \u2022 C4 for purines and C2 for pyrimidines.\n        \u2022 All ligands already have a single atom per token.\n\n        Due to the lack of explanation regarding the handling of \"N\" and \"DN\" in the article,\n        it is impossible to determine the representative atom based on whether it is a purine or pyrimidine.\n        Therefore, C1' is chosen as the representative atom for both \"N\" and \"DN\".\n\n        Args:\n            atom_array (AtomArray): Biotite AtomArray object\n\n        Returns:\n            AtomArray: Biotite AtomArray object with \"distogram_rep_atom_mask\" annotation added.\n        \"\"\"\n        std_res = np.isin(atom_array.res_name, list(STD_RESIDUES.keys())) & (\n            atom_array.mol_type != \"ligand\"\n        )\n\n        # for protein std res\n        std_prot_res = std_res & (np.char.str_len(atom_array.res_name) == 3)\n        gly = atom_array.res_name == \"GLY\"\n        prot_cb = std_prot_res & (~gly) & (atom_array.atom_name == \"CB\")\n        prot_gly_ca = gly & (atom_array.atom_name == \"CA\")\n\n        # for nucleotide std res\n        purines_c4 = np.isin(atom_array.res_name, [\"DA\", \"DG\", \"A\", \"G\"]) & (\n            atom_array.atom_name == \"C4\"\n        )\n        pyrimidines_c2 = np.isin(atom_array.res_name, [\"DC\", \"DT\", \"C\", \"U\"]) & (\n            atom_array.atom_name == \"C2\"\n        )\n\n        # for nucleotide unk res\n        unk_nuc = np.isin(atom_array.res_name, [\"DN\", \"N\"]) & (\n            atom_array.atom_name == r\"C1'\"\n        )\n\n        distogram_rep_atom_mask = (\n            prot_cb | prot_gly_ca | purines_c4 | pyrimidines_c2 | unk_nuc\n        ) | (~std_res)\n        distogram_rep_atom_mask = distogram_rep_atom_mask.astype(int)\n\n        atom_array.set_annotation(\"distogram_rep_atom_mask\", distogram_rep_atom_mask)"
+        }
+      ]
+    },
+    "model/opendde.py": {
+      "sha256": "d6b79c6641dd108d5c832189b122a237d1dc347e562328a07065fdca00803c88",
+      "excerpts": [
+        {
+          "first_line": 363,
+          "last_line": 378,
+          "text": "        self,\n        residue_feature_dict: dict[str, Any],\n        residue_s_inputs: torch.Tensor,\n        residue_s: torch.Tensor,\n        residue_z: torch.Tensor,\n        structural_feature_dict: dict[str, Any],\n        structural_s_inputs: torch.Tensor,\n        structural_s: torch.Tensor,\n        structural_z: torch.Tensor,\n    ) -> tuple[dict[str, Any], torch.Tensor, torch.Tensor, torch.Tensor]:\n        if (\n            self.enable_structural_token_expansion\n            and self.pair_output_space == \"residue\"\n        ):\n            return residue_feature_dict, residue_s_inputs, residue_s, residue_z\n        return structural_feature_dict, structural_s_inputs, structural_s, structural_z"
+        },
+        {
+          "first_line": 797,
+          "last_line": 815,
+          "text": "    def compute_distogram_contact_probs(\n        self, pair_z: torch.Tensor\n    ) -> Optional[torch.Tensor]:\n        bin_params = sample_confidence.get_bin_params(self.configs.confidence.distogram)\n        return sample_confidence.compute_contact_prob(\n            distogram_logits=self.distogram_head(pair_z),\n            **bin_params,\n        )\n\n    def run_distogram_contact_stage(\n        self,\n        *,\n        pred_dict: dict[str, Any],\n        pair_z: torch.Tensor,\n    ) -> Optional[torch.Tensor]:\n        pred_dict[\"contact_probs\"] = autocasting_disable_decorator(True)(\n            self.compute_distogram_contact_probs\n        )(pair_z)\n        return pred_dict[\"contact_probs\"]"
+        },
+        {
+          "first_line": 464,
+          "last_line": 505,
+          "text": "    def get_residue_level_confidence_inputs(\n        self,\n        input_feature_dict: dict[str, Any],\n        pae_logits: torch.Tensor,\n        pde_logits: torch.Tensor,\n        contact_probs: torch.Tensor,\n        target_device: Optional[torch.device] = None,\n    ) -> dict[str, torch.Tensor]:\n        target_device = target_device or pae_logits.device\n        parent = input_feature_dict.get(\"parent_residue_idx\", None)\n        role = input_feature_dict.get(\"subtoken_role_id\", None)\n        residue_level_keys = (\n            \"residue_level_asym_id\",\n            \"residue_level_has_frame\",\n            \"residue_level_atom_to_token_idx\",\n        )\n        has_residue_level_features = all(\n            key in input_feature_dict for key in residue_level_keys\n        )\n        is_structural_pair_space = (\n            parent is not None\n            and role is not None\n            and has_residue_level_features\n            and pae_logits.shape[-3] == parent.numel()\n            and pae_logits.shape[-2] == parent.numel()\n            and pde_logits.shape[-3] == parent.numel()\n            and pde_logits.shape[-2] == parent.numel()\n            and contact_probs.shape[-2] == parent.numel()\n            and contact_probs.shape[-1] == parent.numel()\n        )\n        if not is_structural_pair_space:\n            return {\n                \"pae_logits\": pae_logits.to(device=target_device),\n                \"pde_logits\": pde_logits.to(device=target_device),\n                \"contact_probs\": contact_probs.to(device=target_device),\n                \"token_asym_id\": input_feature_dict[\"asym_id\"].to(device=target_device),\n                \"token_has_frame\": input_feature_dict[\"has_frame\"].to(\n                    device=target_device\n                ),\n                \"atom_to_token_idx\": input_feature_dict[\"atom_to_token_idx\"].to(\n                    device=target_device\n                ),"
+        }
+      ]
+    }
+  }
+}

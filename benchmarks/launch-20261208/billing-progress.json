@@ -1,13 +1,13 @@
 {
-  "current_rental_reported_usd": 28.01616242052498,
+  "current_rental_reported_usd": 30.843442268474984,
   "prior_lium_reported_usd": 10.666075847133333,
-  "combined_reported_lium_usd": 38.68223826765831,
-  "reported_through": "2026-12-09T04:10:10.771447",
+  "combined_reported_lium_usd": 41.509518115608316,
+  "reported_through": "2026-12-09T07:25:09.860473",
   "aws_reserve_usd": 35,
   "s3_reserve_usd": 7,
-  "cumulative_existing_resource_ceiling_usd": 89.23742892095083,
+  "cumulative_existing_resource_ceiling_usd": 92.71742892095082,
   "authorized_cumulative_cap_usd": 300,
-  "automatic_termination": "2026-12-09T14:00:00+00:00",
+  "automatic_termination": "2026-12-09T18:00:00+00:00",
   "retired_aws_campaigns_rechecked_clean": true,
   "retired_aws_rechecked_at": "2026-12-09T04:12:55.966214+00:00"
 }

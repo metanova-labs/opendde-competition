@@ -76,7 +76,7 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256, native
         or report.get("pool_sha256") != pool_sha256
         or report.get("runtime") != runtime
         or (
-            gate.get("evaluator") == "single-structure-v2"
+            gate.get("evaluator") in {"single-structure-v2", "single-structure-v3"}
             and (native_sha256 is None or report.get("native_sha256") != native_sha256)
         )
     ):
@@ -87,11 +87,12 @@ def prepare(args):
     gate = json.loads(args.gate.read_text())
     policy = SinglePolicy(**gate["policy"])
     if (
-        gate.get("evaluator") not in {"single-structure-v1", "single-structure-v2"}
+        gate.get("evaluator")
+        not in {"single-structure-v1", "single-structure-v2", "single-structure-v3"}
         or gate["timing"]["repeats"] != 1
     ):
         raise ValueError("A frozen single-answer gate is required")
-    experimental = gate["evaluator"] == "single-structure-v2"
+    experimental = gate["evaluator"] in {"single-structure-v2", "single-structure-v3"}
     if experimental and not getattr(args, "native", None):
         raise ValueError("Experimental acceptance must freeze its native reference source")
     rows = json.loads(args.cases.read_text())
@@ -188,7 +189,7 @@ def prepare(args):
             "limits": asdict(limits),
             "runs": runs,
             "criteria": CRITERIA,
-            "analysis": "Three default calls qualify a case, otherwise up to five. Unneeded fourth/fifth calls are research diagnostics, not required competition work. Two independent stock replay calls evaluate acceptance and paired timing. Report chemically admissible and all-output pass rates separately; invalid chemistry remains a correct rejection. Experimental accuracy can satisfy structural acceptance in v2; it never changes eligibility or removes failed replays. Six cases per timing batch, two per stratum; no inference that casewise trials or perturbations are independent. Two-angstrom translations are boundary diagnostics, not mandatory damage controls.",
+            "analysis": "Three default calls qualify a case, otherwise up to five. Unneeded fourth/fifth calls are research diagnostics, not required competition work. Two independent stock replay calls evaluate acceptance and paired timing. Report chemically admissible and all-output pass rates separately; invalid chemistry remains a correct rejection. Experimental accuracy can satisfy structural acceptance in v2/v3; v3 additionally checks probability-weighted contact disagreement per molecular block and permits improved experimental interface probabilities. Version 3 includes interface-only zero, one, half and flipped-probability controls. These use the same predeclared corruption rejection criterion. Experimental results never change eligibility or remove failed replays. Six cases per timing batch, two per stratum; no inference that casewise trials or perturbations are independent. Two-angstrom translations are boundary diagnostics, not mandatory damage controls.",
         },
     )
 
@@ -213,7 +214,7 @@ def analyze(args):
     cases = {r["id"]: Case.from_dict(r) for r in rows}
     truth = native_subset(args.native, set(cases))
     experimental = {}
-    if gate["evaluator"] == "single-structure-v2":
+    if gate["evaluator"] in {"single-structure-v2", "single-structure-v3"}:
         if checksum(args.native) != plan["native_sha256"]:
             raise ValueError("Experimental reference changed since validation was frozen")
         for row in rows:
@@ -246,20 +247,45 @@ def analyze(args):
     results = []
     for key, case in cases.items():
         calls = [predictions[key][i] for i in range(7)]
-        calibration = calibrate(calls[:3], case, policy)
+        calibration = calibrate(
+            calls[:3], case, policy, weighted_contacts=gate["evaluator"] == "single-structure-v3"
+        )
         if calibration["status"] != "eligible":
-            calibration = calibrate(calls[:5], case, policy)
+            calibration = calibrate(
+                calls[:5],
+                case,
+                policy,
+                weighted_contacts=gate["evaluator"] == "single-structure-v3",
+            )
         replay, damage = [], {}
         if calibration["status"] == "eligible":
             references = calls[: calibration["calls"]]
             replay = [
-                assess(c, references, calibration, case, policy, experimental.get(key))
+                assess(
+                    c,
+                    references,
+                    calibration,
+                    case,
+                    policy,
+                    experimental.get(key),
+                    interface=gate["evaluator"] == "single-structure-v3",
+                )
                 for c in calls[5:]
             ]
             base = references[calibration["reference_indices"][0]]
             damage = {
-                name: assess(c, references, calibration, case, policy, experimental.get(key))
-                for name, c in controls(base, case, policy)
+                name: assess(
+                    c,
+                    references,
+                    calibration,
+                    case,
+                    policy,
+                    experimental.get(key),
+                    interface=gate["evaluator"] == "single-structure-v3",
+                )
+                for name, c in controls(
+                    base, case, policy, interface=gate["evaluator"] == "single-structure-v3"
+                )
             }
         results.append(
             {
@@ -333,7 +359,7 @@ def analyze(args):
         "pool_sha256": plan["pool_sha256"],
         "runtime": json.loads((root / "environment.json").read_text()),
         "native_sha256": checksum(args.native),
-        "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Version 2 permits the frozen experimental structural alternative; native results never remove a failed replay or change eligibility. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
+        "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Version 2 permits the frozen experimental structural alternative; version 3 also permits experimentally supported interface probabilities; native results never remove a failed replay or change eligibility. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
         "criteria": CRITERIA,
         "checks": checks,
         "summary": summary,

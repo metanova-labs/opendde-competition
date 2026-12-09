@@ -79,3 +79,64 @@ class ExperimentalReference:
             for accepted, row in alternatives.items()
             if not any(accepted < other for other in alternatives)
         ]
+
+    def interface_alternative(self, candidate, reference, case, symmetry):
+        if "contact_probs" not in case.metric_shapes or not case.atom_to_token:
+            return None
+        if any(p[i] != i for p in case.permutations for i in case.receptor):
+            return None
+        values = candidate[1]["contact_probs"]
+        if values.min() < -1e-6 or values.max() > 1 + 1e-6:
+            return None
+        representatives = []
+        for token in range(max(case.atom_to_token) + 1):
+            atoms = [i for i, value in enumerate(case.atom_to_token) if value == token]
+            if len(atoms) == 1:
+                representatives.append(atoms[0])
+            else:
+                names = {case.atoms[i].rsplit(":", 1)[-1]: i for i in atoms}
+                if "CA" not in names:
+                    return None
+                representatives.append(names.get("CB", names["CA"]))
+        receptor = np.array([i in case.receptor for i in representatives])
+        observed = np.array([i in self.observed for i in representatives])
+        cross = receptor[:, None] != receptor[None, :]
+        known = cross & observed[:, None] & observed[None, :]
+        coordinates = self.target[representatives]
+        contacts = np.linalg.norm(coordinates[:, None] - coordinates[None, :], axis=-1) < 8
+        classes = {"positive": known & contacts, "negative": known & ~contacts}
+        if not all(mask.any() for mask in classes.values()):
+            return None
+        pocket = sorted(set(case.pocket) & self.observed)
+        errors = [
+            rmsd(
+                aligned(reference[0][list(p)], self.target, pocket)[list(case.ligand)],
+                self.target[list(case.ligand)],
+            )
+            for p in case.permutations
+        ]
+        reference_symmetry = int(np.argmin(errors))
+
+        def measured(sample, chosen):
+            mapping = case.token_permutation(case.permutations[chosen])
+            value = sample[1]["contact_probs"][np.ix_(mapping, mapping)]
+            return {
+                key: float(np.abs(value[mask] - contacts[mask]).mean())
+                for key, mask in classes.items()
+            }
+
+        errors, bounds = measured(candidate, symmetry), measured(reference, reference_symmetry)
+        if any(errors[key] > bounds[key] for key in errors):
+            return None
+        return (
+            known,
+            cross & ~known,
+            {
+                "native_candidate_symmetry": symmetry,
+                "native_reference_symmetry": reference_symmetry,
+                "native_errors": errors,
+                "native_bounds": bounds,
+                "observed_interface_pairs": int(known.sum()),
+                "unobserved_interface_pairs": int((cross & ~known).sum()),
+            },
+        )

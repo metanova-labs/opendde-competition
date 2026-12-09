@@ -1,0 +1,3532 @@
+{
+  "case": "4q5m__1__1.A__1.B",
+  "plan_sha256": "b305d3cf0feda56eabd0ebfa803dab0441d7ab4690b8f94e4d9aa5dcba753ada",
+  "definition_sha256": "6392b23784e6e6ca6eda23a3dbc7db29ed6168554a9639efc945b965a49ed937",
+  "representative_atoms": "protein CB, CA for glycine; ligand atoms; inspect pinned configuration before treating as semantics",
+  "distance_cutoff_angstrom": 8,
+  "observed_representatives": 247,
+  "total_representatives": 252,
+  "samples": [
+    {
+      "repeat": 0,
+      "output_sha256": "09b6e79d160a660618110d6026768b972160fde5d7a84f0a5096f7df28c7bef3",
+      "native_symmetry": 9,
+      "native_rmsd": {
+        "protein": 0.8687299915199895,
+        "ligand": 10.992312237726336
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.004073326372464869,
+            "brier": 0.0018572251449919892,
+            "mean_probability": 0.050984339768240274
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.048863168629492526,
+            "brier": 0.024407765112909895,
+            "mean_probability": 0.9511368316056342
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.001616898223369404,
+            "brier": 0.0006204764010107705,
+            "mean_probability": 0.001616898223369404
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.07246740461407493,
+            "brier": 0.05828622621004148,
+            "mean_probability": 0.05355751401300443
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.678120153991831,
+            "brier": 0.610922087885033,
+            "mean_probability": 0.321879846008169
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.038516042261887665,
+            "brier": 0.02730685658310987,
+            "mean_probability": 0.038516042261887665
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08192373125318542,
+            "brier": 0.03496231740971935,
+            "mean_probability": 0.6660928413717173
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.0515777603686634,
+            "brier": 0.01886182813886501,
+            "mean_probability": 0.9484222427438507
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.13861888661304853,
+            "brier": 0.06504274370599843,
+            "mean_probability": 0.13861888661304853
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.02892805213000504,
+            "brier": 0.021158951777967516,
+            "mean_probability": 0.07561593630582596
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.1909750312586033,
+            "brier": 0.1541710280782803,
+            "mean_probability": 0.8090249698841437
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.015686657232186454,
+            "brier": 0.01029009487028334,
+            "mean_probability": 0.015686657232186454
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959266736397598,
+              "brier": 0.9937105724245116,
+              "mean_probability": 0.9490156602317598
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9511368316056342,
+              "brier": 0.9266814283241784,
+              "mean_probability": 0.048863168394365726
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9983831017766306,
+              "brier": 0.9973866799542719,
+              "mean_probability": 0.9983831017766306
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9275325953859249,
+              "brier": 0.9133514169818915,
+              "mean_probability": 0.9464424859869954
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.321879846008169,
+              "brier": 0.254681779901371,
+              "mean_probability": 0.678120153991831
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9614839577381121,
+              "brier": 0.9502747720593344,
+              "mean_probability": 0.9614839577381121
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9180762707741834,
+              "brier": 0.8711148589580863,
+              "mean_probability": 0.33390715862828274
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9484222427438507,
+              "brier": 0.9157063136265665,
+              "mean_probability": 0.05157775725614931
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8613811133869514,
+              "brier": 0.7878049704799014,
+              "mean_probability": 0.8613811133869514
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9710719479563187,
+              "brier": 0.963302847690605,
+              "mean_probability": 0.924384063694174
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.8090249698841437,
+              "brier": 0.7722209678465677,
+              "mean_probability": 0.1909750301158563
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9843133427678136,
+              "brier": 0.9789167804059105,
+              "mean_probability": 0.9843133427678136
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "output_sha256": "b0bf1d4b9bf3136fbe101e43624b8de2a62ff7267f1e5f834fb28c64d18d497e",
+      "native_symmetry": 6,
+      "native_rmsd": {
+        "protein": 0.847253323191441,
+        "ligand": 11.010632757281916
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.004073164737406077,
+            "brier": 0.001840146427055111,
+            "mean_probability": 0.05097114394965158
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.04898851671618,
+            "brier": 0.024381687347150884,
+            "mean_probability": 0.9510114837540736
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.0016098532058750716,
+            "brier": 0.0006038912216369102,
+            "mean_probability": 0.0016098532058750716
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.07203334203146604,
+            "brier": 0.05733818722607636,
+            "mean_probability": 0.05353541329042781
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.6742397132481096,
+            "brier": 0.6032766429953339,
+            "mean_probability": 0.32576028675189045
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.0382751749283234,
+            "brier": 0.026734257246630644,
+            "mean_probability": 0.0382751749283234
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08578048149447692,
+            "brier": 0.03869197971202117,
+            "mean_probability": 0.6645110969712441
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.05575247949315113,
+            "brier": 0.022549365551345485,
+            "mean_probability": 0.9442475236193629
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.14188157791646605,
+            "brier": 0.06885110763172256,
+            "mean_probability": 0.14188157791646605
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.028938621589164906,
+            "brier": 0.020989606542759796,
+            "mean_probability": 0.07553918074559655
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.19155303161862167,
+            "brier": 0.15367464754899285,
+            "mean_probability": 0.8084469696280114
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.0156508600347391,
+            "brier": 0.010147472771154556,
+            "mean_probability": 0.0156508600347391
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959268352870435,
+              "brier": 0.9936938170011418,
+              "mean_probability": 0.9490288560503485
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9510114837540736,
+              "brier": 0.9264046548552981,
+              "mean_probability": 0.04898851624592639
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9983901467941251,
+              "brier": 0.9973841848098867,
+              "mean_probability": 0.9983901467941251
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.927966657968534,
+              "brier": 0.9132715031631442,
+              "mean_probability": 0.9464645867095721
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.32576028675189045,
+              "brier": 0.25479721649911474,
+              "mean_probability": 0.6742397132481096
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9617248250716766,
+              "brier": 0.9501839073899839,
+              "mean_probability": 0.9617248250716766
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9142195205328919,
+              "brier": 0.8671310207778051,
+              "mean_probability": 0.33548890302875584
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9442475236193629,
+              "brier": 0.9110444127900714,
+              "mean_probability": 0.055752476380637045
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.858118422083534,
+              "brier": 0.7850879517987904,
+              "mean_probability": 0.858118422083534
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9710613785050066,
+              "brier": 0.9631123635527729,
+              "mean_probability": 0.9244608192544035
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.8084469696280114,
+              "brier": 0.7705685868050157,
+              "mean_probability": 0.19155303037198856
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9843491399652609,
+              "brier": 0.9788457527016763,
+              "mean_probability": 0.9843491399652609
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "output_sha256": "c21793cbf105cf5fd84e176962c3ccfb656d20f830ed268921e831c4db164ccd",
+      "native_symmetry": 6,
+      "native_rmsd": {
+        "protein": 0.8835461696492374,
+        "ligand": 10.972530315210493
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.0040630784763123024,
+            "brier": 0.0018304521884416954,
+            "mean_probability": 0.05097127985915927
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.048890211375125295,
+            "brier": 0.024223411812468097,
+            "mean_probability": 0.9511097888600015
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.0016046051808719655,
+            "brier": 0.0006023456895092077,
+            "mean_probability": 0.0016046051808719655
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.07158096367505347,
+            "brier": 0.056708738482164345,
+            "mean_probability": 0.053255092910995845
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.6726190273329,
+            "brier": 0.6006506942377369,
+            "mean_probability": 0.3273809726670999
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.03788828894077775,
+            "brier": 0.026216727247363007,
+            "mean_probability": 0.03788828894077775
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08537979213759259,
+            "brier": 0.03722227190672204,
+            "mean_probability": 0.6666641614732861
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.05379215793261018,
+            "brier": 0.020208175123893737,
+            "mean_probability": 0.9462078476699152
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.14439473799373045,
+            "brier": 0.06900958443268905,
+            "mean_probability": 0.14439473799373045
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.028772172234379927,
+            "brier": 0.020725482424786612,
+            "mean_probability": 0.07553309095843617
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.19049161934082787,
+            "brier": 0.1522340345338474,
+            "mean_probability": 0.8095083826330078
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.015557541061934648,
+            "brier": 0.009979483454114584,
+            "mean_probability": 0.015557541061934648
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959369215359124,
+              "brier": 0.9937042952602666,
+              "mean_probability": 0.9490287201408407
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9511097888600015,
+              "brier": 0.9264429895324712,
+              "mean_probability": 0.048890211139998495
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.998395394819128,
+              "brier": 0.9973931353277654,
+              "mean_probability": 0.998395394819128
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9284190363249465,
+              "brier": 0.9135468111320574,
+              "mean_probability": 0.9467449070890042
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.3273809726670999,
+              "brier": 0.2554126395719368,
+              "mean_probability": 0.6726190273329
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9621117110592222,
+              "brier": 0.9504401493658073,
+              "mean_probability": 0.9621117110592222
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9146202115116714,
+              "brier": 0.8664626949300648,
+              "mean_probability": 0.33333583852671383
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9462078476699152,
+              "brier": 0.912623870463724,
+              "mean_probability": 0.053792152330084816
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8556052620062695,
+              "brier": 0.7802201084452283,
+              "mean_probability": 0.8556052620062695
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9712278279147248,
+              "brier": 0.9631811382542363,
+              "mean_probability": 0.9244669090415638
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.8095083826330078,
+              "brier": 0.7712507997998631,
+              "mean_probability": 0.19049161736699216
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9844424589380654,
+              "brier": 0.9788644013302453,
+              "mean_probability": 0.9844424589380654
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "output_sha256": "612e7fe7cb82cedf28571454f92cea8d73fddd63eb03a87aedc7137eeb788776",
+      "native_symmetry": 0,
+      "native_rmsd": {
+        "protein": 0.8866943690131316,
+        "ligand": 0.7433971761318057
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.00402365454804925,
+            "brier": 0.0018279251944321256,
+            "mean_probability": 0.05096968272265412
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.048526436266814466,
+            "brier": 0.024372193921797503,
+            "mean_probability": 0.9514735639683123
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.0015829697807374472,
+            "brier": 0.0005915203867330345,
+            "mean_probability": 0.0015829697807374472
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.01891492900772456,
+            "brier": 0.00763048788434966,
+            "mean_probability": 0.054326336486097894
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.1664451695580795,
+            "brier": 0.07257269541524379,
+            "mean_probability": 0.8335548304419205
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.010644756602866304,
+            "brier": 0.003989991870589948,
+            "mean_probability": 0.010644756602866304
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.07839840062868982,
+            "brier": 0.03811611091197115,
+            "mean_probability": 0.6615490616279611
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.052359546999162544,
+            "brier": 0.022710912221515202,
+            "mean_probability": 0.9476404573583572
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.1270466003365383,
+            "brier": 0.06689753090438398,
+            "mean_probability": 0.1270466003365383
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.011658026234254548,
+            "brier": 0.0050855983987837215,
+            "mean_probability": 0.07567616389198932
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.07626687655700189,
+            "brier": 0.0346339440249385,
+            "mean_probability": 0.9237331250012895
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.006378623275815998,
+            "brier": 0.0026711052985905564,
+            "mean_probability": 0.006378623275815998
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959763454641755,
+              "brier": 0.993780616122783,
+              "mean_probability": 0.9490303172773459
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9514735639683123,
+              "brier": 0.9273193218584221,
+              "mean_probability": 0.04852643603168766
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9984170302192626,
+              "brier": 0.9974255808252582,
+              "mean_probability": 0.9984170302192626
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9810850709922754,
+              "brier": 0.9698006298689005,
+              "mean_probability": 0.945673663513902
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.8335548304419205,
+              "brier": 0.7396823562990847,
+              "mean_probability": 0.1664451695580795
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9893552433971335,
+              "brier": 0.9827004786648574,
+              "mean_probability": 0.9893552433971335
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9216016022096266,
+              "brier": 0.8813193153312243,
+              "mean_probability": 0.3384509383720389
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9476404573583572,
+              "brier": 0.9179918269382294,
+              "mean_probability": 0.052359542641642824
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8729533996634616,
+              "brier": 0.8128043302313073,
+              "mean_probability": 0.8729533996634616
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9883419738834598,
+              "brier": 0.9817695461657032,
+              "mean_probability": 0.9243238361080107
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.9237331250012895,
+              "brier": 0.8821001940275175,
+              "mean_probability": 0.07626687499871052
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9936213767241838,
+              "brier": 0.9899138587469585,
+              "mean_probability": 0.9936213767241838
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "output_sha256": "b29af71140dd2d1d5b2f675ef25f1bac73ba39c6dcd1ece54e6a379c14d565eb",
+      "native_symmetry": 6,
+      "native_rmsd": {
+        "protein": 0.9371588261653917,
+        "ligand": 11.014784613015465
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.004092069720242141,
+            "brier": 0.0018430788024769006,
+            "mean_probability": 0.05095538635108007
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.04932186180905713,
+            "brier": 0.024467066474112,
+            "mean_probability": 0.9506781381909428
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.0016115132175617151,
+            "brier": 0.0006023019352024135,
+            "mean_probability": 0.0016115132175617151
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.0714407055751619,
+            "brier": 0.0564765161132794,
+            "mean_probability": 0.05328387144410277
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.6710268007179957,
+            "brier": 0.5984003528189666,
+            "mean_probability": 0.32897319928200425
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.03782942452600988,
+            "brier": 0.026097635531650037,
+            "mean_probability": 0.03782942452600988
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08412595616505468,
+            "brier": 0.03640567112397358,
+            "mean_probability": 0.6662125551598352
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.0531763463978979,
+            "brier": 0.01987150533868798,
+            "mean_probability": 0.9468236576483704
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.14194888563247443,
+            "brier": 0.06729633207892179,
+            "mean_probability": 0.14194888563247443
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.02869745846727255,
+            "brier": 0.020627819836658984,
+            "mean_probability": 0.07551459746630347
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.19011949960128172,
+            "brier": 0.15172433995466333,
+            "mean_probability": 0.8098805017492374
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.01550712932098789,
+            "brier": 0.009915489363440298,
+            "mean_probability": 0.01550712932098789
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959079302797579,
+              "brier": 0.9936589393619928,
+              "mean_probability": 0.94904461364892
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9506781381909428,
+              "brier": 0.9258233428559978,
+              "mean_probability": 0.04932186180905713
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9983884867824383,
+              "brier": 0.997379275500079,
+              "mean_probability": 0.9983884867824383
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9285592944248381,
+              "brier": 0.9135951049629557,
+              "mean_probability": 0.9467161285558972
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.32897319928200425,
+              "brier": 0.25634675138297514,
+              "mean_probability": 0.6710268007179957
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.96217057547399,
+              "brier": 0.9504387864796302,
+              "mean_probability": 0.96217057547399
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9158740464705248,
+              "brier": 0.8681537640650232,
+              "mean_probability": 0.33378744484016476
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9468236576483704,
+              "brier": 0.9135188206354288,
+              "mean_probability": 0.05317634235162959
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8580511143675256,
+              "brier": 0.7833985608139727,
+              "mean_probability": 0.8580511143675256
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9713025416347465,
+              "brier": 0.9632329031061521,
+              "mean_probability": 0.9244854025336965
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.8098805017492374,
+              "brier": 0.7714853434531382,
+              "mean_probability": 0.19011949825076252
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9844928706790121,
+              "brier": 0.9789012307214645,
+              "mean_probability": 0.9844928706790121
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "output_sha256": "d99de7b8541faf070dba31575523564b0ce49550e9a249c663e690ff6a52a98d",
+      "native_symmetry": 0,
+      "native_rmsd": {
+        "protein": 0.8536948667001115,
+        "ligand": 0.8964535066836412
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.004057624384713893,
+            "brier": 0.0018421568814495624,
+            "mean_probability": 0.050989526418192314
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.048662285443534986,
+            "brier": 0.024225500275652772,
+            "mean_probability": 0.9513377147915918
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.001611352205924094,
+            "brier": 0.0006145777694520476,
+            "mean_probability": 0.001611352205924094
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.01919431514704881,
+            "brier": 0.007951175136992365,
+            "mean_probability": 0.05443434144351789
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.16805948045791932,
+            "brier": 0.07446861366854605,
+            "mean_probability": 0.8319405195420807
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.01084931023411768,
+            "brier": 0.0042223756547075985,
+            "mean_probability": 0.01084931023411768
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08058689668705112,
+            "brier": 0.04049930414815113,
+            "mean_probability": 0.6621417255195979
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.05358454563676844,
+            "brier": 0.024171332420908655,
+            "mean_probability": 0.9464154577869971
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.13103519157611584,
+            "brier": 0.0710047342531944,
+            "mean_probability": 0.13103519157611584
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.011853766644801512,
+            "brier": 0.005289393651171341,
+            "mean_probability": 0.07574633434153132
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.07709801822803379,
+            "brier": 0.03548201915173384,
+            "mean_probability": 0.9229019830185993
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.006522442946748458,
+            "brier": 0.002822254310439625,
+            "mean_probability": 0.006522442946748458
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959423756275109,
+              "brier": 0.9937269081364712,
+              "mean_probability": 0.9490104735818078
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9513377147915918,
+              "brier": 0.9269009298588363,
+              "mean_probability": 0.04866228520840818
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9983886477940758,
+              "brier": 0.9973918733576038,
+              "mean_probability": 0.9983886477940758
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9808056848529513,
+              "brier": 0.9695625448428947,
+              "mean_probability": 0.9455656585564822
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.8319405195420807,
+              "brier": 0.7383496527527075,
+              "mean_probability": 0.16805948045791932
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9891506897658823,
+              "brier": 0.9825237551864723,
+              "mean_probability": 0.9891506897658823
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9194131055430547,
+              "brier": 0.8793255152342604,
+              "mean_probability": 0.337858274480402
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9464154577869971,
+              "brier": 0.9170022479949026,
+              "mean_probability": 0.05358454221300295
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8689648084238841,
+              "brier": 0.8089343511009627,
+              "mean_probability": 0.8689648084238841
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9881462334493699,
+              "brier": 0.9815818605499111,
+              "mean_probability": 0.9242536656584687
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.9229019830185993,
+              "brier": 0.8812859851889323,
+              "mean_probability": 0.0770980169814007
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.9934775570532515,
+              "brier": 0.9897773684169427,
+              "mean_probability": 0.9934775570532515
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "output_sha256": "4d2da1ae0ff3c31ae54b7470edc7a1698b0a9eac891bd540c02e1b80195372b7",
+      "native_symmetry": 7,
+      "native_rmsd": {
+        "protein": 0.8368358068494527,
+        "ligand": 10.970727119258038
+      },
+      "contact_metrics": {
+        "protein": {
+          "all": {
+            "n": 39006,
+            "mae": 0.004082771549391698,
+            "brier": 0.0018507885715091023,
+            "mean_probability": 0.05097753840654657
+          },
+          "positive": {
+            "n": 2028,
+            "mae": 0.04901940961546564,
+            "brier": 0.02442927202211826,
+            "mean_probability": 0.9509805910899147
+          },
+          "negative": {
+            "n": 36978,
+            "mae": 0.0016182926160259686,
+            "brier": 0.0006125073113588676,
+            "mean_probability": 0.0016182926160259686
+          }
+        },
+        "interface": {
+          "all": {
+            "n": 9702,
+            "mae": 0.07144139711835619,
+            "brier": 0.05620435935181819,
+            "mean_probability": 0.053363498367079994
+          },
+          "positive": {
+            "n": 515,
+            "mae": 0.6702832754222152,
+            "brier": 0.5964439251340454,
+            "mean_probability": 0.32971672457778484
+          },
+          "negative": {
+            "n": 9187,
+            "mae": 0.0378718349842006,
+            "brier": 0.02591989474118936,
+            "mean_probability": 0.0378718349842006
+          }
+        },
+        "ligand": {
+          "all": {
+            "n": 2352,
+            "mae": 0.08747273946957437,
+            "brier": 0.03943279992444121,
+            "mean_probability": 0.6664850666445282
+          },
+          "positive": {
+            "n": 1532,
+            "mae": 0.055536230826658,
+            "brier": 0.022270860969537214,
+            "mean_probability": 0.9444637722858561
+          },
+          "negative": {
+            "n": 820,
+            "mae": 0.1471394848853645,
+            "brier": 0.07149632489872525,
+            "mean_probability": 0.1471394848853645
+          }
+        },
+        "all": {
+          "all": {
+            "n": 60762,
+            "mae": 0.028821259010114793,
+            "brier": 0.0206630327063831,
+            "mean_probability": 0.07556479480840832
+          },
+          "positive": {
+            "n": 4590,
+            "mae": 0.19060667581949586,
+            "brier": 0.15206944783317075,
+            "mean_probability": 0.8093933255310233
+          },
+          "negative": {
+            "n": 56172,
+            "mae": 0.015601237234941057,
+            "brier": 0.009925379686516347,
+            "mean_probability": 0.015601237234941057
+          }
+        }
+      },
+      "controls": {
+        "zero": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.05199200123057991,
+              "brier": 0.05199200123057991,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.05308183879612451,
+              "brier": 0.05308183879612451,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.6513605442176871,
+              "brier": 0.6513605442176871,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0755406339488496,
+              "brier": 0.0755406339488496,
+              "mean_probability": 0.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 0.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        },
+        "one": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9480079987694201,
+              "brier": 0.9480079987694201,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9469181612038755,
+              "brier": 0.9469181612038755,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.3486394557823129,
+              "brier": 0.3486394557823129,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9244593660511504,
+              "brier": 0.9244593660511504,
+              "mean_probability": 1.0
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 1.0,
+              "brier": 1.0,
+              "mean_probability": 1.0
+            }
+          }
+        },
+        "half": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.5,
+              "brier": 0.25,
+              "mean_probability": 0.5
+            }
+          }
+        },
+        "flipped": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.9959172284872825,
+              "brier": 0.993685245546074,
+              "mean_probability": 0.9490224615934535
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.9509805910899147,
+              "brier": 0.9263904542019478,
+              "mean_probability": 0.04901940891008523
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.9983817073839741,
+              "brier": 0.9973759220793069,
+              "mean_probability": 0.9983817073839741
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.9285586028816438,
+              "brier": 0.9133215651151058,
+              "mean_probability": 0.94663650163292
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.32971672457778484,
+              "brier": 0.25587737428961516,
+              "mean_probability": 0.6702832754222152
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.9621281650157995,
+              "brier": 0.9501762247727882,
+              "mean_probability": 0.9621281650157995
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.9125272625577945,
+              "brier": 0.8644873250400302,
+              "mean_probability": 0.3335149333554718
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.9444637722858561,
+              "brier": 0.9111984055412493,
+              "mean_probability": 0.055536227714143904
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.8528605151146355,
+              "brier": 0.7772173551279962,
+              "mean_probability": 0.8528605151146355
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.9711787410919043,
+              "brier": 0.9630205148901917,
+              "mean_probability": 0.9244352051915916
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.8093933255310233,
+              "brier": 0.7708560988952173,
+              "mean_probability": 0.19060667446897667
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.984398762765059,
+              "brier": 0.9787229052166343,
+              "mean_probability": 0.984398762765059
+            }
+          }
+        },
+        "native_labels": {
+          "protein": {
+            "all": {
+              "n": 39006,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05199200123057991
+            },
+            "positive": {
+              "n": 2028,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 36978,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "interface": {
+            "all": {
+              "n": 9702,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.05308183879612451
+            },
+            "positive": {
+              "n": 515,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 9187,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "ligand": {
+            "all": {
+              "n": 2352,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.6513605442176871
+            },
+            "positive": {
+              "n": 1532,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 820,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          },
+          "all": {
+            "all": {
+              "n": 60762,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0755406339488496
+            },
+            "positive": {
+              "n": 4590,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 1.0
+            },
+            "negative": {
+              "n": 56172,
+              "mae": 0.0,
+              "brier": 0.0,
+              "mean_probability": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

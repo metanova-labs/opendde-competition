@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-12-09T02:56:48.490306+00:00",
+  "status": "collecting",
+  "supervisor_pid": 1041781,
+  "source_snapshot": "release-code-v40",
+  "plan_sha256": "b305d3cf0feda56eabd0ebfa803dab0441d7ab4690b8f94e4d9aa5dcba753ada",
+  "freeze_commit": "41deff830d9088487342f8903db20b30591fff18",
+  "deadline": "2026-12-09T09:30:00+00:00",
+  "scope": "Collection followed by frozen analysis. Numerical acceptance is not assumed; no live activation."
+}

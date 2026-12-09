@@ -12,4 +12,4 @@ The precommitted point criteria remain at least 50% overall reference coverage, 
 
 The production implementation matched all 2,186 [saved exploratory decisions](../native-acceptance/README.md), passed 253 Linux/Docker checks and 144 API checks, plus a supplemental missing-reference rejection test. The [updated API image](api-image-results.json) started non-root/read-only, passed health checks and denied unauthenticated state access. These tests do not replace the fresh numerical study or the subsequent real-model upload rehearsal.
 
-Status at this commit: frozen and verified, inference not started. Collection and analysis must preserve this exact plan and source; a passing report alone does not authorize live rollout.
+The [execution receipt](execution.json) records collection start at 02:56:48 UTC on December 9, after the freeze commit was pushed and acknowledged. Collection is bounded to 09:30 UTC, followed by the unchanged analysis. No numerical result is claimed while it runs; a passing report alone does not authorize live rollout.

@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-12-09T14:41:04.962745+00:00",
+  "python": "3.12.9",
+  "numpy": "2.5.5",
+  "report_sha256": "19c2201ab0b745557cb440eb1efdb6168f9245c7fdebc5fc93185d195a20e22d",
+  "source_sha256": "b9fc0b20004e87251677232d97ff711100b5e35a62704d7ef22731fb64cca141",
+  "frozen_reports_unchanged": true,
+  "native_6ajr_matches_prior_remote_diagnostic": true,
+  "new_inference": 0,
+  "campaigns": {
+    "combined-confirmation": {
+      "drawn_cases": 24,
+      "saved_predictions_reused": 130,
+      "pose_counts": {
+        "outside_2A_rejected": 2,
+        "within_2A_accepted": 22
+      },
+      "within_2A_distinct_competitor_cases": 11
+    },
+    "supported-confirmation": {
+      "drawn_cases": 24,
+      "saved_predictions_reused": 126,
+      "pose_counts": {
+        "outside_2A_accepted": 2,
+        "outside_2A_rejected": 2,
+        "within_2A_accepted": 20
+      },
+      "within_2A_distinct_competitor_cases": 10
+    }
+  }
+}

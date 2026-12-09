@@ -1,35 +1,44 @@
 {
-  "checked_at": "2026-12-08T14:40:03.821707+00:00",
-  "scope": "Read-only check of the two retired, explicitly owned AWS test campaigns; no live services queried or changed. Cost allocation remains reserved rather than claimed as settled billing.",
+  "checked_at": "2026-12-09T04:12:55.966214+00:00",
+  "scope": "Read-only recheck of the two recorded prior OpenDDE EC2 campaigns; no resource or account-setting changes",
   "campaigns": [
     {
-      "campaign": "opendde-b7ccac9755df4249",
       "region": "us-east-1",
-      "nonterminated_instances": [],
-      "remaining_tagged_volumes": [],
-      "remaining_worker_images": [],
-      "remaining_tagged_snapshots": [],
-      "billable_capacity_reservations": [],
-      "capacity_states": {},
-      "recorded_snapshot_ids_checked": [
-        "snap-03f21ad4891c7f08f"
+      "campaign": "opendde-b7ccac9755df4249",
+      "instances": [],
+      "volumes": [],
+      "images": [],
+      "tagged_snapshots": [],
+      "known_snapshots": [
+        {
+          "id": "snap-03f21ad4891c7f08f",
+          "state": "absent"
+        }
       ],
-      "remaining_recorded_snapshots": []
+      "capacity_reservations": [],
+      "no_remaining_ec2_compute_or_storage": true
     },
     {
-      "campaign": "opendde-b7ccac9755df4249-west",
       "region": "us-west-2",
-      "nonterminated_instances": [],
-      "remaining_tagged_volumes": [],
-      "remaining_worker_images": [],
-      "remaining_tagged_snapshots": [],
-      "billable_capacity_reservations": [],
-      "capacity_states": {},
-      "recorded_snapshot_ids_checked": [
-        "snap-0d50d018e8b47c24c"
+      "campaign": "opendde-b7ccac9755df4249-west",
+      "instances": [],
+      "volumes": [],
+      "images": [],
+      "tagged_snapshots": [],
+      "known_snapshots": [
+        {
+          "id": "snap-0d50d018e8b47c24c",
+          "state": "absent"
+        }
       ],
-      "remaining_recorded_snapshots": []
+      "capacity_reservations": [
+        {
+          "id": "cr-03b6b911d13875323",
+          "state": "absent"
+        }
+      ],
+      "no_remaining_ec2_compute_or_storage": true
     }
   ],
-  "clean": true
+  "passed": true
 }

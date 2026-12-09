@@ -1,0 +1,498 @@
+{
+  "report_sha256": "afc03084b2793b2ed28f671385c33965d8d2a737b4ecddb4f661b790eaeffdb2",
+  "scope": "Post-validation failure inspection, not a refit or change to the frozen report. Native diagnostics and acceptance witness may use different symmetry mappings.",
+  "failures": [
+    {
+      "case": "4q5m__1__1.A__1.B",
+      "stratum": "medium",
+      "replay": 0,
+      "calibration_calls": 3,
+      "reference_indices": [
+        0,
+        1,
+        2
+      ],
+      "assessment": {
+        "experimental_reference": "94fba1a1feff2405d31d1065f609f21bcd9a4771b83a15fa3074ea27cf9d449e",
+        "failures": [
+          "model:contact_probs"
+        ],
+        "geometry_errors": [],
+        "limits": {
+          "ligand_rmsd": 2,
+          "model:atom_plddt": 0.05,
+          "model:chain_gpde": 1.5,
+          "model:chain_iptm": 0.05,
+          "model:chain_pair_gpde": 1.5,
+          "model:chain_pair_iptm": 0.05,
+          "model:chain_pair_iptm_global": 0.05,
+          "model:chain_pair_plddt": 0.05,
+          "model:chain_plddt": 0.05,
+          "model:chain_ptm": 0.05,
+          "model:contact_probs": 0.05,
+          "model:disorder": 0.05,
+          "model:gpde": 1.5,
+          "model:has_clash": 0.01,
+          "model:iptm": 0.05,
+          "model:plddt": 5,
+          "model:ptm": 0.05,
+          "model:ranking_score": 0.05,
+          "model:token_pair_pae": 1.5,
+          "model:token_pair_pde": 1.5,
+          "protein_rmsd": 1
+        },
+        "match": {
+          "basis": {
+            "ligand_rmsd": "experimental",
+            "protein_rmsd": "default"
+          },
+          "default_distances": {
+            "ligand_rmsd": 10.885408310943633,
+            "model:atom_plddt": 0.025734026821292177,
+            "model:chain_gpde": 0.01777556538581848,
+            "model:chain_iptm": 0.013865351676940918,
+            "model:chain_pair_gpde": 0.13089853525161743,
+            "model:chain_pair_iptm": 0.013865351676940918,
+            "model:chain_pair_iptm_global": 0.013865351676940918,
+            "model:chain_pair_plddt": 0.0021329522132873535,
+            "model:chain_plddt": 0.0257340669631958,
+            "model:chain_ptm": 0.022441864013671875,
+            "model:contact_probs": 0.2064745857406961,
+            "model:disorder": 0.0,
+            "model:gpde": 0.03406807780265808,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.013865351676940918,
+            "model:plddt": 0.21329498291015625,
+            "model:ptm": 0.004027247428894043,
+            "model:ranking_score": 0.011897683143615723,
+            "model:token_pair_pae": 0.9156284030566949,
+            "model:token_pair_pde": 0.11817647273592989,
+            "protein_rmsd": 0.5235574111692232
+          },
+          "distances": {
+            "ligand_rmsd": 0.8964535066836412,
+            "model:atom_plddt": 0.025734026821292177,
+            "model:chain_gpde": 0.01777556538581848,
+            "model:chain_iptm": 0.013865351676940918,
+            "model:chain_pair_gpde": 0.13089853525161743,
+            "model:chain_pair_iptm": 0.013865351676940918,
+            "model:chain_pair_iptm_global": 0.013865351676940918,
+            "model:chain_pair_plddt": 0.0021329522132873535,
+            "model:chain_plddt": 0.0257340669631958,
+            "model:chain_ptm": 0.022441864013671875,
+            "model:contact_probs": 0.2064745857406961,
+            "model:disorder": 0.0,
+            "model:gpde": 0.03406807780265808,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.013865351676940918,
+            "model:plddt": 0.21329498291015625,
+            "model:ptm": 0.004027247428894043,
+            "model:ranking_score": 0.011897683143615723,
+            "model:token_pair_pae": 0.9156284030566949,
+            "model:token_pair_pde": 0.11817647273592989,
+            "protein_rmsd": 0.5235574111692232
+          },
+          "experimental": {
+            "distances": {
+              "ligand_rmsd": 0.8964535066836412,
+              "protein_rmsd": 0.8536948667001115
+            },
+            "symmetry": 0
+          },
+          "normalized": 4.129491714813922,
+          "reference": 2,
+          "symmetry": 2,
+          "thresholds": {
+            "ligand_rmsd": 2,
+            "model:atom_plddt": 0.05,
+            "model:chain_gpde": 1.5,
+            "model:chain_iptm": 0.05,
+            "model:chain_pair_gpde": 1.5,
+            "model:chain_pair_iptm": 0.05,
+            "model:chain_pair_iptm_global": 0.05,
+            "model:chain_pair_plddt": 0.05,
+            "model:chain_plddt": 0.05,
+            "model:chain_ptm": 0.05,
+            "model:contact_probs": 0.05,
+            "model:disorder": 0.05,
+            "model:gpde": 1.5,
+            "model:has_clash": 0.01,
+            "model:iptm": 0.05,
+            "model:plddt": 5,
+            "model:ptm": 0.05,
+            "model:ranking_score": 0.05,
+            "model:token_pair_pae": 1.5,
+            "model:token_pair_pde": 1.5,
+            "protein_rmsd": 1
+          }
+        },
+        "passed": false
+      },
+      "native_diagnostics": [
+        {
+          "ligand_rmsd": 10.952563190238386,
+          "pocket_aligned_ligand_rmsd": 10.992312237726336,
+          "protein_rmsd": 0.8687299915199895
+        },
+        {
+          "ligand_rmsd": 10.979332135615195,
+          "pocket_aligned_ligand_rmsd": 11.010632757281916,
+          "protein_rmsd": 0.847253323191441
+        },
+        {
+          "ligand_rmsd": 10.94445715983859,
+          "pocket_aligned_ligand_rmsd": 10.972530315210493,
+          "protein_rmsd": 0.8835461696492374
+        },
+        {
+          "ligand_rmsd": 0.302937733613181,
+          "pocket_aligned_ligand_rmsd": 0.2755445318469171,
+          "protein_rmsd": 0.8866943690131316
+        },
+        {
+          "ligand_rmsd": 10.97304007617287,
+          "pocket_aligned_ligand_rmsd": 11.014784613015465,
+          "protein_rmsd": 0.9371588261653917
+        },
+        {
+          "ligand_rmsd": 0.30162356986497235,
+          "pocket_aligned_ligand_rmsd": 0.27521214261452004,
+          "protein_rmsd": 0.8536948667001115
+        },
+        {
+          "ligand_rmsd": 10.934932442219504,
+          "pocket_aligned_ligand_rmsd": 10.970727119258038,
+          "protein_rmsd": 0.8368358068494527
+        }
+      ]
+    },
+    {
+      "case": "8qiy__1__1.A__1.D",
+      "stratum": "medium",
+      "replay": 1,
+      "calibration_calls": 3,
+      "reference_indices": [
+        0,
+        1,
+        2
+      ],
+      "assessment": {
+        "experimental_reference": "d153c40fb514259da68f7eaccbbab2981c06727899fda1037a9f58f586654d45",
+        "failures": [
+          "protein_rmsd"
+        ],
+        "geometry_errors": [],
+        "limits": {
+          "ligand_rmsd": 2,
+          "model:atom_plddt": 0.05,
+          "model:chain_gpde": 1.5,
+          "model:chain_iptm": 0.05,
+          "model:chain_pair_gpde": 1.5,
+          "model:chain_pair_iptm": 0.05,
+          "model:chain_pair_iptm_global": 0.05,
+          "model:chain_pair_plddt": 0.05,
+          "model:chain_plddt": 0.05,
+          "model:chain_ptm": 0.05,
+          "model:contact_probs": 0.05,
+          "model:disorder": 0.05,
+          "model:gpde": 1.5,
+          "model:has_clash": 0.01,
+          "model:iptm": 0.05,
+          "model:plddt": 5,
+          "model:ptm": 0.05,
+          "model:ranking_score": 0.05,
+          "model:token_pair_pae": 1.5,
+          "model:token_pair_pde": 1.5,
+          "protein_rmsd": 1.1918605884920277
+        },
+        "match": {
+          "basis": {
+            "ligand_rmsd": "default",
+            "protein_rmsd": "default"
+          },
+          "default_distances": {
+            "ligand_rmsd": 0.10805647424772472,
+            "model:atom_plddt": 0.005119591927081468,
+            "model:chain_gpde": 0.0015512704849243164,
+            "model:chain_iptm": 0.0036273598670959473,
+            "model:chain_pair_gpde": 0.05321633815765381,
+            "model:chain_pair_iptm": 0.0036273598670959473,
+            "model:chain_pair_iptm_global": 0.0036273598670959473,
+            "model:chain_pair_plddt": 0.002222120761871338,
+            "model:chain_plddt": 0.004226505756378174,
+            "model:chain_ptm": 0.000450819730758667,
+            "model:contact_probs": 0.00750921696209305,
+            "model:disorder": 0.0,
+            "model:gpde": 0.005217611789703369,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0036273598670959473,
+            "model:plddt": 0.22220611572265625,
+            "model:ptm": 0.0010402798652648926,
+            "model:ranking_score": 0.0031099319458007812,
+            "model:token_pair_pae": 0.1959554729399803,
+            "model:token_pair_pde": 0.05389305613418302,
+            "protein_rmsd": 1.5272357150812192
+          },
+          "distances": {
+            "ligand_rmsd": 0.10805647424772472,
+            "model:atom_plddt": 0.005119591927081468,
+            "model:chain_gpde": 0.0015512704849243164,
+            "model:chain_iptm": 0.0036273598670959473,
+            "model:chain_pair_gpde": 0.05321633815765381,
+            "model:chain_pair_iptm": 0.0036273598670959473,
+            "model:chain_pair_iptm_global": 0.0036273598670959473,
+            "model:chain_pair_plddt": 0.002222120761871338,
+            "model:chain_plddt": 0.004226505756378174,
+            "model:chain_ptm": 0.000450819730758667,
+            "model:contact_probs": 0.00750921696209305,
+            "model:disorder": 0.0,
+            "model:gpde": 0.005217611789703369,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0036273598670959473,
+            "model:plddt": 0.22220611572265625,
+            "model:ptm": 0.0010402798652648926,
+            "model:ranking_score": 0.0031099319458007812,
+            "model:token_pair_pae": 0.1959554729399803,
+            "model:token_pair_pde": 0.05389305613418302,
+            "protein_rmsd": 1.5272357150812192
+          },
+          "experimental": {
+            "distances": {
+              "ligand_rmsd": 2.5475603102799163,
+              "protein_rmsd": 1.1214779899286589
+            },
+            "symmetry": 0
+          },
+          "normalized": 1.2813878819615276,
+          "reference": 2,
+          "symmetry": 0,
+          "thresholds": {
+            "ligand_rmsd": 2,
+            "model:atom_plddt": 0.05,
+            "model:chain_gpde": 1.5,
+            "model:chain_iptm": 0.05,
+            "model:chain_pair_gpde": 1.5,
+            "model:chain_pair_iptm": 0.05,
+            "model:chain_pair_iptm_global": 0.05,
+            "model:chain_pair_plddt": 0.05,
+            "model:chain_plddt": 0.05,
+            "model:chain_ptm": 0.05,
+            "model:contact_probs": 0.05,
+            "model:disorder": 0.05,
+            "model:gpde": 1.5,
+            "model:has_clash": 0.01,
+            "model:iptm": 0.05,
+            "model:plddt": 5,
+            "model:ptm": 0.05,
+            "model:ranking_score": 0.05,
+            "model:token_pair_pae": 1.5,
+            "model:token_pair_pde": 1.5,
+            "protein_rmsd": 1.1918605884920277
+          }
+        },
+        "passed": false
+      },
+      "native_diagnostics": [
+        {
+          "ligand_rmsd": 2.5155856990271697,
+          "pocket_aligned_ligand_rmsd": 2.482659094400172,
+          "protein_rmsd": 1.2173349351333
+        },
+        {
+          "ligand_rmsd": 2.4952925287767656,
+          "pocket_aligned_ligand_rmsd": 2.457313654390626,
+          "protein_rmsd": 1.1436033579583182
+        },
+        {
+          "ligand_rmsd": 2.5424603705856503,
+          "pocket_aligned_ligand_rmsd": 2.4966989781212945,
+          "protein_rmsd": 1.1099022522277462
+        },
+        {
+          "ligand_rmsd": 2.514167989393774,
+          "pocket_aligned_ligand_rmsd": 2.4920892088316067,
+          "protein_rmsd": 1.1047356335094853
+        },
+        {
+          "ligand_rmsd": 2.579191787301457,
+          "pocket_aligned_ligand_rmsd": 2.5059044441297975,
+          "protein_rmsd": 1.1242519015359802
+        },
+        {
+          "ligand_rmsd": 2.569737981303804,
+          "pocket_aligned_ligand_rmsd": 2.5033370053746657,
+          "protein_rmsd": 1.0660308644715677
+        },
+        {
+          "ligand_rmsd": 2.5425324801539753,
+          "pocket_aligned_ligand_rmsd": 2.4893435250521265,
+          "protein_rmsd": 1.1214779899286589
+        }
+      ]
+    },
+    {
+      "case": "6s7m__1__1.A__1.I",
+      "stratum": "small",
+      "replay": 0,
+      "calibration_calls": 3,
+      "reference_indices": [
+        0,
+        1,
+        2
+      ],
+      "assessment": {
+        "experimental_reference": "7661daa968caf241145225b17223e834583395b51e7001dea88f1ea5e2afc352",
+        "failures": [
+          "protein_rmsd"
+        ],
+        "geometry_errors": [],
+        "limits": {
+          "ligand_rmsd": 2,
+          "model:atom_plddt": 0.05,
+          "model:chain_gpde": 1.5,
+          "model:chain_iptm": 0.05,
+          "model:chain_pair_gpde": 1.5,
+          "model:chain_pair_iptm": 0.05,
+          "model:chain_pair_iptm_global": 0.05,
+          "model:chain_pair_plddt": 0.05,
+          "model:chain_plddt": 0.05,
+          "model:chain_ptm": 0.05,
+          "model:contact_probs": 0.05,
+          "model:disorder": 0.05,
+          "model:gpde": 1.5,
+          "model:has_clash": 0.01,
+          "model:iptm": 0.05,
+          "model:plddt": 5,
+          "model:ptm": 0.05,
+          "model:ranking_score": 0.05,
+          "model:token_pair_pae": 1.5,
+          "model:token_pair_pde": 1.5,
+          "protein_rmsd": 2.226322860129375
+        },
+        "match": {
+          "basis": {
+            "ligand_rmsd": "default",
+            "protein_rmsd": "default"
+          },
+          "default_distances": {
+            "ligand_rmsd": 1.0401566443317345,
+            "model:atom_plddt": 0.005205278595288594,
+            "model:chain_gpde": 0.002770453691482544,
+            "model:chain_iptm": 0.0019948482513427734,
+            "model:chain_pair_gpde": 0.0008027553558349609,
+            "model:chain_pair_iptm": 0.0019948482513427734,
+            "model:chain_pair_iptm_global": 0.0019948482513427734,
+            "model:chain_pair_plddt": 0.0026668310165405273,
+            "model:chain_plddt": 0.005205333232879639,
+            "model:chain_ptm": 0.0030621886253356934,
+            "model:contact_probs": 0.0008070407394109253,
+            "model:disorder": 0.0,
+            "model:gpde": 0.002030313014984131,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0019948482513427734,
+            "model:plddt": 0.26668548583984375,
+            "model:ptm": 0.002491474151611328,
+            "model:ranking_score": 0.0020941495895385742,
+            "model:token_pair_pae": 0.18182556331157684,
+            "model:token_pair_pde": 0.035498989052047916,
+            "protein_rmsd": 2.4396779256776724
+          },
+          "distances": {
+            "ligand_rmsd": 1.0401566443317345,
+            "model:atom_plddt": 0.005205278595288594,
+            "model:chain_gpde": 0.002770453691482544,
+            "model:chain_iptm": 0.0019948482513427734,
+            "model:chain_pair_gpde": 0.0008027553558349609,
+            "model:chain_pair_iptm": 0.0019948482513427734,
+            "model:chain_pair_iptm_global": 0.0019948482513427734,
+            "model:chain_pair_plddt": 0.0026668310165405273,
+            "model:chain_plddt": 0.005205333232879639,
+            "model:chain_ptm": 0.0030621886253356934,
+            "model:contact_probs": 0.0008070407394109253,
+            "model:disorder": 0.0,
+            "model:gpde": 0.002030313014984131,
+            "model:has_clash": 0.0,
+            "model:iptm": 0.0019948482513427734,
+            "model:plddt": 0.26668548583984375,
+            "model:ptm": 0.002491474151611328,
+            "model:ranking_score": 0.0020941495895385742,
+            "model:token_pair_pae": 0.18182556331157684,
+            "model:token_pair_pde": 0.035498989052047916,
+            "protein_rmsd": 2.4396779256776724
+          },
+          "experimental": {
+            "distances": {
+              "ligand_rmsd": 22.940091388249005,
+              "protein_rmsd": 1.890512480651758
+            },
+            "symmetry": 0
+          },
+          "normalized": 1.0958329402124087,
+          "reference": 2,
+          "symmetry": 0,
+          "thresholds": {
+            "ligand_rmsd": 2,
+            "model:atom_plddt": 0.05,
+            "model:chain_gpde": 1.5,
+            "model:chain_iptm": 0.05,
+            "model:chain_pair_gpde": 1.5,
+            "model:chain_pair_iptm": 0.05,
+            "model:chain_pair_iptm_global": 0.05,
+            "model:chain_pair_plddt": 0.05,
+            "model:chain_plddt": 0.05,
+            "model:chain_ptm": 0.05,
+            "model:contact_probs": 0.05,
+            "model:disorder": 0.05,
+            "model:gpde": 1.5,
+            "model:has_clash": 0.01,
+            "model:iptm": 0.05,
+            "model:plddt": 5,
+            "model:ptm": 0.05,
+            "model:ranking_score": 0.05,
+            "model:token_pair_pae": 1.5,
+            "model:token_pair_pde": 1.5,
+            "protein_rmsd": 2.226322860129375
+          }
+        },
+        "passed": false
+      },
+      "native_diagnostics": [
+        {
+          "ligand_rmsd": 22.752976759387515,
+          "pocket_aligned_ligand_rmsd": 22.883330904144394,
+          "protein_rmsd": 1.3442061692813565
+        },
+        {
+          "ligand_rmsd": 22.635654701697465,
+          "pocket_aligned_ligand_rmsd": 22.86102491993233,
+          "protein_rmsd": 1.2844113167241762
+        },
+        {
+          "ligand_rmsd": 22.826407268051625,
+          "pocket_aligned_ligand_rmsd": 22.973132122500125,
+          "protein_rmsd": 1.2003579556753625
+        },
+        {
+          "ligand_rmsd": 22.679852875008027,
+          "pocket_aligned_ligand_rmsd": 22.929783077151118,
+          "protein_rmsd": 1.3011974740140841
+        },
+        {
+          "ligand_rmsd": 22.88966586216876,
+          "pocket_aligned_ligand_rmsd": 23.11125832361469,
+          "protein_rmsd": 1.8534321920643801
+        },
+        {
+          "ligand_rmsd": 22.669429484760467,
+          "pocket_aligned_ligand_rmsd": 22.940091388249005,
+          "protein_rmsd": 1.890512480651758
+        },
+        {
+          "ligand_rmsd": 22.789388228700464,
+          "pocket_aligned_ligand_rmsd": 22.957391418484463,
+          "protein_rmsd": 1.4124935208637366
+        }
+      ]
+    }
+  ]
+}

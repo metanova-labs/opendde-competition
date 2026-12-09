@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-09T00:51:20.169978+00:00",
+  "scope": "Read-only audit of the first two persisted real outcomes plus in-memory metadata corruption checks; no prediction or competition state changed. Not acceptance of the intended slower control.",
+  "completed_histories_verified": 2,
+  "outcomes": [
+    "promoted",
+    "reference_coverage_insufficient"
+  ],
+  "metadata_corruptions_rejected": [
+    "missing_cleanup",
+    "missing_reference",
+    "unexpected_competitor",
+    "unsupported_outcome"
+  ],
+  "helper_sha256": "6f34954bd332deadf7995f8b364e4cea22d235facd96d228996c986bed61a94f",
+  "running_source_unchanged": true
+}

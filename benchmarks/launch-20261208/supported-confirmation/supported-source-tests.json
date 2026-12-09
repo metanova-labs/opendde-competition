@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-09T13:23:45.076052+00:00",
+  "checks": {
+    "core-calibration": 0,
+    "api-policy": 0
+  },
+  "finished_at": "2026-12-09T13:23:46.606453+00:00"
+}

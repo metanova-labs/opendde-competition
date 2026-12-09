@@ -1,0 +1,123 @@
+{
+  "archive_sha256": "c975fc8d526709370872985bba5fe2f4759dd171c18ac923ad58f1d4fe546e18",
+  "bytes": 34681384,
+  "files": 24,
+  "all_members_verified": true,
+  "manifest": [
+    {
+      "path": "supported-confirmation-v1/environment.json",
+      "sha256": "bf950223dafa7cc97fa58c191bc8d7b823ae54d809c8ab45d5d62fb66b41afb7",
+      "bytes": 640
+    },
+    {
+      "path": "supported-confirmation-v1/gate.json",
+      "sha256": "72279251e09c7f7dd97331929577b467c8062f12b696921bf2f2b206306d13fd",
+      "bytes": 1681
+    },
+    {
+      "path": "supported-confirmation-v1/cases.json",
+      "sha256": "be066367da45e279caf4c4c7d613640537b7d814745d19ef47bb929b405c9ea2",
+      "bytes": 106815076
+    },
+    {
+      "path": "supported-confirmation-v1/source-manifest.json",
+      "sha256": "64434d721eefaee68c4c58d3687857d27e9962a78e5ed9511d5a32fd2922f15c",
+      "bytes": 58911
+    },
+    {
+      "path": "supported-confirmation-v1/prior-timing-report.json",
+      "sha256": "afc03084b2793b2ed28f671385c33965d8d2a737b4ecddb4f661b790eaeffdb2",
+      "bytes": 3677276
+    },
+    {
+      "path": "supported-confirmation-v1/plan.json",
+      "sha256": "31fc13d8ec2a377cddb1acd80fdcf7e51d49ee6a85f6d841c0d4aa0b0d1ea078",
+      "bytes": 4856
+    },
+    {
+      "path": "supported-confirmation-v1/prior-timing-gate.json",
+      "sha256": "6b8d695bc8944050c72f7f43b96f0a13e1c26f5692375fb4cd4d38e616f23c2b",
+      "bytes": 1623
+    },
+    {
+      "path": "supported-confirmation-v1/prior-timing-plan.json",
+      "sha256": "6ff87a56535662591e5961cb5d51f29c9f3d8d4034ec651e26dbdbc13cafc2bc",
+      "bytes": 22648
+    },
+    {
+      "path": "supported-confirmation-v1/observed-input-audit.json",
+      "sha256": "f3ce2c9fd6f6daf37d4cc9ba0a5a20a8f486dc95af8088d0d746dd8a49c56131",
+      "bytes": 104423
+    },
+    {
+      "path": "supported-production/execution.json",
+      "sha256": "d99f2bddfc8c62394a0e9091de03907f4d8122c45f6564c8b705b821ca06efab",
+      "bytes": 553
+    },
+    {
+      "path": "supported-production/v2.json",
+      "sha256": "a020dcc261386af8b361a2983267891eb3f9834fef4fb2bee34b27a71b557c6f",
+      "bytes": 2233
+    },
+    {
+      "path": "supported-production/combined.json",
+      "sha256": "9afdec66091cbc3be3cf45665533456131ce84479fc79bb84d1a6179e7d76d9f",
+      "bytes": 1225215
+    },
+    {
+      "path": "supported-production/confirmation.json",
+      "sha256": "3c94f188e283257724c8d738a6d7dcc40952ad1c05ce0076974e1bb2c00ff7e8",
+      "bytes": 1273
+    },
+    {
+      "path": "supported-production/v1.json",
+      "sha256": "e35d14e8cb75852af99d0dcc0c3f8ab6fbca07a77409b49fe14f7f562d14eba5",
+      "bytes": 2233
+    },
+    {
+      "path": "supported-production/v3.json",
+      "sha256": "88a563f2f575fc1940b95c0b01f1ae7b82a492d84e34fb485f15e4a9f8f5cb9f",
+      "bytes": 2235
+    },
+    {
+      "path": "supported-production/combined-execution.json",
+      "sha256": "926d952dfcf9158beec8df10a338ae86aab0a2a19d782342296a35d89e45ed05",
+      "bytes": 200
+    },
+    {
+      "path": "staging/supported-source-tests.json",
+      "sha256": "167f2e4a02e987b03f7bb5fd4fd333693c9c85bb7ec17c5c072f452f34ce8e56",
+      "bytes": 174
+    },
+    {
+      "path": "staging/supported-source-tests.log",
+      "sha256": "7cc37592ca053d6d03f4f4e9cf2e822b7caa697c24cd10af5deafde30037158a",
+      "bytes": 862
+    },
+    {
+      "path": "staging/prepare-supported-confirmation.py",
+      "sha256": "f3ec9d8127a766a0b1094634b28624fd726ca9efd251df6b1e77556c052028f6",
+      "bytes": 6936
+    },
+    {
+      "path": "staging/verify-supported-policy.py",
+      "sha256": "64166851598ec954cff66e3873e9612f8edc1890331785f47599cc08b2152092",
+      "bytes": 4561
+    },
+    {
+      "path": "staging/replay-supported-history.py",
+      "sha256": "9fb3eab12be83d9b037c05795fe1f6f8da809169c439b04dbeb2f05eeb1503b3",
+      "bytes": 5088
+    },
+    {
+      "path": "staging/supported-production.log",
+      "sha256": "a2e44bebcbaa4b844c866fd139d9089452fb73eeee6be94c0610e9e0cff9f63f",
+      "bytes": 611
+    },
+    {
+      "path": "staging/supported-history.log",
+      "sha256": "3e81d8735a7040ca1a865c32af335113d4322549b850db429a665038f053a473",
+      "bytes": 289
+    }
+  ]
+}

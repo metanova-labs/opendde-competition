@@ -1,0 +1,13 @@
+# Prospective supported-reference acceptance
+
+Frozen at **2026-12-09 13:27:46 UTC**, before new inference. This is the first prospective test of the explicit `supported` policy; it is not an approved production contract.
+
+Use all **24 still-unexecuted cases** remaining from the frozen parent panel: eight small, eight medium and eight large. The audit excludes previously executed identities only, not prediction outcomes. Public-block selection determines order and seeds through the normal API. Default-only eligibility selects twelve cases with the existing reserve rule. The worker runs three default batches, at most two more for unresolved cases, then one incumbent and one challenger batch. Maximum seven executions; zero mandatory warm-ups. There is one real test-credit upload and no automatic redraw or repetition of the earlier three-control suite.
+
+The original acceptance criteria and all numerical limits are unchanged. The same workload supplies both prospective numerical evidence and current-code upload-to-result evidence. Expected duration is roughly 45–55 minutes based on the preceding measured run; this is a forecast. Execution is bounded to 80 minutes, analysis to 20 minutes, with rental expiry at 18:00 UTC and cleanup before 17:30. Preserve every first outcome, including failure.
+
+Before freezing, exact production calibration matched all **240 saved cases**, with unchanged assessment functions. A separate production replay of the prior combined campaign passed **24/24** stock answers and rejected all **324 required damaged controls**. Those are retrospective results and do not replace this prospective test or rewrite the original failed outcome. Focused Linux tests passed (22 core calibration tests; 33 API tests with two opt-ins skipped), following the local full core suite (294 passed, seven hardware opt-ins skipped). Existing timing evidence is reused only under matching source, model, resource and runtime bindings.
+
+Plan digest: `c9f4df39ba2e5bef7c5bf3e5396111a4ced5cf7b8549c50b50793214e4a158aa`. Gate digest: `e115fbc6f6e6c422ae6bec83d0ced288eb6df47024f4deeac46b1290643fda0b`. Source archive: `6d189f988fe8ebcf39bbf61a1180f6167e9fc41c2f626347bc090adeb8953e39`. All 24 members of the local freeze archive were verified; `freeze-preservation.json` indexes inputs, source identity, tests and production replay evidence. Public prepared inputs are preserved locally and omitted from Git to avoid duplication.
+
+Test approval uses the normal exact-package ready state and explicitly marked test-contract approval. Hosted reviewer setup and real payment-provider calls remain outside the verified claim. Live services and real participant balances remain untouched.

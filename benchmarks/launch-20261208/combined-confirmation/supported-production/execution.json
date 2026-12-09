@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-09T13:19:17.467697+00:00",
+  "candidate_sha256": "e7d5871e80d840426a7f9748605d320fca0f3de1738d8a40630c15f28076d039",
+  "script_sha256": "64166851598ec954cff66e3873e9612f8edc1890331785f47599cc08b2152092",
+  "stages": [
+    {
+      "study": "confirmation",
+      "exit_code": 0
+    },
+    {
+      "study": "v3",
+      "exit_code": 0
+    },
+    {
+      "study": "v2",
+      "exit_code": 0
+    },
+    {
+      "study": "v1",
+      "exit_code": 0
+    }
+  ],
+  "complete": true,
+  "finished_at": "2026-12-09T13:21:09.513709+00:00"
+}

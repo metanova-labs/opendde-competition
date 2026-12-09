@@ -165,6 +165,11 @@ def main():
     parser.add_argument("--gate", type=Path)
     parser.add_argument("--candidate-gate", type=Path)
     parser.add_argument("--validation-report", type=Path)
+    parser.add_argument(
+        "--test-contract-approval",
+        action="store_true",
+        help="Exercise fixture promotion in isolated real-model tests without scientific approval",
+    )
     parser.add_argument("--slow-incumbent", action="store_true")
     parser.add_argument(
         "--model-submissions",
@@ -178,16 +183,24 @@ def main():
         parser.error("Use either a validated gate or an unapproved research candidate")
     if args.candidate_gate and not args.model_panel:
         parser.error("Research gates require actual model inputs")
+    if args.test_contract_approval and (
+        not args.candidate_gate
+        or not args.model_panel
+        or args.gate
+        or args.validation_report
+        or args.root.resolve() != Path("/workspace/staging")
+    ):
+        parser.error("Test approval requires an isolated real-model candidate, not a validation claim")
     if args.model_panel and (args.cpu_fixture or args.equivalence or args.recovery):
         parser.error("Fixture options cannot label a real-model campaign")
     if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
         parser.error("A real-model gate requires its corresponding validation report")
     if args.slow_incumbent and (
-        not args.gate
+        not (args.gate or args.test_contract_approval)
         or args.model_submissions[0] != "fast"
         or not set(args.model_submissions) <= {"fast", "slow", "bad"}
     ):
-        parser.error("The delayed-incumbent control needs a validated gate and stock upload first")
+        parser.error("The delayed-incumbent control needs explicit gate approval and stock upload first")
     gate, validation = None, None
     single = False
     if args.gate or args.candidate_gate:
@@ -547,6 +560,8 @@ def main():
                 specification["selection"]["rules"]["algorithm"] = "sha256-balanced-v2"
             specification["coordinates"] = gate["coordinates"]
         report = evidence / "scope.json"
+        if args.test_contract_approval:
+            specification["test_contract_approval"] = True
         atomic_json(
             report,
             {
@@ -554,13 +569,15 @@ def main():
                 "scientific_gate_validated": validation.get("accepted") is True
                 if validation
                 else False,
-                "fixture_promotion_only": not bool(args.model_panel),
+                "fixture_promotion_only": not bool(args.model_panel) or args.test_contract_approval,
+                "test_contract_approval": args.test_contract_approval,
                 "ownership_lookup": "generated test identity fixture",
             },
         )
+        if gate:
+            atomic_json(evidence / "gate.json", gate)
         if validation:
             atomic_json(evidence / "validation.json", validation)
-            atomic_json(evidence / "gate.json", gate)
             report = evidence / "validation.json"
         contract = {
             "digest": digest(specification),
@@ -568,7 +585,7 @@ def main():
             "specification": specification,
             "approved": validation.get("accepted") is True
             if validation
-            else not bool(args.model_panel),
+            else not bool(args.model_panel) or args.test_contract_approval,
             "validation_report": api.upload(report, "report"),
         }
         api.request("POST", "/v1/contracts", contract)
@@ -870,6 +887,7 @@ def main():
                     else None,
                     "fixture_equivalence": args.equivalence,
                     "candidate_gate_only": bool(args.candidate_gate),
+                    "test_contract_approval": args.test_contract_approval,
                     "recovery_events": recovery_events,
                     "review": {
                         "pending_uploads_could_not_run": True,

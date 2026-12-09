@@ -93,7 +93,7 @@ def compare(sample, reference, calibration, case, policy, native, weighted=False
     if values.min() < -1e-6 or values.max() > 1 + 1e-6:
         return result
     limits = calibration["limits"]
-    comparisons = {}
+    comparisons, remaining_errors = {}, {}
     for accepted, witness in native.alternatives(sample, case, policy, all_symmetries=weighted):
         if "ligand_rmsd" not in accepted:
             continue
@@ -120,29 +120,33 @@ def compare(sample, reference, calibration, case, policy, native, weighted=False
                 measured = comparisons[cache_key]
                 value = contact_value(sample, case, si)
                 target = ref[1]["contact_probs"]
-                remaining = metric_error(
-                    np.where(known, target, value), target, "contact_probs", case, weighted
-                )
-                if unknown.any():
-                    remaining = max(
-                        remaining, float(np.abs(value[unknown] - target[unknown]).mean())
+                remaining_key = index, si
+                if remaining_key not in remaining_errors:
+                    remaining = metric_error(
+                        np.where(known, target, value), target, "contact_probs", case, weighted
                     )
-                    active = unknown & (np.maximum(value, target) >= 0.5)
-                    if active.any():
+                    if unknown.any():
                         remaining = max(
-                            remaining, float(np.abs(value[active] - target[active]).mean())
+                            remaining, float(np.abs(value[unknown] - target[unknown]).mean())
                         )
-                    if weighted:
-                        for mask in (unknown, active):
-                            weights = np.clip(np.maximum(value[mask], target[mask]), 0, 1)
-                            if weights.sum() > 0:
-                                remaining = max(
-                                    remaining,
-                                    float(
-                                        np.sum(np.abs(value[mask] - target[mask]) * weights)
-                                        / weights.sum()
-                                    ),
-                                )
+                        active = unknown & (np.maximum(value, target) >= 0.5)
+                        if active.any():
+                            remaining = max(
+                                remaining, float(np.abs(value[active] - target[active]).mean())
+                            )
+                        if weighted:
+                            for mask in (unknown, active):
+                                weights = np.clip(np.maximum(value[mask], target[mask]), 0, 1)
+                                if weights.sum() > 0:
+                                    remaining = max(
+                                        remaining,
+                                        float(
+                                            np.sum(np.abs(value[mask] - target[mask]) * weights)
+                                            / weights.sum()
+                                        ),
+                                    )
+                    remaining_errors[remaining_key] = remaining
+                remaining = remaining_errors[remaining_key]
                 if measured["normalized"] <= 1 and remaining <= limits["model:contact_probs"]:
                     return result | {
                         "passed": True,

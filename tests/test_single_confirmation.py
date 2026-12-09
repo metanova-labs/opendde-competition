@@ -1,6 +1,9 @@
+import gzip
 import importlib
 import json
+from dataclasses import asdict, replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -127,3 +130,87 @@ def test_confirmation_cannot_reuse_unmatched_timing(study, change):
         (root / "prior-timing-report.json").write_text(json.dumps({"accepted": True}))
     with pytest.raises(ValueError, match="Reused timing"):
         confirm.timing_evidence(root, plan, gate)
+
+
+def test_confirmation_analysis_counts_one_replay_and_labels_reused_timing(study, case, output):
+    confirm, parent, timing, root = study
+    validation = importlib.import_module("validate_single")
+    confirm.prepare(parent, root, timing)
+    plan = confirm.read(root / "plan.json")
+    rows = [
+        asdict(replace(case, id=r["id"], stratum=r["stratum"]))
+        for r in confirm.read(root / "cases.json")
+    ]
+    gate = {
+        "evaluator": "single-structure-v1",
+        "policy": {
+            "protein_rmsd": [1, 3],
+            "ligand_rmsd": [2, 2],
+            "metric_mae": {"confidence": [0.05, 0.1]},
+        },
+        "timing": {"relative_margin": 0.1, "absolute_margin": 1, "maximum_cv": 0.1, "repeats": 1},
+    }
+    for name, value in (("cases", rows), ("gate", gate), ("prior-timing-gate", gate)):
+        validation.atomic_json(root / f"{name}.json", value)
+    previous = confirm.read(root / "prior-timing-plan.json") | {
+        "gate_sha256": validation.digest(gate)
+    }
+    validation.atomic_json(root / "prior-timing-plan.json", previous)
+    report = confirm.read(root / "prior-timing-report.json") | {
+        "plan_sha256": validation.digest(previous),
+        "gate_sha256": validation.digest(gate),
+    }
+    validation.atomic_json(root / "prior-timing-report.json", report)
+    plan |= {
+        "cases_sha256": confirm.checksum(root / "cases.json"),
+        "gate_sha256": validation.digest(gate),
+        "timing_report_sha256": confirm.checksum(root / "prior-timing-report.json"),
+        "numerical_environment": validation.numerical_environment(),
+    }
+    sample = output["predictions"][case.id][0]
+    for task in plan["runs"]:
+        task["seed"] = 100 + task["repeat"]
+        folder = root / "calls" / task["id"]
+        folder.mkdir(exist_ok=True, parents=True)
+        payload = {
+            "schema": 2,
+            "nonce": validation.digest(task),
+            "predictions": {key: [sample] for key in task["cases"]},
+        }
+        (folder / "output.json.gz").write_bytes(gzip.compress(json.dumps(payload).encode()))
+        validation.atomic_json(
+            folder / "receipt.json",
+            task
+            | {
+                "output_sha256": confirm.checksum(folder / "output.json.gz"),
+                "setup_seconds": 0.2,
+                "prediction_seconds": 10,
+            },
+        )
+    validation.atomic_json(root / "plan.json", plan)
+    validation.atomic_json(
+        root / "complete.json", {"runs": 24, "plan_sha256": validation.digest(plan)}
+    )
+    native = root / "native.json"
+    validation.atomic_json(
+        native,
+        [
+            {
+                "id": r["id"],
+                "indices": list(range(len(case.atoms))),
+                "coordinates": sample["coordinates"],
+            }
+            for r in rows
+        ],
+    )
+    validation.analyze(SimpleNamespace(root=root, native=native, output=root / "report.json"))
+    result = confirm.read(root / "report.json")
+    assert len(result["cases"]) == 24
+    assert result["summary"]["all_stock_passes"]["total"] == 24
+    assert all(len(r["replays"]) == 1 for r in result["cases"])
+    assert len(result["current_reference_timing_health"]) == 4
+    assert all(
+        set(row) == {"stable", "reference_timing_cv"}
+        for row in result["current_reference_timing_health"]
+    )
+    assert result["reused_timing_report_sha256"] == plan["timing_report_sha256"]

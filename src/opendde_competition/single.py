@@ -189,7 +189,7 @@ def assess(
     ):
         raise ValueError("Calibrated tolerances exceed their frozen bounds")
     errors = chemistry(candidate, case, policy)
-    matches, comparisons_by_reference = [], {}
+    matches, comparisons_by_reference, contact_errors = [], {}, {}
     alternatives = (
         experimental.alternatives(candidate, case, policy, all_symmetries=interface)
         if experimental
@@ -241,28 +241,32 @@ def assess(
                     mapping = case.token_permutation(case.permutations[measured["symmetry"]])
                     value = candidate[1]["contact_probs"][np.ix_(mapping, mapping)]
                     target = reference[index][1]["contact_probs"]
-                    remaining = metric_error(
-                        np.where(known, target, value),
-                        target,
-                        "contact_probs",
-                        case,
-                        weighted_contacts,
-                    )
-                    active = unknown & (np.maximum(value, target) >= 0.5)
-                    for mask in (unknown, active):
-                        if mask.any():
-                            remaining = max(
-                                remaining, float(np.abs(value[mask] - target[mask]).mean())
-                            )
-                            weights = np.clip(np.maximum(value[mask], target[mask]), 0, 1)
-                            if weighted_contacts and weights.sum() > 0:
+                    contact_key = index, measured["symmetry"]
+                    if contact_key not in contact_errors:
+                        remaining = metric_error(
+                            np.where(known, target, value),
+                            target,
+                            "contact_probs",
+                            case,
+                            weighted_contacts,
+                        )
+                        active = unknown & (np.maximum(value, target) >= 0.5)
+                        for mask in (unknown, active):
+                            if mask.any():
                                 remaining = max(
-                                    remaining,
-                                    float(
-                                        np.sum(np.abs(value[mask] - target[mask]) * weights)
-                                        / weights.sum()
-                                    ),
+                                    remaining, float(np.abs(value[mask] - target[mask]).mean())
                                 )
+                                weights = np.clip(np.maximum(value[mask], target[mask]), 0, 1)
+                                if weighted_contacts and weights.sum() > 0:
+                                    remaining = max(
+                                        remaining,
+                                        float(
+                                            np.sum(np.abs(value[mask] - target[mask]) * weights)
+                                            / weights.sum()
+                                        ),
+                                    )
+                        contact_errors[contact_key] = remaining
+                    remaining = contact_errors[contact_key]
                     if remaining < distances["model:contact_probs"]:
                         distances["model:contact_probs"] = remaining
                         basis["model:contact_probs"] = "experimental_interface"

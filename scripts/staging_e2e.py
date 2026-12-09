@@ -190,7 +190,9 @@ def main():
         or args.validation_report
         or args.root.resolve() != Path("/workspace/staging")
     ):
-        parser.error("Test approval requires an isolated real-model candidate, not a validation claim")
+        parser.error(
+            "Test approval requires an isolated real-model candidate, not a validation claim"
+        )
     if args.model_panel and (args.cpu_fixture or args.equivalence or args.recovery):
         parser.error("Fixture options cannot label a real-model campaign")
     if bool(args.gate) != bool(args.validation_report) or (args.gate and not args.model_panel):
@@ -200,7 +202,9 @@ def main():
         or args.model_submissions[0] != "fast"
         or not set(args.model_submissions) <= {"fast", "slow", "bad"}
     ):
-        parser.error("The delayed-incumbent control needs explicit gate approval and stock upload first")
+        parser.error(
+            "The delayed-incumbent control needs explicit gate approval and stock upload first"
+        )
     gate, validation = None, None
     single = False
     if args.gate or args.candidate_gate:

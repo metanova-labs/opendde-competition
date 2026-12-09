@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-09T00:54:30.348069+00:00",
+  "purpose": "Focused real negative-control execution on previously observed, default-eligible cases. Not a new scientific holdout, population estimate or replacement for the full-pool campaign.",
+  "trigger": "Run only after model-bb7ef721bc7c finishes and confirms cleanup. Its slower upload received reference_coverage_insufficient and no competitor execution. Test the slower control once. Include the damaged control only if the first campaign never reached an interpretable damaged-challenger assessment. An unexpected promotion or unexpected damaged-output acceptance requires investigation, not replacement.",
+  "maximum_followup_campaigns": 1,
+  "maximum_submissions": 2,
+  "no_redraw_or_retry_for_desired_outcome": true,
+  "source_snapshot": "release-code-v38",
+  "gate_sha256": "3c29a8e5ba2e31dcd280cdd235b915ef041c5a851c5b583c0597752c1742f8cb",
+  "source_report_sha256": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d",
+  "source_cases_sha256": "d33dccc3049ea990f3a3ff6f1dfaf0907fdb52a1522ec61634565b337300eb45",
+  "selection": "All and only cases eligible in the completed v2 default calibration. No filtering on stock replays, native accuracy or later participant outcomes; both-failed-replay case 2PQL remains included.",
+  "cases": [
+    {
+      "case": "1a53__1__1.A__1.B",
+      "stratum": "medium"
+    },
+    {
+      "case": "1fq5__1__1.A__1.D",
+      "stratum": "large"
+    },
+    {
+      "case": "1gar__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "1hsl__1__1.A__1.H",
+      "stratum": "medium"
+    },
+    {
+      "case": "1osv__1__1.A__1.F",
+      "stratum": "medium"
+    },
+    {
+      "case": "1qd2__1__1.A__1.B",
+      "stratum": "medium"
+    },
+    {
+      "case": "1swg__3__1.C__1.G",
+      "stratum": "small"
+    },
+    {
+      "case": "1w4p__1__1.A__1.C",
+      "stratum": "small"
+    },
+    {
+      "case": "2cbr__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "2f8p__1__1.A__1.E",
+      "stratum": "medium"
+    },
+    {
+      "case": "2fz5__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "2pql__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "2xmf__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "3ivx__1__1.A__1.C",
+      "stratum": "large"
+    },
+    {
+      "case": "3rf5__2__1.A__1.D",
+      "stratum": "small"
+    },
+    {
+      "case": "3t4o__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "3up3__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "3vgn__1__1.A__1.C",
+      "stratum": "small"
+    },
+    {
+      "case": "4aky__1__1.A__1.F",
+      "stratum": "small"
+    },
+    {
+      "case": "4bv5__1__1.A__1.C",
+      "stratum": "small"
+    },
+    {
+      "case": "4g4v__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "4kju__1__1.A__1.D",
+      "stratum": "small"
+    },
+    {
+      "case": "4y8z__1__1.A__1.B",
+      "stratum": "medium"
+    },
+    {
+      "case": "5c5a__1__1.A__1.C",
+      "stratum": "small"
+    },
+    {
+      "case": "5e7n__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "5e90__1__1.A__1.B",
+      "stratum": "large"
+    },
+    {
+      "case": "5et4__1__1.C__1.G",
+      "stratum": "small"
+    },
+    {
+      "case": "5mg2__1__1.A__1.E",
+      "stratum": "small"
+    },
+    {
+      "case": "5muc__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "5oo5__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "6fs1__1__1.A__1.C",
+      "stratum": "small"
+    },
+    {
+      "case": "6jvj__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "6nwl__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "6r9u__1__1.A__1.B",
+      "stratum": "medium"
+    },
+    {
+      "case": "6znv__1__1.A__1.B",
+      "stratum": "small"
+    },
+    {
+      "case": "7bvq__1__1.A__1.E",
+      "stratum": "large"
+    },
+    {
+      "case": "7h63__1__1.A__1.C",
+      "stratum": "medium"
+    },
+    {
+      "case": "7oru__1__1.A__1.E",
+      "stratum": "small"
+    },
+    {
+      "case": "7txt__1__1.C__1.D",
+      "stratum": "large"
+    },
+    {
+      "case": "7vfm__2__1.B__1.F",
+      "stratum": "large"
+    },
+    {
+      "case": "8t6g__1__1.A__1.I",
+      "stratum": "large"
+    },
+    {
+      "case": "9pq6__1__1.A__1.C",
+      "stratum": "large"
+    }
+  ],
+  "draw": "Normal future public-block draw, balanced six cases; standard qualification selects three competitor cases.",
+  "reference": "Byte-identical chemistry-aware stock reference and unchanged frozen numerical policy. Reference is also the incumbent fallback.",
+  "contract": "Unapproved candidate contract in an isolated test database; no competitive promotion can occur. Normal signed uploads, test-credit debits, review, delivery, queue, real GPU execution, assessment, result retrieval and completion still required.",
+  "success": "Slow: both roles pass fidelity, measured slowdown misses strict speed margin and decision is not_faster. If included, damaged: incumbent passes and 20-A ligand-shift challenger fails with challenger_fidelity_failed. Preserve all other outcomes as unmet controls.",
+  "resources": "Existing expiring A100 only; at most $3 incremental rental time within the existing $300 cumulative cap. No live service or balances; no additional rental or extension."
+}

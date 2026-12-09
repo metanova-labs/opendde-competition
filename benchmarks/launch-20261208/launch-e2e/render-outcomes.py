@@ -103,4 +103,19 @@ fig.text(.5, .015, "One A100 80 GB • 15 fresh executions • all cleanups veri
 fig.tight_layout(rect=(0, .09, 1, .94))
 fig.savefig(root / "observed-outcomes.png", dpi=180)
 plt.close(fig)
+diagnostic = root / "native-failure-diagnostic.json"
+if diagnostic.exists():
+    native = json.loads(diagnostic.read_text())
+    observations = [r for r in native["observations"] if r["role"] != "challenger"]
+    values = [r["native_agreement"]["pocket_aligned_ligand_rmsd"] for r in observations]
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    ax.bar(range(4), values, color=["#64748b"] * 3 + ["#238b8d"])
+    for i, value in enumerate(values):
+        ax.text(i, value + .12, f"{value:.3f} Å", ha="center")
+    ax.set_xticks(range(4), ["Default 1", "Default 2", "Default 3", "Incumbent\nrejected by gate"])
+    ax.set(ylabel="Experimental ligand RMSD (Å; lower is better)", ylim=(0, 5.5), title="5SOQ: the current gate rejected the better pose")
+    fig.text(.5, .025, "Saved predictions; no rerun. Pocket alignment under one symmetry mapping chosen by\nwhole-protein-aligned ligand error. One observed failure, not a population estimate.", ha="center", fontsize=9)
+    fig.tight_layout(rect=(0, .1, 1, 1))
+    fig.savefig(root / "native-counterexample.png", dpi=180)
+    plt.close(fig)
 print(json.dumps({key: value for key, value in summary.items() if key != "rows"}, indent=2))

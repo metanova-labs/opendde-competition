@@ -1,0 +1,80 @@
+{
+  "case": "5soq__1__1.A__1.C",
+  "scope": "Post-hoc diagnostic of the single stock-incumbent failure in the first full-pool rehearsal. Existing predictions only; no case removal, policy change or inference rerun.",
+  "mapping": "One allowed atom permutation selected by minimum whole-protein-aligned ligand RMSD, then pocket-aligned ligand RMSD under the same permutation. This diagnostic is distinct from the joint mapping used by fidelity.",
+  "input_sha256": "9fcea6c6e023f593708ccf91282b438ef21e5190c1e3e77031bc6cde3d6959ec",
+  "native_row_sha256": "6341800d3e292ad2fff9256101eedf7d28af2630ecb309d45384b648a50e2fb1",
+  "native_observed_atoms": 1288,
+  "protein_atoms": 1278,
+  "ligand_atoms": 24,
+  "observations": [
+    {
+      "role": "reference",
+      "repeat": 0,
+      "output_sha256": "e5223d62c946253241a912c21eac0c10027c341783faa3ee655f47f36334e525",
+      "native_agreement": {
+        "protein_rmsd": 0.7315522069938781,
+        "ligand_rmsd": 4.530691005857075,
+        "pocket_aligned_ligand_rmsd": 4.528532680028807
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 1,
+      "output_sha256": "223dafd67eb01d36aa13c0154b4bf5e186cb01d07e8ce35cf4ebb92ba27fcd9c",
+      "native_agreement": {
+        "protein_rmsd": 0.7321644505388697,
+        "ligand_rmsd": 4.546045398289242,
+        "pocket_aligned_ligand_rmsd": 4.552627361302634
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 2,
+      "output_sha256": "ea5826519d6fb680e93fd0be419f621c93c95c82bf8fcdd9664b2926e570a9f3",
+      "native_agreement": {
+        "protein_rmsd": 0.7336596853646834,
+        "ligand_rmsd": 4.438949271780227,
+        "pocket_aligned_ligand_rmsd": 4.437782149587951
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "incumbent",
+      "repeat": 0,
+      "output_sha256": "a2677a88fa0e8cc667cce94440b6f04dbe12154ba9d23453589e4841b55cd87e",
+      "native_agreement": {
+        "protein_rmsd": 0.7326818587222597,
+        "ligand_rmsd": 0.4734901413991432,
+        "pocket_aligned_ligand_rmsd": 0.4840218234100113
+      },
+      "failed_fidelity_endpoints": [
+        {
+          "endpoint": "ligand_rmsd",
+          "value": 4.42652539005691,
+          "limit": 2.0
+        }
+      ]
+    },
+    {
+      "role": "challenger",
+      "repeat": 0,
+      "output_sha256": "7d04ffc8d688281251251448ffebb5ed184cc324a0bea03680ee778bb9f5934d",
+      "native_agreement": {
+        "protein_rmsd": 0.7326662514555125,
+        "ligand_rmsd": 22.693223368062938,
+        "pocket_aligned_ligand_rmsd": 22.67925767217991
+      },
+      "failed_fidelity_endpoints": [
+        {
+          "endpoint": "ligand_rmsd",
+          "value": 20.23169787410399,
+          "limit": 2.0
+        }
+      ]
+    }
+  ],
+  "analysis_source_sha256": "d3713c9e8ab4b465d80b49e80c27325f5f547511d7ffdea956b46fd661f20ab7"
+}

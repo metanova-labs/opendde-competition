@@ -45,7 +45,7 @@ from opendde_competition.runner import DockerConfig, DockerRunner, Limits
 from opendde_competition.single import SinglePolicy
 
 
-def verify_completed_runs(history, specification, *, research=False):
+def verify_completed_runs(history, specification):
     for evaluation in history:
         if evaluation["state"] != "finished":
             continue
@@ -55,9 +55,7 @@ def verify_completed_runs(history, specification, *, research=False):
             role: repetition_count(specification, role)
             for role in ("reference", "incumbent", "challenger")
         }
-        insufficient = (
-            research and attempt["decision"]["outcome"] == "reference_coverage_insufficient"
-        )
+        insufficient = attempt["decision"]["outcome"] == "reference_coverage_insufficient"
         if specification["evaluator"]["name"] == "single-structure-v1":
             count = sum(r["role"] == "reference" for r in runs)
             if count not in (3, 5):
@@ -821,7 +819,7 @@ def main():
                 assert sorted(outcomes) == sorted(
                     ["promoted", "not_faster", "challenger_fidelity_failed"]
                 ), outcomes
-            verify_completed_runs(history, specification, research=bool(args.candidate_gate))
+            verify_completed_runs(history, specification)
             atomic_json(
                 evidence / "result.json",
                 {

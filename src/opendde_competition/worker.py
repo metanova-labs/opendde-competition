@@ -365,6 +365,13 @@ class ApiEvaluator:
             ):
                 raise ValueError("Case artifact differs from the committed draw")
             cases.append(Case.from_dict(data))
+            if "experimental" in row:
+                self.api.download(
+                    row["experimental"],
+                    directory / "experimental" / (row["experimental"] + ".json"),
+                    job,
+                    maximum_bytes=8 * 1024**2,
+                )
         challenge = Challenge(
             tuple(cases),
             selected["samples"],
@@ -388,6 +395,7 @@ class ApiEvaluator:
                     "artifact": j["artifact"],
                     "definition_digest": j["definition_digest"],
                 }
+                | ({"experimental": j["experimental"]} if "experimental" in j else {})
                 for j in selected["jobs"]
             ],
         }
@@ -524,11 +532,12 @@ class ApiEvaluator:
             raise ValueError("Worker runtime differs from the frozen competition contract")
         scoring = specification.get("evaluator", {})
         statistical = scoring.get("name") == "ensemble-equivalence-v1"
-        single = scoring.get("name") == "single-structure-v1"
+        single = scoring.get("name") in {"single-structure-v1", "single-structure-v2"}
         if scoring.get("name") not in {
             "fixed-thresholds-v1",
             "ensemble-equivalence-v1",
             "single-structure-v1",
+            "single-structure-v2",
         }:
             raise ValueError("Unsupported evaluator contract")
         thresholds = Thresholds(**scoring["thresholds"]) if not single else None

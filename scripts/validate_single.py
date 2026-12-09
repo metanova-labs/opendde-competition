@@ -18,6 +18,7 @@ from measure_warmup import CODE, LIMITS
 
 from opendde_competition.challenge import Case, Challenge
 from opendde_competition.codec import atomic_json, digest, dumps
+from opendde_competition.experimental import ExperimentalReference, reference_document
 from opendde_competition.fidelity import validate_output
 from opendde_competition.single import SinglePolicy, assess, calibrate, chemistry, speed_decision
 
@@ -42,7 +43,16 @@ def sources():
         "scripts/package_reference.py",
     ] + [
         f"src/opendde_competition/{name}.py"
-        for name in ("single", "chemistry", "fidelity", "challenge", "codec", "runner", "artifacts")
+        for name in (
+            "single",
+            "experimental",
+            "chemistry",
+            "fidelity",
+            "challenge",
+            "codec",
+            "runner",
+            "artifacts",
+        )
     ]
     return {name: checksum(CODE / name) for name in names}
 
@@ -55,7 +65,7 @@ def numerical_environment():
     }
 
 
-def verify_release(report, gate, runtime, reference_archive, pool_sha256):
+def verify_release(report, gate, runtime, reference_archive, pool_sha256, native_sha256=None):
     if (
         report.get("accepted") is not True
         or report.get("collection") != "single-answer-untouched-v1"
@@ -65,6 +75,10 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256):
         or report.get("reference_archive_sha256") != reference_archive
         or report.get("pool_sha256") != pool_sha256
         or report.get("runtime") != runtime
+        or (
+            gate.get("evaluator") == "single-structure-v2"
+            and (native_sha256 is None or report.get("native_sha256") != native_sha256)
+        )
     ):
         raise ValueError("Acceptance does not bind the current gate, code, model, pool and runtime")
 
@@ -72,8 +86,14 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256):
 def prepare(args):
     gate = json.loads(args.gate.read_text())
     policy = SinglePolicy(**gate["policy"])
-    if gate.get("evaluator") != "single-structure-v1" or gate["timing"]["repeats"] != 1:
+    if (
+        gate.get("evaluator") not in {"single-structure-v1", "single-structure-v2"}
+        or gate["timing"]["repeats"] != 1
+    ):
         raise ValueError("A frozen single-answer gate is required")
+    experimental = gate["evaluator"] == "single-structure-v2"
+    if experimental and not getattr(args, "native", None):
+        raise ValueError("Experimental acceptance must freeze its native reference source")
     rows = json.loads(args.cases.read_text())
     selection = json.loads(args.selection.read_text())
     entries = selection["cases"] if isinstance(selection, dict) else selection
@@ -89,6 +109,10 @@ def prepare(args):
         if any(digest(row) != definitions[row["id"]] for row in rows):
             raise ValueError("Validation inputs differ from the frozen release-pool selection")
     cases = {row["id"]: Case.from_dict(row) for row in rows}
+    if experimental:
+        native = native_subset(args.native, set(cases))
+        for row in rows:
+            reference_document(cases[row["id"]], digest(row), native[row["id"]])
     if any(set(case.metric_shapes) != set(policy.metric_mae) for case in cases.values()):
         raise ValueError("Every required output needs a declared tolerance")
     groups = {
@@ -156,6 +180,7 @@ def prepare(args):
             if isinstance(selection, dict)
             else checksum(args.cases),
             "gate_sha256": digest(gate),
+            **({"native_sha256": checksum(args.native)} if experimental else {}),
             "sources": sources(),
             "numerical_environment": numerical_environment(),
             "image": args.image,
@@ -163,7 +188,7 @@ def prepare(args):
             "limits": asdict(limits),
             "runs": runs,
             "criteria": CRITERIA,
-            "analysis": "Three default calls qualify a case, otherwise up to five. Unneeded fourth/fifth calls are research diagnostics, not required competition work. Two independent stock replay calls evaluate acceptance and paired timing. Report chemically admissible and all-output pass rates separately; invalid chemistry remains a correct rejection. Do not filter on experimental accuracy. Six cases per timing batch, two per stratum; no inference that casewise trials or perturbations are independent. Two-angstrom translations are boundary diagnostics, not mandatory damage controls.",
+            "analysis": "Three default calls qualify a case, otherwise up to five. Unneeded fourth/fifth calls are research diagnostics, not required competition work. Two independent stock replay calls evaluate acceptance and paired timing. Report chemically admissible and all-output pass rates separately; invalid chemistry remains a correct rejection. Experimental accuracy can satisfy structural acceptance in v2; it never changes eligibility or removes failed replays. Six cases per timing batch, two per stratum; no inference that casewise trials or perturbations are independent. Two-angstrom translations are boundary diagnostics, not mandatory damage controls.",
         },
     )
 
@@ -184,8 +209,17 @@ def analyze(args):
     ):
         raise ValueError("Completed validation must match its frozen inputs, code and criteria")
     policy = SinglePolicy(**gate["policy"])
-    cases = {r["id"]: Case.from_dict(r) for r in json.loads((root / "cases.json").read_text())}
+    rows = json.loads((root / "cases.json").read_text())
+    cases = {r["id"]: Case.from_dict(r) for r in rows}
     truth = native_subset(args.native, set(cases))
+    experimental = {}
+    if gate["evaluator"] == "single-structure-v2":
+        if checksum(args.native) != plan["native_sha256"]:
+            raise ValueError("Experimental reference changed since validation was frozen")
+        for row in rows:
+            case = cases[row["id"]]
+            document = reference_document(case, digest(row), truth[case.id])
+            experimental[case.id] = ExperimentalReference.from_dict(document, case, digest(row))
     predictions, receipts, times = {key: {} for key in cases}, [], {}
     for task in plan["runs"]:
         folder = root / "calls" / task["id"]
@@ -218,10 +252,13 @@ def analyze(args):
         replay, damage = [], {}
         if calibration["status"] == "eligible":
             references = calls[: calibration["calls"]]
-            replay = [assess(c, references, calibration, case, policy) for c in calls[5:]]
+            replay = [
+                assess(c, references, calibration, case, policy, experimental.get(key))
+                for c in calls[5:]
+            ]
             base = references[calibration["reference_indices"][0]]
             damage = {
-                name: assess(c, references, calibration, case, policy)
+                name: assess(c, references, calibration, case, policy, experimental.get(key))
                 for name, c in controls(base, case, policy)
             }
         results.append(
@@ -296,7 +333,7 @@ def analyze(args):
         "pool_sha256": plan["pool_sha256"],
         "runtime": json.loads((root / "environment.json").read_text()),
         "native_sha256": checksum(args.native),
-        "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Native agreement is reported, never used to remove a failed replay. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
+        "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Version 2 permits the frozen experimental structural alternative; native results never remove a failed replay or change eligibility. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
         "criteria": CRITERIA,
         "checks": checks,
         "summary": summary,
@@ -318,6 +355,7 @@ def main():
     for name in ("gate", "cases", "selection", "reference", "replay"):
         prep.add_argument("--" + name, type=Path, required=True)
     prep.add_argument("--image", required=True)
+    prep.add_argument("--native", type=Path)
     run = commands.add_parser("collect")
     run.add_argument("root", type=Path)
     run.add_argument("--assets", type=Path, required=True)

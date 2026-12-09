@@ -4,7 +4,8 @@ from dataclasses import replace
 import httpx
 
 from .api import ApiError, ApiUnavailable
-from .codec import atomic_json
+from .codec import atomic_json, loads
+from .experimental import ExperimentalReference
 from .fidelity import validate_output
 from .runner import InfrastructureUnavailable, Quarantined
 from .single import SinglePolicy, assess, calibrate, qualified_cases, speed_decision
@@ -32,6 +33,16 @@ def subset(challenge, ids, repeat=None):
 def evaluate(worker, job, directory, challenge, selected, roles, guard):
     specification = job["contract"]["specification"]
     policy = SinglePolicy(**specification["evaluator"]["policy"])
+    experimental = {}
+    if specification["evaluator"]["name"] == "single-structure-v2":
+        for case, row in zip(challenge.cases, selected["jobs"], strict=True):
+            value = loads(
+                (directory / "experimental" / (row["experimental"] + ".json")).read_bytes()
+            )
+            reference = ExperimentalReference.from_dict(value, case, row["definition_digest"])
+            if reference.sha256 != row["experimental"]:
+                raise ValueError("Experimental artifact differs from the audited draw")
+            experimental[case.id] = reference
     result = {"competitive": job["contract"]["approved"], "promoted": False, "order": []}
     runs = {role: [] for role in roles}
     references = {case.id: [] for case in challenge.cases}
@@ -123,6 +134,7 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
                     calibration[case.id],
                     case,
                     policy,
+                    experimental.get(case.id),
                 )
                 checks[case.id] = check
                 measurements.append(
@@ -141,7 +153,9 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
                             "case_id": case.id,
                             "endpoint": key,
                             "sample": 0,
-                            "reference_sample": check["match"]["reference"],
+                            "reference_sample": -1
+                            if check["match"].get("basis", {}).get(key) == "experimental"
+                            else check["match"]["reference"],
                             "value": value,
                             "limit": check["limits"][key],
                             "passed": value <= check["limits"][key],

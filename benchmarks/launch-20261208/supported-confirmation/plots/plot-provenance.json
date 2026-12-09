@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "artifacts/e2e-20261207/supported-confirmation/evidence/numerical-confirmation.json": "405397056aec255236a33619a99fefc8d484c43d62c871726493c2b2e757d585",
+    "benchmarks/launch-20261208/supported-confirmation/gate.json": "72279251e09c7f7dd97331929577b467c8062f12b696921bf2f2b206306d13fd"
+  },
+  "source_sha256": "2452a35a71822613307c56dfedb2033743a87e91c1069b503dd850d7226bf3f5",
+  "evaluator": "single-structure-v3",
+  "experimental_acceptance": true,
+  "native_scatter_available": false,
+  "competitor_execution_design": "One same-challenge stock incumbent and challenger execution per selected complex; not independent complexes or independent seed draws. Eligible reserves are untested by competitors.",
+  "reused_timing_report_sha256": "afc03084b2793b2ed28f671385c33965d8d2a737b4ecddb4f661b790eaeffdb2",
+  "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. The native scatter uses the separate mapping documented here; versions 2 and 3 replay acceptance include their explicitly recorded experimental alternatives. Version 3 uses probability-weighted per-molecular-block contact errors.",
+  "native_symmetry": "The saved native diagnostic selects one permitted atom mapping by minimum ligand RMSD after whole-protein alignment, then reports both whole-protein and pocket-aligned distances under that same mapping. The plotted pocket distance is not independently minimized over mappings."
+}

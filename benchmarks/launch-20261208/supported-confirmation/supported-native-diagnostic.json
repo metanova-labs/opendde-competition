@@ -1,0 +1,102 @@
+{
+  "case": "6ajr__1__1.A__1.C",
+  "scope": "Post-hoc diagnostic of the 6AJR stock failures in the frozen supported-reference confirmation. Existing predictions only; no case removal, policy change or inference rerun.",
+  "mapping": "One allowed atom permutation selected by minimum whole-protein-aligned ligand RMSD, then pocket-aligned ligand RMSD under the same permutation. This diagnostic is distinct from the joint mapping used by fidelity.",
+  "input_sha256": "1c88c6d63ec087d74acb54450bcbf8c2302f8494a5b14fa7d68607991a67755c",
+  "native_row_sha256": "bd73daac0d667a092713956e01747800b6ddf36d189bdf4994ef0245094f0c74",
+  "native_observed_atoms": 1530,
+  "protein_atoms": 1558,
+  "ligand_atoms": 8,
+  "observations": [
+    {
+      "role": "reference",
+      "repeat": 0,
+      "output_sha256": "2fa7529b8d94a985f8ea59ad203cc48914347a35874243d35b3f86c56b51bdab",
+      "native_agreement": {
+        "protein_rmsd": 1.7395126220575958,
+        "ligand_rmsd": 2.869868884621595,
+        "pocket_aligned_ligand_rmsd": 2.828277747191169
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 1,
+      "output_sha256": "b45e6aa5077e9244e1428ef83719c2b6e1ca8b15d4661b2334c10534a262f7af",
+      "native_agreement": {
+        "protein_rmsd": 1.5825508753971242,
+        "ligand_rmsd": 0.4423786344629325,
+        "pocket_aligned_ligand_rmsd": 0.20547793893102662
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 2,
+      "output_sha256": "43d3f2c519681b0361843495259b212f9665d2e9e9bb70e583a5f8f22ab55747",
+      "native_agreement": {
+        "protein_rmsd": 1.677588695811171,
+        "ligand_rmsd": 0.6123884985886747,
+        "pocket_aligned_ligand_rmsd": 0.25018408341714404
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 3,
+      "output_sha256": "76915cac9849b9ec354e4327485799a2982cbcc77c5ad671418a87e356edcda3",
+      "native_agreement": {
+        "protein_rmsd": 1.6818493700645232,
+        "ligand_rmsd": 0.5510476277709521,
+        "pocket_aligned_ligand_rmsd": 0.2069529833246219
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "reference",
+      "repeat": 4,
+      "output_sha256": "17535401c4f3d1972368e2cf4d4b667d93f6fb8eb7d0129d822bd5b0abb70ab9",
+      "native_agreement": {
+        "protein_rmsd": 1.6918977024623907,
+        "ligand_rmsd": 0.6159983253067597,
+        "pocket_aligned_ligand_rmsd": 0.2634922648143713
+      },
+      "failed_fidelity_endpoints": []
+    },
+    {
+      "role": "challenger",
+      "repeat": 0,
+      "output_sha256": "7a7f2887ed9f041de5cce16437422b1cde6d969a8c866fc33de611811a08975f",
+      "native_agreement": {
+        "protein_rmsd": 1.6630561904078167,
+        "ligand_rmsd": 2.8745141752907433,
+        "pocket_aligned_ligand_rmsd": 2.8316791169148217
+      },
+      "failed_fidelity_endpoints": [
+        {
+          "endpoint": "ligand_rmsd",
+          "value": 2.808980968560756,
+          "limit": 2.0
+        }
+      ]
+    },
+    {
+      "role": "incumbent",
+      "repeat": 0,
+      "output_sha256": "84e57e470143d24774290f74783786a1b3e2561c978c4eefc3a478aeef70bf30",
+      "native_agreement": {
+        "protein_rmsd": 1.6622125958573555,
+        "ligand_rmsd": 2.8711560063241395,
+        "pocket_aligned_ligand_rmsd": 2.826677102457014
+      },
+      "failed_fidelity_endpoints": [
+        {
+          "endpoint": "ligand_rmsd",
+          "value": 2.803603074893087,
+          "limit": 2.0
+        }
+      ]
+    }
+  ],
+  "analysis_source_sha256": "d3713c9e8ab4b465d80b49e80c27325f5f547511d7ffdea956b46fd661f20ab7"
+}

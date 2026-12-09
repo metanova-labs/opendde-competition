@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-09T14:25:35.099724+00:00",
+  "campaign": "model-f7dc8b856414",
+  "scope": "Normal HTTP API handlers in-process against the separate restored PostgreSQL database and real TLS object bucket. Full history equality and readback of every non-manifest artifact plus one prepared input and one pinned experimental reference. Every object also passed direct restore/hash verification. No mock storage or key-prefix adapter.",
+  "restored_database": "restore_e2e_model_f7dc8b856414",
+  "restored_bucket": "restore-model-f7dc8b856414",
+  "histories_verified": 1,
+  "artifacts_verified": 30,
+  "experimental_artifacts_verified": 1,
+  "historical_keys_revoked": 3,
+  "temporary_read_key_revoked": true,
+  "read_key_cannot_claim": true,
+  "source_sha256": "10ea7ebe69e580806e2de7733f3c9d8adbd113578254dbaf14a111ed5f195702"
+}

@@ -1,0 +1,9 @@
+{
+  "single_settings": true,
+  "consensus_mode": true,
+  "supported_mode": true,
+  "experimental_pool_and_evaluator": true,
+  "review_schema": true,
+  "review_migration_packaged": true,
+  "models_sha256": "281dd084ec8d8632ee88194d9e1952cbc1abf147e7f1edf866489a7efbddbb7f"
+}

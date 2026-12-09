@@ -1,0 +1,63 @@
+{
+  "audited_at": "2026-12-09T14:25:27.973075+00:00",
+  "campaign": "model-f7dc8b856414",
+  "workflow_records_verified": true,
+  "strict_control_suite_passed": false,
+  "scientific_gate_validated": false,
+  "previously_unexecuted_panel": true,
+  "controls": {
+    "fast": {
+      "evaluation": "e61d0189-eb03-4d6f-b64e-7784b0d15be6",
+      "outcome": "incumbent_ineligible",
+      "control_passed": false,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 24,
+        "eligible": 16,
+        "report": "7543c152dead9d2be4f96159cde547a5c1bdb989d1e0c7923d5e865f88f3d2f5",
+        "selected": [
+          "1tjp__1__1.A__1.C",
+          "8q31__1__1.A__1.C",
+          "3wlu__1__1.A__1.E",
+          "6dcm__1__1.A__1.B",
+          "1e77__1__1.A__1.B",
+          "6hai__2__1.B__1.F",
+          "2fcu__1__1.A__1.D",
+          "5wpb__1__1.A__1.E",
+          "4n97__1__1.A__1.C",
+          "2enb__1__1.A__1.B",
+          "5qc1__1__1.A__1.C",
+          "6ajr__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 202.15359094715677,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 301.55727659817785,
+        "reference_timing_cv": 0.009209003951587476,
+        "required_improvement_seconds": 30.155727659817785,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.4917235710989933,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": false
+      },
+      "promoted": false
+    }
+  },
+  "credit_debits": 1,
+  "duplicate_requests": 1,
+  "remaining_test_credits": 9,
+  "exact_package_review_approvals": 2,
+  "api_retrieved_artifacts_verified": 17,
+  "completed_jobs_not_reclaimable": true,
+  "review_key_revoked": true,
+  "promotions": 0,
+  "initial_generation": 1,
+  "final_generation": 1,
+  "source_sha256": "70fc2e148fd0d92344c231411f2ccc7a1cc84ad723a8a179e8b25f5609a94adc",
+  "history_sha256": "dccd68a71f014931b96ca92fa309cda98f96d9bd411b64f386df4b0629b4ea31"
+}

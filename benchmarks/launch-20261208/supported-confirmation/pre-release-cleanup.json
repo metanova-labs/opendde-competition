@@ -1,0 +1,19 @@
+{
+  "verified_processes_absent": [
+    1362363,
+    1362325,
+    1397599,
+    1399190,
+    1400460
+  ],
+  "gpu_idle": true,
+  "upload_tickets_removed": true,
+  "remaining_containers_before_release": [
+    "opendde-test-minio",
+    "opendde-test-postgres"
+  ],
+  "test_credit_balance_before_disposal": 9,
+  "private_backup_verified": true,
+  "research_backup_verified": true,
+  "scope": "Read-only reconciliation before destroying this isolated test machine. No live services or real participant balances touched."
+}

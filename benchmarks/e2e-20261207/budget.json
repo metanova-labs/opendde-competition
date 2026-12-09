@@ -6,10 +6,13 @@
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
     "rate_usd_per_hour": 0.87,
     "hours": 46.03603801588218,
-    "max_usd": 40.051353073817495
+    "max_usd": 40.051353073817495,
+    "status": "removed",
+    "reported_usd": 37.01609878332499,
+    "removed_at": "2026-12-09T14:30:52.419631+00:00"
   },
-  "cumulative_ceiling_usd": 92.71742892095082,
-  "note": "Full previous AWS envelope reserved until settled attribution; no unrelated account spending is charged to this project.",
+  "cumulative_ceiling_usd": 89.68217463045832,
+  "note": "Rental removed and dedicated key revoked. Historical extension projection retained; current ceiling uses reported closed rental charges plus the full prior AWS and research storage reserves. No unrelated account spending charged.",
   "extension": {
     "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
     "previous_termination": "2026-12-09T14:00:00",
@@ -34,6 +37,6 @@
     "scope": "Cumulative testing including all prior spending; replaces $100, not $300 additional",
     "recorded_at": "2026-12-08T08:35:10+00:00"
   },
-  "latest_reported_lium_usd": 46.439417619008324,
-  "latest_billed_until": "2026-12-09T13:05:09.444625"
+  "latest_reported_lium_usd": 47.68217463045833,
+  "latest_billed_until": "2026-12-09T14:30:51.887431"
 }

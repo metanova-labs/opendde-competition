@@ -1,0 +1,280 @@
+{
+  "campaign": "model-f7dc8b856414",
+  "execution_wall_seconds": 2729.315658,
+  "analysis_wall_seconds": 496.355032,
+  "runs": [
+    {
+      "role": "reference",
+      "repeat": 0,
+      "setup_seconds": 27.312320662895218,
+      "prediction_seconds": 428.7485214699991
+    },
+    {
+      "role": "reference",
+      "repeat": 1,
+      "setup_seconds": 27.427043081028387,
+      "prediction_seconds": 429.40352230891585
+    },
+    {
+      "role": "reference",
+      "repeat": 2,
+      "setup_seconds": 28.59976790100336,
+      "prediction_seconds": 435.9330175400246
+    },
+    {
+      "role": "reference",
+      "repeat": 3,
+      "setup_seconds": 29.14606242487207,
+      "prediction_seconds": 299.41646361304447
+    },
+    {
+      "role": "reference",
+      "repeat": 4,
+      "setup_seconds": 27.492990599945188,
+      "prediction_seconds": 295.7643480519764
+    },
+    {
+      "role": "challenger",
+      "repeat": 0,
+      "setup_seconds": 29.847704894840717,
+      "prediction_seconds": 202.15359094715677
+    },
+    {
+      "role": "incumbent",
+      "repeat": 0,
+      "setup_seconds": 28.845097156008705,
+      "prediction_seconds": 301.55727659817785
+    }
+  ],
+  "returned_predictions": 126,
+  "internal_stock_candidates": 630,
+  "required_damage_rejections": 432,
+  "decision": {
+    "attempt": "a2283bad-2fbb-4966-aa74-fe5ecea5154c",
+    "created_at": "2026-12-09T14:16:58.131696+00:00",
+    "outcome": "incumbent_ineligible",
+    "payload_hash": "5950d75fe63e499d37e2de53f5f9d518529f6a6d9474de0baa682d29369c7868",
+    "promoted": false,
+    "result": {
+      "competitive": true,
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": false
+      },
+      "order": [
+        {
+          "cases": [
+            "1tjp__1__1.A__1.C",
+            "4z22__1__1.A__1.C",
+            "6ove__3__1.B__1.D",
+            "8q31__1__1.A__1.C",
+            "6i9a__1__1.A__1.I",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "1e77__1__1.A__1.B",
+            "2y4e__1__1.A__1.C",
+            "3aj4__1__1.A__1.C",
+            "5bvb__1__1.A__1.E",
+            "6hai__2__1.B__1.F",
+            "2fcu__1__1.A__1.D",
+            "5wpb__1__1.A__1.E",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "5qc1__1__1.A__1.C",
+            "3f6h__1__1.B__1.D",
+            "6ajr__1__1.A__1.C",
+            "6qdx__1__1.A__1.E",
+            "3n2y__1__1.A__1.C",
+            "3qv8__1__1.A__1.C",
+            "3hch__1__1.A__1.C",
+            "4p58__1__1.A__1.B"
+          ],
+          "repeat": 0,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "1tjp__1__1.A__1.C",
+            "4z22__1__1.A__1.C",
+            "6ove__3__1.B__1.D",
+            "8q31__1__1.A__1.C",
+            "6i9a__1__1.A__1.I",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "1e77__1__1.A__1.B",
+            "2y4e__1__1.A__1.C",
+            "3aj4__1__1.A__1.C",
+            "5bvb__1__1.A__1.E",
+            "6hai__2__1.B__1.F",
+            "2fcu__1__1.A__1.D",
+            "5wpb__1__1.A__1.E",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "5qc1__1__1.A__1.C",
+            "3f6h__1__1.B__1.D",
+            "6ajr__1__1.A__1.C",
+            "6qdx__1__1.A__1.E",
+            "3n2y__1__1.A__1.C",
+            "3qv8__1__1.A__1.C",
+            "3hch__1__1.A__1.C",
+            "4p58__1__1.A__1.B"
+          ],
+          "repeat": 1,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "1tjp__1__1.A__1.C",
+            "4z22__1__1.A__1.C",
+            "6ove__3__1.B__1.D",
+            "8q31__1__1.A__1.C",
+            "6i9a__1__1.A__1.I",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "1e77__1__1.A__1.B",
+            "2y4e__1__1.A__1.C",
+            "3aj4__1__1.A__1.C",
+            "5bvb__1__1.A__1.E",
+            "6hai__2__1.B__1.F",
+            "2fcu__1__1.A__1.D",
+            "5wpb__1__1.A__1.E",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "5qc1__1__1.A__1.C",
+            "3f6h__1__1.B__1.D",
+            "6ajr__1__1.A__1.C",
+            "6qdx__1__1.A__1.E",
+            "3n2y__1__1.A__1.C",
+            "3qv8__1__1.A__1.C",
+            "3hch__1__1.A__1.C",
+            "4p58__1__1.A__1.B"
+          ],
+          "repeat": 2,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "4z22__1__1.A__1.C",
+            "6ove__3__1.B__1.D",
+            "6i9a__1__1.A__1.I",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "2y4e__1__1.A__1.C",
+            "3aj4__1__1.A__1.C",
+            "5bvb__1__1.A__1.E",
+            "2fcu__1__1.A__1.D",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "3f6h__1__1.B__1.D",
+            "6ajr__1__1.A__1.C",
+            "6qdx__1__1.A__1.E",
+            "3qv8__1__1.A__1.C"
+          ],
+          "repeat": 3,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "4z22__1__1.A__1.C",
+            "6ove__3__1.B__1.D",
+            "6i9a__1__1.A__1.I",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "2y4e__1__1.A__1.C",
+            "3aj4__1__1.A__1.C",
+            "5bvb__1__1.A__1.E",
+            "2fcu__1__1.A__1.D",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "3f6h__1__1.B__1.D",
+            "6ajr__1__1.A__1.C",
+            "6qdx__1__1.A__1.E",
+            "3qv8__1__1.A__1.C"
+          ],
+          "repeat": 4,
+          "role": "reference"
+        },
+        {
+          "cases": [
+            "1tjp__1__1.A__1.C",
+            "8q31__1__1.A__1.C",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "1e77__1__1.A__1.B",
+            "6hai__2__1.B__1.F",
+            "2fcu__1__1.A__1.D",
+            "5wpb__1__1.A__1.E",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "5qc1__1__1.A__1.C",
+            "6ajr__1__1.A__1.C"
+          ],
+          "repeat": 0,
+          "role": "challenger"
+        },
+        {
+          "cases": [
+            "1tjp__1__1.A__1.C",
+            "8q31__1__1.A__1.C",
+            "3wlu__1__1.A__1.E",
+            "6dcm__1__1.A__1.B",
+            "1e77__1__1.A__1.B",
+            "6hai__2__1.B__1.F",
+            "2fcu__1__1.A__1.D",
+            "5wpb__1__1.A__1.E",
+            "4n97__1__1.A__1.C",
+            "2enb__1__1.A__1.B",
+            "5qc1__1__1.A__1.C",
+            "6ajr__1__1.A__1.C"
+          ],
+          "repeat": 0,
+          "role": "incumbent"
+        }
+      ],
+      "outcome": "incumbent_ineligible",
+      "promoted": false,
+      "reference_qualification": {
+        "drawn": 24,
+        "eligible": 16,
+        "report": "7543c152dead9d2be4f96159cde547a5c1bdb989d1e0c7923d5e865f88f3d2f5",
+        "selected": [
+          "1tjp__1__1.A__1.C",
+          "8q31__1__1.A__1.C",
+          "3wlu__1__1.A__1.E",
+          "6dcm__1__1.A__1.B",
+          "1e77__1__1.A__1.B",
+          "6hai__2__1.B__1.F",
+          "2fcu__1__1.A__1.D",
+          "5wpb__1__1.A__1.E",
+          "4n97__1__1.A__1.C",
+          "2enb__1__1.A__1.B",
+          "5qc1__1__1.A__1.C",
+          "6ajr__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 202.15359094715677,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 301.55727659817785,
+        "reference_timing_cv": 0.009209003951587476,
+        "required_improvement_seconds": 30.155727659817785,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.4917235710989933,
+        "stable": true
+      }
+    },
+    "score": null,
+    "speedup": 1.4917235710989933
+  },
+  "accepted": false,
+  "checks": {
+    "admissible_stock": false,
+    "controls": true,
+    "coverage": true,
+    "selected_stock_cases": true,
+    "stock": true,
+    "strata": true,
+    "timing": true
+  }
+}

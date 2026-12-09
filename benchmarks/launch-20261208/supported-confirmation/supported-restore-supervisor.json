@@ -1,0 +1,30 @@
+{
+  "campaign": "model-f7dc8b856414",
+  "started_at": "2026-12-09T14:25:26.968197+00:00",
+  "finished_at": "2026-12-09T14:25:43.520826+00:00",
+  "stages": [
+    {
+      "script": "audit-supported.py",
+      "exit_code": 0
+    },
+    {
+      "script": "staging_backup.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify-restored-interface-staging.py",
+      "exit_code": 0
+    },
+    {
+      "script": "private-integration-backup.py",
+      "exit_code": 0
+    },
+    {
+      "script": "archive-supported.py",
+      "exit_code": 0
+    }
+  ],
+  "complete": true,
+  "original_rehearsal_exit_code": 1,
+  "scope": "Preserve first integration outcomes, restore both databases and every object, verify authenticated history and exact prepared-input/native artifact readback. Private full backup remains separate from data-only research S3."
+}

@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-09T13:31:31.766971+00:00",
+  "plan_sha256": "c9f4df39ba2e5bef7c5bf3e5396111a4ced5cf7b8549c50b50793214e4a158aa",
+  "source_sha256": "6d189f988fe8ebcf39bbf61a1180f6167e9fc41c2f626347bc090adeb8953e39",
+  "scope": "One prospective test-credit upload verifies the explicit supported-reference policy and current code on all 24 remaining unseen panel cases. Preserve the first outcome without redraw. Reuse completed timing/control studies and do not repeat the three-control suite.",
+  "scientific_gate_validated_before_rehearsal": false,
+  "campaign": "model-f7dc8b856414",
+  "created_campaigns": [
+    "model-f7dc8b856414"
+  ],
+  "execution_finished_at": "2026-12-09T14:17:01.082629+00:00",
+  "execution_exit_code": 1,
+  "deadline_exceeded": false,
+  "analysis_exit_code": 0,
+  "numerical_accepted": false,
+  "finished_at": "2026-12-09T14:25:17.437661+00:00"
+}

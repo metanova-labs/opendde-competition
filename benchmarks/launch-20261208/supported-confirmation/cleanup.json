@@ -1,0 +1,12 @@
+{
+  "pod_id": "2e183757-b780-453f-af33-a5e7c660da72",
+  "status": "removed",
+  "removed_at": "2026-12-09T14:30:52.419631+00:00",
+  "dedicated_key_removed": true,
+  "original_pods_still_present": true,
+  "isolated_test_services_and_credit_accounts_disposed_with_machine": true,
+  "local_private_and_data_only_research_backups_verified": true,
+  "lium_reported_total_including_prior_usd": 47.68217463045833,
+  "ceiling_with_aws_and_storage_reserves_usd": 89.68217463045832,
+  "authorized_cumulative_cap_usd": 300
+}

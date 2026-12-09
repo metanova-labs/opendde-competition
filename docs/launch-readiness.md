@@ -41,7 +41,7 @@ The explicit `supported` mode adds valid default witnesses that pass the stable 
 
 ## Explicit launch limitations
 
-- **Population reliability:** stable defaults are not proof of biological accuracy. Reference coverage and whole-batch stock acceptance remain limited. Preserve exclusions and inconclusive outcomes; investigate repeated incumbent failures before accepting further paid work.
+- **Population reliability:** stable defaults are not proof of biological accuracy. A saved-data diagnostic found all 42 within-2-Å stock poses accepted across the two latest policies (21 distinct complexes), but the current policy also accepted both 4N97 poses about 4.87 Å from experiment through default agreement. This is descriptive evidence, not a replacement approval study. Reference coverage and whole-batch stock acceptance remain limited. Preserve exclusions and inconclusive outcomes; investigate repeated incumbent failures before accepting further paid work.
 - **Public-case caching:** the 10,412-case public pool is precomputable. The measured extrapolation is approximately $59 of prediction rental and 15.35 GB for full outputs; this is affordable, not a computational defense. The cache prohibition, 128 MiB submission limit and exact-package review are required mitigations. Partial or quantized answer caches remain unmeasured.
 - **External setup:** hosted reviewer authorization/connection and a real routine run require user setup. Real payment-provider calls have not been tested. Neither is included in the core rehearsal claim.
 - **Release:** branches remain private. Live rollout requires review and operator configuration. Multi-GPU scheduling, automatic rentals, public package sharing, rewards and dashboards remain deferred.

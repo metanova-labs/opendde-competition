@@ -260,10 +260,10 @@ def main():
             )
         )
         heapq.heappush(largest, (size, row["id"], row))
-        if len(largest) > 16:
+        if len(largest) > 24:
             heapq.heappop(largest)
     minimum, maximum = args.batch or (len(identities), len(identities))
-    if not 1 <= minimum <= maximum <= min(len(identities), 16 if single else 5):
+    if not 1 <= minimum <= maximum <= min(len(identities), 24 if single else 5):
         parser.error("Batch exceeds the declared rehearsal envelope; use --batch for larger pools")
     input_bytes = (256 if single else 8) * 1024**2
     largest = [row for _, _, row in sorted(largest, reverse=True)[:maximum]]

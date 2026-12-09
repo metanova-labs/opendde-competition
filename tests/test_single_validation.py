@@ -16,7 +16,12 @@ def validation(monkeypatch):
 
 @pytest.mark.parametrize("experimental", [False, True, "single-structure-v3"])
 @pytest.mark.parametrize(
-    "collection", ["single-answer-untouched-v1", "single-answer-confirmation-v1"]
+    "collection",
+    [
+        "single-answer-untouched-v1",
+        "single-answer-confirmation-v1",
+        "single-answer-e2e-confirmation-v1",
+    ],
 )
 def test_single_release_binds_science_code_runtime_and_inputs(validation, experimental, collection):
     gate = {

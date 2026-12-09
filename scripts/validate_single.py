@@ -37,6 +37,7 @@ def sources():
     names = [
         "scripts/validate_single.py",
         "scripts/confirm_single.py",
+        "scripts/rehearsal_confirmation.py",
         "scripts/collect_single_calibration.py",
         "scripts/analyze_single_calibration.py",
         "scripts/analyze_msa_probe.py",
@@ -70,7 +71,11 @@ def verify_release(report, gate, runtime, reference_archive, pool_sha256, native
     if (
         report.get("accepted") is not True
         or report.get("collection")
-        not in {"single-answer-untouched-v1", "single-answer-confirmation-v1"}
+        not in {
+            "single-answer-untouched-v1",
+            "single-answer-confirmation-v1",
+            "single-answer-e2e-confirmation-v1",
+        }
         or report.get("gate_sha256") != digest(gate)
         or report.get("analysis_sources") != sources()
         or report.get("numerical_environment") != numerical_environment()
@@ -196,6 +201,64 @@ def prepare(args):
     )
 
 
+def summarize(results, timing, timing_health, *, single_replay=False):
+    eligible = [r for r in results if r["calibration"]["status"] == "eligible"]
+    replays = [r for case in eligible for r in case["replays"]]
+    admissible = [r for r in replays if not r["geometry_errors"]]
+    tested = [r for r in eligible if r["replays"]]
+    summary = {
+        "coverage": rate(len(eligible), len(results)),
+        "coverage_by_stratum": {
+            s: rate(
+                sum(r["stratum"] == s for r in eligible), sum(r["stratum"] == s for r in results)
+            )
+            for s in ("small", "medium", "large")
+        },
+        "all_stock_passes": rate(sum(r["passed"] for r in replays), len(replays)),
+        "admissible_stock_passes": rate(sum(r["passed"] for r in admissible), len(admissible)),
+        "all_replays_pass" if single_replay else "both_replays_pass": rate(
+            sum(all(r["passed"] for r in c["replays"]) for c in tested), len(tested)
+        ),
+        "control_passes": {
+            name: rate(sum(c["controls"][name]["passed"] for c in eligible), len(eligible))
+            for name in eligible[0]["controls"]
+        }
+        if eligible
+        else {},
+        "stable_timing": rate(sum(t["stable"] for t in timing), len(timing)),
+        "current_reference_timing_health": rate(
+            sum(t["stable"] for t in timing_health), len(timing_health)
+        ),
+        "unchanged_speed_qualifications": sum(t["faster"] for t in timing),
+    }
+    checks = {
+        "coverage": summary["coverage"]["fraction"] >= CRITERIA["minimum_reference_coverage"],
+        "strata": all(
+            r["fraction"] >= CRITERIA["minimum_stratum_reference_coverage"]
+            for r in summary["coverage_by_stratum"].values()
+        ),
+        "stock": bool(replays)
+        and summary["all_stock_passes"]["fraction"] >= CRITERIA["minimum_all_stock_pass_fraction"],
+        "admissible_stock": bool(admissible)
+        and summary["admissible_stock_passes"]["fraction"]
+        >= CRITERIA["minimum_admissible_stock_pass_fraction"],
+        "timing": summary["stable_timing"]["fraction"] >= CRITERIA["minimum_stable_timing_fraction"]
+        and summary["current_reference_timing_health"]["fraction"]
+        >= CRITERIA["minimum_stable_timing_fraction"]
+        and summary["unchanged_speed_qualifications"]
+        <= CRITERIA["maximum_unchanged_speed_qualifications"],
+        "controls": bool(eligible)
+        and all(
+            r["fraction"] == 1
+            if name in ("identical", "rigid_transform")
+            else r["fraction"] <= 1 - CRITERIA["minimum_damage_block_fraction"]
+            for name, r in summary["control_passes"].items()
+            if name != "ligand_shift_2A"
+        ),
+    }
+    return summary, checks
+
+
 def analyze(args):
     root = args.root
     plan = json.loads((root / "plan.json").read_text())
@@ -306,9 +369,6 @@ def analyze(args):
                 "native_agreement": [native_agreement(c, case, truth[key]) for c in calls],
             }
         )
-    eligible = [r for r in results if r["calibration"]["status"] == "eligible"]
-    replays = [r for case in eligible for r in case["replays"]]
-    admissible = [r for r in replays if not r["geometry_errors"]]
     timing_health = [
         {
             k: v
@@ -330,54 +390,7 @@ def analyze(args):
             )
             for b in sorted({b for b, _ in times})
         ]
-    summary = {
-        "coverage": rate(len(eligible), len(results)),
-        "coverage_by_stratum": {
-            s: rate(sum(r["stratum"] == s for r in eligible), expected)
-            for s in ("small", "medium", "large")
-        },
-        "all_stock_passes": rate(sum(r["passed"] for r in replays), len(replays)),
-        "admissible_stock_passes": rate(sum(r["passed"] for r in admissible), len(admissible)),
-        "all_replays_pass" if confirmation else "both_replays_pass": rate(
-            sum(all(r["passed"] for r in c["replays"]) for c in eligible), len(eligible)
-        ),
-        "control_passes": {
-            name: rate(sum(c["controls"][name]["passed"] for c in eligible), len(eligible))
-            for name in eligible[0]["controls"]
-        }
-        if eligible
-        else {},
-        "stable_timing": rate(sum(t["stable"] for t in timing), len(timing)),
-        "current_reference_timing_health": rate(
-            sum(t["stable"] for t in timing_health), len(timing_health)
-        ),
-        "unchanged_speed_qualifications": sum(t["faster"] for t in timing),
-    }
-    checks = {
-        "coverage": summary["coverage"]["fraction"] >= CRITERIA["minimum_reference_coverage"],
-        "strata": all(
-            r["fraction"] >= CRITERIA["minimum_stratum_reference_coverage"]
-            for r in summary["coverage_by_stratum"].values()
-        ),
-        "stock": bool(replays)
-        and summary["all_stock_passes"]["fraction"] >= CRITERIA["minimum_all_stock_pass_fraction"],
-        "admissible_stock": bool(admissible)
-        and summary["admissible_stock_passes"]["fraction"]
-        >= CRITERIA["minimum_admissible_stock_pass_fraction"],
-        "timing": summary["stable_timing"]["fraction"] >= CRITERIA["minimum_stable_timing_fraction"]
-        and summary["current_reference_timing_health"]["fraction"]
-        >= CRITERIA["minimum_stable_timing_fraction"]
-        and summary["unchanged_speed_qualifications"]
-        <= CRITERIA["maximum_unchanged_speed_qualifications"],
-        "controls": bool(eligible)
-        and all(
-            r["fraction"] == 1
-            if name in ("identical", "rigid_transform")
-            else r["fraction"] <= 1 - CRITERIA["minimum_damage_block_fraction"]
-            for name, r in summary["control_passes"].items()
-            if name != "ligand_shift_2A"
-        ),
-    }
+    summary, checks = summarize(results, timing, timing_health, single_replay=confirmation)
     report = {
         "accepted": all(checks.values()),
         "collection": plan["collection"],

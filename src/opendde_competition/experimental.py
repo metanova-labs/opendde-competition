@@ -55,10 +55,10 @@ class ExperimentalReference:
             raise ValueError("Chemical symmetry must preserve the observed experimental atoms")
         return cls(target, frozenset(indices), digest(value))
 
-    def alternatives(self, sample, case, policy):
+    def alternatives(self, sample, case, policy, *, all_symmetries=False):
         protein = sorted(set(case.receptor) & self.observed)
         pocket = sorted(set(case.pocket) & self.observed)
-        alternatives = {}
+        alternatives, witnesses = {}, []
         for symmetry, permutation in enumerate(case.permutations):
             moving = sample[0][list(permutation)]
             whole = aligned(moving, self.target, protein)
@@ -73,7 +73,12 @@ class ExperimentalReference:
                 if value <= policy.bounds[key][0]
                 and (key != "protein_rmsd" or len(protein) == len(case.receptor))
             )
-            alternatives.setdefault(accepted, {"symmetry": symmetry, "distances": errors})
+            row = {"symmetry": symmetry, "distances": errors}
+            alternatives.setdefault(accepted, row)
+            if "ligand_rmsd" in accepted:
+                witnesses.append((accepted, row))
+        if all_symmetries:
+            return witnesses
         return [
             (accepted, row)
             for accepted, row in alternatives.items()

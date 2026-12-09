@@ -16,6 +16,20 @@ docker run --rm --gpus all --entrypoint bash \
   -v /workspace/OpenDDE:/source:ro -v /workspace/contest-assets:/assets \
   aurekaresearch/opendde:v2 /source/scripts/download_opendde_data.sh \
   --root /assets --checkpoint opendde_v2.pt --skip-search-database
+python3 - "$(dirname "$0")/../deploy/reference-assets.json" /workspace/contest-assets <<'VERIFY'
+import hashlib, json, sys
+from pathlib import Path
+
+manifest = json.loads(Path(sys.argv[1]).read_text())["files"]
+root = Path(sys.argv[2])
+for name, expected in manifest.items():
+    path = root / name
+    with path.open("rb") as stream:
+        actual = {"bytes": path.stat().st_size, "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+    if actual != expected:
+        raise SystemExit("Reference asset differs from the pinned manifest: " + name)
+print("Verified all pinned reference assets")
+VERIFY
 chmod -R a+rX /workspace/contest-assets
 date -u
 touch /workspace/contest-evidence/BOOTSTRAP_COMPLETE

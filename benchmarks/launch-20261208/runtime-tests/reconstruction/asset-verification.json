@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-12-09T08:03:56.854941+00:00",
+  "verified": true,
+  "files": 5,
+  "manifest_sha256": "4484e3d3c8f213e4418cafc2f0809ed7dc3406d77b7c96543df8c1dc4015c5ba",
+  "bootstrap_sha256": "90d4eb98fef4e7c9b1730b1478fa60dc14fe3f3fbf3585363d62a91fba18dd89",
+  "verification_block_sha256": "5324af1981549391b14f9a027f89bd93239fef84d66e614077a60d5a7549993c",
+  "scope": "Executed the bootstrap verification block with Python 3.12 on the actual existing organizer assets at /workspace/contest-assets. All five sizes and SHA-256 digests matched. Shell syntax also checked. The full bootstrap/download was not rerun and no inference was started. The initial attempt used an incorrect mount-relative path and failed before reading an asset; the corrected host-root check passed."
+}

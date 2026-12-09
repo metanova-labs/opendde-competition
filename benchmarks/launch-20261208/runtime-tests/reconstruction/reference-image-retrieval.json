@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-09T08:02:12.079584+00:00",
+  "public_registry_reference": "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc",
+  "resolved_amd64_reference": "aurekaresearch/opendde@sha256:d96da926c7b8d1a8a0f12fab556d5a583db254de8ea0f3c4c5d1fb0dcfca384e",
+  "config_digest": "sha256:29ea221fa69de67528ba6822ba6e8b17f32349f53d66495364d86496a1bf41f7",
+  "matches_tested_local_image": true,
+  "manifest_sha256": "3bb0eba8947588692ab664c2ce2a1957cc7cec0203a9f04fb174ca3d461e0cb2",
+  "manifest_bytes": 2949,
+  "scope": "Live public registry manifest retrieval, matched to the tested image config. No model inference or full image repull. The pinned bootstrap source and asset checksums remain required."
+}

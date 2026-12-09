@@ -1,0 +1,11 @@
+{"completed": 1, "case": "6vif__1__1.A__1.C"}
+{"completed": 2, "case": "5uyj__1__1.A__1.B"}
+{"completed": 3, "case": "3n5h__1__1.A__1.C"}
+{"completed": 4, "case": "7mmh__1__1.A__1.C"}
+{"completed": 5, "case": "1xoe__1__1.A__1.F"}
+{"completed": 6, "case": "5stx__1__1.B__1.C"}
+{"completed": 7, "case": "8z2g__1__1.A__1.E"}
+{"completed": 9, "case": "8k7f__1__1.A__1.G"}
+{"completed": 10, "case": "4fes__1__1.A__1.C"}
+{"completed": 11, "case": "3be7__1__1.A__1.DA"}
+{"started_at": "2026-12-09T07:40:57.366008+00:00", "finished_at": "2026-12-09T07:51:54.017607+00:00", "stages": [{"label": "v3", "exit_code": -15}], "complete": false, "scope": "Read-only saved-prediction diagnostic. No inference, active rule change or original report update."}

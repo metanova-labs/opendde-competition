@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-09T07:50:43.760063+00:00",
+  "administrative_stop": true,
+  "reason": "The equivalent memoized revision v45 replaces this duplicate CPU-only diagnostic. Every completed case agrees exactly across the overlapping checkpoints. No inference was running, no saved prediction or completed result is removed.",
+  "overlapping_equal_cases": [
+    "3n5h__1__1.A__1.C",
+    "5uyj__1__1.A__1.B",
+    "6vif__1__1.A__1.C"
+  ],
+  "stopped_pids": [
+    1174101
+  ],
+  "source_archive_sha256": "6e4bdb651cf430f7d2863892cf694ff43e60a7cbd5eaa0a3a6518a596aab0196",
+  "exit_verified_at": "2026-12-09T07:51:54.116143+00:00",
+  "signal": "SIGTERM after background process ignored SIGINT",
+  "partial_sha256": {
+    "v3.partial.jsonl": "0e1a2730787b800df17129c074cb9c9baa55803cf8edb9768fbef6d8afbc4e94"
+  }
+}

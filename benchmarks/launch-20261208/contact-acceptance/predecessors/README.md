@@ -1,0 +1,5 @@
+# Preserved exploratory checkpoints
+
+The weighted v42 diagnostic completed all three saved panels before the additional ligand-symmetry regression was discovered. It retained 34/72, 41/72 and 39/72 eligible cases, with 65/68, 79/82 and 76/78 stock replay passes. Every tested interface zero/one/half/flipped control was rejected. All 4,104 production/exploratory decisions agreed. These results are exploratory and precede the final symmetry correction; they do not approve the launch rule.
+
+The v44 diagnostic includes the symmetry correction but repeats invariant contact calculations. It was stopped administratively after the memoized v45 implementation passed the same 271 core and 149 API tests and the first three saved-case checkpoints agreed exactly. Ten completed case rows were preserved by the time the process exited. The original exit code and administrative-stop receipt distinguish this from a scientific failure. No model inference was running and no prediction was removed. The final v45 replay remains separate.

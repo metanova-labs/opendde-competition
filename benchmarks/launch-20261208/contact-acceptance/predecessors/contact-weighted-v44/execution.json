@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-09T07:40:57.366008+00:00",
+  "finished_at": "2026-12-09T07:51:54.017607+00:00",
+  "stages": [
+    {
+      "label": "v3",
+      "exit_code": -15
+    }
+  ],
+  "complete": false,
+  "scope": "Read-only saved-prediction diagnostic. No inference, active rule change or original report update."
+}

@@ -22,6 +22,8 @@ def main():
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
     confirmation = report["collection"] == "single-answer-confirmation-v1"
+    combined = report["collection"] == "single-answer-e2e-confirmation-v1"
+    has_native = all("native_agreement" in row for row in report["cases"])
     gate = json.loads(args.gate.read_text())
     experimental = gate.get("evaluator") in {"single-structure-v2", "single-structure-v3"}
     policy = SinglePolicy(**gate["policy"])
@@ -63,7 +65,12 @@ def main():
         extend="both",
     )
     fig.suptitle(
-        "Default variation by complex and endpoint\nAll 3 or 5 calibration calls shown; eligibility may use a compatible 4-of-5 subset",
+        "Default variation by complex and endpoint\nAll observed calibration pairs shown; eligibility also requires chemistry and "
+        + (
+            "three compatible references"
+            if policy.reference_mode == "consensus"
+            else "three of three or four of five compatible references"
+        ),
         fontsize=15,
     )
     fig.savefig(args.output / "endpoint-variation.png", dpi=160)
@@ -75,15 +82,21 @@ def main():
             r for r in report["cases"] if (r["calibration"]["status"] == "eligible") == eligible
         ]
         x = [max(p["distances"]["ligand_rmsd"] for p in r["calibration"]["pairs"]) for r in rows]
-        y = [
-            np.median(
-                [
-                    n["pocket_aligned_ligand_rmsd"]
-                    for n in r["native_agreement"][: r["calibration"]["calls"]]
-                ]
-            )
-            for r in rows
-        ]
+        y = (
+            [
+                np.median(
+                    [
+                        n["pocket_aligned_ligand_rmsd"]
+                        for n in r["native_agreement"][: r["calibration"]["calls"]]
+                    ]
+                )
+                for r in rows
+            ]
+            if has_native
+            else [
+                max(p["distances"]["protein_rmsd"] for p in r["calibration"]["pairs"]) for r in rows
+            ]
+        )
         axes[0].scatter(
             x,
             y,
@@ -92,7 +105,7 @@ def main():
             alpha=0.8,
         )
         for row, a, b in zip(rows, x, y, strict=True):
-            if eligible and b > 2:
+            if has_native and eligible and b > 2:
                 axes[0].annotate(
                     row["case"][:4].upper(),
                     (a, b),
@@ -104,8 +117,12 @@ def main():
         xscale="symlog",
         yscale="symlog",
         xlabel="Largest default ligand disagreement (Å)",
-        ylabel="Median ligand distance from experimental pose (Å)",
-        title="Repeatability does not establish accuracy",
+        ylabel="Median ligand distance from experimental pose (Å)"
+        if has_native
+        else "Largest default protein disagreement (Å)",
+        title="Repeatability does not establish accuracy"
+        if has_native
+        else "Within-complex default structural variation",
     )
     axes[0].legend()
     eligible = [r for r in report["cases"] if r["calibration"]["status"] == "eligible"]
@@ -115,7 +132,12 @@ def main():
         "Neither passes": 0,
         "Reference excluded": len(report["cases"]) - len(eligible),
     }
+    if combined:
+        bins["Eligible reserve (not run)"] = 0
     for row in eligible:
+        if combined and not row["replays"]:
+            bins["Eligible reserve (not run)"] += 1
+            continue
         bins[
             ("Neither passes", "One passes", "Both pass")[sum(r["passed"] for r in row["replays"])]
         ] += 1
@@ -130,18 +152,22 @@ def main():
         list(bins.values()),
         color=["#167c72", "#bf5b42", "#8b9299"]
         if confirmation
-        else ["#167c72", "#e1ac49", "#bf5b42", "#8b9299"],
+        else ["#167c72", "#e1ac49", "#bf5b42", "#8b9299", "#779ac2"][: len(bins)],
     )
     axes[1].bar_label(bars, padding=4)
     axes[1].set(
         xlabel="Distinct complexes",
-        title=("One" if confirmation else "Two")
+        title="Incumbent and challenger: one answer each"
+        if combined
+        else ("One" if confirmation else "Two")
         + " independent stock replay answers per eligible complex",
     )
     fig.suptitle(
         "Symmetry-aware heavy-atom ligand RMSD after protein-pocket alignment\n"
         + (
-            "Native scatter is diagnostic; replay acceptance includes the frozen experimental alternative"
+            "Protein: protein alignment; ligand: pocket alignment. Reserve cases are not stock successes."
+            if not has_native
+            else "Native scatter is diagnostic; replay acceptance includes the frozen experimental alternative"
             if experimental
             else "Native structures are diagnostics; they never select or exclude replay answers"
         ),
@@ -164,9 +190,7 @@ def main():
             linestyle="--",
             label="Frozen timing-health limit",
         )
-        axes[0].set(
-            xlabel="Six-complex batch", ylabel="Default timing coefficient of variation (%)"
-        )
+        axes[0].set(xlabel="Measured batch", ylabel="Default timing coefficient of variation (%)")
         axes[0].legend()
         axes[1].scatter(
             [r["incumbent_seconds"] for r in timing],
@@ -184,7 +208,7 @@ def main():
         fig.suptitle(
             (
                 "Current default timing health (left); reused prior paired-stock timing (right)\n"
-                if confirmation
+                if confirmation or combined
                 else "External elapsed time: input delivery through complete output and exit\n"
             )
             + "Three default calls per timing-health estimate; one execution per replay",
@@ -202,6 +226,10 @@ def main():
                 "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "evaluator": gate["evaluator"],
                 "experimental_acceptance": experimental,
+                "native_scatter_available": has_native,
+                "competitor_execution_design": "One same-challenge stock incumbent and challenger execution per selected complex; not independent complexes or independent seed draws. Eligible reserves are untested by competitors."
+                if combined
+                else "Historical independent stock replays; see source report for allocation.",
                 "reused_timing_report_sha256": report.get("reused_timing_report_sha256"),
                 "interpretation": "Pairwise RMSD and absolute confidence discrepancy are variation measures, not variances or independent statistical samples. Heatmap includes all calibration calls, including invalid or excluded calls; eligibility also requires chemistry. Replay rates must be interpreted per complex. The native scatter uses the separate mapping documented here; versions 2 and 3 replay acceptance include their explicitly recorded experimental alternatives. Version 3 uses probability-weighted per-molecular-block contact errors.",
                 "native_symmetry": "The saved native diagnostic selects one permitted atom mapping by minimum ligand RMSD after whole-protein alignment, then reports both whole-protein and pocket-aligned distances under that same mapping. The plotted pocket distance is not independently minimized over mappings.",

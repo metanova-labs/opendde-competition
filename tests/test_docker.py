@@ -1,5 +1,7 @@
+import json
 import os
 import subprocess
+import zipfile
 from dataclasses import replace
 
 import pytest
@@ -65,6 +67,58 @@ print(json.dumps({"type":"result","output":checks}),flush=True)
     assert result.output.pop("uid") == 10001
     assert all(result.output.values()), result.output
     assert not docker_runner.marker.exists()
+
+
+def test_package_prepares_bundled_dependency_and_model(docker_runner, tmp_path):
+    code = """
+import os,subprocess,sys
+subprocess.run([sys.executable,'-m','venv','/tmp/entrant'],check=True,stdout=sys.stderr)
+python='/tmp/entrant/bin/python'
+subprocess.run([python,'-m','pip','--isolated','install','--no-index','--no-deps',
+    '--disable-pip-version-check','/submission/entrant_model-1.0-py3-none-any.whl'],
+    check=True,stdout=sys.stderr)
+os.execv(python,[python,'/submission/predict.py'])
+"""
+    artifact = script(tmp_path, code)
+    package = tmp_path / "submission"
+    (package / "weights.json").write_text(json.dumps({"gain": 3, "bias": 2}))
+    (package / "predict.py").write_text("""
+import json,sys
+from pathlib import Path
+from entrant_model import predict
+weights=json.loads(Path('/submission/weights.json').read_text())
+print(json.dumps({'type':'ready','schema':1}),flush=True)
+request=json.loads(sys.stdin.readline())
+print(json.dumps({'type':'result','output':{
+    'prediction':predict(request['values'],weights),'python':sys.prefix}}),flush=True)
+""")
+    members = {
+        "entrant_model.py": "def predict(values, weights):\n    return [weights['gain'] * x + weights['bias'] for x in values]\n",
+        "entrant_model-1.0.dist-info/METADATA": "Metadata-Version: 2.1\nName: entrant-model\nVersion: 1.0\n",
+        "entrant_model-1.0.dist-info/WHEEL": "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+    }
+    members["entrant_model-1.0.dist-info/RECORD"] = "".join(
+        f"{name},,\n" for name in (*members, "entrant_model-1.0.dist-info/RECORD")
+    )
+    with zipfile.ZipFile(package / "entrant_model-1.0-py3-none-any.whl", "w") as wheel:
+        for name, content in members.items():
+            wheel.writestr(name, content)
+    before = {p.name: p.read_bytes() for p in package.iterdir()}
+    docker_runner.config = replace(
+        docker_runner.config,
+        limits=replace(
+            docker_runner.config.limits, tmp_bytes=128 * 1024**2, memory_bytes=512 * 1024**2
+        ),
+    )
+    result = docker_runner.run(artifact, {"values": [7, -2]})
+    assert result.output == {"prediction": [23, -4], "python": "/tmp/entrant"}
+    assert {p.name: p.read_bytes() for p in package.iterdir()} == before
+    assert not docker_runner.marker.exists()
+    print(
+        json.dumps(
+            {"setup_seconds": result.setup_seconds, "prediction_seconds": result.prediction_seconds}
+        )
+    )
 
 
 def test_timeout_kills_descendants_and_next_run_is_clean(docker_runner, tmp_path):

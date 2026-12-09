@@ -36,6 +36,7 @@ CRITERIA = {
 def sources():
     names = [
         "scripts/validate_single.py",
+        "scripts/confirm_single.py",
         "scripts/collect_single_calibration.py",
         "scripts/analyze_single_calibration.py",
         "scripts/analyze_msa_probe.py",
@@ -68,7 +69,8 @@ def numerical_environment():
 def verify_release(report, gate, runtime, reference_archive, pool_sha256, native_sha256=None):
     if (
         report.get("accepted") is not True
-        or report.get("collection") != "single-answer-untouched-v1"
+        or report.get("collection")
+        not in {"single-answer-untouched-v1", "single-answer-confirmation-v1"}
         or report.get("gate_sha256") != digest(gate)
         or report.get("analysis_sources") != sources()
         or report.get("numerical_environment") != numerical_environment()
@@ -212,6 +214,12 @@ def analyze(args):
     policy = SinglePolicy(**gate["policy"])
     rows = json.loads((root / "cases.json").read_text())
     cases = {r["id"]: Case.from_dict(r) for r in rows}
+    confirmation = plan["collection"] == "single-answer-confirmation-v1"
+    expected = 8 if confirmation else 24
+    if Counter(c.stratum for c in cases.values()) != dict.fromkeys(
+        ("small", "medium", "large"), expected
+    ):
+        raise ValueError("Validation case counts differ from the frozen study type")
     truth = native_subset(args.native, set(cases))
     experimental = {}
     if gate["evaluator"] in {"single-structure-v2", "single-structure-v3"}:
@@ -246,7 +254,7 @@ def analyze(args):
         )
     results = []
     for key, case in cases.items():
-        calls = [predictions[key][i] for i in range(7)]
+        calls = [predictions[key][i] for i in range(6 if confirmation else 7)]
         calibration = calibrate(
             calls[:3], case, policy, weighted_contacts=gate["evaluator"] == "single-structure-v3"
         )
@@ -301,19 +309,36 @@ def analyze(args):
     eligible = [r for r in results if r["calibration"]["status"] == "eligible"]
     replays = [r for case in eligible for r in case["replays"]]
     admissible = [r for r in replays if not r["geometry_errors"]]
-    timing = [
-        speed_decision(times[b, 6], times[b, 5], [times[b, i] for i in range(3)], gate["timing"])
+    timing_health = [
+        {
+            k: v
+            for k, v in speed_decision(
+                times[b, 5], times[b, 5], [times[b, i] for i in range(3)], gate["timing"]
+            ).items()
+            if k in {"stable", "reference_timing_cv"}
+        }
         for b in sorted({b for b, _ in times})
     ]
+    if confirmation:
+        from confirm_single import timing_evidence
+
+        timing = timing_evidence(root, plan, gate)["timing"]
+    else:
+        timing = [
+            speed_decision(
+                times[b, 6], times[b, 5], [times[b, i] for i in range(3)], gate["timing"]
+            )
+            for b in sorted({b for b, _ in times})
+        ]
     summary = {
         "coverage": rate(len(eligible), len(results)),
         "coverage_by_stratum": {
-            s: rate(sum(r["stratum"] == s for r in eligible), 24)
+            s: rate(sum(r["stratum"] == s for r in eligible), expected)
             for s in ("small", "medium", "large")
         },
         "all_stock_passes": rate(sum(r["passed"] for r in replays), len(replays)),
         "admissible_stock_passes": rate(sum(r["passed"] for r in admissible), len(admissible)),
-        "both_replays_pass": rate(
+        "all_replays_pass" if confirmation else "both_replays_pass": rate(
             sum(all(r["passed"] for r in c["replays"]) for c in eligible), len(eligible)
         ),
         "control_passes": {
@@ -323,6 +348,9 @@ def analyze(args):
         if eligible
         else {},
         "stable_timing": rate(sum(t["stable"] for t in timing), len(timing)),
+        "current_reference_timing_health": rate(
+            sum(t["stable"] for t in timing_health), len(timing_health)
+        ),
         "unchanged_speed_qualifications": sum(t["faster"] for t in timing),
     }
     checks = {
@@ -337,6 +365,8 @@ def analyze(args):
         and summary["admissible_stock_passes"]["fraction"]
         >= CRITERIA["minimum_admissible_stock_pass_fraction"],
         "timing": summary["stable_timing"]["fraction"] >= CRITERIA["minimum_stable_timing_fraction"]
+        and summary["current_reference_timing_health"]["fraction"]
+        >= CRITERIA["minimum_stable_timing_fraction"]
         and summary["unchanged_speed_qualifications"]
         <= CRITERIA["maximum_unchanged_speed_qualifications"],
         "controls": bool(eligible)
@@ -359,12 +389,26 @@ def analyze(args):
         "pool_sha256": plan["pool_sha256"],
         "runtime": json.loads((root / "environment.json").read_text()),
         "native_sha256": checksum(args.native),
-        "scope": "Reserved 72-complex panel. Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Version 2 permits the frozen experimental structural alternative; version 3 also permits experimentally supported interface probabilities; native results never remove a failed replay or change eligibility. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
+        "scope": (
+            "Bounded 24-complex confirmation from the first four preselected batches. One stock replay per case. Existing outputs are reused; the original partial 72-case study is not relabeled complete. Paired timing evidence is reused from the bound prior study, with current default timing health checked separately. Smaller sample size reduces precision; interpret alongside the preserved 216-case exploration and final real E2E. "
+            if confirmation
+            else "Reserved 72-complex panel. "
+        )
+        + "Engineering acceptance thresholds, not guarantees of biological accuracy. Replays, controls and pairwise comparisons within each complex are dependent. Version 2 permits the frozen experimental structural alternative; version 3 also permits experimentally supported interface probabilities; native results never remove a failed replay or change eligibility. Case-count intervals are descriptive; interpret pooled replay rates with the per-case outcomes.",
         "criteria": CRITERIA,
         "checks": checks,
         "summary": summary,
         "cases": results,
         "timing": timing,
+        **(
+            {
+                "reused_timing_report_sha256": plan["timing_report_sha256"],
+                "current_reference_timing_health": timing_health,
+                "parent_plan_sha256": plan["parent_plan_sha256"],
+            }
+            if confirmation
+            else {}
+        ),
         "receipts": receipts,
     }
     atomic_json(args.output, report)

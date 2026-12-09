@@ -15,7 +15,10 @@ def validation(monkeypatch):
 
 
 @pytest.mark.parametrize("experimental", [False, True, "single-structure-v3"])
-def test_single_release_binds_science_code_runtime_and_inputs(validation, experimental):
+@pytest.mark.parametrize(
+    "collection", ["single-answer-untouched-v1", "single-answer-confirmation-v1"]
+)
+def test_single_release_binds_science_code_runtime_and_inputs(validation, experimental, collection):
     gate = {
         "evaluator": experimental
         if isinstance(experimental, str)
@@ -27,7 +30,7 @@ def test_single_release_binds_science_code_runtime_and_inputs(validation, experi
     native = "c" * 64 if experimental else None
     report = {
         "accepted": True,
-        "collection": "single-answer-untouched-v1",
+        "collection": collection,
         "gate_sha256": validation.digest(gate),
         "analysis_sources": validation.sources(),
         "numerical_environment": validation.numerical_environment(),

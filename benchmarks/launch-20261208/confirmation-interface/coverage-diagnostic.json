@@ -1,0 +1,353 @@
+{
+  "scope": "Read-only diagnosis of the failed fixed 24-case confirmation. No policy, selection, numerical bound or original result changed. Closest four-call subsets are explanatory only; they are not new eligibility witnesses.",
+  "report_sha256": "7e34dc7a2422ca8ce2cfd132490526a4c9a42c8f00ab5b6878ce9f7e6ef3f22e",
+  "analysis_source_sha256": "9e3e3c1be99cb86d1ad9194cb0fe2d2f8e035f6b78d12ee30ff78dd29d1311da",
+  "coverage": {
+    "binomial_95_interval": [
+      0.22109690534667853,
+      0.6335693543436376
+    ],
+    "count": 10,
+    "fraction": 0.4166666666666667,
+    "total": 24
+  },
+  "coverage_required": 0.5,
+  "reason_counts": {
+    "fewer_than_four_chemically_valid_defaults": 5,
+    "no_compatible_four_default_cluster": 9
+  },
+  "excluded": [
+    {
+      "case": "6zez__1__1.A__1.B",
+      "stratum": "large",
+      "valid_default_calls": 3,
+      "calls": 5,
+      "chemistry_errors": {
+        "chirality": 2
+      },
+      "primary_reason": "fewer_than_four_chemically_valid_defaults"
+    },
+    {
+      "case": "5s6y__1__1.A__1.D",
+      "stratum": "large",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "maximum_ratio": 4.84972669189514,
+        "violations": {
+          "ligand_rmsd": {
+            "observed": 4.84972669189514,
+            "calibration_bound": 1.0,
+            "ratio": 4.84972669189514
+          }
+        }
+      }
+    },
+    {
+      "case": "1r3y__1__1.A__1.B",
+      "stratum": "large",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maximum_ratio": 1.7982496442560991,
+        "violations": {
+          "protein_rmsd": {
+            "observed": 2.4564787723677863,
+            "calibration_bound": 1.5,
+            "ratio": 1.6376525149118575
+          },
+          "ligand_rmsd": {
+            "observed": 1.3320674023286998,
+            "calibration_bound": 1.0,
+            "ratio": 1.3320674023286998
+          },
+          "model:contact_probs": {
+            "observed": 0.08991248221280496,
+            "calibration_bound": 0.05,
+            "ratio": 1.7982496442560991
+          },
+          "model:token_pair_pae": {
+            "observed": 2.0209651100132056,
+            "calibration_bound": 1.5,
+            "ratio": 1.347310073342137
+          }
+        }
+      }
+    },
+    {
+      "case": "2v42__1__1.A__1.C",
+      "stratum": "large",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "maximum_ratio": 2.020752354110814,
+        "violations": {
+          "protein_rmsd": {
+            "observed": 2.101508538165536,
+            "calibration_bound": 1.5,
+            "ratio": 1.4010056921103573
+          },
+          "ligand_rmsd": {
+            "observed": 2.020752354110814,
+            "calibration_bound": 1.0,
+            "ratio": 2.020752354110814
+          }
+        }
+      }
+    },
+    {
+      "case": "5ie7__1__1.A__1.D",
+      "stratum": "medium",
+      "valid_default_calls": 3,
+      "calls": 5,
+      "chemistry_errors": {
+        "chirality": 2
+      },
+      "primary_reason": "fewer_than_four_chemically_valid_defaults"
+    },
+    {
+      "case": "3tge__1__1.A__1.D",
+      "stratum": "large",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "maximum_ratio": 1.2041733293728143,
+        "violations": {
+          "ligand_rmsd": {
+            "observed": 1.2041733293728143,
+            "calibration_bound": 1.0,
+            "ratio": 1.2041733293728143
+          }
+        }
+      }
+    },
+    {
+      "case": "3i9l__1__1.A__1.C",
+      "stratum": "medium",
+      "valid_default_calls": 3,
+      "calls": 5,
+      "chemistry_errors": {
+        "chirality": 2
+      },
+      "primary_reason": "fewer_than_four_chemically_valid_defaults"
+    },
+    {
+      "case": "3uj9__1__1.A__1.B",
+      "stratum": "medium",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "maximum_ratio": 1.0963381940452879,
+        "violations": {
+          "ligand_rmsd": {
+            "observed": 1.0347587097671798,
+            "calibration_bound": 1.0,
+            "ratio": 1.0347587097671798
+          },
+          "model:contact_probs": {
+            "observed": 0.054816909702264396,
+            "calibration_bound": 0.05,
+            "ratio": 1.0963381940452879
+          }
+        }
+      }
+    },
+    {
+      "case": "2pit__1__1.A__1.D",
+      "stratum": "medium",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "maximum_ratio": 1.7381926191965498,
+        "violations": {
+          "ligand_rmsd": {
+            "observed": 1.7381926191965498,
+            "calibration_bound": 1.0,
+            "ratio": 1.7381926191965498
+          }
+        }
+      }
+    },
+    {
+      "case": "5gmu__2__1.B__1.E",
+      "stratum": "small",
+      "valid_default_calls": 0,
+      "calls": 5,
+      "chemistry_errors": {
+        "chirality": 5
+      },
+      "primary_reason": "fewer_than_four_chemically_valid_defaults"
+    },
+    {
+      "case": "1n5v__1__1.A__1.C",
+      "stratum": "small",
+      "valid_default_calls": 1,
+      "calls": 5,
+      "chemistry_errors": {
+        "chirality": 4
+      },
+      "primary_reason": "fewer_than_four_chemically_valid_defaults"
+    },
+    {
+      "case": "1h0j__1__1.A__1.F",
+      "stratum": "small",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maximum_ratio": 5.617958936123726,
+        "violations": {
+          "ligand_rmsd": {
+            "observed": 5.617958936123726,
+            "calibration_bound": 1.0,
+            "ratio": 5.617958936123726
+          },
+          "model:chain_iptm": {
+            "observed": 0.06695419549942017,
+            "calibration_bound": 0.05,
+            "ratio": 1.3390839099884033
+          },
+          "model:chain_pair_iptm": {
+            "observed": 0.06695419549942017,
+            "calibration_bound": 0.05,
+            "ratio": 1.3390839099884033
+          },
+          "model:chain_pair_iptm_global": {
+            "observed": 0.06695419549942017,
+            "calibration_bound": 0.05,
+            "ratio": 1.3390839099884033
+          },
+          "model:iptm": {
+            "observed": 0.06695419549942017,
+            "calibration_bound": 0.05,
+            "ratio": 1.3390839099884033
+          },
+          "model:ranking_score": {
+            "observed": 0.05654841661453247,
+            "calibration_bound": 0.05,
+            "ratio": 1.1309683322906494
+          }
+        }
+      }
+    },
+    {
+      "case": "5y8c__1__1.A__1.D",
+      "stratum": "small",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maximum_ratio": 1.6165048212295128,
+        "violations": {
+          "protein_rmsd": {
+            "observed": 2.424757231844269,
+            "calibration_bound": 1.5,
+            "ratio": 1.6165048212295128
+          }
+        }
+      }
+    },
+    {
+      "case": "9eoy__1__1.C__1.K",
+      "stratum": "small",
+      "valid_default_calls": 5,
+      "calls": 5,
+      "chemistry_errors": {},
+      "primary_reason": "no_compatible_four_default_cluster",
+      "closest_subset": {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maximum_ratio": 2.5046486589928967,
+        "violations": {
+          "protein_rmsd": {
+            "observed": 1.547126140679042,
+            "calibration_bound": 1.5,
+            "ratio": 1.0314174271193612
+          },
+          "ligand_rmsd": {
+            "observed": 2.5046486589928967,
+            "calibration_bound": 1.0,
+            "ratio": 2.5046486589928967
+          },
+          "model:contact_probs": {
+            "observed": 0.09435703083847972,
+            "calibration_bound": 0.05,
+            "ratio": 1.8871406167695943
+          }
+        }
+      }
+    }
+  ],
+  "required_control_trials": 270,
+  "required_control_rejections": 270,
+  "new_executions": 14,
+  "new_setup_seconds": 399.7981186537072,
+  "new_prediction_seconds": 1747.5305198226124,
+  "gpu_replayed_for_analysis": false
+}

@@ -61,7 +61,7 @@ def native_subset(path, wanted):
     return result
 
 
-def controls(sample, case, policy):
+def controls(sample, case, policy, *, interface=False):
     x, metrics = sample
     yield "identical", sample
     rotation = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
@@ -87,6 +87,21 @@ def controls(sample, case, policy):
         else:
             changed = np.where(value <= maximum - amount, value + amount, value - amount)
         yield "metric:" + key, (x, metrics | {key: changed})
+    if interface:
+        value = metrics["contact_probs"]
+        receptor = set(case.atom_to_token[i] for i in case.receptor)
+        groups = np.array([i in receptor for i in range(len(value))])
+        cross = groups[:, None] != groups[None, :]
+        for name, changed in (
+            ("zero", np.zeros_like(value)),
+            ("one", np.ones_like(value)),
+            ("half", np.full_like(value, 0.5)),
+            ("flipped", 1 - value),
+        ):
+            yield (
+                "interface:" + name,
+                (x, metrics | {"contact_probs": np.where(cross, changed, value)}),
+            )
 
 
 def load_calls(root, probe):

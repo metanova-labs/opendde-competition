@@ -14,9 +14,15 @@ def validation(monkeypatch):
     return importlib.import_module("validate_single")
 
 
-@pytest.mark.parametrize("experimental", [False, True])
+@pytest.mark.parametrize("experimental", [False, True, "single-structure-v3"])
 def test_single_release_binds_science_code_runtime_and_inputs(validation, experimental):
-    gate = {"evaluator": "single-structure-v2" if experimental else "single-structure-v1"}
+    gate = {
+        "evaluator": experimental
+        if isinstance(experimental, str)
+        else "single-structure-v2"
+        if experimental
+        else "single-structure-v1"
+    }
     runtime = {"gpu": "one-a100"}
     native = "c" * 64 if experimental else None
     report = {
@@ -43,7 +49,7 @@ def test_single_release_binds_science_code_runtime_and_inputs(validation, experi
 
 
 @pytest.mark.parametrize("release_pool", [False, True])
-@pytest.mark.parametrize("experimental", [False, True])
+@pytest.mark.parametrize("experimental", [False, True, "single-structure-v3"])
 def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
     validation, tmp_path, case, output, release_pool, experimental
 ):
@@ -61,7 +67,11 @@ def test_single_validation_freezes_all_reserved_targets_and_matched_timing(
             ],
         }
     gate = {
-        "evaluator": "single-structure-v2" if experimental else "single-structure-v1",
+        "evaluator": experimental
+        if isinstance(experimental, str)
+        else "single-structure-v2"
+        if experimental
+        else "single-structure-v1",
         "policy": {
             "protein_rmsd": [1, 3],
             "ligand_rmsd": [2, 2],

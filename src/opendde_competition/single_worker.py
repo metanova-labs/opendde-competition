@@ -34,7 +34,7 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
     specification = job["contract"]["specification"]
     policy = SinglePolicy(**specification["evaluator"]["policy"])
     experimental = {}
-    if specification["evaluator"]["name"] == "single-structure-v2":
+    if specification["evaluator"]["name"] in {"single-structure-v2", "single-structure-v3"}:
         for case, row in zip(challenge.cases, selected["jobs"], strict=True):
             value = loads(
                 (directory / "experimental" / (row["experimental"] + ".json")).read_bytes()
@@ -82,7 +82,12 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
             if repeat not in (2, 4):
                 continue
             for case in batch.cases:
-                calibration[case.id] = calibrate(references[case.id], case, policy)
+                calibration[case.id] = calibrate(
+                    references[case.id],
+                    case,
+                    policy,
+                    weighted_contacts=specification["evaluator"]["name"] == "single-structure-v3",
+                )
             eligible = {key: value["status"] == "eligible" for key, value in calibration.items()}
             try:
                 chosen = qualified_cases(selected["jobs"], eligible)
@@ -135,6 +140,7 @@ def evaluate(worker, job, directory, challenge, selected, roles, guard):
                     case,
                     policy,
                     experimental.get(case.id),
+                    interface=specification["evaluator"]["name"] == "single-structure-v3",
                 )
                 checks[case.id] = check
                 measurements.append(

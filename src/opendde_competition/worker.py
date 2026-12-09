@@ -532,12 +532,17 @@ class ApiEvaluator:
             raise ValueError("Worker runtime differs from the frozen competition contract")
         scoring = specification.get("evaluator", {})
         statistical = scoring.get("name") == "ensemble-equivalence-v1"
-        single = scoring.get("name") in {"single-structure-v1", "single-structure-v2"}
+        single = scoring.get("name") in {
+            "single-structure-v1",
+            "single-structure-v2",
+            "single-structure-v3",
+        }
         if scoring.get("name") not in {
             "fixed-thresholds-v1",
             "ensemble-equivalence-v1",
             "single-structure-v1",
             "single-structure-v2",
+            "single-structure-v3",
         }:
             raise ValueError("Unsupported evaluator contract")
         thresholds = Thresholds(**scoring["thresholds"]) if not single else None

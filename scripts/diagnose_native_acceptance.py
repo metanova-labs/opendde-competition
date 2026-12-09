@@ -82,7 +82,7 @@ def compare(sample, reference, calibration, case, policy, truth):
     }
 
 
-def study(root):
+def study(root, all_calls=False):
     plan = json.loads((root / "plan.json").read_text())
     report = json.loads((root / "report.json").read_text())
     if (
@@ -116,7 +116,7 @@ def study(root):
         if calibration["status"] != "eligible":
             continue
         key = row["case"]
-        refs = [samples[key][i] for i in range(calibration["calls"])]
+        refs = [samples[key][i] for i in range(5 if all_calls else calibration["calls"])]
         base = refs[calibration["reference_indices"][0]]
         yield (
             cases[key],

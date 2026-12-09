@@ -40,9 +40,13 @@ def chemistry(sample, case, policy):
     return structure_errors(sample[0], vars(case), policy.minimum_separation)
 
 
-def metric_error(value, target, key, case):
+def metric_error(value, target, key, case, weighted_contacts=False):
     delta = np.abs(value - target)
     errors = [float(np.mean(delta))]
+    weights = None
+    if key == "contact_probs" and weighted_contacts:
+        weights = np.clip(np.maximum(value, target), 0, 1)
+        np.fill_diagonal(weights, 0)
     atom_groups = (case.receptor, case.ligand)
     token_groups = (
         tuple(tuple(sorted({case.atom_to_token[i] for i in group})) for group in atom_groups)
@@ -57,9 +61,14 @@ def metric_error(value, target, key, case):
     ):
         for chosen in itertools.product(groups, repeat=len(axes)) if axes else ():
             block = delta
+            block_weights = weights
             for axis, indices in zip(axes, chosen, strict=True):
                 block = np.take(block, indices, axis=axis)
+                if block_weights is not None:
+                    block_weights = np.take(block_weights, indices, axis=axis)
             errors.append(float(np.mean(block)))
+            if block_weights is not None and block_weights.sum() > 0:
+                errors.append(float(np.sum(block * block_weights) / block_weights.sum()))
     if key == "contact_probs":
         contacts = np.maximum(value, target) >= 0.5
         np.fill_diagonal(contacts, False)
@@ -68,12 +77,11 @@ def metric_error(value, target, key, case):
     return max(errors)
 
 
-def pair(candidate, reference, case, policy, limits=None):
+def pair_matches(candidate, reference, case, policy, limits=None, weighted_contacts=False):
     if set(policy.metric_mae) != set(case.metric_shapes):
         raise ValueError("Every required output needs an explicit tolerance")
     target, target_metrics = reference
     limits = limits or {key: cap for key, (_, cap) in policy.bounds.items()}
-    best = None
     for symmetry, permutation in enumerate(case.permutations):
         moving = candidate[0][list(permutation)]
         global_aligned = aligned(moving, target, case.receptor)
@@ -101,20 +109,26 @@ def pair(candidate, reference, case, policy, limits=None):
             ):
                 for axis in axes:
                     value = np.take(value, mapping, axis=axis)
-            distances["model:" + key] = metric_error(value, target_metrics[key], key, case)
+            distances["model:" + key] = metric_error(
+                value, target_metrics[key], key, case, weighted_contacts
+            )
         normalized = max(value / limits[key] for key, value in distances.items())
-        row = {"distances": distances, "symmetry": symmetry, "normalized": normalized}
-        if best is None or normalized < best["normalized"]:
-            best = row
-    return best
+        yield {"distances": distances, "symmetry": symmetry, "normalized": normalized}
 
 
-def calibrate(reference, case, policy):
+def pair(candidate, reference, case, policy, limits=None, weighted_contacts=False):
+    return min(
+        pair_matches(candidate, reference, case, policy, limits, weighted_contacts),
+        key=lambda r: r["normalized"],
+    )
+
+
+def calibrate(reference, case, policy, *, weighted_contacts=False):
     if len(reference) not in (3, 5):
         raise ValueError("Reference calibration needs three or five independent calls")
     errors = [chemistry(sample, case, policy) for sample in reference]
     pairs = {
-        (a, b): pair(reference[a], reference[b], case, policy)
+        (a, b): pair(reference[a], reference[b], case, policy, weighted_contacts=weighted_contacts)
         for a, b in itertools.combinations(range(len(reference)), 2)
     }
     required = 3 if len(reference) == 3 else 4
@@ -147,7 +161,26 @@ def calibrate(reference, case, policy):
     return evidence | {"status": "eligible", "reference_indices": indices, "limits": tolerances}
 
 
-def assess(candidate, reference, calibration, case, policy, experimental=None):
+def assess(
+    candidate,
+    reference,
+    calibration,
+    case,
+    policy,
+    experimental=None,
+    *,
+    interface=False,
+    weighted_contacts=False,
+):
+    if interface and experimental is None:
+        raise ValueError("Interface acceptance requires a pinned experimental reference")
+    if interface:
+        weighted_contacts = True
+        original = assess(
+            candidate, reference, calibration, case, policy, experimental, weighted_contacts=True
+        )
+        if original["passed"] or original["geometry_errors"]:
+            return original
     if calibration["status"] != "eligible":
         raise ValueError("A candidate cannot make its own reference eligible")
     limits = calibration["limits"]
@@ -163,29 +196,83 @@ def assess(candidate, reference, calibration, case, policy, experimental=None):
     for accepted, native in alternatives:
         selection_limits = limits | dict.fromkeys(accepted, 1e300)
         for index in calibration["reference_indices"]:
-            measured = pair(candidate, reference[index], case, policy, selection_limits)
-            default_distances = measured["distances"]
-            distances, thresholds = default_distances.copy(), limits.copy()
-            basis = {key: "default" for key in ("protein_rmsd", "ligand_rmsd")}
-            for key in accepted:
-                if distances[key] > thresholds[key]:
-                    distances[key], thresholds[key] = (
-                        native["distances"][key],
-                        policy.bounds[key][0],
-                    )
-                    basis[key] = "experimental"
-            measured |= {"reference": index, "distances": distances}
-            if experimental:
-                measured |= {
-                    "default_distances": default_distances,
-                    "experimental": native,
-                    "basis": basis,
-                    "thresholds": thresholds,
-                }
-            measured["normalized"] = max(
-                value / thresholds[key] for key, value in distances.items()
+            contact = (
+                experimental.interface_alternative(
+                    candidate, reference[index], case, native["symmetry"]
+                )
+                if interface and experimental and "ligand_rmsd" in accepted
+                else None
             )
-            matches.append(measured)
+            comparisons = (
+                pair_matches(
+                    candidate, reference[index], case, policy, selection_limits, weighted_contacts
+                )
+                if contact
+                else (
+                    pair(
+                        candidate,
+                        reference[index],
+                        case,
+                        policy,
+                        selection_limits,
+                        weighted_contacts,
+                    ),
+                )
+            )
+            for measured in comparisons:
+                default_distances = measured["distances"]
+                distances, thresholds = default_distances.copy(), limits.copy()
+                basis = {key: "default" for key in ("protein_rmsd", "ligand_rmsd")}
+                for key in accepted:
+                    if distances[key] > thresholds[key]:
+                        distances[key], thresholds[key] = (
+                            native["distances"][key],
+                            policy.bounds[key][0],
+                        )
+                        basis[key] = "experimental"
+                if contact:
+                    known, unknown, evidence = contact
+                    mapping = case.token_permutation(case.permutations[measured["symmetry"]])
+                    value = candidate[1]["contact_probs"][np.ix_(mapping, mapping)]
+                    target = reference[index][1]["contact_probs"]
+                    remaining = metric_error(
+                        np.where(known, target, value),
+                        target,
+                        "contact_probs",
+                        case,
+                        weighted_contacts,
+                    )
+                    active = unknown & (np.maximum(value, target) >= 0.5)
+                    for mask in (unknown, active):
+                        if mask.any():
+                            remaining = max(
+                                remaining, float(np.abs(value[mask] - target[mask]).mean())
+                            )
+                            weights = np.clip(np.maximum(value[mask], target[mask]), 0, 1)
+                            if weighted_contacts and weights.sum() > 0:
+                                remaining = max(
+                                    remaining,
+                                    float(
+                                        np.sum(np.abs(value[mask] - target[mask]) * weights)
+                                        / weights.sum()
+                                    ),
+                                )
+                    if remaining < distances["model:contact_probs"]:
+                        distances["model:contact_probs"] = remaining
+                        basis["model:contact_probs"] = "experimental_interface"
+                        measured["interface_contacts"] = evidence
+                measured |= {"reference": index, "distances": distances}
+                if experimental:
+                    measured |= {
+                        "default_distances": default_distances,
+                        "experimental": native,
+                        "basis": basis,
+                        "thresholds": thresholds,
+                    }
+                measured["normalized"] = max(
+                    value / thresholds[key] for key, value in distances.items()
+                )
+                matches.append(measured)
     best = min(matches, key=lambda row: (row["normalized"], row["reference"]))
     limits = best.get("thresholds", limits)
     result = {

@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-09T01:58:45.354988+00:00",
+  "finished_at": "2026-12-09T02:05:17.273064+00:00",
+  "stages": [
+    {
+      "stage": "v1",
+      "exit_code": 0
+    },
+    {
+      "stage": "v2",
+      "exit_code": 0
+    },
+    {
+      "stage": "full-pool",
+      "exit_code": 0
+    }
+  ],
+  "complete": true,
+  "scope": "Read-only reanalysis of saved predictions. No GPU inference, policy activation or original result changes."
+}

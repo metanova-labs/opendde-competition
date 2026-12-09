@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-09T10:18:29.520261+00:00",
+  "plan_sha256": "4ec91d9d90325e8f6836862abec2fc2fc1618dc326711364d5f8a01366158f7a",
+  "scientific_gate_validated": false,
+  "scope": "One isolated real-model integration campaign on the existing known-case panel. Test-only administrative contract approval; not numerical approval or an untouched population study. Preserve first outcomes without discretionary redraws.",
+  "campaign": "model-b34288d47a1f",
+  "created_campaigns": [
+    "model-b34288d47a1f"
+  ],
+  "finished_at": "2026-12-09T11:03:23.990279+00:00",
+  "exit_code": 0,
+  "deadline_exceeded": false
+}

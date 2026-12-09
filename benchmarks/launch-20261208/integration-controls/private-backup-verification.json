@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "2481cad7de658d63c58cff1610868e2be00d0ab154ff06448dd4c2c0658fccc7",
+  "archive_bytes": 150100921,
+  "content_files_verified": 170,
+  "manifest_verified": true,
+  "all_pool_and_native_objects_included": true,
+  "private_local_backup_only": true,
+  "local_path": "artifacts/e2e-20261207/integration-controls/private-backup.tar.gz"
+}

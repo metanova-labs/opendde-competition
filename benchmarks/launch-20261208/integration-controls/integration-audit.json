@@ -1,0 +1,118 @@
+{
+  "audited_at": "2026-12-09T11:03:25.149952+00:00",
+  "campaign": "model-b34288d47a1f",
+  "workflow_records_verified": true,
+  "strict_control_suite_passed": true,
+  "scientific_gate_validated": false,
+  "known_case_integration_only": true,
+  "controls": {
+    "fast": {
+      "evaluation": "49e9a0bb-e4bc-4ddb-a73b-fdaabca6613f",
+      "outcome": "promoted",
+      "control_passed": true,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 6,
+        "eligible": 4,
+        "report": "b571789e4df851fa1b8a639c5ae2f82a1f9f89cf2d54b6b2c3e384f5c7307ee2",
+        "selected": [
+          "6nwl__1__1.A__1.C",
+          "4aky__1__1.A__1.F",
+          "9pq6__1__1.A__1.C"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 96.19341289182194,
+        "competitor_timing_cv": null,
+        "faster": true,
+        "incumbent_seconds": 142.68716341094114,
+        "reference_timing_cv": 0.012917960328077186,
+        "required_improvement_seconds": 14.268716341094114,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 1.483336115451123,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": true,
+        "incumbent": true
+      },
+      "promoted": true
+    },
+    "slow": {
+      "evaluation": "74d980dd-747a-4409-ba7d-e61b1876ed5e",
+      "outcome": "not_faster",
+      "control_passed": true,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 6,
+        "eligible": 6,
+        "report": "faa20f13fb63a612cc5f3ce5f1956f69de3b12cfcfbf51a0f52049595d3abe62",
+        "selected": [
+          "9pq6__1__1.A__1.C",
+          "3t4o__1__1.A__1.C",
+          "6znv__1__1.A__1.B"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 142.26309251319617,
+        "competitor_timing_cv": null,
+        "faster": false,
+        "incumbent_seconds": 97.00136608700268,
+        "reference_timing_cv": 0.004034489407883701,
+        "required_improvement_seconds": 9.70013660870027,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 0.6818449140489824,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": true,
+        "incumbent": true
+      },
+      "promoted": false
+    },
+    "bad": {
+      "evaluation": "ce158fcd-4911-40c6-93a5-e170717799ea",
+      "outcome": "challenger_fidelity_failed",
+      "control_passed": true,
+      "competitors_executed": true,
+      "reference_qualification": {
+        "drawn": 6,
+        "eligible": 6,
+        "report": "94a9d11f146037733837994366d6c406571d47e13fb10accda57e9ec4cc4f45a",
+        "selected": [
+          "4bv5__1__1.A__1.C",
+          "8t6g__1__1.A__1.I",
+          "6r9u__1__1.A__1.B"
+        ]
+      },
+      "speed": {
+        "challenger_seconds": 85.46171827800572,
+        "competitor_timing_cv": null,
+        "faster": false,
+        "incumbent_seconds": 84.7324521029368,
+        "reference_timing_cv": 0.05100621290726619,
+        "required_improvement_seconds": 8.473245210293681,
+        "scope": "One execution per competitor; stability check uses three default calls only",
+        "speedup": 0.9914667503794317,
+        "stable": true
+      },
+      "fidelity_passed": {
+        "challenger": false,
+        "incumbent": true
+      },
+      "promoted": false
+    }
+  },
+  "credit_debits": 3,
+  "duplicate_requests": 3,
+  "remaining_test_credits": 7,
+  "exact_package_review_approvals": 4,
+  "api_retrieved_artifacts_verified": 39,
+  "completed_jobs_not_reclaimable": true,
+  "review_key_revoked": true,
+  "promotions": 1,
+  "initial_generation": 1,
+  "final_generation": 2,
+  "source_sha256": "4ad252cef24f830e79ddf31ed8e0357770faa3536f394ad1bb76863a0676537d",
+  "history_sha256": "4b369b4a5427304d3c7cb26d1b65a62809d0ff318bfaab55dddb84438b676407"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Measured isolated known-case real-model integration, not population validation or model optimization. All first public-block draws retained.",
+  "campaign": "model-b34288d47a1f",
+  "wall_seconds": 2694.470018,
+  "executions": 15,
+  "executions_by_role": {
+    "reference": 9,
+    "incumbent": 3,
+    "challenger": 3
+  },
+  "drawn_case_occurrences": 18,
+  "distinct_drawn_cases": 17,
+  "scored_case_occurrences": 9,
+  "distinct_scored_cases": 8,
+  "returned_predictions": 72,
+  "setup_seconds": 431.82313078455627,
+  "prediction_seconds": 1993.6503619528376,
+  "default_prediction_seconds": 1345.311156668933,
+  "competitor_prediction_seconds": 648.3392052839044,
+  "warmup_samples": 0,
+  "verified_container_cleanup": true,
+  "scientific_gate_validated": false
+}

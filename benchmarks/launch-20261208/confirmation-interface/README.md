@@ -1,0 +1,11 @@
+# Bounded interface-rule confirmation
+
+The user requested faster completion and less repeated validation. The original 72-case extension stopped safely after 11 completed executions; all outputs and its incomplete status remain preserved. This confirmation uses **24 cases**, eight per stratum, selected as the first four batches in the already frozen order. No prediction outcomes were inspected to choose this prefix, and no fidelity bound or acceptance criterion was changed.
+
+The schedule has five default calls and **one** stock replay per case. Ten exact completed calls are reused, leaving **14 new model starts**, compared with 73 remaining in the original schedule. The unused second stock replay remains in the parent archive. Eligibility still uses three defaults, or four compatible answers out of five; extra defaults on early qualifiers remain diagnostics. The fixed small schedule avoids adding another adaptive research scheduler. Production calibration already limits extra calls to unresolved cases.
+
+Paired timing is reused from the completed third study only after checking identical model packages, GPU/runtime profile, limits, timing policy and inference-path source. Current default timing health is checked independently on all four new batches. This reuse does not treat old timing measurements as new observations. The 216-case saved-data exploration and all earlier native/corruption evidence remain part of the review; this smaller confirmation has less statistical precision than the original 72-case extension.
+
+The source and exact plan are frozen before any additional prediction. The 21 targeted confirmation/source-binding checks passed on the target host. Production evaluator, API and upload source modules are byte-identical to the previously tested v45 snapshot (271 core and 149 API checks, two explicit API opt-ins skipped). The new tooling changes only research allocation and reporting, not scoring or production features.
+
+Status: prepared; 10 outputs reused, no new predictions started. Passing this confirmation does not substitute for the final real credit-funded upload-to-result rehearsal, exact-input/native restore checks, test-resource cleanup or rollout review. The original study must not be relabeled completed.

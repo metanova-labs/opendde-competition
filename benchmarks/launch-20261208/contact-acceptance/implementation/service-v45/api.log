@@ -1,0 +1,13 @@
+............................s...........................s............... [ 47%]
+........................................................................ [ 95%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+../../staging/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/staging/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_chain_publication.py:24: Requires an explicitly enabled private development chain, PostgreSQL and S3
+SKIPPED [1] tests/test_model_acceptance.py:81: Actual model acceptance needs explicit opt-in and an idle dedicated GPU
+149 passed, 2 skipped, 1 warning in 115.49s (0:01:55)

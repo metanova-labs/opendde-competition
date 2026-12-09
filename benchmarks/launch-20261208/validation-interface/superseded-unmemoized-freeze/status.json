@@ -1,0 +1,4 @@
+{
+  "predictions_started": false,
+  "reason": "The final source reuses identical calculations across native symmetry witnesses. Cases, seeds, execution order, reference model, scientific policy and criteria are unchanged."
+}

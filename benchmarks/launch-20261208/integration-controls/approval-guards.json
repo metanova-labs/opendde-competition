@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-09T10:15:43.968544+00:00",
-  "source_sha256": "158e9b1031cfc769a77016775298e5e69822b4bc64186d2f71aa9ca852605de6",
+  "checked_at": "2026-12-09T10:16:51.642491+00:00",
+  "source_sha256": "947d650c8ac6c19bbbb13cf19dfa4d57018f0a98eb8e4f1a7165cf8728f25866",
   "checks": [
     {
       "name": "requires_actual_model",

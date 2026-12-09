@@ -1,0 +1,124 @@
+{
+  "files": [
+    {
+      "path": "fixed-cap-exploration/confirmation.json",
+      "bytes": 1098738,
+      "sha256": "8c9c33796cfb83572d4c5121d986e15bc8b836bc88bd3ec348143152b08e72e3"
+    },
+    {
+      "path": "fixed-cap-exploration/confirmation.partial.jsonl",
+      "bytes": 1171639,
+      "sha256": "1fb6e5cc9c9c83411d37ac1e5dd7ee278e3b3cea005d555100d9788c66cc90b7"
+    },
+    {
+      "path": "fixed-cap-exploration/execution.json",
+      "bytes": 596,
+      "sha256": "6b87d36a4ad3e97b404128be0ad69a1ad7cf620cc246fdfee02d7f59d6a617af"
+    },
+    {
+      "path": "fixed-cap-exploration/plan.json",
+      "bytes": 1043,
+      "sha256": "7253ef743ca51002e9d90269cdd2fd39a72d00de1fe0cca91ed6765db2126386"
+    },
+    {
+      "path": "fixed-cap-exploration/v1.json",
+      "bytes": 3686202,
+      "sha256": "e631303c928352e4a9081d1c15186ef720c49b044ccfa0e0e482b2564dff8e93"
+    },
+    {
+      "path": "fixed-cap-exploration/v1.partial.jsonl",
+      "bytes": 3943915,
+      "sha256": "0bdb343b635745bf6d78801001d4dc9a292368120c5a4ee58ffb84d1a19fc4e0"
+    },
+    {
+      "path": "fixed-cap-exploration/v2.json",
+      "bytes": 4556122,
+      "sha256": "d921c59074968d8453881dd294b831850a359834a1f91b32f8d5150a25df9a3b"
+    },
+    {
+      "path": "fixed-cap-exploration/v2.partial.jsonl",
+      "bytes": 4877998,
+      "sha256": "aa756f0298aacc2954f67682e7bfd6f3ab368449625868b12e3794eeb9b68bfd"
+    },
+    {
+      "path": "fixed-cap-exploration/v3.json",
+      "bytes": 4374402,
+      "sha256": "cb9dd7bcc10f4dcda8eb60fa9867aa9dfb9c029fbc4f1d90bee9c844aeab56d8"
+    },
+    {
+      "path": "fixed-cap-exploration/v3.partial.jsonl",
+      "bytes": 4681673,
+      "sha256": "28af9dfe9196a22dd1143e03d0863a6e581651569519d7c0819069721bdfe671"
+    },
+    {
+      "path": "consensus-verification/confirmation.json",
+      "bytes": 216137,
+      "sha256": "d7a2770e7c498df4116fa4700fd42f0d232ef4e9fc44069536b22df5cc625d7d"
+    },
+    {
+      "path": "consensus-verification/confirmation.partial.jsonl",
+      "bytes": 224444,
+      "sha256": "cd796a656a4b313cb2ae7f96e4e0984e329095cf8460e1350d54eafb890c1343"
+    },
+    {
+      "path": "consensus-verification/execution.json",
+      "bytes": 605,
+      "sha256": "996403c296bb81926738185802b2953c9a7deb23a1c5743abf7e0dd939ca14b2"
+    },
+    {
+      "path": "consensus-verification/v1.json",
+      "bytes": 607639,
+      "sha256": "5aae371ef0f079d2eac7903a5df2cad9da8c7bb77e998c2c2a08a943fb23f958"
+    },
+    {
+      "path": "consensus-verification/v1.partial.jsonl",
+      "bytes": 640316,
+      "sha256": "4e0888faabcc85d9c5d83d99680f2154aa369dbcb88223eeb15058c2cca202c1"
+    },
+    {
+      "path": "consensus-verification/v2.json",
+      "bytes": 638871,
+      "sha256": "50a89e4842f893c5ffaf67572c871f13c7ee8e4f43431783ed3e71dc8ecc48a9"
+    },
+    {
+      "path": "consensus-verification/v2.partial.jsonl",
+      "bytes": 673768,
+      "sha256": "39bc1e0613428a9103e1ff8e4650d8405d9161d19d063932d62af4eec3d65c7d"
+    },
+    {
+      "path": "consensus-verification/v3.json",
+      "bytes": 618500,
+      "sha256": "8104e70b1e8ab8eb48d1b851205a9e807783a32fbc5bae080dad0c6cc18e43fc"
+    },
+    {
+      "path": "consensus-verification/v3.partial.jsonl",
+      "bytes": 652137,
+      "sha256": "eb25c12ac53da9a5e97eb16dc1cef182e6b3d1de9ead5b4f27ba2e8673cb8c21"
+    },
+    {
+      "path": "staging/explore-fixed-caps.py",
+      "bytes": 6473,
+      "sha256": "9fa58eb79dc2ef4bcfe5b99a66dd51bc08e8761e42b212b54fca5ed6be455e89"
+    },
+    {
+      "path": "staging/verify-consensus-saved.py",
+      "bytes": 8290,
+      "sha256": "24500c3182555d45c2f811c409f4b017a5984c11e0f3da0084b07800e9c9a12f"
+    },
+    {
+      "path": "staging/single-consensus.py",
+      "bytes": 15364,
+      "sha256": "869fade090c97c51b4338cbff892f18d8dfc7ea2c7575e70e0ed5a2d15e3fc6b"
+    },
+    {
+      "path": "staging/fixed-cap-exploration.log",
+      "bytes": 14974,
+      "sha256": "ab7005813d8a6d509ac8c3283dd99315c89516b79a8d31c88d74fad00dcde6b2"
+    },
+    {
+      "path": "staging/consensus-verification.log",
+      "bytes": 13799,
+      "sha256": "434eb17be0fe5d54b0625d783c9c1d3ab87466dca21a47050dad370383770219"
+    }
+  ]
+}

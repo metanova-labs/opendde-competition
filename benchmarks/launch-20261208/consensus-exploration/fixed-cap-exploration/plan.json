@@ -1,0 +1,27 @@
+{
+  "scope": "Post-hoc comparison of a simpler acceptance rule using all 240 saved cases. Three compatible valid references after five calls and fixed existing maximum error caps. All eligible replays and required corruption controls checked. Native acceptance floors and eligibility pairwise caps remain unchanged. No inference or production mutation; not independent confirmation or contract approval.",
+  "source_sha256": "9fa58eb79dc2ef4bcfe5b99a66dd51bc08e8761e42b212b54fca5ed6be455e89",
+  "minimum_compatible_calls": 3,
+  "studies": [
+    {
+      "name": "confirmation",
+      "path": "/workspace/release-confirmation-v1",
+      "expected_baseline_eligible": 10
+    },
+    {
+      "name": "v3",
+      "path": "/workspace/release-validation-v3",
+      "expected_baseline_eligible": 39
+    },
+    {
+      "name": "v2",
+      "path": "/workspace/release-validation-v2",
+      "expected_baseline_eligible": 41
+    },
+    {
+      "name": "v1",
+      "path": "/workspace/release-validation",
+      "expected_baseline_eligible": 34
+    }
+  ]
+}

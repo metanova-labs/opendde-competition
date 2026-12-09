@@ -2,6 +2,8 @@
 
 The authoritative execution scope is [docs/launch-plan.md](../../docs/launch-plan.md); the [launch acceptance record](../../docs/launch-readiness.md) maps requirements to evidence and remaining work. UTC timestamps in evidence are machine-recorded; the user-approved handoff was received on December 7 in America/New_York.
 
+Latest: [all three real integration controls and complete restore passed](integration-controls/README.md). The [smaller fidelity candidate](consensus-exploration/README.md) reuses 240 observed cases with no new inference; it is implemented behind an explicit immutable policy choice, with independent numerical approval still pending.
+
 ## Preserved checkpoint
 
 [checkpoint.json](checkpoint.json) records the administrative stop at 2026-12-08 08:35 UTC. The active execution completed, its container was removed and GPU idleness was verified before the next execution was prevented from starting. The resulting lock failure is administrative, not model failure. No completed prediction was discarded and no `complete.json` was manufactured.

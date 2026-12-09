@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-09T11:03:43.202665+00:00",
+  "stages": [
+    {
+      "name": "confirmation",
+      "exit_code": 0,
+      "unchanged_baseline_verified": true
+    },
+    {
+      "name": "v3",
+      "exit_code": 0,
+      "unchanged_baseline_verified": true
+    },
+    {
+      "name": "v2",
+      "exit_code": 0,
+      "unchanged_baseline_verified": true
+    },
+    {
+      "name": "v1",
+      "exit_code": 0,
+      "unchanged_baseline_verified": true
+    }
+  ],
+  "complete": true,
+  "updated_at": "2026-12-09T11:30:36.585323+00:00",
+  "finished_at": "2026-12-09T11:30:36.586052+00:00"
+}

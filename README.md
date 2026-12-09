@@ -2,7 +2,7 @@
 
 An inference-speed competition for protein–ligand structure predictions. A submission must satisfy a versioned fidelity contract against default OpenDDE and beat the current incumbent on the same workload and GPU.
 
-**Launch acceptance is in progress.** The independent 72-complex validation is running; final real upload-to-result acceptance must follow it. Competitive promotion requires an explicitly approved contract. See the [requirement-by-requirement status](docs/launch-readiness.md) and [measured evidence](benchmarks/launch-20261208/README.md).
+**Launch acceptance is in progress.** The independent chemistry-aware validation passed its frozen criteria on 72 fresh complexes; the final real upload-to-result rehearsal is running. Competitive promotion requires an explicitly approved contract. See the [requirement-by-requirement status](docs/launch-readiness.md) and [measured evidence](benchmarks/launch-20261208/README.md).
 
 Participants may change the implementation, model, weights, precision or sampling algorithm. Return one structure per requested complex and all required outputs. The competition does not require imitation of default sampling diversity or seed-specific behavior. Case-indexed answer caches are prohibited.
 

@@ -1,6 +1,6 @@
 # Acceptance evidence and launch criteria
 
-The current status is tracked in [the launch readiness record](launch-readiness.md) and [evidence index](../benchmarks/launch-20261208/README.md). Current Linux verification passed 245 core tests, 142 API tests, 11 shared-upload tests and 60 Blueprint credit checks. Independent chemistry-aware validation passed its frozen criteria on 72 new complexes: 42 eligible and 82/84 stock replays accepted. The final real upload-to-result rehearsal is running; backup, restore and cleanup remain required. Hosted review account setup and real-payment integration are unverified.
+The current status is tracked in [the launch readiness record](launch-readiness.md) and [evidence index](../benchmarks/launch-20261208/README.md). Current Linux verification passed 253 core checks and 144 API checks, plus a supplemental missing-reference contract test. Earlier shared-upload and Blueprint credit checks passed 11 and 60 tests respectively. The first real-model upload rehearsal completed with promotion, insufficient reference coverage and rejection of a more accurate experimental pose. Its outputs, database/object restores and API readbacks are preserved. The experimental structural alternative now matches all 2,186 saved exploratory comparisons and is undergoing a fresh, frozen 72-complex study. Revised-policy end-to-end acceptance and final cleanup remain required. Hosted review account setup and real-payment integration are unverified.
 
 The following table describes earlier implementation checkpoints and the work outstanding at those checkpoints. It is historical evidence, not current launch status. Its older ensemble numerical policy is superseded by [single-structure evaluation](single-evaluation.md); current status belongs in the launch readiness record above.
 
@@ -25,7 +25,7 @@ API evidence is organized in its private repository: [executions](https://github
 
 - Mock upload events create one durable job despite redelivery; queued jobs survive restart.
 - Frozen package and incumbent digests cannot change during evaluation.
-- Default, incumbent, and challenger receive the same hidden batch and required sample counts.
+- Default-only calibration selects the qualified workload under fixed rules; incumbent and challenger receive the identical qualified cases, seed metadata and one required answer each.
 - Ready-to-input handshake excludes preparation without exposing actual inputs early.
 - Valid challenger promotion, slower challenger rejection, fidelity failure, tie, missing incumbent, incumbent failure, reference failure, timeout, and crash have explicit tested outcomes.
 - Concurrent/stale promotion attempts cannot replace a newer incumbent.
@@ -49,8 +49,8 @@ API evidence is organized in its private repository: [executions](https://github
 
 ## Fidelity
 
-- Geometrically equivalent rotations/translations, sample reorderings, valid atom symmetries, and identical-chain swaps are handled correctly.
-- Wrong binding pose, changed chemistry, missing atoms/samples, duplicated ensemble members, corrupted confidence metrics, and severe clashes are detected appropriately.
+- Geometrically equivalent rotations/translations, valid atom symmetries and supported identical-chain swaps are handled correctly. Sample reordering remains relevant only to historical multi-sample contracts.
+- Wrong binding pose, changed chemistry, missing or extra atoms/samples, corrupted confidence metrics and severe clashes are detected appropriately. Ensemble-duplication safeguards apply only to replay of historical multi-sample contracts.
 - Calibrate baseline-versus-baseline behavior on protein-ligand inputs; validate thresholds on independent cases.
 - Report false rejection, degradation sensitivity, per-case behavior, and uncertainty. Do not infer adequate statistical power from a few repetitions.
 

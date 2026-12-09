@@ -6,7 +6,9 @@ import re
 import subprocess
 from pathlib import Path
 
-REFERENCE = "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc"
+REFERENCE = (
+    "aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc"
+)
 
 
 def digest(path):
@@ -51,10 +53,14 @@ def seal(root, files, image, destination):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Seal public assets on a trusted GPU image builder")
+    parser = argparse.ArgumentParser(
+        description="Seal public assets on a trusted GPU image builder"
+    )
     parser.add_argument("--assets", type=Path, default=Path("/assets/opendde"))
     parser.add_argument(
-        "--spec", type=Path, default=Path(__file__).resolve().parents[1] / "deploy/reference-assets.json"
+        "--spec",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "deploy/reference-assets.json",
     )
     parser.add_argument("--output", type=Path, default=Path("/etc/opendde-worker.json"))
     args = parser.parse_args()

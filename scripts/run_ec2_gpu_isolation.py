@@ -36,7 +36,10 @@ def main():
     if session.client("sts").get_caller_identity()["Account"] != config["account"]:
         raise ValueError("Cloud account differs from the authorized test campaign")
     instance = InstanceConfig(
-        **(config["instance"] | {"private_key": Path(config["instance"]["private_key"]), "lifetime_seconds": 1800})
+        **(
+            config["instance"]
+            | {"private_key": Path(config["instance"]["private_key"]), "lifetime_seconds": 1800}
+        )
     )
     instances = EC2Instances(instance, config["leases"], client=session.client("ec2"))
     limits = Limits(memory_bytes=8 * 1024**3, setup_seconds=120, prediction_seconds=60)
@@ -53,11 +56,19 @@ def main():
         signal.signal(signum, lambda *_: cancelled.set())
     store = ArtifactStore(root / "packages")
     artifacts = {}
-    for name, code in {"control": CONTROL, "backlog": BACKLOG, "descendant": DESCENDANT, "oom": OOM}.items():
+    for name, code in {
+        "control": CONTROL,
+        "backlog": BACKLOG,
+        "descendant": DESCENDANT,
+        "oom": OOM,
+    }.items():
         directory = root / name
         directory.mkdir()
         (directory / "main.py").write_text(code)
-        atomic_json(directory / "submission.json", {"schema": 1, "entrypoint": ["/opt/python/current/bin/python", "/submission/main.py"]})
+        atomic_json(
+            directory / "submission.json",
+            {"schema": 1, "entrypoint": ["/opt/python/current/bin/python", "/submission/main.py"]},
+        )
         archive = root / (name + ".tar.gz")
         sha = pack(directory, archive)
         artifacts[name] = store.ingest(archive, sha)
@@ -80,12 +91,21 @@ def main():
         for name, kind in sequence:
             if cancelled.is_set() or datetime.now(UTC) >= deadline:
                 raise RunFailure("Isolation campaign stopped at its declared deadline")
-            runner.limits = replace(limits, prediction_seconds=0.5 if kind in {"backlog", "descendant"} else 60)
+            runner.limits = replace(
+                limits, prediction_seconds=0.5 if kind in {"backlog", "descendant"} else 60
+            )
             execution = str(uuid.uuid4())
             runner.last_cleanup = None
-            record = {"name": name, "execution": execution, "expected_failure": kind != "control", "limits": asdict(runner.limits)}
+            record = {
+                "name": name,
+                "execution": execution,
+                "expected_failure": kind != "control",
+                "limits": asdict(runner.limits),
+            }
             try:
-                result = runner.run(artifacts[kind], {"nonce": name}, execution_id=execution, cancelled=cancelled)
+                result = runner.run(
+                    artifacts[kind], {"nonce": name}, execution_id=execution, cancelled=cancelled
+                )
                 record["run"] = asdict(result)
                 if kind != "control" or result.output != {"nonce": name, "value": 4096.0}:
                     raise AssertionError("GPU probe did not produce its declared outcome")
@@ -94,28 +114,44 @@ def main():
                 record["stderr"] = error.stderr
                 if kind == "control":
                     raise
-                required = "Prediction watchdog" if kind in {"backlog", "descendant"} else "OutOfMemoryError"
+                required = (
+                    "Prediction watchdog"
+                    if kind in {"backlog", "descendant"}
+                    else "OutOfMemoryError"
+                )
                 if required.lower() not in (str(error) + "\n" + error.stderr).lower():
                     raise AssertionError("GPU probe failed for an unexpected reason") from error
             finally:
                 record["cleanup"] = runner.last_cleanup
                 report["records"].append(record)
                 atomic_json(root / "report.json", report)
-            if not record["cleanup"] or not record["cleanup"]["absence_verified"] or record["cleanup"]["execution"] != execution:
+            if (
+                not record["cleanup"]
+                or not record["cleanup"]["absence_verified"]
+                or record["cleanup"]["execution"] != execution
+            ):
                 raise AssertionError("Provider did not confirm cleanup")
             print(json.dumps({"completed": name, "execution": execution}), flush=True)
         controls = {
-            group: [r["run"]["prediction_seconds"] for r in report["records"] if r["name"].startswith(group)]
+            group: [
+                r["run"]["prediction_seconds"]
+                for r in report["records"]
+                if r["name"].startswith(group)
+            ]
             for group in ("before", "after")
         }
         identities = {r["cleanup"]["instance"] for r in report["records"]}
         if None in identities or len(identities) != len(sequence):
             raise AssertionError("Every probe requires a different disposable instance")
         report["distinct_instances"] = len(identities)
-        report["after_before_median_ratio"] = statistics.median(controls["after"]) / statistics.median(controls["before"])
+        report["after_before_median_ratio"] = statistics.median(
+            controls["after"]
+        ) / statistics.median(controls["before"])
         report["status"] = "passed"
     except BaseException as error:
-        report.update(status="interrupted_or_failed", error_type=type(error).__name__, error=str(error))
+        report.update(
+            status="interrupted_or_failed", error_type=type(error).__name__, error=str(error)
+        )
         raise
     finally:
         report["finished_at"] = datetime.now(UTC).isoformat()

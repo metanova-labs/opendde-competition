@@ -105,14 +105,12 @@ def main():
         }
         for stratum in measured_counts
     }
-    estimates = {
-        field: sum(pool["strata"][s] * means[s][field] for s in means) for field in fields
-    }
+    estimates = {field: sum(pool["strata"][s] * means[s][field] for s in means) for field in fields}
     estimates["batched_prediction_rental_usd"] = (
         estimates["median_amortized_prediction_seconds"] * args.hourly_rate / 3600
     )
-    estimates["one_fresh_load_per_case_additional_seconds"] = (
-        pool["prepared"] * statistics.median(setup)
+    estimates["one_fresh_load_per_case_additional_seconds"] = pool["prepared"] * statistics.median(
+        setup
     )
     atomic_json(
         args.output,

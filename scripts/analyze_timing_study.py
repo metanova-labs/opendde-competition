@@ -61,7 +61,8 @@ def summarize(data):
         if decision != trial["complete"]["provisional_timing_decision"]:
             raise ValueError("Recomputed timing decision differs from the recorded result")
         partition = (
-            "calibration" if trial["trial"] in plan["partition"]["calibration_trials"]
+            "calibration"
+            if trial["trial"] in plan["partition"]["calibration_trials"]
             else "validation"
         )
         summaries.append(
@@ -76,7 +77,9 @@ def summarize(data):
                 "roles": {
                     role: {
                         "prediction_seconds": [r.prediction_seconds for r in runs],
-                        "median_prediction_seconds": statistics.median(r.prediction_seconds for r in runs),
+                        "median_prediction_seconds": statistics.median(
+                            r.prediction_seconds for r in runs
+                        ),
                         "median_setup_seconds": statistics.median(r.setup_seconds for r in runs),
                         "prediction_cv": statistics.stdev(r.prediction_seconds for r in runs)
                         / statistics.mean(r.prediction_seconds for r in runs),
@@ -89,7 +92,10 @@ def summarize(data):
             {
                 "partition": partition,
                 "trial": trial["trial"],
-                **{k: r[k] for k in ("role", "repeat", "sequence", "prediction_seconds", "setup_seconds")},
+                **{
+                    k: r[k]
+                    for k in ("role", "repeat", "sequence", "prediction_seconds", "setup_seconds")
+                },
             }
             for r in records
         )
@@ -99,11 +105,17 @@ def summarize(data):
         groups[partition] = {
             "trials": len(rows),
             "executions": len(rows) * plan["repeats"] * 3,
-            "speed_only_qualifications_for_unchanged_code": sum(r["decision"]["faster"] for r in rows),
+            "speed_only_qualifications_for_unchanged_code": sum(
+                r["decision"]["faster"] for r in rows
+            ),
             "unstable_trials": sum(not r["decision"]["stable"] for r in rows),
             "maximum_role_cv": max(v["prediction_cv"] for r in rows for v in r["roles"].values()),
-            "minimum_challenger_incumbent_ratio": min(r["challenger_incumbent_median_ratio"] for r in rows),
-            "maximum_challenger_incumbent_ratio": max(r["challenger_incumbent_median_ratio"] for r in rows),
+            "minimum_challenger_incumbent_ratio": min(
+                r["challenger_incumbent_median_ratio"] for r in rows
+            ),
+            "maximum_challenger_incumbent_ratio": max(
+                r["challenger_incumbent_median_ratio"] for r in rows
+            ),
         }
     return {
         "schema": 1,

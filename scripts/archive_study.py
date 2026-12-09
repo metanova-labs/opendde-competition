@@ -64,9 +64,10 @@ def fresh_files(root):
     if plan.get("collection") != "fresh-stock-containers-v1":
         raise ValueError("Expected a completed stock-container study")
     indexed = inventory(root, plan, cases)
-    files = {
-        root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")
-    } | {root / "complete.json", root / "environment.json"}
+    files = {root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")} | {
+        root / "complete.json",
+        root / "environment.json",
+    }
     outputs = {path: row for row, path, _ in indexed.values()}
     for path, row in outputs.items():
         with path.open("rb") as stream:
@@ -104,9 +105,11 @@ def partial_files(root):
         != stop["protocol_sha256"]
     ):
         raise ValueError("Partial collection needs a verified administrative checkpoint")
-    files = {
-        root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")
-    } | {root / "administrative-stop.json", root / "environment.json", root / "progress.json"}
+    files = {root / "prepared" / name for name in ("cases.json", "protocol.json", "gate.json")} | {
+        root / "administrative-stop.json",
+        root / "environment.json",
+        root / "progress.json",
+    }
     for row in stop["outputs"]:
         for name, sha in (
             (row["receipt"], row["receipt_sha256"]),

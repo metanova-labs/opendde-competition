@@ -1,0 +1,77 @@
+{
+  "archive_sha256": "c0045a7755019dfaa3e06dfd2b910fb435a075a234c1087833e815b5c8743143",
+  "archive_bytes": 65437533,
+  "files": [
+    {
+      "path": "cases.json",
+      "bytes": 220136964,
+      "sha256": "9b73c7a4f5ea9eb165ad5762849db310aa836956c55e8bfb3559aea9fb626bae"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 640,
+      "sha256": "bf950223dafa7cc97fa58c191bc8d7b823ae54d809c8ab45d5d62fb66b41afb7"
+    },
+    {
+      "path": "gate.json",
+      "bytes": 1655,
+      "sha256": "508ccb2a265de0a05ab44604891ac25f945c053d252292509f8a43628bc74af5"
+    },
+    {
+      "path": "observed-input-audit.json",
+      "bytes": 104266,
+      "sha256": "37a95645d5eff63b4533cc2867b959cf75a2c0600f2099c6dbdc7d7217ef30e3"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 4755,
+      "sha256": "3db975bc1d67c63826c48f1f0e814963c4e09703401ae03191eabeb6921435ed"
+    },
+    {
+      "path": "prior-timing-gate.json",
+      "bytes": 1623,
+      "sha256": "6b8d695bc8944050c72f7f43b96f0a13e1c26f5692375fb4cd4d38e616f23c2b"
+    },
+    {
+      "path": "prior-timing-plan.json",
+      "bytes": 22648,
+      "sha256": "6ff87a56535662591e5961cb5d51f29c9f3d8d4034ec651e26dbdbc13cafc2bc"
+    },
+    {
+      "path": "prior-timing-report.json",
+      "bytes": 3677276,
+      "sha256": "afc03084b2793b2ed28f671385c33965d8d2a737b4ecddb4f661b790eaeffdb2"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 60857,
+      "sha256": "0ec1954e5bdb525c23575a3dde0bd9e3ed717ab10ce40ce733302b78d5951ca8"
+    },
+    {
+      "path": "combined-preparation.json",
+      "bytes": 141,
+      "sha256": "66e1075846b75ccb4961c23a3297c637696da06cfc69e0306fc7f7f0503fd7c7"
+    },
+    {
+      "path": "combined-preparation.log",
+      "bytes": 15536,
+      "sha256": "fafe61cc944372286afc80870628e9bc43a4a5fbb0d60d0704e7d14cf3f3d38b"
+    },
+    {
+      "path": "combined-preparation-retry.json",
+      "bytes": 305,
+      "sha256": "0a6e854cd23c8e7122cc0cbe1b180e2943e899e94a83c668d5836e6ae380e576"
+    },
+    {
+      "path": "combined-preparation-retry.log",
+      "bytes": 1193,
+      "sha256": "ee8d60e05b887611785238351a004a32ce6669ca22f6f3584606737e35058d49"
+    },
+    {
+      "path": "prepare-combined-confirmation.py",
+      "bytes": 6317,
+      "sha256": "4e5ef0154aedbce0cc7c3d526380ac621d631090c13bda3f7d71b9c98afd96c8"
+    }
+  ],
+  "cases_location": "Complete local freeze archive and original prepared-pool backup; omitted from Git to avoid duplicating large public MSA inputs."
+}

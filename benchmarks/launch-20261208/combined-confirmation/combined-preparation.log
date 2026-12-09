@@ -1,0 +1,304 @@
+.....................................ssssss............................. [ 24%]
+........................................................................ [ 48%]
+......................FEEEEEEE.......................................... [ 72%]
+........................................................................ [ 96%]
+...........                                                              [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[null] _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[rigid_transform] _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ ERROR at setup of test_invariance_controls_preserve_all_matched_endpoints[reverse_samples] _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ ERROR at setup of test_translation_and_bond_corruption_have_declared_magnitudes _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+__ ERROR at setup of test_noise_is_replayable_and_does_not_change_confidence ___
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ ERROR at setup of test_confidence_corruption_is_scaled_clipped_and_independent _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ ERROR at setup of test_ensemble_collapse_copies_complete_samples_and_loses_diversity _
+
+analysis = <module 'analyze_perturbations' from '/workspace/release-code-v48/opendde-competition/scripts/analyze_perturbations.py'>
+
+    @pytest.fixture
+    def plan(analysis):
+>       return analysis.read_json(
+            Path(__file__).parents[1] / "benchmarks/study-20261204/perturbation-analysis.json"
+        )
+
+tests/test_perturbation_analysis.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/analyze_study.py:18: in read_json
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/study-20261204/perturbation-analysis.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+=================================== FAILURES ===================================
+__ test_additional_panel_rejects_a_shared_domain_despite_low_global_identity ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a44a9684320>
+
+    def test_additional_panel_rejects_a_shared_domain_despite_low_global_identity(monkeypatch):
+        root = Path(__file__).parents[1]
+        monkeypatch.syspath_prepend(str(root / "scripts"))
+        screen = importlib.import_module("select_independent_panel")
+>       plan = json.loads((root / "benchmarks/independent-20261204/selection-plan.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_similarity.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/pathlib.py:1029: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/release-code-v48/opendde-competition/benchmarks/independent-20261204/selection-plan.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/release-code-v48/opendde-competition/benchmarks/independent-20261204/selection-plan.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_panel_similarity.py::test_additional_panel_rejects_a_shared_domain_despite_low_global_identity
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[null]
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[rigid_transform]
+ERROR tests/test_perturbation_analysis.py::test_invariance_controls_preserve_all_matched_endpoints[reverse_samples]
+ERROR tests/test_perturbation_analysis.py::test_translation_and_bond_corruption_have_declared_magnitudes
+ERROR tests/test_perturbation_analysis.py::test_noise_is_replayable_and_does_not_change_confidence
+ERROR tests/test_perturbation_analysis.py::test_confidence_corruption_is_scaled_clipped_and_independent
+ERROR tests/test_perturbation_analysis.py::test_ensemble_collapse_copies_complete_samples_and_loses_diversity
+1 failed, 285 passed, 6 skipped, 7 errors in 18.35s
+{"started_at": "2026-12-09T11:54:22.262008+00:00", "checks": {"core": 1}, "finished_at": "2026-12-09T11:54:41.197359+00:00"}

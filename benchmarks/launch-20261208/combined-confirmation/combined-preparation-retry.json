@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-12-09T11:57:36.037043+00:00",
+  "checks": {
+    "missing-fixture-tests": 0,
+    "api-policy": 0
+  },
+  "reason": "Only missing historical fixture data added; 285 earlier Linux checks already passed.",
+  "prepare_exit_code": 0,
+  "finished_at": "2026-12-09T11:57:43.296437+00:00"
+}

@@ -1,0 +1,1594 @@
+{
+  "sha256": "bb825dbb6fca3b7ffa7e0827a6f898d84eeee46101c5a883f3538f579a6d158b",
+  "bytes": 1321899,
+  "commits": {
+    "opendde-competition": "6aa0255728f3eef1f47403d4a3a8a0bbc911e889",
+    "opendde-competition-api": "ad9ebcf06c74b227585d6d558c74415077a2880b",
+    "submission-api": "e7d226c6ba3f54230ea6ce2dd006a2642d993b17"
+  },
+  "files": [
+    {
+      "path": "opendde-competition-api/.dockerignore",
+      "sha256": "528295171ceafe04a5e6872dbb14f46ee76dcbc89ea04c507388e03945c97e51",
+      "bytes": 96
+    },
+    {
+      "path": "opendde-competition-api/.gitignore",
+      "sha256": "9fc05d76550325bbb59ed45f0fd21694a9b159b9925307df99da12cd54f6cc93",
+      "bytes": 80
+    },
+    {
+      "path": "opendde-competition-api/README.md",
+      "sha256": "93d9cfbbc677db27b5bfa2ee8e65f11932b706f94711098e8e8a4d7426cd5c02",
+      "bytes": 14760
+    },
+    {
+      "path": "opendde-competition-api/deploy/Dockerfile",
+      "sha256": "85c2a6372cc1f998974e4275be00a4651bdb1da0b7c337a0ef5b3ad842ed95da",
+      "bytes": 497
+    },
+    {
+      "path": "opendde-competition-api/deploy/github-tests.yml",
+      "sha256": "423cbc9749cfa2759cc12e7a71036338bdcb9decc875f2c279849ce655ef4ad5",
+      "bytes": 1182
+    },
+    {
+      "path": "opendde-competition-api/deploy/object-store-policy.json",
+      "sha256": "ddd387615ace94b910b92372d8abc0cffeab7357e22eced8d00a1e07794b06a5",
+      "bytes": 422
+    },
+    {
+      "path": "opendde-competition-api/deploy/postgres-role.sql",
+      "sha256": "b2f37b97460f78247701323eb5169f64628b62fe94cd07e544461048188c75f9",
+      "bytes": 984
+    },
+    {
+      "path": "opendde-competition-api/deploy/requirements.lock",
+      "sha256": "3b0e42ff4aa4757676d9eaca146392a2ec5d5deb2dad9123e448de80e203fad0",
+      "bytes": 17319
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/README.md",
+      "sha256": "8f36b1d83638a586a7d43b7004ff42903bcc100287b2bedd324deb14256aa151",
+      "bytes": 2293
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/images.txt",
+      "sha256": "b7b338244cf5e81a356c4c96b40ae5f1e2b49d28a29aa5f94c6a23923459299a",
+      "bytes": 232
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/postgres-version.txt",
+      "sha256": "8e34a1919a1d5166e29bf9d8af7988340481c728f51f71860cc554fcef033e1a",
+      "bytes": 117
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/recovery/report.json",
+      "sha256": "2f0d715c63d0fdcf58fbcc662491c7b5bd64f3f80cf4a2f122837d0f9f3a26fc",
+      "bytes": 455
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/test-source.json",
+      "sha256": "3334797852fbf76d2e1aa6d8d4b1f97bd77b739049ec9415ccbc373abe5abca6",
+      "bytes": 1778
+    },
+    {
+      "path": "opendde-competition-api/evidence/api-20261204/tests.log",
+      "sha256": "6c660eb74c2d8bb294f26289473fb549baaada9b6ff395a68bfbe1b487814f6c",
+      "bytes": 594
+    },
+    {
+      "path": "opendde-competition-api/evidence/backup-20261204/README.md",
+      "sha256": "4758e721ad5e7fac1dee11152749c20d318555c8c0f12b4e806f701d33d6bf3c",
+      "bytes": 1445
+    },
+    {
+      "path": "opendde-competition-api/evidence/backup-20261204/full-source.json",
+      "sha256": "c562e603ab3b6bacfc5353578b9656554bc853c445b10f54f14278009fc55cb1",
+      "bytes": 9771
+    },
+    {
+      "path": "opendde-competition-api/evidence/backup-20261204/full-tests.log",
+      "sha256": "e907bf2490045b0b3c8816722469ca50585791186341c6493b67e88a146022e8",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/backup-20261204/source.json",
+      "sha256": "0b27b79b0be85e37a3d32783586f085a4e7cc22f23c23519230666213dfad900",
+      "bytes": 565
+    },
+    {
+      "path": "opendde-competition-api/evidence/backup-20261204/tests.log",
+      "sha256": "b492c795f836d31f504b199df0454f30d5389c31b6ca5687e5ec1c0cc31f5ad1",
+      "bytes": 593
+    },
+    {
+      "path": "opendde-competition-api/evidence/cache-recovery-20261204/README.md",
+      "sha256": "d2a6f8c532136c38db51241ee64e443874dd877e4ec703e747845c5172c1ee67",
+      "bytes": 780
+    },
+    {
+      "path": "opendde-competition-api/evidence/cache-recovery-20261204/source.json",
+      "sha256": "4b8321bec6b83ca932ba8f0cff7e993b9cfc0f68a824185effe3bad070acc515",
+      "bytes": 9980
+    },
+    {
+      "path": "opendde-competition-api/evidence/cache-recovery-20261204/tests.log",
+      "sha256": "912b96feba378844244dc40051a59d065d8cf8e3c909c131879d77c4975b4f0f",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/capacity-recovery-20261204/README.md",
+      "sha256": "dea3b72a0bf9d2228733992e7c470633b40cf6bda1772417db0ed6ec0ea95f81",
+      "bytes": 1148
+    },
+    {
+      "path": "opendde-competition-api/evidence/capacity-recovery-20261204/source.json",
+      "sha256": "43f82c50797e206b21d4ce95c93f3c2e515b75c947a5b72a2fc241720c04be17",
+      "bytes": 1187
+    },
+    {
+      "path": "opendde-competition-api/evidence/capacity-recovery-20261204/tests.log",
+      "sha256": "37496a91b4f92e1d985df542ee0b355ec531d39708692fe0e3b994d6de904f92",
+      "bytes": 672
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/README.md",
+      "sha256": "702b989f39be05a94135c5c15ddfe4d49113d0cf911665869352e5a9c3007a30",
+      "bytes": 2388
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/attempt-1.log",
+      "sha256": "400ff1127d3ccfc391c0c38ea280c00711f47963650ef69b0e2f4beee69f3bf7",
+      "bytes": 2082
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/attempt-2.log",
+      "sha256": "d9f254f736904a60aed153ed906bfc119e154b73d6446824391c1cba92fe9dae",
+      "bytes": 5928
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/attempt-3.log",
+      "sha256": "c3e4b22e90ea181b5a25dabf84b91feec32fefc5f4631da771cb41ca22cacc12",
+      "bytes": 1300
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/attempt-4.log",
+      "sha256": "8e9a43e728ebab8035d7395aa63ed8b11642f5855d9fcf3cf0d78884acebb17a",
+      "bytes": 2931
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/attempt-5.log",
+      "sha256": "ce723ca842b26f061c72c7478d5f348205d57143410876ad3832b59e3f4fb32d",
+      "bytes": 673
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/checksums.json",
+      "sha256": "6db82a0037624882b6d2621aee5ce285e790e52d1c2c502c2e64dfbb7f149111",
+      "bytes": 881
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/history.json.gz",
+      "sha256": "5bd53a5616ceb2088e8b64f82cad74ab5c396de830b1fec94583bd599b1242ab",
+      "bytes": 6020
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/publication.json",
+      "sha256": "cb7535d4b65c99802cf07ffa0f90f88eb953c85fbdf89bd82325d10dceafc559",
+      "bytes": 971
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/rpc.json.gz",
+      "sha256": "f10d017706ab323384db70204c2f82a72ed98b51a12782b418db02a10772a963",
+      "bytes": 10872
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/signed-journal.json",
+      "sha256": "e38c53155417a920c33c1c0380116833c362265c19dea1e9e2224341314049da",
+      "bytes": 1415
+    },
+    {
+      "path": "opendde-competition-api/evidence/chain-20261204/summary.json",
+      "sha256": "ced06f281b5ff47378aac9a9cdbfb0f125d7373fc8a9fc5a61a0c030d67220a6",
+      "bytes": 574
+    },
+    {
+      "path": "opendde-competition-api/evidence/compact-output-20261204/README.md",
+      "sha256": "63e6c18368677b7510f690b64a36b127127533273b545aee7333cc2e32f7877a",
+      "bytes": 806
+    },
+    {
+      "path": "opendde-competition-api/evidence/compact-output-20261204/receipt.json",
+      "sha256": "5acc9bd36aad04352500cc553d82d319d958db9e243431c73e123f5681ede58b",
+      "bytes": 8551
+    },
+    {
+      "path": "opendde-competition-api/evidence/compact-output-20261204/source.json",
+      "sha256": "46b1f5a258d70b4ec1dd982444d4aa9ca11a5e1ac1bd8ef7bac6a580f88b6a7b",
+      "bytes": 9562
+    },
+    {
+      "path": "opendde-competition-api/evidence/compact-output-20261204/tests.log",
+      "sha256": "6259cbec71571b05d22cdf308cf51b18881aae209ab3f20420e40e8d21c52923",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/dataset-registration-20261204/README.md",
+      "sha256": "964bc3a64f01b58f8b7280862e0920c0fb1fcc79a04f59ed437ce80f663a5d11",
+      "bytes": 757
+    },
+    {
+      "path": "opendde-competition-api/evidence/dataset-registration-20261204/source.json",
+      "sha256": "c960f44041dc3cf9876056fc3497a88484c0164a8f3797b11faeaf33e70a72cd",
+      "bytes": 10443
+    },
+    {
+      "path": "opendde-competition-api/evidence/dataset-registration-20261204/tests.log",
+      "sha256": "eef5b7d5bb651cc8299a3d9b1d17c63a7811c2fff14fee968f7b206ebf20ecf8",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/draws-20261204/README.md",
+      "sha256": "3a18c2d44a391100741673bc7ae9776ff0f91b3c6a65556f071a239cb71690a8",
+      "bytes": 1727
+    },
+    {
+      "path": "opendde-competition-api/evidence/draws-20261204/test-source.json",
+      "sha256": "a94663be7230ad6d99dac9ea9bb259233d35a955db7f55ad2d329563d518330d",
+      "bytes": 2751
+    },
+    {
+      "path": "opendde-competition-api/evidence/draws-20261204/tests.log",
+      "sha256": "d57ce2b54161e3dee4c886cbbf730e5d90559befc142dc2d098bf5c881506591",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/endpoint-diagnostics-20261204/README.md",
+      "sha256": "bbbf2db45d6fa6098d639e4f23159f7f43b1208fef451467754b2e923261df86",
+      "bytes": 1309
+    },
+    {
+      "path": "opendde-competition-api/evidence/endpoint-diagnostics-20261204/source.json",
+      "sha256": "74bff829b903a8af319eb8d05f1d017ae9c5df67e7186a183a3186ad330f878c",
+      "bytes": 10983
+    },
+    {
+      "path": "opendde-competition-api/evidence/endpoint-diagnostics-20261204/tests.log",
+      "sha256": "da56f4313dd2c874dbac3cf76d03a4c07de3a1cbd9f8d7fbad9ffb0569ad3801",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/executions-20261204/README.md",
+      "sha256": "d1b1e82c535fd45e0f21dc71e52f6371b293136d7b04a1d266fd209e38c3cf44",
+      "bytes": 1142
+    },
+    {
+      "path": "opendde-competition-api/evidence/executions-20261204/source.json",
+      "sha256": "9b2b9ca237352d5fbfe5a56b07d1cd6b939ae5d37b96a99b9f33ed8f52e8a088",
+      "bytes": 3108
+    },
+    {
+      "path": "opendde-competition-api/evidence/executions-20261204/tests.log",
+      "sha256": "ef896e3158e511e260aaffd44dfed7a3d88d3c618ef8f301c6674c05853578d9",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/integration-20261204/README.md",
+      "sha256": "959d8b36fd49df658e7c24ea8f4a9a09aeb04c79c12c1e202300105e6bbd67a7",
+      "bytes": 2209
+    },
+    {
+      "path": "opendde-competition-api/evidence/integration-20261204/receipt.json",
+      "sha256": "1c0f7e4c451d6fc59c3569a8df8b92976ad764fc5c4e78082b975c3de43729c6",
+      "bytes": 8544
+    },
+    {
+      "path": "opendde-competition-api/evidence/integration-20261204/source.json",
+      "sha256": "a6ca2726617ead6a10a9cba29e1d50f2d6d1e6023b9a7ccb3ad9440d0cbb082c",
+      "bytes": 9459
+    },
+    {
+      "path": "opendde-competition-api/evidence/integration-20261204/tests.log",
+      "sha256": "0a842c10893cd3e1e164b84c4a093b85b62c0bfc057e99234d74593435ce7100",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-history-restore-20261204/README.md",
+      "sha256": "ffb6cb7d5af07c59ba2624d2eb78264b1fd41bec9359d9002339faf8f7a3d9e4",
+      "bytes": 1653
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-history-restore-20261204/receipt.json",
+      "sha256": "52925de35ea0f368462476aa9b998feeff34856e120b79235ed12498d21bced2",
+      "bytes": 1969
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-history-restore-20261204/source.json",
+      "sha256": "ad045aa1a4fa749e503bb3da571c91042dea4525d151890ee16fed150027f734",
+      "bytes": 524
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-protocol-20261204/README.md",
+      "sha256": "ff4848bc311e5b537a788f40c4bbe10a6785ef91e9a06849fcdc17bc6662afcf",
+      "bytes": 1573
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-protocol-20261204/preflight-source.json",
+      "sha256": "0bfcd9bef0101aec9356039bda67aab715cb433f0cd89899365c3cbb56d612fa",
+      "bytes": 11089
+    },
+    {
+      "path": "opendde-competition-api/evidence/model-protocol-20261204/preflight-tests.log",
+      "sha256": "c83c5be342fedc602eecc6c0b9160f96ec1008d1a7e3b79417221d01b8da15d5",
+      "bytes": 606
+    },
+    {
+      "path": "opendde-competition-api/evidence/object-permissions-20261204/README.md",
+      "sha256": "22f32090894cf937381f6ceb421efd10a161a758a3a909d3ac682629849c88d5",
+      "bytes": 1972
+    },
+    {
+      "path": "opendde-competition-api/evidence/object-permissions-20261204/development-api.json",
+      "sha256": "2c8593eca74045835e9cdfffffb85a1e2d334bc018432493bde6f073828e4a8e",
+      "bytes": 608
+    },
+    {
+      "path": "opendde-competition-api/evidence/object-permissions-20261204/initial-assumption.log",
+      "sha256": "84a64f873617be318de09e1f2cfbeea497393d256aafe2279a863d5f0b83ed7c",
+      "bytes": 1131
+    },
+    {
+      "path": "opendde-competition-api/evidence/object-permissions-20261204/policy-digests.json",
+      "sha256": "8e17bf5fc4cb5dccfee9bef008565632581891eeac75c79941e4020e3627b42e",
+      "bytes": 411
+    },
+    {
+      "path": "opendde-competition-api/evidence/object-permissions-20261204/tests.log",
+      "sha256": "141d4ae97711610c60fb9deb4f7e963733e90fee72bf695f647bc6b6a94d6e0b",
+      "bytes": 594
+    },
+    {
+      "path": "opendde-competition-api/evidence/offhost-restore-20261204/README.md",
+      "sha256": "c8f2ab332c04bd0bcbfeff6c5cabfd36e26f0370d7f6a3b6cfb13c30e6312fe1",
+      "bytes": 1758
+    },
+    {
+      "path": "opendde-competition-api/evidence/offhost-restore-20261204/receipt.json",
+      "sha256": "5a23ba0614d967aa72a03c0b97fa55f67a99a29d6a35936138077af718cf661c",
+      "bytes": 1849
+    },
+    {
+      "path": "opendde-competition-api/evidence/offhost-restore-20261204/source.json",
+      "sha256": "4921de07853da772a166f1730486a5a85c1233138f014d2906398c84c77af6c2",
+      "bytes": 1643
+    },
+    {
+      "path": "opendde-competition-api/evidence/operations-20261204/README.md",
+      "sha256": "595b1f2c2af2c88aec2cc22dfc072fa72b7f9cea5ca615689102c4a609c8da4f",
+      "bytes": 1408
+    },
+    {
+      "path": "opendde-competition-api/evidence/operations-20261204/development-snapshot.json",
+      "sha256": "e2c6092a947786ae9be3919dd64da3f34626bdc9c16399b33c7e3332fe0d2f54",
+      "bytes": 549
+    },
+    {
+      "path": "opendde-competition-api/evidence/operations-20261204/packaging-failure.log",
+      "sha256": "75a91405ecfdfd066c2ff2f46fdd0113c8301ba7dd42c8b28dd9514913ccf70e",
+      "bytes": 1790
+    },
+    {
+      "path": "opendde-competition-api/evidence/operations-20261204/source.json",
+      "sha256": "cb4d9654d0c2207de4b4a56da96ddf05e8df6bf6c337418fc6ee5248711018a2",
+      "bytes": 3849
+    },
+    {
+      "path": "opendde-competition-api/evidence/operations-20261204/tests.log",
+      "sha256": "a47c2c85cd522cc7d6e67c70ad9fc908c83a3ee3167e22a48d671706518dd1f6",
+      "bytes": 593
+    },
+    {
+      "path": "opendde-competition-api/evidence/retention-20261204/README.md",
+      "sha256": "8646f353d3c9228a3bbc9ff272e8b53de5863093de0639bd4a61ff972bd1ec49",
+      "bytes": 1019
+    },
+    {
+      "path": "opendde-competition-api/evidence/retention-20261204/source.json",
+      "sha256": "a6848e9e17d4c7651dfbfc7c1f8b9bd0c55b49a9b28e37eadc5cf2f6e009aa9c",
+      "bytes": 10336
+    },
+    {
+      "path": "opendde-competition-api/evidence/retention-20261204/tests.log",
+      "sha256": "9b3b068a179c7491dabf41f3ba81552379b913c3dd86ef7565b7f4505cdcddc3",
+      "bytes": 595
+    },
+    {
+      "path": "opendde-competition-api/pyproject.toml",
+      "sha256": "4b07ce1ca53aeef2ef7fd0af29edaa0ea02f2690799aaded893eef55f4a4138f",
+      "bytes": 950
+    },
+    {
+      "path": "opendde-competition-api/scripts/recovery_check.py",
+      "sha256": "41ab8b865c99c29df589342453bc05a398539b20242a5e98a3e640083df7d6ff",
+      "bytes": 4458
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/__init__.py",
+      "sha256": "4613da88ddec7ed38890c8d07f5401f58714b09e72de4c6e10cfb8f61b812515",
+      "bytes": 78
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/app.py",
+      "sha256": "9ff5f43e89d39998c668dbb1428227d98060c04731cfaaa041fa1220568f7548",
+      "bytes": 15292
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/backup.py",
+      "sha256": "f8b7a55304ee26d137fbe17efb9bdd8336d41b15d89903d5162b6144e45e6dcd",
+      "bytes": 6514
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/beacon.py",
+      "sha256": "65a57281b4d1d86b6747466c16637d29047f0788a5897f161b120c3153bcdfd1",
+      "bytes": 7568
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/cli.py",
+      "sha256": "fd39884615825bcb1697fd6c14428d135eebedfd6707551d802d345e9cb52dd2",
+      "bytes": 4516
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/database.py",
+      "sha256": "ee23f380baa72d3908e359fcb3efcfc860b8254e7a334286e9e463200a4f1902",
+      "bytes": 46658
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/draws.py",
+      "sha256": "cef2b7670a2934bb1c0f67150f2b7483e3fc668cf738b6474eac4ad9c72968b2",
+      "bytes": 7588
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/executions.py",
+      "sha256": "a9569a008e390163ee7ff547c574df34f91fc2f90a34f20d0cb9d3ea0f8b5e11",
+      "bytes": 5025
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/limits.py",
+      "sha256": "d740411a2a1879814f40f5c3b3d3f638e26b0fdf2904bb6b39e4d702e05e93b2",
+      "bytes": 1374
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/001_initial.sql",
+      "sha256": "c26667cf2363ef40841d1f22bf42bc79b56c5ff81f45b02cf4995f9d134cd1c2",
+      "bytes": 5776
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/002_recovery.sql",
+      "sha256": "bfbb245e88ce3880638d81b8f6d089cdbbfb8660d22061eaec4917c07576e1d6",
+      "bytes": 378
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/003_auditable_draws.sql",
+      "sha256": "e281f00fb875a07f4a4d8552e069b8a8d09cd5a4951a3dc2f30a09b4c269b605",
+      "bytes": 586
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/004_execution_fencing.sql",
+      "sha256": "c85e6053e614fbb4ac3f9882c6811d6a7a0db3f115201b24aff6df56ef66bfd3",
+      "bytes": 1062
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/005_run_assessments.sql",
+      "sha256": "16801ab0903480c275eccfa1effa19f68218c6bf6cfe51b59aeea66be124a311",
+      "bytes": 225
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/006_artifact_retention.sql",
+      "sha256": "b0f32e5e87246d7185c4152bf16880920002187f0a2a45cf92981e4cee00df62",
+      "bytes": 333
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/009_submission_identity.sql",
+      "sha256": "c9fe13f2422643c3abe8ff0d41b338edcc389615f194269356af7bf9afbe142a",
+      "bytes": 82
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/migrations/010_submission_review.sql",
+      "sha256": "5fb746c54c7dfb930d3feac15a04a007f2f60bca2c8901df6849579e1710ebfc",
+      "bytes": 480
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/models.py",
+      "sha256": "fc91bf885071a63738cc8ea693789e1f732d0bf9183906a7a48264fb51ba0c54",
+      "bytes": 11597
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/publisher.py",
+      "sha256": "dd5ba2b10b6dbee3cae166f056c5a996a496568d86f9fde8768c4f2b355e4be0",
+      "bytes": 9096
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/retention.py",
+      "sha256": "48173b2102cc438ad56cc391235869328bdf104a4bf9bcba92b49fbd1969a4bd",
+      "bytes": 5364
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/selection.py",
+      "sha256": "2dea2c9e0189f856645904f09517dcc3be3068db531df155b06ebca333e31760",
+      "bytes": 11935
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/single.py",
+      "sha256": "dedda8269f689ea600e016b20f3cc996c655792e979204b78db09894b63cefb9",
+      "bytes": 4256
+    },
+    {
+      "path": "opendde-competition-api/src/opendde_competition_api/storage.py",
+      "sha256": "3f2bc7fe3dbdfa9bc87b1f236654ed778f8702d814ab0120c165726bd2fa27e6",
+      "bytes": 3007
+    },
+    {
+      "path": "opendde-competition-api/tests/conftest.py",
+      "sha256": "27101ff4ae62975d25530fbc855433192e728a4e950d23dd70c53c198eace525",
+      "bytes": 2029
+    },
+    {
+      "path": "opendde-competition-api/tests/test_api.py",
+      "sha256": "f6ae6861617048a9e20c0ac351689cfb83182daf5fab57b1d63d221db03051e8",
+      "bytes": 22057
+    },
+    {
+      "path": "opendde-competition-api/tests/test_assessments.py",
+      "sha256": "928ac36964ec39bd906c2fc2e8d91e1bad6171643a124aa76725d37993498e0b",
+      "bytes": 3120
+    },
+    {
+      "path": "opendde-competition-api/tests/test_audit_cli.py",
+      "sha256": "6125ecf2b5a7847385605d75da6d9c02ecf67a3c58abeb0b1023bc7a9a9965be",
+      "bytes": 1042
+    },
+    {
+      "path": "opendde-competition-api/tests/test_backup.py",
+      "sha256": "0654f89acd189cc96ab68dea1aee480e1ea1f2b547cc547a728916af1f398550",
+      "bytes": 8263
+    },
+    {
+      "path": "opendde-competition-api/tests/test_chain_publication.py",
+      "sha256": "dbbbf88da7ca1bc373dabe9aaa473e50b045a3cd93d13efa5a5c0cd614d0ccb3",
+      "bytes": 5665
+    },
+    {
+      "path": "opendde-competition-api/tests/test_database_role.py",
+      "sha256": "a660d297e49cc3e9c90c87b0442c635d165f9b8669895f4259de61ed641dc5b9",
+      "bytes": 2473
+    },
+    {
+      "path": "opendde-competition-api/tests/test_draws.py",
+      "sha256": "fb9e7e5a6bf544629f0f82f55939c80ed2f423fb6d5c46757b26c94b3b47f1a5",
+      "bytes": 5342
+    },
+    {
+      "path": "opendde-competition-api/tests/test_evaluator_integration.py",
+      "sha256": "f94dfd1c45314b46a974350dd3dccf39cf9160eb609213244d4351b6d680a0ba",
+      "bytes": 32062
+    },
+    {
+      "path": "opendde-competition-api/tests/test_executions.py",
+      "sha256": "83df7783b25fd7dfc4e58843099b8d3d9626cc09a5f68842216cf0acf9df0768",
+      "bytes": 7763
+    },
+    {
+      "path": "opendde-competition-api/tests/test_model_acceptance.py",
+      "sha256": "19553711954626cf6df632af8e5b1281535a856364b6893fea4f190d5667ddbb",
+      "bytes": 7669
+    },
+    {
+      "path": "opendde-competition-api/tests/test_models.py",
+      "sha256": "67fc24f4c8ae01d51c7f456ad2ad296a5ba6974143714346b76fc1bd968b517a",
+      "bytes": 5226
+    },
+    {
+      "path": "opendde-competition-api/tests/test_operations.py",
+      "sha256": "a29b8c67d8eb5dc4eeb75d1af2c2cb11a7b98cb3bd48be0e8e5b54a0a3039276",
+      "bytes": 1277
+    },
+    {
+      "path": "opendde-competition-api/tests/test_publisher.py",
+      "sha256": "5c8fcea019dd195297174766fc9985a89a5c65de09d11c8b71720cb9f08675d0",
+      "bytes": 5170
+    },
+    {
+      "path": "opendde-competition-api/tests/test_retention.py",
+      "sha256": "7960d01855c925624b2e4f892710d7ce64c2f10e6498c96870027997f58e1804",
+      "bytes": 6760
+    },
+    {
+      "path": "opendde-competition-api/tests/test_review.py",
+      "sha256": "3d63fe1ceaf207d9311eb9e301d040f28a39638709200b8c6311c216aa6a02b6",
+      "bytes": 6323
+    },
+    {
+      "path": "opendde-competition-api/tests/test_selection.py",
+      "sha256": "ccd93e9d2d0f13e029e03312cac09d95934edd15ad7c690fc76da335a40af772",
+      "bytes": 13202
+    },
+    {
+      "path": "opendde-competition-api/tests/test_single_evaluation.py",
+      "sha256": "915cd5d906fa491e236cd9f86cea85c478bc32264d5184fa99353f12178ee813",
+      "bytes": 12896
+    },
+    {
+      "path": "opendde-competition-api/tests/test_storage.py",
+      "sha256": "7757033d5594ef96ad589731ecf693bd4549611ba0a8ae359ba3bf93e32ac095",
+      "bytes": 4359
+    },
+    {
+      "path": "opendde-competition-api/tests/test_storage_permissions.py",
+      "sha256": "5c287cbaee0e1fd1e280290781e4612fa9010f654a2ae502496ca0eea675146c",
+      "bytes": 2905
+    },
+    {
+      "path": "opendde-competition-api/uv.lock",
+      "sha256": "e6a02bd0f86a9f1baa63346f42d612f712065c16851abc6fb6ca3e9a2a5874fa",
+      "bytes": 323610
+    },
+    {
+      "path": "opendde-competition/.gitignore",
+      "sha256": "b8766d402e4d37d0c6bcc565ea3609c947d27bf1bbb563fcd5eb9a1a83fc8e47",
+      "bytes": 107
+    },
+    {
+      "path": "opendde-competition/README.md",
+      "sha256": "6fea6ab00eb4b60f449dc8401f5650bf5e4974d03ad879aee1c258f7463a108e",
+      "bytes": 3504
+    },
+    {
+      "path": "opendde-competition/benchmarks/independent-20261204/selection-plan.json",
+      "bytes": 2422,
+      "sha256": "b409ddb672dd5c7105ec261c89c9a158c029832e79911e48b3a2cc81e2109444"
+    },
+    {
+      "path": "opendde-competition/benchmarks/launch-20261208/confirmation-interface/report.json",
+      "sha256": "7e34dc7a2422ca8ce2cfd132490526a4c9a42c8f00ab5b6878ce9f7e6ef3f22e",
+      "bytes": 1096393
+    },
+    {
+      "path": "opendde-competition/benchmarks/launch-20261208/validation-experimental/results/report.json.gz",
+      "sha256": "f3b1d4b1d1baad6e7107df98fb2c962d782c3e5cbaed657bb2dbb46d4451ecf7",
+      "bytes": 226703
+    },
+    {
+      "path": "opendde-competition/benchmarks/launch-20261208/validation-next/results/report.json",
+      "sha256": "23b9ad7dde8cd7c633bc6b95a534041243b10f1fab8622777a3667f3779b3f4d",
+      "bytes": 2124212
+    },
+    {
+      "path": "opendde-competition/benchmarks/launch-20261208/validation/results/report.json",
+      "sha256": "5aa3a9c2955715b6d9e8b89380d8bfbc838f9aeb8b9d2f5648628e3681f3e4fe",
+      "bytes": 1875354
+    },
+    {
+      "path": "opendde-competition/benchmarks/study-20261204/perturbation-analysis.json",
+      "bytes": 2865,
+      "sha256": "1c0ef35f91010d5ea9d737fd68af4d6160f316c509ccef81ff9b53f52d224abd"
+    },
+    {
+      "path": "opendde-competition/deploy/ec2_reaper.py",
+      "sha256": "875367564b5b88384aa859b35f27efbc633104cd8f7f3548cb7c17024202f169",
+      "bytes": 1370
+    },
+    {
+      "path": "opendde-competition/deploy/github-tests.yml",
+      "sha256": "63f196432c1053779e3a48a4b71b87b02396ac5f5e104a7e94a711d551738ece",
+      "bytes": 970
+    },
+    {
+      "path": "opendde-competition/deploy/opendde-contest.service",
+      "sha256": "4d9367ac742ed06232e1b42456d95be738520a81a0b1eefbbd6801a6c587554c",
+      "bytes": 659
+    },
+    {
+      "path": "opendde-competition/deploy/reference-assets.json",
+      "sha256": "4484e3d3c8f213e4418cafc2f0809ed7dc3406d77b7c96543df8c1dc4015c5ba",
+      "bytes": 699
+    },
+    {
+      "path": "opendde-competition/examples/default_opendde/main.py",
+      "sha256": "e06c6552cd8b5cddd7f266951c6d266106eb5f18075693f0dda85a45dded055d",
+      "bytes": 8704
+    },
+    {
+      "path": "opendde-competition/examples/default_opendde/settings.json",
+      "sha256": "8c50f29801f75a38b5dce8c02fb0a8c3c345cb3ef142e1901623470137cf46cf",
+      "bytes": 339
+    },
+    {
+      "path": "opendde-competition/examples/default_opendde/submission.json",
+      "sha256": "15e2f588829408b491d2b775ba207f786bbb69d001397e480dad3bb84dedc286",
+      "bytes": 83
+    },
+    {
+      "path": "opendde-competition/examples/mock_submission/main.py",
+      "sha256": "ce5d1a6d14c4b144b0bcdcf25cab8add51635da7c90198cc88e5d32ba45466c8",
+      "bytes": 1278
+    },
+    {
+      "path": "opendde-competition/pyproject.toml",
+      "sha256": "6eabcec870f6bc847a8dfcfb80abfb9d769fbd28cbd6979f250e6328d924bd4a",
+      "bytes": 1021
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_calibration.py",
+      "sha256": "74309f36999a9bf80813ab8ca465c077a8df1c7f66af66b5cb8b06f03cee2616",
+      "bytes": 3184
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_equivalence.py",
+      "sha256": "d7adcee14a9fbed832ff4dafe40a0d341d1df107355f801b159a03739f39dc1e",
+      "bytes": 18046
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_msa_probe.py",
+      "sha256": "d3713c9e8ab4b465d80b49e80c27325f5f547511d7ffdea956b46fd661f20ab7",
+      "bytes": 7331
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_perturbations.py",
+      "sha256": "48e8926f919b39768badb432bc87afecb5f2d1be5af9bcc67723d47d908b2b0c",
+      "bytes": 8686
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_runtime_audit.py",
+      "sha256": "aefe97bd0fdb1f0e429fa62163357d17be7d3c29e81716a0517fe0894096b5da",
+      "bytes": 6121
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_sample_count.py",
+      "sha256": "76602729b5885fb1695676f4e95cb89a47e0d1240b1017c9a5767e4167d0c110",
+      "bytes": 7521
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_single_calibration.py",
+      "sha256": "43f1625540c00bc13b911c4bc0b84bc82e260907b127461ce11417c639d2c85e",
+      "bytes": 14185
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_single_fidelity.py",
+      "sha256": "225a3cc9c3b2405e179fc37cb070605b0d6d8e8109fe12c4f5f59d32a4d00a14",
+      "bytes": 6452
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_study.py",
+      "sha256": "0d4612c9e78008cd3ff869b33c658242bbfd61fdd2938353c38b835fb566ee13",
+      "bytes": 16311
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_timing_study.py",
+      "sha256": "43f0e4db1c94e8ed485ebbd60b81b135b1defe3958e27fc8ccefb86c4032a150",
+      "bytes": 7311
+    },
+    {
+      "path": "opendde-competition/scripts/analyze_warmup.py",
+      "sha256": "e43eb1bc5959700b7aa71027f5e6287438394c069dee654815979cf370f26a81",
+      "bytes": 5855
+    },
+    {
+      "path": "opendde-competition/scripts/archive_study.py",
+      "sha256": "bcf61a2608ea4d71de6122fa91b92224b8d269831326f73de303d14ddba17404",
+      "bytes": 7927
+    },
+    {
+      "path": "opendde-competition/scripts/attach_pool_alignments.py",
+      "sha256": "0d2f5f6d0e712bed1e6a3f67d73be12b043c2ca291cbd299711aa359e1fda451",
+      "bytes": 3740
+    },
+    {
+      "path": "opendde-competition/scripts/audit_single_pool.py",
+      "sha256": "23d4bfe36fb48e0c93f1a82788f4acdab1142db5269f67c32fb4a379f295c271",
+      "bytes": 7049
+    },
+    {
+      "path": "opendde-competition/scripts/aws_validation.py",
+      "sha256": "5f12283d74e8977b35f9766421ba11f9c0ac4ca75de0006388d40f9c4b8ec165",
+      "bytes": 19411
+    },
+    {
+      "path": "opendde-competition/scripts/bootstrap_worker.sh",
+      "sha256": "90d4eb98fef4e7c9b1730b1478fa60dc14fe3f3fbf3585363d62a91fba18dd89",
+      "bytes": 1901
+    },
+    {
+      "path": "opendde-competition/scripts/build_real_panel.py",
+      "sha256": "d6f073e4a8d140a104a5c5f1626f583c764e9468a5a5ca50d67576b01730988d",
+      "bytes": 5840
+    },
+    {
+      "path": "opendde-competition/scripts/calibrate_worker.sh",
+      "sha256": "7781a32014acf44b5c6e8199a4b4a1f9f16c19aade98f7855062579524bf63fb",
+      "bytes": 220
+    },
+    {
+      "path": "opendde-competition/scripts/check_bootstrap.py",
+      "sha256": "f0589d54b26f89fece80e09f2b8efc25a722889c2f81d41a060786573d529f79",
+      "bytes": 3754
+    },
+    {
+      "path": "opendde-competition/scripts/check_model_envelope.py",
+      "sha256": "cf681903abbbea715e4e030e4c4ca7ef0d56d316b90d6cb07fda68df7fbcf116",
+      "bytes": 5294
+    },
+    {
+      "path": "opendde-competition/scripts/collect_single_calibration.py",
+      "sha256": "998de91b5fc0cd6ab00038a40cfffff2492a2fdad4c0172057daa62cfa665749",
+      "bytes": 10359
+    },
+    {
+      "path": "opendde-competition/scripts/confirm_single.py",
+      "sha256": "43e65119e3a896da5367f83ebf44dc862e3651e7f9e9b2d843e4e22ca470691c",
+      "bytes": 6571
+    },
+    {
+      "path": "opendde-competition/scripts/diagnose_contact_acceptance.py",
+      "sha256": "0c2355a3974941af59c6966f35ce43a9bfc3c11e4e7edeca4db9a23fc50df290",
+      "bytes": 12520
+    },
+    {
+      "path": "opendde-competition/scripts/diagnose_native_acceptance.py",
+      "sha256": "e044843a660e16f03e3725bf812491ad7efec409e264e569d26ab73f64cac73b",
+      "bytes": 10211
+    },
+    {
+      "path": "opendde-competition/scripts/diagnose_single_validation.py",
+      "sha256": "f14c3ead92c11bb228344d902419c31d61b16af363db28e5adc95228e84351c9",
+      "bytes": 7455
+    },
+    {
+      "path": "opendde-competition/scripts/export_evidence.sh",
+      "sha256": "33a4d3fe920fe694ca1c1c02a153305568c754781880e512b2dc65a61b271337",
+      "bytes": 3215
+    },
+    {
+      "path": "opendde-competition/scripts/export_study_structures.py",
+      "sha256": "8c195b1e3ca7ee1837e6f6d403df41dff93893546bb431064a488dc513ec0264",
+      "bytes": 6167
+    },
+    {
+      "path": "opendde-competition/scripts/extract_study_native.py",
+      "sha256": "2346dcc681a2154efb7784b5c0fb2d129cc2c02f731568104ff9ce068662d37e",
+      "bytes": 4511
+    },
+    {
+      "path": "opendde-competition/scripts/fetch_pool_alignments.py",
+      "sha256": "d490f56182aea43f9d85e3b41cf5e8737c60a194f052e1c28c36039919aa0851",
+      "bytes": 7805
+    },
+    {
+      "path": "opendde-competition/scripts/fetch_source_structures.py",
+      "sha256": "d2b2e83e35f52f989978d4d30d6f72026b21bcabf58cf35d3063e8d93a2424b3",
+      "bytes": 6964
+    },
+    {
+      "path": "opendde-competition/scripts/gpu_isolation_worker.sh",
+      "sha256": "ca4b09b4905096ffe6abac0c3cdeedf83519c200a484c6147493083429ed2a44",
+      "bytes": 215
+    },
+    {
+      "path": "opendde-competition/scripts/gpu_workspace.py",
+      "sha256": "1f4f05496ff79fd256387ba2a25224201c51e6c4159f6b8f1931dd86be021bea",
+      "bytes": 11867
+    },
+    {
+      "path": "opendde-competition/scripts/measure_warmup.py",
+      "sha256": "979e4838451764ce74cacf0297ac6ffa5c80bda30ea7cf8a9e13b4055b9afa3c",
+      "bytes": 10723
+    },
+    {
+      "path": "opendde-competition/scripts/package_reference.py",
+      "sha256": "71f5cb837e25fb84d65f7ff0ffa5a38e14fd263344893bac28eefb97c4435e09",
+      "bytes": 1557
+    },
+    {
+      "path": "opendde-competition/scripts/panel_similarity.py",
+      "sha256": "8da7c364bf029fe4bf2ae74b3d4750716b01e83b154e5264c5200852f8fce531",
+      "bytes": 6266
+    },
+    {
+      "path": "opendde-competition/scripts/plot_calibration_tradeoff.py",
+      "sha256": "ba756a693eb83d1ca5edd437889ef6024424f0c5683297ee86b7ac0c8b35577e",
+      "bytes": 7776
+    },
+    {
+      "path": "opendde-competition/scripts/plot_contact_diagnostic.py",
+      "sha256": "87a0a374ec41b4e818f9e4f47fd75f7437a9c898794a9bdf967b91969085c5e6",
+      "bytes": 3140
+    },
+    {
+      "path": "opendde-competition/scripts/plot_paired_variance.py",
+      "sha256": "465828b18883616e55c4a1a26c420698558d7cb9eb5a7438eaef84bf3f1791a8",
+      "bytes": 7791
+    },
+    {
+      "path": "opendde-competition/scripts/plot_single_validation.py",
+      "sha256": "de8b92e3dd07f36af7d6e65f93bfc5f191e7011da975c8a54ebcc95ca0437a5c",
+      "bytes": 9016
+    },
+    {
+      "path": "opendde-competition/scripts/plot_staging.py",
+      "sha256": "2a3b90bc04fbbe2f3a27d4ed041fbc17543fdf8784433a5b1be0f32ca0dfd3c6",
+      "bytes": 4866
+    },
+    {
+      "path": "opendde-competition/scripts/plot_validation.py",
+      "sha256": "9786646fb5f66e437e21e858ae1464f271d78c6c7957c5ae1fd2a636b723f0d5",
+      "bytes": 11360
+    },
+    {
+      "path": "opendde-competition/scripts/plot_variance.py",
+      "sha256": "a09a15ae3a95bba85af3b827102cf3b8759917d0e5a4a6b8420bb051e2f4d544",
+      "bytes": 9223
+    },
+    {
+      "path": "opendde-competition/scripts/prepare_and_calibrate.sh",
+      "sha256": "631383f51417b724ecd5aa7fee1a7149e8b5eede1bcaefd62c3942309a6c602e",
+      "bytes": 199
+    },
+    {
+      "path": "opendde-competition/scripts/prepare_panel.sh",
+      "sha256": "8a258970fefdd50e4fe6520458f0c49b1098b870b412591bfc6e997b4ea56cef",
+      "bytes": 439
+    },
+    {
+      "path": "opendde-competition/scripts/prepare_study_panel.py",
+      "sha256": "c944a9048a0f3933864cfed689859cf649b329c43557dbdf713976ede237e514",
+      "bytes": 10649
+    },
+    {
+      "path": "opendde-competition/scripts/prepare_variance_study.py",
+      "sha256": "9e66d6eaafe20f76e43d1b58d78480e9c67faac0c7eeac5d5a0f16a7e86786ec",
+      "bytes": 5852
+    },
+    {
+      "path": "opendde-competition/scripts/probe_msa.py",
+      "sha256": "e2c3885e9a44af132b5d0092efec8cc9083d6dd93f7311fa59b86792d21627f7",
+      "bytes": 8271
+    },
+    {
+      "path": "opendde-competition/scripts/probe_sample_count.py",
+      "sha256": "5d7444c56cdb79ccd3ec2c98e0ec288a9c4b71a5a15a8d1e19a76eb04b4b1e7c",
+      "bytes": 4739
+    },
+    {
+      "path": "opendde-competition/scripts/probe_valid_ranking.py",
+      "sha256": "8facb765d0028226acb06a4fdd15740b71c5c44e58bbfcf35a22b9f6fcaa1187",
+      "bytes": 5656
+    },
+    {
+      "path": "opendde-competition/scripts/probe_worker_network.py",
+      "sha256": "770100e31b85f7ee26603e5620e34a18535ef51f531016ec9f4f5b1798fe0842",
+      "bytes": 1504
+    },
+    {
+      "path": "opendde-competition/scripts/profile_msa_sources.py",
+      "sha256": "d64dddcb560b3bc9e4f9aea1c38e45753404e640e2f3fc9a6ae2ec45b2cd41db",
+      "bytes": 4053
+    },
+    {
+      "path": "opendde-competition/scripts/profile_plinder.py",
+      "sha256": "67cbac39dd11cd6444fca00c35d0f1282bcf421e91bdc7fabe3a9a58788284d1",
+      "bytes": 7277
+    },
+    {
+      "path": "opendde-competition/scripts/real_e2e_worker.sh",
+      "sha256": "160d2703b8fee583f37e1e5fd3f22bb46ca38fcbe6299fe66e6a2b54279accef",
+      "bytes": 205
+    },
+    {
+      "path": "opendde-competition/scripts/rehearsal_confirmation.py",
+      "sha256": "e22567fde7b7e6bf0d59c262e08b2761e6001f74424c8d3f6810fa6ec6633fa2",
+      "bytes": 11885
+    },
+    {
+      "path": "opendde-competition/scripts/resample_single_draws.py",
+      "sha256": "8e2285cea44075a1a811ad351e1e35fbfd94ae5847e70f80b606b8548a76fa16",
+      "bytes": 4506
+    },
+    {
+      "path": "opendde-competition/scripts/research_archive.py",
+      "sha256": "5a55b05aad7a9811ea0647fe7e439b06fe3bd5f483b9d2478d0357814f80b166",
+      "bytes": 9235
+    },
+    {
+      "path": "opendde-competition/scripts/run_ec2_gpu_isolation.py",
+      "sha256": "f4c4d498fb0345962d5db7ccd4a201116956848ba4a1a2b902a6b7c9e0d96bcb",
+      "bytes": 6782
+    },
+    {
+      "path": "opendde-competition/scripts/run_gpu_isolation.py",
+      "sha256": "a89a11a3ca40cc8d97a76d2e1e14e80c71614e2ce74dcf0e22c2922d4a281cb5",
+      "bytes": 6125
+    },
+    {
+      "path": "opendde-competition/scripts/run_mock_e2e.py",
+      "sha256": "850515250b1bdd3bb598fb710aa2d41d438808023e955f7a44911d8d7ea23e9d",
+      "bytes": 5544
+    },
+    {
+      "path": "opendde-competition/scripts/run_real_calibration.py",
+      "sha256": "7a113ed1831ad0ab5538f509e48378a13d3b2b83ecd9095d3592ae7328b818fe",
+      "bytes": 4865
+    },
+    {
+      "path": "opendde-competition/scripts/run_real_e2e.py",
+      "sha256": "a144b27f90a2789dc29eb7f6d2abee44d6b3b2518fa79778cc8478c4b94bcc1a",
+      "bytes": 3623
+    },
+    {
+      "path": "opendde-competition/scripts/run_study.py",
+      "sha256": "b684663db9cd73e81cdd8e175fcec665f17547d3203a3deaa12b0e4936ea9e7f",
+      "bytes": 8803
+    },
+    {
+      "path": "opendde-competition/scripts/seal_worker_image.py",
+      "sha256": "4e660faa79a364abbefb9815f9857b7db7b8e7ca5aeb9c9a0b4fd31e8ce25cee",
+      "bytes": 3069
+    },
+    {
+      "path": "opendde-competition/scripts/select_equivalence.py",
+      "sha256": "27b0eb2d7f804bed53e4757db2e3ac7a03dcbcf4cfbe99560c8de617520aec2b",
+      "bytes": 9968
+    },
+    {
+      "path": "opendde-competition/scripts/select_independent_panel.py",
+      "sha256": "5ca5b35c0cc2fc8c7388e2b2e69d09b4ec537ad8a5d77b89701d7ee9ea5ac7da",
+      "bytes": 6003
+    },
+    {
+      "path": "opendde-competition/scripts/select_single_validation.py",
+      "sha256": "cb9f8c74fa9f93bd132e1e5dd690dc85cd32b0aed8e7a644778bc74f571b3385",
+      "bytes": 4310
+    },
+    {
+      "path": "opendde-competition/scripts/select_study_panel.py",
+      "sha256": "bcc89c5958f6f43e0950e7e0b8c293aedd48056726014dcd07b8a6164321ce86",
+      "bytes": 1349
+    },
+    {
+      "path": "opendde-competition/scripts/staging_backup.py",
+      "sha256": "f37b76ce5a75a2e6ed40eb4d503633510312ea17830e5d55889fbdd3ac82e889",
+      "bytes": 6865
+    },
+    {
+      "path": "opendde-competition/scripts/staging_e2e.py",
+      "sha256": "7aec79ae8c693e13db45d022a5e8b2ab30efcfed11dad6b32c6fd0a8efe5bcc5",
+      "bytes": 41830
+    },
+    {
+      "path": "opendde-competition/scripts/study_inference.py",
+      "sha256": "66c117664548751fbf6ccce4dfcc2c8e53e9f00ebc6bc2c91036225e1d2649e1",
+      "bytes": 7941
+    },
+    {
+      "path": "opendde-competition/scripts/summarize_paired_variance.py",
+      "sha256": "234b1292f37000b4a5c682ec1c669da73a745737d97564d82ae2035ce17190d9",
+      "bytes": 6081
+    },
+    {
+      "path": "opendde-competition/scripts/summarize_perturbations.py",
+      "sha256": "1bd953db1fe1f230b9c6101a0e2e6d8f2213f2f9eaa4959c1e4f5f305da376f4",
+      "bytes": 4627
+    },
+    {
+      "path": "opendde-competition/scripts/summarize_study.py",
+      "sha256": "0259fa9bee4265f701b77a1e8491b7428a9f70f56adc4f8af9844e23030de12c",
+      "bytes": 4960
+    },
+    {
+      "path": "opendde-competition/scripts/summarize_valid_ranking.py",
+      "sha256": "df5f6f0d4f2f78fd39350a01d6501ba7f582036b11f4339bc1fd833d64705c48",
+      "bytes": 7780
+    },
+    {
+      "path": "opendde-competition/scripts/summarize_variance.py",
+      "sha256": "82b3560cc8d240c4d133128edc4be75f97a65f50be472e13b07a2893f260bba2",
+      "bytes": 5490
+    },
+    {
+      "path": "opendde-competition/scripts/test_worker.sh",
+      "sha256": "8b3c6a45511d604dca3dbc289aa420030562dba03c30e3336f203220ab6c7f5a",
+      "bytes": 503
+    },
+    {
+      "path": "opendde-competition/scripts/timing_study.py",
+      "sha256": "46b4fa7adab0cd7172658eb3c4b8cb05a2aa3cfa569a3f4aa494fe83a8325128",
+      "bytes": 6903
+    },
+    {
+      "path": "opendde-competition/scripts/upload_research_archive.py",
+      "sha256": "08e3df714b3021255cf5c001d9c30e706c4097bedb09e0063519ad8bda2d5f9d",
+      "bytes": 2016
+    },
+    {
+      "path": "opendde-competition/scripts/validate_equivalence.py",
+      "sha256": "fe14c6cee181f68248b5cb35f413fcff0e0ca7b873249cc103b3e92dbdbb75b5",
+      "bytes": 15268
+    },
+    {
+      "path": "opendde-competition/scripts/validate_single.py",
+      "sha256": "c86b34e6b2f2a77fab79bb2bed97ba2a6ab56c066272947e563ebe374d200706",
+      "bytes": 20326
+    },
+    {
+      "path": "opendde-competition/scripts/validate_worker.sh",
+      "sha256": "f2f090ccc5fdf6658350c4f410327a6fce79e879df7ed598b56588f35151b478",
+      "bytes": 774
+    },
+    {
+      "path": "opendde-competition/scripts/validation_runs.py",
+      "sha256": "6aa58e8bb3f1d0a702aff207ec87b58bf8f2f4c2fe331769346d70c05a06e116",
+      "bytes": 12706
+    },
+    {
+      "path": "opendde-competition/scripts/verify_experimental_implementation.py",
+      "sha256": "2f29599cdd2edadb04255fa294ec39300684e3b0bbd79ab1dcfd6a8d43e36e28",
+      "bytes": 3170
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/__init__.py",
+      "sha256": "a24a7b2d8aa683707ebce955e61b80a241a0de5b59be1322363c5a1c2515fd93",
+      "bytes": 54
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/api.py",
+      "sha256": "f6c043df0d18f0854c6c5ed72213559c532fbeb2923b83c1669122e4fc02b35f",
+      "bytes": 7458
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/artifacts.py",
+      "sha256": "864424151005edd5f86fd6277d7bb1942600a6e1108c44a4dbd0d4ec1f9d6a68",
+      "bytes": 8712
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/calibration.py",
+      "sha256": "38e8f1f19be4e0345f952adc4113a301529ce5ce5b4f2ef5779f786812579e18",
+      "bytes": 3144
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/challenge.py",
+      "sha256": "8185f4eddd4450a0180542476149a642c64e3c0ec2660f0a242300b233020997",
+      "bytes": 9576
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/chemistry.py",
+      "sha256": "f000f58446755d0595c19252d67f8526fa5a41de332fe816037fd8ea3c8a1d6f",
+      "bytes": 2369
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/cli.py",
+      "sha256": "02b28944d75c09ae2e3f9860f5959c87edb3e00ff2d1669fcc01e8d2d88071b0",
+      "bytes": 6690
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/codec.py",
+      "sha256": "204397af33e073d812da1749880c2f8196fb64655787b82984b8de82e2b303d2",
+      "bytes": 1557
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/ec2_instances.py",
+      "sha256": "0b3d2ad29038a9398ddb4d6ed2b1625dc91023bc9aa718aac3eb131d2c6616cc",
+      "bytes": 18230
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/ec2_runner.py",
+      "sha256": "09c38106b36c168acb9134fb4dcd72ed091d526bc33da2cd86b00dc0dc449a46",
+      "bytes": 11735
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/engine.py",
+      "sha256": "86ba90924b2d772f2874b72f63dc15f95be1a6fd8c68f3f9938de2dcd918b018",
+      "bytes": 10286
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/equivalence.py",
+      "sha256": "ccf72997d6505aadd997b402ff213f284bd9bc2e0c1b6c5e2009123be1147f27",
+      "bytes": 18463
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/experimental.py",
+      "sha256": "7ecb2ac1006955babe74c3e2b2b7952b89541cdb82b9e3304b2d4f76deca4198",
+      "bytes": 6632
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/fidelity.py",
+      "sha256": "8f692f9fde0fa1efda153b20ea77d3442821cf7f322c84b0f72e82e178699c2b",
+      "bytes": 11178
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/pool.py",
+      "sha256": "39dd529a8504e671d3f689370d43bf929d7dd860371099c36125592f54787f71",
+      "bytes": 5110
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/remote.py",
+      "sha256": "20e4883d81fd942a066510f10c95388a8a2cd3ff6d4b18b5bab3f00788f19bf3",
+      "bytes": 3231
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/runner.py",
+      "sha256": "c1a57e4c90d8089de839ea5ea88986b83a6675d482a3aaaa05c13dfbf4d7be7b",
+      "bytes": 16467
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/single.py",
+      "sha256": "869fade090c97c51b4338cbff892f18d8dfc7ea2c7575e70e0ed5a2d15e3fc6b",
+      "bytes": 15364
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/single_worker.py",
+      "sha256": "fce738682f97afd0041c9dfcdb11c2c14788a2ef318a50652dca7830e26215b5",
+      "bytes": 8410
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/store.py",
+      "sha256": "f81fc1c98ab6a1b9df9664ad8cad72f19820796588829b6c51ba8bfc716fd2a8",
+      "bytes": 8263
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/unpack.py",
+      "sha256": "29358f4bc8d8f5edd441d22988a5b416adde7d23faf04649d7545b2fddef70d3",
+      "bytes": 1045
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/worker.py",
+      "sha256": "363b3a0cb954b1a662d289f4cf1f158f257a35b0e738b8ad2ff3cc013f0c611c",
+      "bytes": 33398
+    },
+    {
+      "path": "opendde-competition/src/opendde_competition/worker_cli.py",
+      "sha256": "4afb6e4a0a3a6269a48b4946502435e9f083d7bf18b521bd582145539e8f39e8",
+      "bytes": 4305
+    },
+    {
+      "path": "opendde-competition/tests/conftest.py",
+      "sha256": "3fb2996361361f7baf48befc4a390a9aa298546d965c3d415a3a617b4de6cae9",
+      "bytes": 2252
+    },
+    {
+      "path": "opendde-competition/tests/fixtures/protocol.py",
+      "sha256": "d77ff5a6f5f5569a93f5d077629566f8e799a84320b1b7b5d9fd43ff77f06081",
+      "bytes": 841
+    },
+    {
+      "path": "opendde-competition/tests/test_api_client.py",
+      "sha256": "0c62c05dea79e27a9ca2c07d2f1a077d74fef8678732d87e2031cdaa02428178",
+      "bytes": 4953
+    },
+    {
+      "path": "opendde-competition/tests/test_artifacts.py",
+      "sha256": "23450a21c47b6e07a4b74055e3eed0ae63268c91497c28c63c699fb03a8ece44",
+      "bytes": 5399
+    },
+    {
+      "path": "opendde-competition/tests/test_calibration.py",
+      "sha256": "2a640d38ba7ecb0bbcea6943e478b41d06b0c1c1ff0efbbb74538a65e09563a9",
+      "bytes": 1262
+    },
+    {
+      "path": "opendde-competition/tests/test_calibration_report.py",
+      "sha256": "3a621b07d48fe968e2a4b053d9294e07c7b346da3c1ab599b3f4e6f7b0eae6f4",
+      "bytes": 1080
+    },
+    {
+      "path": "opendde-competition/tests/test_chemistry.py",
+      "sha256": "132eba3d5cad044bd799ffe4ee63390cf1697be2979396b5f9dcf1bf20d1f85b",
+      "bytes": 1854
+    },
+    {
+      "path": "opendde-competition/tests/test_docker.py",
+      "sha256": "f43de845b224a04f2c44458773c6d96ecdf8cb1d4c49cb9bcb23977f178e0ffa",
+      "bytes": 4676
+    },
+    {
+      "path": "opendde-competition/tests/test_ec2_instances.py",
+      "sha256": "2dd6c8fb88516ace191b35035e9692756bbda5a7d0726ddf806864186770538e",
+      "bytes": 11501
+    },
+    {
+      "path": "opendde-competition/tests/test_ec2_reaper.py",
+      "sha256": "c6c07debf0ecf82c1dd0023cbe628bece09977807fa81714fa88435bc10741b5",
+      "bytes": 1628
+    },
+    {
+      "path": "opendde-competition/tests/test_ec2_runner.py",
+      "sha256": "2548a5276bae456e0a3c75681fd80aea2eba7ab4c36006400b8537c714a39dcb",
+      "bytes": 4331
+    },
+    {
+      "path": "opendde-competition/tests/test_engine.py",
+      "sha256": "5a2f4f42eaa4611cd826844e0460a86ec8f71e9c221167b9bda64838b4f2c6ed",
+      "bytes": 7828
+    },
+    {
+      "path": "opendde-competition/tests/test_equivalence.py",
+      "sha256": "f593ad54582d61a3c1ed9303de5d4ffe1f537e6c57ecfac905d6aea691671f66",
+      "bytes": 19934
+    },
+    {
+      "path": "opendde-competition/tests/test_experimental_pool.py",
+      "sha256": "4cc881b575d5d2f8115c3b076494ca260f636496fd4703beaed843cb778cfb65",
+      "bytes": 1960
+    },
+    {
+      "path": "opendde-competition/tests/test_fidelity.py",
+      "sha256": "547dcc1409fe6383c42db9e4fffa74d148df9f0c358fc93ab395d4e607d4152b",
+      "bytes": 8436
+    },
+    {
+      "path": "opendde-competition/tests/test_inbox.py",
+      "sha256": "127a71880305b8e8363990894f9aba612453bf4e4660e2fcb3ba0a00614dbdfe",
+      "bytes": 1464
+    },
+    {
+      "path": "opendde-competition/tests/test_interface_acceptance.py",
+      "sha256": "7d0ab50c0a82ddcf8b6b75e7e852b84319190e24dbe33df79bb386b7664dd902",
+      "bytes": 8262
+    },
+    {
+      "path": "opendde-competition/tests/test_native_diagnostic.py",
+      "sha256": "bd44723203bb07431604cd9a733c301a8e5a268729b321aaaeb99dfc57598abd",
+      "bytes": 4879
+    },
+    {
+      "path": "opendde-competition/tests/test_output_arrays.py",
+      "sha256": "7db5fa3be526e7da337b14f229d2a7e0723734e1739e496849fed65f672e71a0",
+      "bytes": 4055
+    },
+    {
+      "path": "opendde-competition/tests/test_paired_variance.py",
+      "sha256": "e73de3715f3dab08c9b83949e4707e964c46c48aefc2be0188c8289456a506a0",
+      "bytes": 963
+    },
+    {
+      "path": "opendde-competition/tests/test_panel_similarity.py",
+      "sha256": "6752589e1d60620d5475323357470c8cbb35fd703ba8274ed74cdfa03c0df96a",
+      "bytes": 2608
+    },
+    {
+      "path": "opendde-competition/tests/test_perturbation_analysis.py",
+      "sha256": "ac643b86ce4f2143c8a037ff44e0b0f51fbddfd6dd2a3503853e8239a36991a4",
+      "bytes": 4798
+    },
+    {
+      "path": "opendde-competition/tests/test_pool_alignments.py",
+      "sha256": "5c149e7d71781d233045bc9a7dfba0506edf636703b904ada43deaefe72ccd0a",
+      "bytes": 825
+    },
+    {
+      "path": "opendde-competition/tests/test_reference_selection.py",
+      "sha256": "7cda4b47b45520f141590873887a03623d17261b53480469caeaaa29c28ec323",
+      "bytes": 3359
+    },
+    {
+      "path": "opendde-competition/tests/test_rehearsal_confirmation.py",
+      "sha256": "f9b44e43f6d1dc5a75210d2e1c704ff307a9bba7a4c6a4f458b468a10eae8653",
+      "bytes": 10850
+    },
+    {
+      "path": "opendde-competition/tests/test_remote.py",
+      "sha256": "4ef6f921e8caa8d515a96aeb3b526d745c0405af93636e2a8b593dbc28b7adae",
+      "bytes": 1620
+    },
+    {
+      "path": "opendde-competition/tests/test_research_archive.py",
+      "sha256": "48e57bcbe97c7715a4e2ccfa6d66265083fe1f119ea17d6e4e30809a883bff6e",
+      "bytes": 1314
+    },
+    {
+      "path": "opendde-competition/tests/test_runner.py",
+      "sha256": "dcf99c52f582e3ef8c02d7b3eb77046d5dd3a5b8d55818b4c5a949c7a154fe35",
+      "bytes": 4825
+    },
+    {
+      "path": "opendde-competition/tests/test_saved_runs.py",
+      "sha256": "ed5a7eb16274bfa4327270ce3239f454800f38b87fefd5b90898123f32f87efe",
+      "bytes": 2242
+    },
+    {
+      "path": "opendde-competition/tests/test_select_equivalence.py",
+      "sha256": "f616ba0612b3279305160370fa6b1ae1d2ae9a1f4929fd1c2ba843ad07e85708",
+      "bytes": 3964
+    },
+    {
+      "path": "opendde-competition/tests/test_single.py",
+      "sha256": "e4e9751ec80be99a959bfdc9742bfd194808a52ec15229205931862a7c0de763",
+      "bytes": 9953
+    },
+    {
+      "path": "opendde-competition/tests/test_single_confirmation.py",
+      "sha256": "b653c367bd7114c3f63ef4c2464a524e2fb2e90d7d327e6ad4e9af669165cb1b",
+      "bytes": 8602
+    },
+    {
+      "path": "opendde-competition/tests/test_single_validation.py",
+      "sha256": "d785f8ede1ec12413c342fb5bcb8c0959149e9d3a6d85699377c2d381141f370",
+      "bytes": 7737
+    },
+    {
+      "path": "opendde-competition/tests/test_store.py",
+      "sha256": "720aa0cf6c463d5e566189a489dbceb58e9d2eaacc3f6dd607aa0b3959e14ee7",
+      "bytes": 2322
+    },
+    {
+      "path": "opendde-competition/tests/test_study_analysis.py",
+      "sha256": "eb3b5e6931a70b22206e118777b2cd9b0e1dbad3507f3639061730664e561416",
+      "bytes": 8424
+    },
+    {
+      "path": "opendde-competition/tests/test_study_archive.py",
+      "sha256": "0f7793e8aaf1bd4b9a3779442bbb58c9e048a6dc3eaf3c50d9bf6a90ad218460",
+      "bytes": 4962
+    },
+    {
+      "path": "opendde-competition/tests/test_validation_plan.py",
+      "sha256": "039f92ba7f5f0856a30d12a3c91d3acd5ba373a74a21da072d5d1916e9f4eebd",
+      "bytes": 8661
+    },
+    {
+      "path": "opendde-competition/tests/test_validation_runs.py",
+      "sha256": "3bd3ff43dffc130bef355e41514b298801ab15ff3eb01716b38b8ec9c4e3e169",
+      "bytes": 5318
+    },
+    {
+      "path": "opendde-competition/tests/test_worker_image.py",
+      "sha256": "38dd50fb31d47d6df3c7b8841d5f3d4b287f8c0ba57ae0925df589ba3df28443",
+      "bytes": 1854
+    },
+    {
+      "path": "opendde-competition/uv.lock",
+      "sha256": "c3443e25a9d0bd6eab28f3c183926c50db01feef916d77bab6213ce08f7b7cdd",
+      "bytes": 197191
+    },
+    {
+      "path": "submission-api/.dockerignore",
+      "sha256": "55ed837ded8a726025d3f7b2ad0741056b27159b38c6a6f8682e6df754fce343",
+      "bytes": 72
+    },
+    {
+      "path": "submission-api/.env.example",
+      "sha256": "2f6ff4b88366feee0239c8d1cfc7efcc34a4f372ed890d36276ace144e9aad27",
+      "bytes": 1213
+    },
+    {
+      "path": "submission-api/.gitignore",
+      "sha256": "926d992345eff28ade4aa605882c2a83cd15078f79f68dd9985d15341d1ed78a",
+      "bytes": 215
+    },
+    {
+      "path": "submission-api/COMPETITIONS.md",
+      "sha256": "a425bfd01f48954ea4f0f477958bafad24b93f6e874b04141e9d785848945a73",
+      "bytes": 4030
+    },
+    {
+      "path": "submission-api/Dockerfile",
+      "sha256": "0d7c5621457961664393d5471c2af5e9e46017509c913aa73f74b886ecae7637",
+      "bytes": 286
+    },
+    {
+      "path": "submission-api/README.md",
+      "sha256": "4b1dd1ec2ce1fa4fc43ec8cda87f5c21aa5c5f420aa9872f54e46d6c096f4c33",
+      "bytes": 2454
+    },
+    {
+      "path": "submission-api/api.py",
+      "sha256": "8f6d3b06cf64cd8302bae3ad9c5a6b065ead479c18e30eb1d3431237208c49f1",
+      "bytes": 38406
+    },
+    {
+      "path": "submission-api/competitions.py",
+      "sha256": "925f62cf6a07248e8eca6a617691625c63d72ba0cfa4af76d2ef21ce79e90a04",
+      "bytes": 5360
+    },
+    {
+      "path": "submission-api/config.py",
+      "sha256": "815a7ccbb460438f0a36a270b087d2c719cd306ef3bb28e859a46a5e36b301d5",
+      "bytes": 1387
+    },
+    {
+      "path": "submission-api/delivery.py",
+      "sha256": "43d68fac04699d0667a605258066b5a5513118faee9f358629e2b2c5f068adc7",
+      "bytes": 4477
+    },
+    {
+      "path": "submission-api/docker-compose.yml",
+      "sha256": "2fce8ceda10677f26e8af797e4ca5a1cdfc3a1c867ebb8a3e3d46ca320a033f2",
+      "bytes": 699
+    },
+    {
+      "path": "submission-api/epoch.py",
+      "sha256": "14b4b585ee70ef7d99bec3257d987970656cdf54346ff56f51c276f76f6a1f00",
+      "bytes": 1382
+    },
+    {
+      "path": "submission-api/object_store.py",
+      "sha256": "e68a7173803680ac00cdabf595acefc6a306cad49cf0d00d0ed20d5d02b711d0",
+      "bytes": 1867
+    },
+    {
+      "path": "submission-api/opendde-delivery.service",
+      "sha256": "ddd3afe9879f228008b3771dc7920f3ef888bc07827c9167a17787bb849206a2",
+      "bytes": 540
+    },
+    {
+      "path": "submission-api/requirements.txt",
+      "sha256": "a6921ace3660a18dee6a3e846fc50dbe1a1e36e70a27fcd141da236f43b21958",
+      "bytes": 158
+    },
+    {
+      "path": "submission-api/smoke_test.py",
+      "sha256": "06e67ac897cb2864cc54703c0126a99f8b604301f4a4a29ba9fe3775801de955",
+      "bytes": 2836
+    },
+    {
+      "path": "submission-api/storage.py",
+      "sha256": "eb2f0421d1a1efd0e07b982f2d85702e27e57c92bc8ab08a04cd8a0b7bf19577",
+      "bytes": 20148
+    },
+    {
+      "path": "submission-api/test_competitions.py",
+      "sha256": "60f75a598a6cf75cf1be8d41dd46ffe77e66aba99a92cab80ce47c8246774256",
+      "bytes": 10300
+    },
+    {
+      "path": "submission-api/test_credit.py",
+      "sha256": "42d93a049e1879ca4b639f319668b52d38b8a824a8e7db9e20d2b374b0036823",
+      "bytes": 20171
+    },
+    {
+      "path": "submission-api/test_upload_limits.py",
+      "sha256": "90c00cad681aea2867649d348b9e0702a93ad1f57acd187927e05134c9602d3d",
+      "bytes": 2349
+    },
+    {
+      "path": "submission-api/verifier.py",
+      "sha256": "f5ea067df16c8ab799f468d9ce6dc801f2b92205045fe8aab9a547dd51522d1c",
+      "bytes": 8592
+    },
+    {
+      "path": "submission-api/watcher.py",
+      "sha256": "6676acfff79364a784b9543e9b8dc1ac7b6a944268fde923a418daf777203f6f",
+      "bytes": 6295
+    }
+  ],
+  "changed_from_v47": [
+    "opendde-competition-api/README.md",
+    "opendde-competition-api/src/opendde_competition_api/models.py",
+    "opendde-competition-api/tests/test_models.py",
+    "opendde-competition/README.md",
+    "opendde-competition/benchmarks/launch-20261208/confirmation-interface/report.json",
+    "opendde-competition/benchmarks/launch-20261208/validation-experimental/results/report.json.gz",
+    "opendde-competition/benchmarks/launch-20261208/validation-next/results/report.json",
+    "opendde-competition/benchmarks/launch-20261208/validation/results/report.json",
+    "opendde-competition/scripts/analyze_timing_study.py",
+    "opendde-competition/scripts/archive_study.py",
+    "opendde-competition/scripts/audit_single_pool.py",
+    "opendde-competition/scripts/aws_validation.py",
+    "opendde-competition/scripts/plot_validation.py",
+    "opendde-competition/scripts/rehearsal_confirmation.py",
+    "opendde-competition/scripts/run_ec2_gpu_isolation.py",
+    "opendde-competition/scripts/seal_worker_image.py",
+    "opendde-competition/scripts/staging_e2e.py",
+    "opendde-competition/scripts/validate_single.py",
+    "opendde-competition/src/opendde_competition/single.py",
+    "opendde-competition/tests/test_rehearsal_confirmation.py",
+    "opendde-competition/tests/test_saved_runs.py",
+    "opendde-competition/tests/test_single.py",
+    "opendde-competition/tests/test_single_validation.py"
+  ],
+  "scope": "One combined confirmation. Opt-in consensus mode and API policy validation; shared upload behavior unchanged. Rehearsal batch guard expanded to 24 within unchanged resource bounds; saved-data analysis and tests included.",
+  "built_at": "2026-12-09T11:53:25.803614+00:00",
+  "supplemental_test_fixtures": [
+    "opendde-competition/benchmarks/independent-20261204/selection-plan.json",
+    "opendde-competition/benchmarks/study-20261204/perturbation-analysis.json"
+  ],
+  "superseded_archive_sha256": "badacb332f12d58d78d98a043c696f580ec7a036c5c6e47f6987be5dd96aa3c3",
+  "reason": "The first Linux full-suite run lacked two historical test-data files; all 285 other checks passed. No source changes."
+}

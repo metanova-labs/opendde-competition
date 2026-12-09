@@ -17,6 +17,8 @@ Pin the image by inspected immutable ID and the default archive by content hash.
 
 Register the frozen pool and scoring/runtime contract with the API administrator key. Bind the model, input/output schema, complete worker profile, batch bounds, seed rule, fidelity policy and timing rule to that contract. A passing validation report must correspond to the exact policy. A provisional contract records results without competitive promotion. Activating a production contract remains part of the user's rollout review.
 
+Contract activation preserves the incumbent and advances the competition generation. It does not reset the champion, requeue completed submissions or make an interrupted evaluation compatible with new rules. Stop claims and finish cleanup before an upgrade; rehearse the retained incumbent against the proposed contract in isolation. An incumbent fidelity failure records an inconclusive outcome, not an automatic fallback to default or promotion. Investigate repeated failures before accepting more paid work; this release has no automatic incumbent replacement policy.
+
 Use `public-block-v2` with Blueprint's public Finney endpoint and a fixed future finalized height. No chain signer or publication transaction is needed. Publish admission and outcome receipts at rollout so observers can replay the draw and detect selective cancellation. [Draw registration](dataset-registration.md) explains the versioned dataset and audit boundary.
 
 ## Persistent GPU worker

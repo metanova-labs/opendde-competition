@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-09T08:51:19.935217+00:00",
+  "scope": "Read-only clarification of the manifest sample selected in earlier API restore readbacks; original receipts remain unchanged. All restored objects were independently checksum verified.",
+  "campaigns": [
+    {
+      "campaign": "model-bb7ef721bc7c",
+      "selected_sha256": "d8cf473bbd86bcc38af0444511d9df538a15dd297e6d5af24609e4219ec29d69",
+      "pool_source_sha256": "d8cf473bbd86bcc38af0444511d9df538a15dd297e6d5af24609e4219ec29d69",
+      "selected_is_case_definition": false,
+      "selected_is_provenance": true,
+      "all_objects_independently_restored_and_checksum_verified": true
+    },
+    {
+      "campaign": "model-af87414e8ac7",
+      "selected_sha256": "23de75211094c3a08eb67e20aac1fb9f5b28b08d0947e3f442c3a5be0c13f4af",
+      "pool_source_sha256": "23de75211094c3a08eb67e20aac1fb9f5b28b08d0947e3f442c3a5be0c13f4af",
+      "selected_is_case_definition": false,
+      "selected_is_provenance": true,
+      "all_objects_independently_restored_and_checksum_verified": true
+    }
+  ]
+}

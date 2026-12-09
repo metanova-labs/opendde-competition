@@ -10,4 +10,4 @@ The frozen numerical criteria require at least 50% reference coverage overall an
 
 These are engineering point criteria, not confidence guarantees or proof of biological accuracy. Replays and controls within a complex are dependent. Report individual, per-case and whole-batch behavior, default exclusions, experimental agreement and all failures. The report must bind the exact model, input pool, native references, runtime and scientific source before it can authorize the final real-model upload rehearsal.
 
-Status: prepared, no predictions started. The corrected saved-data replay must finish successfully before collection begins. Final upload-to-result acceptance, preservation and cleanup remain outstanding.
+Status: collection started December 9 at 08:29:11 UTC, after the final saved-data replay completed and every source, package, numerical-environment and freeze check passed. The supervisor deadline is 14:30 UTC. No validation result is available yet. Final upload-to-result acceptance, preservation and cleanup remain outstanding.

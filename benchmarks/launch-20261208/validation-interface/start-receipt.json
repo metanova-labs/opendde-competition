@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-09T08:29:11.319946+00:00",
+  "updated_at": "2026-12-09T08:29:11.320046+00:00",
+  "deadline": "2026-12-09T14:30:00+00:00",
+  "plan_sha256": "6a2bbfe4786ce5bfe77e9663e77ffe4838bf1925fbcef173784d2f00d9ac1c7b",
+  "freeze_commit": "e7dc441eaed3d72eb9c505492adbcb8c6e590ee0",
+  "stages": []
+}

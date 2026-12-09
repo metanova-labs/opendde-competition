@@ -1,0 +1,54 @@
+{
+  "source_archive_sha256": "18644c3baf9c4860649835a8741728799fd8f8df2c5ec5a84970f4aadd64e1da",
+  "production_matches_exploration": true,
+  "all_required_controls_blocked": true,
+  "panels": [
+    {
+      "panel": "v1",
+      "coverage": {
+        "eligible": 34,
+        "original_eligible": 35,
+        "total": 72
+      },
+      "stock": {
+        "original_passed": 65,
+        "passed": 65,
+        "total": 68
+      },
+      "comparisons": 1224,
+      "report_sha256": "e0134e08550df0b31fcf4a2dc419334237d4278b4632b1588daac40f92faa398"
+    },
+    {
+      "panel": "v2",
+      "coverage": {
+        "eligible": 41,
+        "original_eligible": 42,
+        "total": 72
+      },
+      "stock": {
+        "original_passed": 79,
+        "passed": 79,
+        "total": 82
+      },
+      "comparisons": 1476,
+      "report_sha256": "42a1f7fbe0fb1d8b9df94e977acecf9592f1b8cb5be3f1cba3a5c7f94f4f2943"
+    },
+    {
+      "panel": "v3",
+      "coverage": {
+        "eligible": 39,
+        "original_eligible": 40,
+        "total": 72
+      },
+      "stock": {
+        "original_passed": 75,
+        "passed": 76,
+        "total": 78
+      },
+      "comparisons": 1404,
+      "report_sha256": "95d5e04d68c40919a6e13de729a118ce2ab294bbc6049540201aceb18876f30a"
+    }
+  ],
+  "comparisons": 4104,
+  "scope": "Saved-data exploration, not independent numerical validation. All original reports and predictions retained."
+}

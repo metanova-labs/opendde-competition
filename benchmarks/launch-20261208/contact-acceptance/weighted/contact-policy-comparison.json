@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "benchmarks/launch-20261208/contact-acceptance/unweighted/v1.json": "99d7c77c7c262ed4b38c2e071ec3a03042567659aa2464327465dbb9d85d2fdf",
+    "benchmarks/launch-20261208/contact-acceptance/weighted/v1.json": "e0134e08550df0b31fcf4a2dc419334237d4278b4632b1588daac40f92faa398",
+    "benchmarks/launch-20261208/contact-acceptance/unweighted/v2.json": "4e651d5ba7034d921c24288ad757f22b428975645c656322485c3e722d2edd2b",
+    "benchmarks/launch-20261208/contact-acceptance/weighted/v2.json": "42a1f7fbe0fb1d8b9df94e977acecf9592f1b8cb5be3f1cba3a5c7f94f4f2943",
+    "benchmarks/launch-20261208/contact-acceptance/unweighted/v3.json": "fa600a1bfcde1a65343daf84a573b4f8a3919194a3f8ebe000a6e1c2d46a132a",
+    "benchmarks/launch-20261208/contact-acceptance/weighted/v3.json": "95d5e04d68c40919a6e13de729a118ce2ab294bbc6049540201aceb18876f30a"
+  },
+  "plot_source_sha256": "5c9d0323c16095836c0a0939f2a0416ab7a8c260a5801f3f7428298183ac4913",
+  "rows": [
+    {
+      "panel": "v1",
+      "total_cases": 72,
+      "eligible_before": 35,
+      "eligible_after": 34,
+      "paired_outputs": 68,
+      "stock_before": 65,
+      "stock_after": 65,
+      "erasure_before": 0,
+      "erasure_after": 0
+    },
+    {
+      "panel": "v2",
+      "total_cases": 72,
+      "eligible_before": 42,
+      "eligible_after": 41,
+      "paired_outputs": 82,
+      "stock_before": 80,
+      "stock_after": 79,
+      "erasure_before": 4,
+      "erasure_after": 0
+    },
+    {
+      "panel": "v3",
+      "total_cases": 72,
+      "eligible_before": 40,
+      "eligible_after": 39,
+      "paired_outputs": 78,
+      "stock_before": 75,
+      "stock_after": 76,
+      "erasure_before": 14,
+      "erasure_after": 0
+    }
+  ],
+  "scope": "Paired saved-output exploration. Default-only exclusions change coverage; replay and erasure denominators exclude those lost cases from both sides. The before decisions use original_passed from the unweighted diagnostic, without its experimental interface alternative. This is not untouched validation or a population estimate."
+}

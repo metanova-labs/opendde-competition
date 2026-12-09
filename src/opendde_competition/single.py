@@ -17,8 +17,11 @@ class SinglePolicy:
     ligand_rmsd: tuple[float, float]
     metric_mae: dict[str, tuple[float, float]]
     minimum_separation: float = 0.6
+    reference_mode: str = "adaptive"
 
     def __post_init__(self):
+        if self.reference_mode not in ("adaptive", "consensus"):
+            raise ValueError("Unknown reference calibration mode")
         if not self.metric_mae or not 0 < self.minimum_separation <= 2:
             raise ValueError("Explicit output tolerances and a physical separation are required")
         for bounds in (self.protein_rmsd, self.ligand_rmsd, *self.metric_mae.values()):
@@ -131,7 +134,7 @@ def calibrate(reference, case, policy, *, weighted_contacts=False):
         (a, b): pair(reference[a], reference[b], case, policy, weighted_contacts=weighted_contacts)
         for a, b in itertools.combinations(range(len(reference)), 2)
     }
-    required = 3 if len(reference) == 3 else 4
+    required = 3 if len(reference) == 3 or policy.reference_mode == "consensus" else 4
     clusters = []
     for count in range(len(reference), required - 1, -1):
         for indices in itertools.combinations(range(len(reference)), count):
@@ -155,8 +158,10 @@ def calibrate(reference, case, policy, *, weighted_contacts=False):
         }
     _, indices, edges = min(clusters)
     tolerances = {
-        key: max(floor, 2 * max(edge["distances"][key] for edge in edges))
-        for key, (floor, _) in policy.bounds.items()
+        key: cap
+        if policy.reference_mode == "consensus" and key != "model:contact_probs"
+        else max(floor, 2 * max(edge["distances"][key] for edge in edges))
+        for key, (floor, cap) in policy.bounds.items()
     }
     return evidence | {"status": "eligible", "reference_indices": indices, "limits": tolerances}
 

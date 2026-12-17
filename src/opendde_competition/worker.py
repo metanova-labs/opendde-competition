@@ -536,6 +536,7 @@ class ApiEvaluator:
             "single-structure-v1",
             "single-structure-v2",
             "single-structure-v3",
+            "single-structure-v4",
         }
         if scoring.get("name") not in {
             "fixed-thresholds-v1",
@@ -543,6 +544,7 @@ class ApiEvaluator:
             "single-structure-v1",
             "single-structure-v2",
             "single-structure-v3",
+            "single-structure-v4",
         }:
             raise ValueError("Unsupported evaluator contract")
         thresholds = Thresholds(**scoring["thresholds"]) if not single else None

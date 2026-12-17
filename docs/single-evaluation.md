@@ -1,5 +1,18 @@
 # Single-structure evaluation
 
+## `single-structure-v4` (Current Production Specification)
+
+`single-structure-v4` removes all experimental-coordinate dependencies from subnet scoring, replaces dynamic per-case tolerance estimation and 2× reserve pools with **static empirically calibrated caps**, and evaluates a **paired shared-protein batch (`N = 40`: 20 diverse 30%-identity protein clusters × [1 unseen structural analogue + 1 diverse non-native random ligand])**.
+
+- **Zero experimental coordinates & zero discarded complexes:** Run **3 independent varied-seed stock OpenDDE v2 calls** (`ref_0`, `ref_1`, `ref_2`, frozen MSAs, `chemical_ranking=True`) on all drawn complexes. Derive the **ordered-core protein mask** (receptor heavy atoms with stock reference `atom_plddt ≥ 0.70`) and the **dynamic 6.0 Å stock-reference pocket** purely from each stock reference.
+- **7 independent core outputs:** `coordinates`, `atom_plddt`, `ptm`, `iptm`, `token_pair_pae`, `token_pair_pde`, and `contact_probs` (dropping 12 mathematically redundant multi-chain duplicates and hardcoded-zero stub fields).
+- **Single-tier unimodal switches (pairwise symmetry matching, never averaged):** Physical chemistry (ligand bonds, chirality, backbone `1.0–1.9 Å`, min separation `≥ 0.6 Å`) and all 6 core confidence/pair outputs are enforced on 100% of complexes. Ordered-core protein RMSD (`≤ 3.0 Å`) is enforced whenever all 3 stock references agree `≤ 3.0 Å`; dynamic-pocket ligand RMSD (`≤ 2.5 Å`) is enforced whenever all 3 stock references agree `≤ 2.0 Å`. Diffuse non-binding complexes stay in the batch and are graded on chemistry, fold, and all 6 confidence/pair tensors.
+- **3-tier batch acceptance & 2-stage winner confirmation:** A batch passes only if (1) chemistry validity `≥ 93.75%`, (2) per-complex pass rate `≥ 90.0%` (`≥ 36/40`), and (3) all 8 static **batch median anti-drift caps** pass (`protein_core_rmsd ≤ 0.85 Å`, `ligand_pocket_rmsd ≤ 1.00 Å`, `atom_plddt ≤ 0.025`, `ptm ≤ 0.010`, `iptm ≤ 0.020`, `contact_probs ≤ 0.025`, `token_pair_pae ≤ 0.80 Å`, `token_pair_pde ≤ 0.35 Å`). Incumbent timing is decoupled from challenger blocking; winning challengers must confirm on a fresh independent Stage 2 draw before promotion.
+
+---
+
+## Historical `single-structure-v1` through `v3`
+
 `single-structure-v3` adds an experimental interface-probability alternative and fixes sparse-contact dilution in the default-agreement rule. It remains an unapproved numerical policy. The software control suite passed real end-to-end acceptance; the separate fresh numerical confirmation failed. The [contact investigation](../benchmarks/launch-20261208/contact-acceptance/README.md) explains the observed failures and fixes. Version 2 introduced experimental structural acceptance; historical contracts and reports retain their original rules.
 
 The validated organizer reference retains stock five-sample generation and returns the highest `ranking_score` chemically valid answer, breaking ties by original sample index. Chemical checks use the delivered input topology, never experimental coordinates. If none passes, return the stock top-ranked answer unchanged; eligibility will record its failure. The frozen package explicitly enables `chemical_ranking`; the example template leaves this optional setting off. The reference uses frozen public alignments and no mandatory prediction warm-up. Competitors may compute one answer directly. The [sample-count diagnostic](../benchmarks/launch-20261208/sample-count/README.md) and [independent chemistry-aware validation](../benchmarks/launch-20261208/validation-next/README.md) explain these choices and their limits.

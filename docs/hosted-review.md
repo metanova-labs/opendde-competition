@@ -4,7 +4,7 @@ Use one remote Claude Code scheduled task with periodic polling. Do not install 
 
 Claude documents cloud scheduled tasks as a research preview that can run while the user's computer is off. Configure the cloud environment's network access for the competition API and supply scoped authentication through its secret controls; remove unrelated connectors. Verify availability and a real hosted test run during user setup. See the [official scheduled-task documentation](https://code.claude.com/docs/en/routines).
 
-Use only the API's `review` scope, with short expiry and a dedicated identity. Keep GPU, database, object-store administration and participant credit credentials out of this environment. Select a trusted organizer repository revision containing the rules. Do not load skills, instructions or hooks from uploaded packages. One reviewer at a time is sufficient; the API also rejects conflicting stale decisions.
+Use only the API's `review` scope with a dedicated identity (non-expiring by default; revocable at any time). Keep GPU, database, object-store administration and participant credit credentials out of this environment. Select a trusted organizer repository revision containing the rules. Do not load skills, instructions or hooks from uploaded packages. One reviewer at a time is sufficient; the API also rejects conflicting stale decisions.
 
 ## Routine assignment
 

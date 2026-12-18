@@ -2,7 +2,7 @@
 
 ## `single-structure-v4` (Current Production Specification)
 
-`single-structure-v4` removes all experimental-coordinate dependencies from subnet scoring, replaces dynamic per-case tolerance estimation and 2× reserve pools with **static empirically calibrated caps**, and evaluates a **paired shared-protein batch (`N = 40`: 20 diverse 30%-identity protein clusters × [1 unseen structural analogue + 1 diverse non-native random ligand])**.
+`single-structure-v4` removes all experimental-coordinate dependencies from subnet scoring, replaces dynamic per-case tolerance estimation and 2× reserve pools with **static empirically calibrated caps**, and evaluates a **40-complex unique-protein batch (`N = 40`: 40 strictly disjoint 30%-identity protein clusters — 20 paired with unseen structural analogues + 20 paired with diverse non-native random ligands)**.
 
 - **Zero experimental coordinates & zero discarded complexes:** Run **3 independent varied-seed stock OpenDDE v2 calls** (`ref_0`, `ref_1`, `ref_2`, frozen MSAs, `chemical_ranking=True`) on all drawn complexes. Derive the **ordered-core protein mask** (receptor heavy atoms with stock reference `atom_plddt ≥ 0.70`) and the **dynamic 6.0 Å stock-reference pocket** purely from each stock reference.
 - **7 independent core outputs:** `coordinates`, `atom_plddt`, `ptm`, `iptm`, `token_pair_pae`, `token_pair_pde`, and `contact_probs` (dropping 12 mathematically redundant multi-chain duplicates and hardcoded-zero stub fields).

@@ -1,9 +1,12 @@
-"""Single-structure-v4 evaluation: zero experimental coordinates, static caps, unimodal switches,
-7 independent core outputs, 3-tier batch acceptance, and 2-stage winner confirmation."""
+"""Single-structure-v4 evaluation: static caps, unimodal switches, 7 core outputs,
+3-tier batch acceptance, and 2-stage winner confirmation."""
 
 from __future__ import annotations
 
+import base64
+import binascii
 import itertools
+import math
 import statistics
 from dataclasses import dataclass, field
 from math import isfinite
@@ -11,9 +14,8 @@ from math import isfinite
 import numpy as np
 from scipy.spatial.distance import cdist
 
+from .challenge import Challenge
 from .chemistry import structure_errors
-from .fidelity import aligned, rmsd
-from .single import metric_error
 
 CORE_METRICS = (
     "atom_plddt",
@@ -88,6 +90,155 @@ class PolicyV4:
             raise ValueError("confirmation_stages must be 1 or 2")
 
 
+def array(value, shape, compact=False):
+    if isinstance(value, dict):
+        if (
+            not compact
+            or set(value) != {"encoding", "dtype", "shape", "data"}
+            or value["encoding"] != "base64"
+            or value["dtype"] not in ("<f4", "<f8")
+            or value["shape"] != list(shape)
+            or not isinstance(value["data"], str)
+        ):
+            raise ValueError("Invalid compact numeric array")
+        dtype = np.dtype(value["dtype"])
+        size = math.prod(shape) * dtype.itemsize
+        if len(value["data"]) != 4 * ((size + 2) // 3):
+            raise ValueError("Compact array size differs from required shape")
+        try:
+            raw = base64.b64decode(value["data"], validate=True)
+        except (ValueError, binascii.Error) as error:
+            raise ValueError("Invalid numeric array encoding") from error
+        if len(raw) != size:
+            raise ValueError("Compact array byte count differs from required shape")
+        a = np.frombuffer(raw, dtype=dtype).reshape(shape)
+    else:
+        a = np.asarray(value)
+    if a.dtype.kind not in "fiu" or a.shape != shape or not np.isfinite(a).all():
+        raise ValueError("Wrong numeric shape or nonfinite values")
+    a = a.astype(np.float64)
+    if np.max(np.abs(a), initial=0) > 1e6:
+        raise ValueError("Numeric magnitude exceeds parser limits")
+    return a
+
+
+def validate_output(output: dict, challenge: Challenge):
+    if not isinstance(output, dict) or set(output) != {"schema", "nonce", "predictions"}:
+        raise ValueError("Invalid output envelope")
+    if (
+        type(output["schema"]) is not int
+        or output["schema"] != challenge.schema
+        or output["nonce"] != challenge.nonce
+    ):
+        raise ValueError("Output belongs to another challenge")
+    predictions = output["predictions"]
+    if not isinstance(predictions, dict) or set(predictions) != {c.id for c in challenge.cases}:
+        raise ValueError("Missing or unexpected prediction jobs")
+    result = {}
+    for case in challenge.cases:
+        samples = predictions[case.id]
+        if not isinstance(samples, list) or len(samples) != challenge.samples:
+            raise ValueError("Incorrect ensemble size")
+        checked = []
+        for sample in samples:
+            if not isinstance(sample, dict) or set(sample) != {"atoms", "coordinates", "metrics"}:
+                raise ValueError("Invalid prediction sample")
+            if sample["atoms"] != list(case.atoms):
+                raise ValueError("Atom identities or ordering differ from contract")
+            if not isinstance(sample["metrics"], dict) or set(sample["metrics"]) != set(
+                case.metric_shapes
+            ):
+                raise ValueError("Missing or unexpected model metrics")
+            coordinates = array(sample["coordinates"], (len(case.atoms), 3), challenge.schema == 2)
+            receptor = coordinates[list(case.receptor)]
+            if np.linalg.matrix_rank(receptor - receptor.mean(axis=0)) < 2:
+                raise ValueError("Degenerate receptor coordinates")
+            checked.append(
+                (
+                    coordinates,
+                    {
+                        k: array(sample["metrics"][k], shape, challenge.schema == 2)
+                        for k, shape in case.metric_shapes.items()
+                    },
+                )
+            )
+        result[case.id] = checked
+    return result
+
+
+def aligned(moving, target, anchors):
+    moving, target = np.asarray(moving, dtype=float), np.asarray(target, dtype=float)
+    x, y = moving[list(anchors)], target[list(anchors)]
+    x0, y0 = x.mean(axis=0), y.mean(axis=0)
+    if np.linalg.matrix_rank(x - x0) < 2 or np.linalg.matrix_rank(y - y0) < 2:
+        raise ValueError("Degenerate alignment anchors")
+    u, _, vt = np.linalg.svd((x - x0).T @ (y - y0))
+    correction = np.eye(3)
+    correction[2, 2] = np.linalg.det(u @ vt)
+    return (moving - x0) @ (u @ correction @ vt) + y0
+
+
+def rmsd(a, b):
+    return float(np.sqrt(np.mean(np.sum((a - b) ** 2, axis=-1))))
+
+
+def metric_error(value, target, key, case):
+    delta = np.abs(value - target)
+    errors = [float(np.mean(delta))]
+    weights = None
+    if key == "contact_probs":
+        weights = np.clip(np.maximum(value, target), 0, 1)
+        np.fill_diagonal(weights, 0)
+    atom_groups = (case.receptor, case.ligand)
+    token_groups = (
+        tuple(tuple(sorted({case.atom_to_token[i] for i in group})) for group in atom_groups)
+        if case.atom_to_token
+        else ()
+    )
+    chain_groups = tuple((i,) for i in range(len(case.chain_order)))
+    for axes, groups in (
+        (case.metric_atom_axes.get(key, ()), atom_groups),
+        (case.metric_chain_axes.get(key, ()), chain_groups),
+        (case.metric_token_axes.get(key, ()), token_groups),
+    ):
+        for chosen in itertools.product(groups, repeat=len(axes)) if axes else ():
+            block = delta
+            block_weights = weights
+            for axis, indices in zip(axes, chosen, strict=True):
+                block = np.take(block, indices, axis=axis)
+                if block_weights is not None:
+                    block_weights = np.take(block_weights, indices, axis=axis)
+            errors.append(float(np.mean(block)))
+            if block_weights is not None and block_weights.sum() > 0:
+                errors.append(float(np.sum(block * block_weights) / block_weights.sum()))
+    if key == "contact_probs":
+        contacts = np.maximum(value, target) >= 0.5
+        np.fill_diagonal(contacts, False)
+        if contacts.any():
+            errors.append(float(np.mean(delta[contacts])))
+    return max(errors)
+
+
+def speed_decision(challenger, incumbent, reference, timing):
+    if len(reference) != 3 or any(
+        type(t) not in (float, int) or not isfinite(t) or t <= 0
+        for t in (challenger, incumbent, *reference)
+    ):
+        raise ValueError("Positive observed times and three matched default calls are required")
+    cv = statistics.stdev(reference) / statistics.mean(reference)
+    margin = max(timing["absolute_margin"], incumbent * timing["relative_margin"])
+    stable = cv <= timing["maximum_cv"]
+    return {
+        "faster": stable and incumbent - challenger > margin,
+        "stable": stable,
+        "reference_timing_cv": cv,
+        "challenger_seconds": challenger,
+        "incumbent_seconds": incumbent,
+        "speedup": incumbent / challenger,
+        "required_improvement_seconds": margin,
+    }
+
+
 def _atom_residue_ids(case) -> list[str]:
     return [":".join(name.split(":")[:2]) for name in case.atoms]
 
@@ -98,7 +249,7 @@ def _ca_indices(case) -> list[int]:
 
 
 def dynamic_pocket_indices(ref_coords: np.ndarray, case, cutoff: float = 6.0) -> list[int]:
-    """Derive pocket alignment anchors purely from the stock reference prediction (zero experimental coords)."""
+    """Derive pocket alignment anchors purely from the stock reference prediction."""
     rec = np.asarray(case.receptor, dtype=int)
     lig = np.asarray(case.ligand, dtype=int)
     dists = cdist(ref_coords[rec], ref_coords[lig]).min(axis=1)
@@ -123,7 +274,7 @@ def core_receptor_indices(ref_metrics: dict[str, np.ndarray], case, threshold: f
 
 
 def chemistry_v4(sample, case, policy: PolicyV4) -> list[str]:
-    """Check ligand bonds, chirality, backbone continuity, and clashes against ALL receptor heavy atoms."""
+    """Check ligand bonds, chirality, backbone continuity, and clashes against all receptor atoms."""
     definition = vars(case) | {"pocket": case.receptor}
     return structure_errors(sample[0], definition, policy.minimum_separation)
 
@@ -163,7 +314,7 @@ def _compare_pair(candidate, reference, case, policy: PolicyV4, *, enforce_prot=
             ):
                 for axis in axes:
                     value = np.take(value, mapping, axis=axis)
-            distances[key] = metric_error(value, ref_metrics[key], key, case, weighted_contacts=True)
+            distances[key] = metric_error(value, ref_metrics[key], key, case)
 
         active_keys = list(CORE_METRICS)
         if enforce_prot:
@@ -184,7 +335,7 @@ def _compare_pair(candidate, reference, case, policy: PolicyV4, *, enforce_prot=
 
 
 def calibrate_v4(references, case, policy: PolicyV4 = PolicyV4()) -> dict:
-    """Calibrate unimodal structural switches from 3 varied-seed stock calls. Never discards diffuse complexes."""
+    """Calibrate unimodal structural switches from 3 varied-seed stock calls."""
     if len(references) != 3:
         raise ValueError("single-structure-v4 calibration requires exactly three independent stock calls")
     missing_metrics = set(CORE_METRICS) - set(case.metric_shapes)
@@ -226,7 +377,7 @@ def calibrate_v4(references, case, policy: PolicyV4 = PolicyV4()) -> dict:
 
 
 def assess_v4(candidate, references, calibration, case, policy: PolicyV4 = PolicyV4()) -> dict:
-    """Assess one candidate pairwise against each valid stock reference (never averaged)."""
+    """Assess one candidate pairwise against each valid stock reference."""
     if calibration["status"] != "eligible" or not calibration["reference_indices"]:
         raise ValueError("Cannot assess a complex with zero chemically valid stock references")
     errors = chemistry_v4(candidate, case, policy)
@@ -266,7 +417,7 @@ def assess_v4(candidate, references, calibration, case, policy: PolicyV4 = Polic
 
 
 def assess_batch_v4(case_assessments: dict[str, dict] | list[dict], policy: PolicyV4 = PolicyV4()) -> dict:
-    """3-tier batch acceptance: hard chemistry floor + per-complex pass rate + 8 static batch median caps."""
+    """3-tier batch acceptance: chemistry floor + per-complex pass rate + 8 batch median caps."""
     items = list(case_assessments.values()) if isinstance(case_assessments, dict) else list(case_assessments)
     if not items:
         raise ValueError("Empty batch assessment")
@@ -309,40 +460,30 @@ def assess_batch_v4(case_assessments: dict[str, dict] | list[dict], policy: Poli
     }
 
 
-def two_stage_decision(
-    stage1_fidelity_passed: bool,
-    stage1_speed_passed: bool,
-    stage1_stable: bool,
+def round_decision(
+    fidelity_passed: bool,
+    speed_passed: bool,
+    stable: bool,
     *,
+    stage: int = 1,
     confirmation_stages: int = 2,
-    stage2_fidelity_passed: bool | None = None,
-    stage2_speed_passed: bool | None = None,
-    stage2_stable: bool | None = None,
     competitive: bool = True,
 ) -> dict:
-    """Resolve 1-stage or 2-stage winner confirmation cleanly."""
-    if not stage1_fidelity_passed:
-        return {"outcome": "challenger_fidelity_failed", "promoted": False, "stage": 1}
-    if not stage1_stable:
-        return {"outcome": "timing_inconclusive", "promoted": False, "stage": 1}
-    if not stage1_speed_passed:
-        return {"outcome": "not_faster", "promoted": False, "stage": 1}
-    if confirmation_stages == 1:
-        return {
-            "outcome": "promoted" if competitive else "provisional_win",
-            "promoted": competitive,
-            "stage": 1,
-        }
-    if stage2_fidelity_passed is None:
+    """Resolve one round of a 1-stage or 2-stage evaluation."""
+    if stage not in (1, 2) or confirmation_stages not in (1, 2):
+        raise ValueError("stage and confirmation_stages must be 1 or 2")
+    prefix = "stage2_" if stage == 2 else ""
+    if not fidelity_passed:
+        outcome = f"{prefix}fidelity_failed" if stage == 2 else "challenger_fidelity_failed"
+        return {"outcome": outcome, "promoted": False, "stage": stage}
+    if not stable:
+        return {"outcome": f"{prefix}timing_inconclusive", "promoted": False, "stage": stage}
+    if not speed_passed:
+        return {"outcome": f"{prefix}not_faster", "promoted": False, "stage": stage}
+    if stage == 1 and confirmation_stages == 2:
         return {"outcome": "awaiting_stage2_confirmation", "promoted": False, "stage": 1}
-    if not stage2_fidelity_passed:
-        return {"outcome": "stage2_fidelity_failed", "promoted": False, "stage": 2}
-    if not stage2_stable:
-        return {"outcome": "stage2_timing_inconclusive", "promoted": False, "stage": 2}
-    if not stage2_speed_passed:
-        return {"outcome": "stage2_not_faster", "promoted": False, "stage": 2}
     return {
         "outcome": "promoted" if competitive else "provisional_win",
         "promoted": competitive,
-        "stage": 2,
+        "stage": stage,
     }

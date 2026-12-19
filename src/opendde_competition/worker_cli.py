@@ -7,13 +7,10 @@ from .api import ApiClient, ApiError, ApiUnavailable
 from .artifacts import ArchiveLimits, ArtifactStore, StorageUnavailable
 from .codec import dumps, loads
 from .runner import DockerConfig, DockerRunner, Limits, Quarantined, RunFailure
-from .worker import ApiEvaluator, CommandPublisher
+from .worker import ApiEvaluator
 
 
 def build(config, development):
-    backend = config.get("executor", "docker")
-    if backend not in {"docker", "ec2"}:
-        raise ValueError("Unsupported execution provider")
     api = ApiClient(
         config["api_url"],
         os.environ[config.get("api_key_env", "OPENDDE_API_KEY")],
@@ -21,30 +18,15 @@ def build(config, development):
         loopback_http=config.get("loopback_http", False),
     )
     root = Path(config["state"]).resolve()
-    if backend == "docker":
-        runtime = config["docker"]
-        docker = DockerConfig(
-            image=runtime["image"],
-            limits=Limits(**runtime.get("limits", {})),
-            gpu_uuid=runtime.get("gpu_uuid"),
-            runtime=runtime.get("runtime", "runc"),
-            assets=tuple((Path(source), target) for source, target in runtime.get("assets", [])),
-        )
-        runner = DockerRunner(docker, root / "runtime")
-    else:
-        from .ec2_instances import EC2Instances, InstanceConfig
-        from .ec2_runner import EC2Runner
-
-        runtime = config["ec2"]
-        instance = runtime["instance"] | {"private_key": Path(runtime["instance"]["private_key"])}
-        runner = EC2Runner(
-            EC2Instances(InstanceConfig(**instance), root / "leases"),
-            **{
-                key: runtime[key]
-                for key in ("image", "manifest_sha256", "gpu_model", "driver_version", "watchdog")
-            },
-            limits=Limits(**runtime.get("limits", {})),
-        )
+    runtime = config["docker"]
+    docker = DockerConfig(
+        image=runtime["image"],
+        limits=Limits(**runtime.get("limits", {})),
+        gpu_uuid=runtime.get("gpu_uuid"),
+        runtime=runtime.get("runtime", "runc"),
+        assets=tuple((Path(source), target) for source, target in runtime.get("assets", [])),
+    )
+    runner = DockerRunner(docker, root / "runtime")
     artifacts = ArtifactStore(root / "packages", ArchiveLimits(**config.get("archive_limits", {})))
     return ApiEvaluator(
         api,
@@ -52,9 +34,6 @@ def build(config, development):
         artifacts,
         root / "spool",
         config["resource_id"],
-        CommandPublisher(config["publication_command"])
-        if config.get("publication_command")
-        else None,
         development=development,
     )
 

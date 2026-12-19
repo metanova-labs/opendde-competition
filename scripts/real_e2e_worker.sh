@@ -1,4 +1,0 @@
-set -euo pipefail
-tar -xzf /workspace/competition-source.tar.gz -C /workspace/competition
-cd /workspace/competition
-.venv/bin/python scripts/run_real_e2e.py > /workspace/contest-evidence/real-e2e.log 2>&1

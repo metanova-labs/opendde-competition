@@ -23,6 +23,7 @@ class Case:
     metric_chain_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
     atom_to_token: tuple[int, ...] = ()
     metric_token_axes: dict[str, tuple[int, ...]] = field(default_factory=dict)
+    seq_cluster: str = ""
 
     def __post_init__(self):
         n = len(self.atoms)
@@ -151,7 +152,7 @@ class Challenge:
     samples: int
     seeds: tuple[int, ...]
     nonce: str = field(default_factory=lambda: secrets.token_hex(16))
-    schema: int = 1
+    schema: int = 2
 
     def __post_init__(self):
         if type(self.schema) is not int or self.schema not in (1, 2):
@@ -192,19 +193,3 @@ class Challenge:
     @property
     def sha256(self):
         return digest(self.evidence())
-
-
-def draw(cases: list[Case], minimum: int, maximum: int, samples: int = 5) -> Challenge:
-    if len({c.id for c in cases}) != len(cases) or not 1 <= minimum <= maximum <= len(cases):
-        raise ValueError("Invalid hidden challenge pool or batch bounds")
-    rng = secrets.SystemRandom()
-    groups = {}
-    for case in cases:
-        groups.setdefault(case.stratum, []).append(case)
-    if minimum < len(groups):
-        raise ValueError("Minimum batch must cover every workload stratum")
-    chosen = [rng.choice(group) for group in groups.values()]
-    remaining = [case for case in cases if case not in chosen]
-    chosen.extend(rng.sample(remaining, rng.randint(minimum, maximum) - len(chosen)))
-    rng.shuffle(chosen)
-    return Challenge(tuple(chosen), samples, tuple(rng.randrange(2**31) for _ in chosen))

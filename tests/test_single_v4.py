@@ -1,24 +1,29 @@
-"""Unit tests for single-structure-v4 evaluator, 3-tier batch gate, and 2-stage confirmation."""
+"""Unit tests for single-structure-v4 evaluator, 3-tier batch gate, 2-stage confirmation, and v3 pool registration."""
 
+import hashlib
+import json
 import math
+from dataclasses import asdict
+
 import numpy as np
 import pytest
 
 from opendde_competition.challenge import Case
+from opendde_competition.codec import digest
+from opendde_competition.pool import register_pool
 from opendde_competition.single_v4 import (
-    CORE_METRICS,
     PolicyV4,
     assess_batch_v4,
     assess_v4,
     calibrate_v4,
     core_receptor_indices,
     dynamic_pocket_indices,
-    two_stage_decision,
+    round_decision,
+    speed_decision,
 )
 
 
-def _make_case():
-    # 12 receptor atoms (3 residues x 4 backbone atoms N, CA, C, O) + 3 ligand atoms (symmetrical swap on atoms 13, 14)
+def _make_case(case_id="case-000", stratum="small:analogue", seq_cluster="cl-001"):
     atoms = (
         "A:1:N", "A:1:CA", "A:1:C", "A:1:O",
         "A:2:N", "A:2:CA", "A:2:C", "A:2:O",
@@ -28,7 +33,6 @@ def _make_case():
     elements = ("N", "C", "C", "O") * 3 + ("C", "O", "O")
     receptor = tuple(range(12))
     ligand = (12, 13, 14)
-    # Two symmetries: identity and swapping symmetric ligand oxygens (13 <-> 14)
     perm_id = tuple(range(15))
     perm_sw = tuple(range(12)) + (12, 14, 13)
     atom_to_token = (0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 5)
@@ -42,8 +46,8 @@ def _make_case():
         "contact_probs": (n_tok, n_tok),
     }
     return Case(
-        id="case-000",
-        stratum="small:analogue",
+        id=case_id,
+        stratum=stratum,
         model_input={"sequence": "AAA", "ligand": "O=CO"},
         atoms=atoms,
         elements=elements,
@@ -61,17 +65,16 @@ def _make_case():
             "token_pair_pde": (0, 1),
             "contact_probs": (0, 1),
         },
+        seq_cluster=seq_cluster,
     )
 
 
 def _make_sample(shift_lig=(0.0, 0.0, 0.0), plddt_tail=0.92, iptm=0.90, ptm=0.93, contact_pl=0.80, pae_pl=2.0, pde_pl=0.5, noise=0.0):
-    # Physically valid peptide backbone (N-CA=1.46, CA-C=1.52, C-O=1.24, C-N=1.33) in 3D noncollinear layout
     coords = np.array(
         [
             [0.00, 0.00, 0.00], [1.46, 0.00, 0.00], [2.20, 1.32, 0.00], [2.20, 2.56, 0.00],
             [3.35, 0.65, 0.00], [4.10, 1.90, 0.30], [5.40, 1.90, 1.08], [5.40, 1.90, 2.32],
             [6.45, 2.40, 0.45], [7.80, 2.40, 1.00], [8.50, 3.70, 0.60], [8.50, 4.94, 0.60],
-            # Ligand sitting ~3.5 A away from residue 2 pocket
             [4.10, 5.40, 0.30], [3.10, 6.20, 0.30], [5.10, 6.20, 0.30],
         ],
         dtype=np.float64,
@@ -104,20 +107,18 @@ def _make_sample(shift_lig=(0.0, 0.0, 0.0), plddt_tail=0.92, iptm=0.90, ptm=0.93
 
 
 def test_dynamic_pocket_and_ordered_core_masks():
-    # 16 receptor atoms (4 residues): 12 ordered (>= 0.70) + 4 disordered tail (0.45) -> core excludes disordered tail
     case = _make_case()
-    # Expand receptor to 16 atoms for core mask check
-    coords_4res = np.vstack([_make_sample()[0][:12], _make_sample()[0][8:12] + np.array([3.0, 0.0, 0.0]), _make_sample()[0][12:]])
     plddt_4res = np.array([0.95] * 12 + [0.45] * 4 + [0.95] * 3)
+
     class _MiniCase:
         receptor = tuple(range(16))
         ligand = (16, 17, 18)
-        atoms = tuple(f"A:{r}:{a}" for r in range(1, 5) for a in ("N", "CA", "C", "O")) + ("L:1:C1", "L:1:O1", "L:1:O2")
-    core = core_receptor_indices({"atom_plddt": plddt_4res}, _MiniCase(), threshold=0.70)
-    assert core == list(range(12))
-    # All-disordered chain falls back cleanly to full receptor
-    fallback = core_receptor_indices({"atom_plddt": np.full(19, 0.40)}, _MiniCase(), threshold=0.70)
-    assert fallback == list(range(16))
+        atoms = tuple(f"A:{r}:{a}" for r in range(1, 5) for a in ("N", "CA", "C", "O")) + (
+            "L:1:C1", "L:1:O1", "L:1:O2",
+        )
+
+    assert core_receptor_indices({"atom_plddt": plddt_4res}, _MiniCase(), threshold=0.70) == list(range(12))
+    assert core_receptor_indices({"atom_plddt": np.full(19, 0.40)}, _MiniCase(), threshold=0.70) == list(range(16))
 
     coords, _ = _make_sample()
     pkt = dynamic_pocket_indices(coords, case, cutoff=6.0)
@@ -128,26 +129,21 @@ def test_unimodal_switches_and_diffuse_nonbinder_retained():
     case = _make_case()
     policy = PolicyV4()
 
-    # Unimodal complex (3 stock refs within 0.3 A) -> both switches ON
     refs_uni = [_make_sample(shift_lig=(0.0, 0.0, 0.0)), _make_sample(shift_lig=(0.2, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 0.2, 0.0))]
     cal_uni = calibrate_v4(refs_uni, case, policy)
     assert cal_uni["status"] == "eligible"
     assert cal_uni["unimodal_prot"] is True
     assert cal_uni["unimodal_lig"] is True
 
-    # Diffuse random non-binder (ligand shifts 5 A across seeds) -> complex STILL eligible, pose switch OFF!
     refs_diff = [_make_sample(shift_lig=(0.0, 0.0, 0.0)), _make_sample(shift_lig=(5.0, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 6.0, 0.0))]
     cal_diff = calibrate_v4(refs_diff, case, policy)
     assert cal_diff["status"] == "eligible"
     assert cal_diff["unimodal_prot"] is True
     assert cal_diff["unimodal_lig"] is False
 
-    # Candidate with different surface pose passes diffuse complex if chemistry + fold + confidence match!
     cand_diff = _make_sample(shift_lig=(3.0, 2.0, 0.0))
-    res_diff = assess_v4(cand_diff, refs_diff, cal_diff, case, policy)
-    assert res_diff["passed"] is True
+    assert assess_v4(cand_diff, refs_diff, cal_diff, case, policy)["passed"] is True
 
-    # Candidate with erased interface contacts FAILS even on a diffuse complex!
     cand_erased = _make_sample(shift_lig=(3.0, 2.0, 0.0), contact_pl=0.0)
     res_erased = assess_v4(cand_erased, refs_diff, cal_diff, case, policy)
     assert res_erased["passed"] is False and "contact_probs" in res_erased["failures"]
@@ -160,7 +156,6 @@ def test_rigid_transform_and_ligand_symmetry_invariance():
     cal = calibrate_v4(refs, case, policy)
 
     coords, metrics = _make_sample()
-    # Apply arbitrary 3D rotation + translation AND swap symmetric ligand atoms 13 <-> 14
     theta = 1.1
     rot = np.array([[math.cos(theta), -math.sin(theta), 0], [math.sin(theta), math.cos(theta), 0], [0, 0, 1]])
     perm = list(range(12)) + [12, 14, 13]
@@ -186,16 +181,14 @@ def test_ptm_tightened_cap_and_3A_shift_rejected():
     refs = [_make_sample(), _make_sample(shift_lig=(0.1, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 0.1, 0.0))]
     cal = calibrate_v4(refs, case, policy)
 
-    # 3 A ligand shift rejected on unimodal complex (cap is 2.5 A)
     res_shift = assess_v4(_make_sample(shift_lig=(3.2, 0.0, 0.0)), refs, cal, case, policy)
     assert res_shift["passed"] is False and "ligand_pocket_rmsd" in res_shift["failures"]
 
-    # Tightened pTM cap (0.05) rejects 0.07 pTM error!
     res_ptm = assess_v4(_make_sample(ptm=0.86), refs, cal, case, policy)
     assert res_ptm["passed"] is False and "ptm" in res_ptm["failures"]
 
 
-def test_three_tier_batch_gate_and_two_stage_confirmation():
+def test_three_tier_batch_gate_speed_and_two_stage_round_decisions():
     policy = PolicyV4()
     good = {
         "passed": True,
@@ -216,26 +209,83 @@ def test_three_tier_batch_gate_and_two_stage_confirmation():
         },
     }
     miss = {**good, "passed": False}
-    # 37/40 pass, tight medians -> PASS
     assert assess_batch_v4([good] * 37 + [miss] * 3, policy)["passed"] is True
-    # 35/40 pass (< 36/40 = 90%) -> FAIL
     assert assess_batch_v4([good] * 35 + [miss] * 5, policy)["passed"] is False
 
-    # Systematic drift (40/40 pass individual ceilings, but median contacts=0.04 > 0.025) -> FAIL!
     drifted = {
         **good,
         "match": {"distances": {**good["match"]["distances"], "contact_probs": 0.040}},
     }
     res_drift = assess_batch_v4([drifted] * 40, policy)
-    assert res_drift["passed"] is False
-    assert "contact_probs" in res_drift["median_failures"]
+    assert res_drift["passed"] is False and "contact_probs" in res_drift["median_failures"]
 
-    # Chemistry floor (< 93.75%, i.e., 3/40 chemistry errors) -> FAIL!
     bad_chem = {**good, "chem_valid": False, "passed": False}
     res_chem = assess_batch_v4([good] * 37 + [bad_chem] * 3, policy)
     assert res_chem["passed"] is False and res_chem["chem_floor_passed"] is False
 
-    # 2-stage confirmation state transitions
-    assert two_stage_decision(True, True, True, confirmation_stages=2)["outcome"] == "awaiting_stage2_confirmation"
-    assert two_stage_decision(True, True, True, confirmation_stages=2, stage2_fidelity_passed=False, stage2_speed_passed=True, stage2_stable=True)["outcome"] == "stage2_fidelity_failed"
-    assert two_stage_decision(True, True, True, confirmation_stages=2, stage2_fidelity_passed=True, stage2_speed_passed=True, stage2_stable=True)["promoted"] is True
+    timing = {"repeats": 1, "relative_margin": 0.10, "absolute_margin": 1.0, "maximum_cv": 0.10}
+    speed = speed_decision(8.0, 10.0, [10.0, 10.2, 9.8], timing)
+    assert speed["stable"] is True and speed["faster"] is True and speed["speedup"] == pytest.approx(1.25)
+
+    assert round_decision(True, True, True, stage=1, confirmation_stages=2) == {
+        "outcome": "awaiting_stage2_confirmation",
+        "promoted": False,
+        "stage": 1,
+    }
+    assert round_decision(False, True, True, stage=2, confirmation_stages=2) == {
+        "outcome": "stage2_fidelity_failed",
+        "promoted": False,
+        "stage": 2,
+    }
+    assert round_decision(True, False, True, stage=2, confirmation_stages=2) == {
+        "outcome": "stage2_not_faster",
+        "promoted": False,
+        "stage": 2,
+    }
+    assert round_decision(True, True, True, stage=2, confirmation_stages=2) == {
+        "outcome": "promoted",
+        "promoted": True,
+        "stage": 2,
+    }
+    assert round_decision(True, True, True, stage=1, confirmation_stages=1) == {
+        "outcome": "promoted",
+        "promoted": True,
+        "stage": 1,
+    }
+
+
+def test_register_pool_schema_v3_requires_seq_cluster(tmp_path):
+    rows = [
+        asdict(_make_case("ana-000", "small:analogue", "cl-a-000")),
+        asdict(_make_case("rnd-000", "small:random", "cl-r-000")),
+    ]
+    defs = tmp_path / "pool.jsonl"
+    defs.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    sha = hashlib.sha256(defs.read_bytes()).hexdigest()
+
+    uploaded = {}
+    posted = []
+
+    class FakeApi:
+        def upload(self, path, kind):
+            assert kind == "manifest"
+            raw = path.read_bytes()
+            h = hashlib.sha256(raw).hexdigest()
+            uploaded[h] = raw
+            return h
+
+        def request(self, method, path, body, timeout=None):
+            assert method == "POST" and path == "/v1/pools"
+            posted.append(body)
+            return {"digest": digest(body), "cases": len(body["cases"])}
+
+    receipt = register_pool(FakeApi(), defs, sha, {"origin": "test"}, "v4-test", tmp_path / "receipt.json")
+    assert receipt["cases"] == 2
+    assert posted[0]["schema_version"] == 3
+    assert [c["seq_cluster"] for c in posted[0]["cases"]] == ["cl-a-000", "cl-r-000"]
+
+    bad_defs = tmp_path / "bad.jsonl"
+    bad_row = dict(rows[0]) | {"seq_cluster": ""}
+    bad_defs.write_text(json.dumps(bad_row) + "\n")
+    with pytest.raises(ValueError, match="seq_cluster"):
+        register_pool(FakeApi(), bad_defs, hashlib.sha256(bad_defs.read_bytes()).hexdigest(), {}, "v4-bad", tmp_path / "r2.json")

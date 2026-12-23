@@ -232,6 +232,11 @@ def test_three_tier_batch_gate_speed_and_two_stage_round_decisions():
         "promoted": False,
         "stage": 1,
     }
+    assert round_decision(True, True, True, stage=1, confirmation_stages=2, batched=True) == {
+        "outcome": "batch_qualified",
+        "promoted": False,
+        "stage": 1,
+    }
     assert round_decision(False, True, True, stage=2, confirmation_stages=2) == {
         "outcome": "stage2_fidelity_failed",
         "promoted": False,

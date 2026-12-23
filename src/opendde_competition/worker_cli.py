@@ -40,7 +40,7 @@ def build(config, development):
 
 def main():
     parser = argparse.ArgumentParser(description="Authenticated OpenDDE competition worker")
-    parser.add_argument("command", choices=("once", "serve", "profile"))
+    parser.add_argument("command", choices=("run-batch", "once", "serve", "profile"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--development", action="store_true")
     parser.add_argument("--poll-seconds", type=float, default=5)
@@ -55,6 +55,10 @@ def main():
             print(dumps(worker.runner.profile).decode())
             return
         worker.runner.recover()
+        if args.command == "run-batch":
+            summary = worker.run_batch()
+            print(dumps({"event": "batch_completed", "result": summary}).decode(), flush=True)
+            return
         while not worker.stopping.is_set():
             try:
                 receipt = worker.serve_once()

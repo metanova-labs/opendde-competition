@@ -136,6 +136,26 @@ class ApiEvaluator:
             {"token": job["token"]} | (value or {}),
         )
 
+    def run_batch(self):
+        """Open a daily batch of all ready submissions and run Round 1 + Round 2 confirmation to completion."""
+        if self.current.exists():
+            self.recover()
+        opened = self.api.request("POST", "/v1/batches/open")["batch"]
+        if opened is None:
+            return None
+        batch_id = opened["id"]
+        receipts = []
+        while not self.stopping.is_set():
+            receipt = self.serve_once()
+            if receipt is None:
+                break
+            receipts.append(receipt)
+            state = self.api.request("GET", f"/v1/batches/{batch_id}")["state"]
+            if state != "open":
+                break
+        summary = self.api.request("GET", f"/v1/batches/{batch_id}")
+        return {"batch": summary, "decisions": receipts}
+
     def serve_once(self):
         with (self.spool / "worker.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -239,25 +259,7 @@ class ApiEvaluator:
                 time.sleep(1)
         atomic_json(directory / "draw.json", drawn)
         selected = drawn["selection"]
-        cases = []
-        for row in selected["jobs"]:
-            path = directory / "cases" / (row["artifact"] + ".json")
-            self.api.download(row["artifact"], path, job)
-            data = loads(path.read_bytes())
-            if (
-                digest(data) != row["definition_digest"]
-                or digest(data["model_input"]) != row["input_digest"]
-                or data["id"] != row["id"]
-            ):
-                raise ValueError("Case artifact differs from the committed draw")
-            cases.append(Case.from_dict(data))
-        challenge = Challenge(
-            tuple(cases),
-            selected["samples"],
-            tuple(j["seed"] for j in selected["jobs"]),
-            selected["nonce"],
-            schema=job["contract"]["specification"].get("output_schema", 2),
-        )
+        challenge = self._load_challenge(job, directory, selected)
         manifest = {
             "challenge": {
                 "schema": challenge.schema,
@@ -265,7 +267,7 @@ class ApiEvaluator:
                 "samples": challenge.samples,
                 "jobs": [
                     {"id": c.id, "seed": seed, "input_digest": digest(c.model_input)}
-                    for c, seed in zip(cases, challenge.seeds, strict=True)
+                    for c, seed in zip(challenge.cases, challenge.seeds, strict=True)
                 ],
             },
             "case_refs": [
@@ -279,6 +281,27 @@ class ApiEvaluator:
         }
         self.call(job, "challenge", {"manifest": manifest, "proof": drawn["proof"]}, method="PUT")
         return challenge, selected
+
+    def _load_challenge(self, job, directory, selected):
+        cases = []
+        for row in selected["jobs"]:
+            path = directory / "cases" / (row["artifact"] + ".json")
+            self.api.download(row["artifact"], path, job)
+            data = loads(path.read_bytes())
+            if (
+                digest(data) != row["definition_digest"]
+                or digest(data["model_input"]) != row["input_digest"]
+                or data["id"] != row["id"]
+            ):
+                raise ValueError("Case artifact differs from the committed draw")
+            cases.append(Case.from_dict(data))
+        return Challenge(
+            tuple(cases),
+            selected["samples"],
+            tuple(j["seed"] for j in selected["jobs"]),
+            selected["nonce"],
+            schema=job["contract"]["specification"].get("output_schema", 2),
+        )
 
     def save_cleanup(self, job, execution, directory, receipt):
         identity = str(uuid.uuid4())
@@ -416,10 +439,13 @@ class ApiEvaluator:
             "challenger": job["artifact"],
         }
         stage = job.get("stage", 1)
+        batched = job.get("batch") is not None and stage == 1
+        shared = job.get("shared_from") is not None
         result = {"competitive": job["contract"]["approved"], "promoted": False, "stage": stage, "order": []}
 
         with LeaseGuard(self.api, job, self.stopping) as guard:
-            for sha in set(roles.values()):
+            download_shas = {roles["challenger"]} if shared else set(roles.values())
+            for sha in download_shas:
                 packed = directory / (sha + ".tar.gz")
                 self.api.download(sha, packed, job)
                 try:
@@ -436,11 +462,21 @@ class ApiEvaluator:
                         },
                     )
 
-            challenge, selected = self.draw(job, directory, guard)
+            if shared:
+                context = self.api.request(
+                    "GET",
+                    f"/v1/attempts/{job['attempt']}",
+                    headers={"X-Lease-Token": job["token"]},
+                )
+                selected = context["draw"]["selection"]
+                challenge = self._load_challenge(job, directory, selected)
+            else:
+                challenge, selected = self.draw(job, directory, guard)
+
             runs = {role: [] for role in roles}
             references = {case.id: [] for case in challenge.cases}
             calibration = {}
-            role = "reference"
+            role = "challenger" if shared else "reference"
 
             def run_batch(role_name, repeat, batch):
                 guard.require()
@@ -461,55 +497,75 @@ class ApiEvaluator:
 
             try:
                 all_ids = [c.id for c in challenge.cases]
-                for repeat in range(3):
-                    batch = _subset(challenge, all_ids, repeat)
-                    run = run_batch("reference", repeat, batch)
-                    samples = validate_output(run.output, batch)
-                    for case in batch.cases:
-                        references[case.id].append(samples[case.id][0])
+                if shared:
+                    shared_refs = job["shared_reference_runs"]
+                    for ref_row in shared_refs:
+                        repeat = ref_row["repeat"]
+                        batch = _subset(challenge, all_ids, repeat)
+                        ref_path = directory / f"shared-ref-{repeat}.json"
+                        self.api.download(ref_row["output"], ref_path, job)
+                        samples = validate_output(loads(ref_path.read_bytes()), batch)
+                        for case in batch.cases:
+                            references[case.id].append(samples[case.id][0])
+                    ref_seconds = [r["prediction_seconds"] for r in shared_refs]
+                else:
+                    for repeat in range(3):
+                        batch = _subset(challenge, all_ids, repeat)
+                        run = run_batch("reference", repeat, batch)
+                        samples = validate_output(run.output, batch)
+                        for case in batch.cases:
+                            references[case.id].append(samples[case.id][0])
+                    ref_seconds = [r[0].prediction_seconds for r in runs["reference"]]
 
                 for case in challenge.cases:
                     calibration[case.id] = calibrate_v4(references[case.id], case, policy)
 
                 chosen = [c.id for c in challenge.cases if calibration[c.id]["status"] == "eligible"]
-                ref_report = {
-                    "evaluator": "single-structure-v4",
-                    "policy": specification["evaluator"].get("policy", {}),
-                    "cases": calibration,
-                    "selected": chosen,
-                    "drawn": len(challenge.cases),
-                    "eligible": len(chosen),
-                    "unimodal_prot": sum(1 for v in calibration.values() if v["unimodal_prot"]),
-                    "unimodal_lig": sum(1 for v in calibration.values() if v["unimodal_lig"]),
-                }
-                atomic_json(directory / "reference-eligibility.json", ref_report)
-                ref_sha = self.api.upload(directory / "reference-eligibility.json", "report", job)
-                eligibility = [
-                    {
-                        "case_id": key,
-                        "endpoint": "reference_eligible",
-                        "value": int(value["status"] == "eligible"),
-                        "passed": value["status"] == "eligible",
+                if not shared:
+                    ref_report = {
+                        "evaluator": "single-structure-v4",
+                        "policy": specification["evaluator"].get("policy", {}),
+                        "cases": calibration,
+                        "selected": chosen,
+                        "drawn": len(challenge.cases),
+                        "eligible": len(chosen),
+                        "unimodal_prot": sum(1 for v in calibration.values() if v["unimodal_prot"]),
+                        "unimodal_lig": sum(1 for v in calibration.values() if v["unimodal_lig"]),
                     }
-                    for key, value in calibration.items()
-                ]
-                for _, run_id, _ in runs["reference"]:
-                    persist_assessment(run_id, ref_sha, eligibility)
-                result["reference_qualification"] = {
-                    "report": ref_sha,
-                    "selected": chosen,
-                    "drawn": ref_report["drawn"],
-                    "eligible": ref_report["eligible"],
-                    "unimodal_prot": ref_report["unimodal_prot"],
-                    "unimodal_lig": ref_report["unimodal_lig"],
-                }
+                    atomic_json(directory / "reference-eligibility.json", ref_report)
+                    ref_sha = self.api.upload(directory / "reference-eligibility.json", "report", job)
+                    eligibility = [
+                        {
+                            "case_id": key,
+                            "endpoint": "reference_eligible",
+                            "value": int(value["status"] == "eligible"),
+                            "passed": value["status"] == "eligible",
+                        }
+                        for key, value in calibration.items()
+                    ]
+                    for _, run_id, _ in runs["reference"]:
+                        persist_assessment(run_id, ref_sha, eligibility)
+                    result["reference_qualification"] = {
+                        "report": ref_sha,
+                        "selected": chosen,
+                        "drawn": ref_report["drawn"],
+                        "eligible": ref_report["eligible"],
+                        "unimodal_prot": ref_report["unimodal_prot"],
+                        "unimodal_lig": ref_report["unimodal_lig"],
+                    }
                 if not chosen:
                     return self.finish(job, directory, result | {"outcome": "reference_coverage_insufficient"})
 
                 batch = _subset(challenge, chosen)
-                order = ["incumbent", "challenger"]
-                if selected["initial_timing_reverse"]:
-                    order.reverse()
+                if shared:
+                    order = ["challenger"]
+                elif job.get("batch_leader"):
+                    # Run incumbent before challenger so leader's incumbent is always reusable by the batch
+                    order = ["incumbent", "challenger"]
+                else:
+                    order = ["incumbent", "challenger"]
+                    if selected["initial_timing_reverse"]:
+                        order.reverse()
                 batch_reports = {}
                 for role in order:
                     run = run_batch(role, 0, batch)
@@ -610,20 +666,26 @@ class ApiEvaluator:
                     atomic_json(path, {"cases": checks, "batch": batch_eval})
                     persist_assessment(runs[role][0][1], self.api.upload(path, "report", job), rows)
 
+                incumbent_seconds = (
+                    job["shared_incumbent_run"]["prediction_seconds"]
+                    if shared
+                    else runs["incumbent"][0][0].prediction_seconds
+                )
                 speed = speed_decision(
                     runs["challenger"][0][0].prediction_seconds,
-                    runs["incumbent"][0][0].prediction_seconds,
-                    [r[0].prediction_seconds for r in runs["reference"]],
+                    incumbent_seconds,
+                    ref_seconds,
                     specification["timing"],
                 )
-                passes = {r: batch_reports[r]["passed"] for r in ("incumbent", "challenger")}
+                inc_passed = True if shared else batch_reports["incumbent"]["passed"]
+                passes = {"incumbent": inc_passed, "challenger": batch_reports["challenger"]["passed"]}
                 result |= {
                     "fidelity_passed": passes,
                     "batch_summary": batch_reports,
                     "speed": speed,
-                    "incumbent_fidelity_warning": not passes["incumbent"],
+                    "incumbent_fidelity_warning": not inc_passed,
                 }
-                if not policy.decoupled_incumbent and not passes["incumbent"]:
+                if not policy.decoupled_incumbent and not inc_passed:
                     result |= {"outcome": "incumbent_ineligible", "promoted": False}
                 else:
                     result |= round_decision(
@@ -633,6 +695,7 @@ class ApiEvaluator:
                         stage=stage,
                         confirmation_stages=policy.confirmation_stages,
                         competitive=result["competitive"],
+                        batched=batched,
                     )
             except (ApiError, ApiUnavailable, InfrastructureUnavailable, httpx.TransportError):
                 raise

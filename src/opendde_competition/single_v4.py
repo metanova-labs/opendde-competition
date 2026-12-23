@@ -468,6 +468,7 @@ def round_decision(
     stage: int = 1,
     confirmation_stages: int = 2,
     competitive: bool = True,
+    batched: bool = False,
 ) -> dict:
     """Resolve one round of a 1-stage or 2-stage evaluation."""
     if stage not in (1, 2) or confirmation_stages not in (1, 2):
@@ -481,7 +482,8 @@ def round_decision(
     if not speed_passed:
         return {"outcome": f"{prefix}not_faster", "promoted": False, "stage": stage}
     if stage == 1 and confirmation_stages == 2:
-        return {"outcome": "awaiting_stage2_confirmation", "promoted": False, "stage": 1}
+        outcome = "batch_qualified" if batched else "awaiting_stage2_confirmation"
+        return {"outcome": outcome, "promoted": False, "stage": 1}
     return {
         "outcome": "promoted" if competitive else "provisional_win",
         "promoted": competitive,

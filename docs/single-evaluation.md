@@ -4,12 +4,20 @@
 
 Each round draws **40 complexes** (`20` unseen structural analogues + `20` random non-native pairings) across **40 strictly disjoint 30%-identity protein clusters** using `public-block-v2` / `sha256-disjoint-v3` from a registered `schema_version=3` pool. No experimental coordinates are used.
 
+## Daily batched Round 1 & head-to-head Round 2
+
+To avoid re-running the 3 stock reference calls and incumbent for every submission, evaluations run in **daily batches** (`opendde-worker run-batch`):
+
+1. **Cutoff & shared draw:** `POST /v1/batches/open` freezes all `ready` queued submissions into one batch and commits their sorted artifact digest (`challengers_digest`) inside the future-block draw commitment. If no submissions are ready, no GPU work runs.
+2. **Shared stock calibration & incumbent (once per batch):** The worker runs **3 independent varied-seed stock OpenDDE v2 calls** (`ref_0`, `ref_1`, `ref_2`, frozen MSAs, `chemical_ranking=True`) and **1 incumbent call** on the 40 drawn complexes.
+3. **Challenger screening (1 container per submission):** Every challenger in the batch runs once on the identical 40 complexes and is graded against the shared 3 stock references and shared incumbent timing. Qualifying challengers record `batch_qualified`.
+4. **Round 2 confirmation (winner only):** After all Round 1 challengers finish, the **fastest** `batch_qualified` challenger automatically queues Round 2 on a **fresh, independent 40-complex future-block draw** (`3` fresh stock refs + `1` incumbent + `1` finalist, randomized head-to-head order). Passing Round 2 atomically promotes the challenger and closes the batch. If #1 fails Round 2, the #2 fastest qualifier automatically gets a Round 2 confirmation attempt, and so on until one promotes or none remain.
+
 ## Per-complex grading
 
-1. Run **3 independent varied-seed stock OpenDDE v2 calls** (`ref_0`, `ref_1`, `ref_2`, frozen MSAs, `chemical_ranking=True`) on all drawn complexes.
-2. Derive the **ordered protein core** (`atom_plddt >= 0.70`) and **dynamic 6.0 Å pocket** from each stock reference.
-3. Unimodal structural switches: enforce `protein_core_rmsd <= 3.0 Å` when all 3 stock references agree within `3.0 Å`, and `ligand_pocket_rmsd <= 2.5 Å` when all 3 agree within `2.0 Å`. Diffuse complexes remain in the batch and are graded on chemistry, fold, and all 6 confidence/pair outputs.
-4. Run incumbent and challenger once each (in block-derived order) on the identical qualified batch. Match each candidate pairwise against the valid stock references across declared chemical symmetries (never averaged).
+1. Derive the **ordered protein core** (`atom_plddt >= 0.70`) and **dynamic 6.0 Å pocket** from each stock reference.
+2. Unimodal structural switches: enforce `protein_core_rmsd <= 3.0 Å` when all 3 stock references agree within `3.0 Å`, and `ligand_pocket_rmsd <= 2.5 Å` when all 3 agree within `2.0 Å`. Diffuse complexes remain in the batch and are graded on chemistry, fold, and all 6 confidence/pair outputs.
+3. Match each candidate pairwise against the valid stock references across declared chemical symmetries (never averaged).
 
 | Endpoint | Per-complex cap | Batch median cap |
 | --- | ---: | ---: |
@@ -24,7 +32,7 @@ Each round draws **40 complexes** (`20` unseen structural analogues + `20` rando
 
 Physical chemistry checks (ligand bonds, chirality, peptide backbone `1.0–1.9 Å`, min separation `>= 0.6 Å`) apply to every complex.
 
-## Batch gate & two-round confirmation
+## Batch gate
 
 A round passes fidelity only if:
 - Chemistry validity `>= 93.75%`
@@ -32,8 +40,3 @@ A round passes fidelity only if:
 - All 8 batch median caps pass
 
 A round passes speed only if the 3 reference timings are within `maximum_cv` and `incumbent - challenger > max(absolute_margin, incumbent * relative_margin)`.
-
-Under `confirmation_stages=2` (default):
-- **Round 1 pass** records `awaiting_stage2_confirmation` and automatically queues a prioritized Round 2 evaluation for the same submission.
-- **Round 2** draws a fresh, independent future-block batch of 40 complexes and re-runs the full check against the same incumbent and contract.
-- **Promotion** occurs atomically only if Round 2 also passes fidelity and speed. Any Round 1 or Round 2 failure leaves the incumbent unchanged.

@@ -1,12 +1,12 @@
 # OpenDDE Competition
 
-An inference-speed competition for protein–ligand structure prediction using the frozen stock OpenDDE v2 checkpoint (`opendde_v2.pt`). Submissions must pass automated compliance review, satisfy the `single-structure-v4` fidelity gate, and beat the current incumbent on the same GPU across two independent future-block draws.
+An inference-speed competition for protein–ligand structure prediction using the frozen stock OpenDDE v2 checkpoint (`opendde_v2.pt`). Submissions pass automated compliance review on arrival and are evaluated in **daily batches** that share the 3 stock reference calls and incumbent run across all ready challengers, followed by independent Round 2 confirmation for the fastest winner.
 
 ## Docs
 
 - [Competition rules](docs/rules.md) — frozen weights, genuine inference, timing, isolation, and review.
 - [Submission protocol](docs/submission-protocol.md) — package manifest, `READY` handshake, and compact schema v2 outputs.
-- [Evaluation spec](docs/single-evaluation.md) — `single-structure-v4` scoring, 40-complex disjoint draw, batch caps, and 2-round confirmation.
+- [Evaluation spec](docs/single-evaluation.md) — `single-structure-v4` scoring, 40-complex disjoint draw, batch caps, daily batching, and 2-round confirmation.
 
 ## Commands
 
@@ -25,11 +25,11 @@ uv run opendde-contest register-pool --definitions pool.jsonl.gz --sha256 <SHA> 
   --api-url https://<api-host>
 ```
 
-Run the GPU evaluation worker (isolated Docker containers, one submission at a time):
+Run a daily batch on the GPU worker (freezes all ready submissions, shares Round 1 references/incumbent, runs Round 2 confirmation on the fastest qualifier, then exits):
 
 ```sh
 uv run opendde-worker profile --config worker.json
-uv run opendde-worker serve --config worker.json
+uv run opendde-worker run-batch --config worker.json
 ```
 
 `examples/default_opendde` is the stock reference adapter (`scripts/package_reference.py` builds its archive). `examples/mock_submission` is a synthetic fixture for orchestration tests.

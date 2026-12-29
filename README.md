@@ -1,34 +1,41 @@
-# OpenDDE Competition
+## NOVA OpenDDE — Inference Optimization Competition
 
-An inference-speed competition for protein–ligand structure prediction using the frozen stock OpenDDE v2 checkpoint (`opendde_v2.pt`). Submissions are private to the organizer (5 credits per submission) and run in **daily batches** that share the 3 stock reference calls and incumbent run across all eligible challengers. To become the new incumbent, a submission must pass `single-structure-v4` fidelity and beat the current incumbent by at least **5%** across two independent confirmation rounds.
+Fast, fidelity-verified protein–ligand structure prediction on the frozen OpenDDE v2 checkpoint (`opendde_v2.pt`).
 
-## Docs
+Competitors optimize inference speed (custom GPU kernels, compilers, runtime quantization, memory layouts, scheduling, or sampling) using the frozen stock weights. Every eligible submission is benchmarked in an isolated GPU container against the reigning champion on freshly drawn protein–ligand complexes from [`Metanova/OpenDDE-Eval-Pool`](https://huggingface.co/datasets/Metanova/OpenDDE-Eval-Pool). To become the new incumbent, a submission must pass the fidelity gate and beat the current incumbent by at least **5%** across two independent confirmation rounds.
 
-- [Competition rules](docs/rules.md) — frozen weights, genuine inference, timing, isolation, and review.
-- [Submission protocol](docs/submission-protocol.md) — package manifest, `READY` handshake, and compact schema v2 outputs.
-- [Evaluation spec](docs/single-evaluation.md) — `single-structure-v4` scoring, 40-complex disjoint draw, batch caps, daily batching, and 2-round confirmation.
+### How It Works
 
-## Commands
+1. **Public component pool + future-block draws:** Each round draws **40 complexes** (`20` exact-protein unseen structural analogues + `20` random non-native pairings across `40` strictly disjoint 30%-identity protein clusters) deterministically from a future finalized Bittensor Finney block hash. OpenProteinSet MSAs are delivered frozen inside the challenge input.
+2. **Daily batched Round 1:** All eligible submissions for the day share one 40-complex draw, 3 stock reference calls, and 1 incumbent call, then each challenger runs once in an isolated `--network none` GPU container.
+3. **Head-to-head Round 2 confirmation:** The fastest qualifying challenger from Round 1 automatically runs a second confirmation round on a fresh, independent 40-complex future-block draw directly against the incumbent. Passing Round 2 promotes the new champion (if #1 fails Round 2, #2 gets a shot, and so on).
 
-```sh
-uv sync --frozen --group dev
-uv run --no-sync pytest -q
-uv run --no-sync ruff check src tests scripts examples
-```
+See [Competition Rules](docs/rules.md), [Evaluation Spec](docs/evaluation.md), and [Submission Protocol](docs/submission-protocol.md) for exact details.
 
-Package a submission or register the public Hugging Face component pool (`Metanova/OpenDDE-Eval-Pool`):
+---
 
-```sh
-uv run opendde-contest pack ./my_submission ./submission.tar.gz
-uv run opendde-contest register-hf-pool --repo Metanova/OpenDDE-Eval-Pool --revision v1.0.0 \
-  --receipt receipt.json --api-url https://<api-host>
-```
+## For Competitors
 
-Run a daily batch on the GPU worker (freezes all ready submissions, shares Round 1 references/incumbent, runs Round 2 confirmation on the fastest qualifier, then exits):
+- **Rules:** Read [docs/rules.md](docs/rules.md) — frozen `opendde_v2.pt` weights (runtime precision/quantization & kernels allowed; no bundled/modified weights or precomputed pool caches).
+- **Protocol & starter code:** Package `submission.json` + your code as a `.tar.gz` archive (max 128 MiB) following [docs/submission-protocol.md](docs/submission-protocol.md). See `examples/default_opendde/` for the stock baseline adapter.
+- **Submitting:** Upload a signed archive to `POST https://submission-api.metanova-labs.ai/submit` with `competition: "opendde"` and a unique `submission_name` (5 credits per `(hotkey, epoch)` slot; re-uploading with the same hotkey within the same daily UTC epoch overwrites your slot for free). Check `GET https://submission-api.metanova-labs.ai/quote?competition=opendde`.
+- **Logs:** Validator and miner run logs are streamed to **[grafana.metanova-labs.ai](https://grafana.metanova-labs.ai)** (**OpenDDE Logs** dashboard), filterable by your `submission_name`, `entry_id` (`<hotkey>@<epoch>`), and `stage`. Note that container logs are public — do not print secrets or private code to stderr/stdout.
 
-```sh
-uv run opendde-worker profile --config worker.json
-uv run opendde-worker run-batch --config worker.json
-```
+---
 
-`examples/default_opendde` is the stock reference adapter (`scripts/package_reference.py` builds its archive). `examples/mock_submission` is a synthetic fixture for orchestration tests.
+## For Validators
+
+Requires a Linux GPU host with Docker, the NVIDIA Container Toolkit, and an authorized competition API key.
+
+1. Clone the repo and configure `.env`:
+   ```bash
+   git clone https://github.com/metanova-labs/opendde-competition.git
+   cd opendde-competition
+   cp .env.example .env
+   ```
+2. Run the validator (auto-downloads the pinned OpenDDE image/weights on first boot and auto-updates via the bundled Watchtower sidecar):
+   ```bash
+   docker compose down && docker compose pull && docker compose up -d && docker compose logs -f
+   ```
+
+*(Optional log streaming to Grafana/Loki: set `LOKI_URL` + `LOKI_BASIC_AUTH_PASSWORD` in `.env` and add `-f compose/promtail.yml` to your `docker compose` commands.)*

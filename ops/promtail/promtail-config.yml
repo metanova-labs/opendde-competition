@@ -1,0 +1,42 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+target_config:
+  sync_period: 5s
+
+positions:
+  filename: /positions/positions.yaml
+
+clients:
+  - url: ${LOKI_URL}
+    basic_auth:
+      username: promtail
+      password: ${LOKI_BASIC_AUTH_PASSWORD}
+
+scrape_configs:
+  - job_name: opendde_validator
+    static_configs:
+      - targets: [localhost]
+        labels:
+          app: opendde_competition
+          role: validator
+          env: ${OPENDDE_ENV:-prod}
+          __path__: /data/logs/validator.log
+
+  - job_name: opendde_miners
+    static_configs:
+      - targets: [localhost]
+        labels:
+          app: opendde_competition
+          role: miner
+          env: ${OPENDDE_ENV:-prod}
+          __path__: /data/logs/miners/*.log
+    pipeline_stages:
+      - regex:
+          source: filename
+          expression: '.*/(?P<submission_name>[^/]+)__(?P<entry_id>[^/]+)__stage(?P<stage>[0-9]+)\.log$'
+      - labels:
+          submission_name:
+          entry_id:
+          stage:

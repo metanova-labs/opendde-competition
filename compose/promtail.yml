@@ -1,0 +1,12 @@
+services:
+  promtail:
+    image: grafana/promtail:3.0.0
+    container_name: opendde-promtail
+    restart: unless-stopped
+    command: -config.file=/etc/promtail/promtail-config.yml -config.expand-env=true
+    env_file:
+      - ../.env
+    volumes:
+      - ../ops/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - ${OPENDDE_DATA_DIR:-/var/lib/opendde}/logs:/data/logs:ro
+      - /var/lib/opendde-promtail:/positions

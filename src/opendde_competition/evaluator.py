@@ -1,4 +1,4 @@
-"""Single-structure-v4 evaluation: static caps, unimodal switches, 7 core outputs,
+"""OpenDDE single-structure evaluation: static caps, unimodal switches, 7 core outputs,
 3-tier batch acceptance, and 2-stage winner confirmation."""
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ DEFAULT_BATCH_MEDIAN_CAPS = {
 
 
 @dataclass(frozen=True)
-class PolicyV4:
+class EvalPolicy:
     per_complex_caps: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_PER_COMPLEX_CAPS))
     batch_median_caps: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_BATCH_MEDIAN_CAPS))
     unimodal_prot_ref_max: float = 3.0
@@ -66,9 +66,9 @@ class PolicyV4:
     def __post_init__(self):
         required = {"protein_core_rmsd", "ligand_pocket_rmsd", *CORE_METRICS}
         if set(self.per_complex_caps) != required:
-            raise ValueError("per_complex_caps must declare exact v4 structural and 6 core metric keys")
+            raise ValueError("per_complex_caps must declare exact structural and 6 core metric keys")
         if set(self.batch_median_caps) != required:
-            raise ValueError("batch_median_caps must declare exact v4 structural and 6 core metric keys")
+            raise ValueError("batch_median_caps must declare exact structural and 6 core metric keys")
         for key in required:
             cap = self.per_complex_caps[key]
             mcap = self.batch_median_caps[key]
@@ -273,13 +273,13 @@ def core_receptor_indices(ref_metrics: dict[str, np.ndarray], case, threshold: f
     return list(case.receptor)
 
 
-def chemistry_v4(sample, case, policy: PolicyV4) -> list[str]:
+def check_chemistry(sample, case, policy: EvalPolicy) -> list[str]:
     """Check ligand bonds, chirality, backbone continuity, and clashes against all receptor atoms."""
     definition = vars(case) | {"pocket": case.receptor}
     return structure_errors(sample[0], definition, policy.minimum_separation)
 
 
-def _compare_pair(candidate, reference, case, policy: PolicyV4, *, enforce_prot=True, enforce_lig=True) -> dict:
+def _compare_pair(candidate, reference, case, policy: EvalPolicy, *, enforce_prot=True, enforce_lig=True) -> dict:
     ref_coords, ref_metrics = reference
     core = core_receptor_indices(ref_metrics, case, policy.core_plddt_threshold)
     pocket = dynamic_pocket_indices(ref_coords, case, policy.pocket_cutoff)
@@ -334,15 +334,15 @@ def _compare_pair(candidate, reference, case, policy: PolicyV4, *, enforce_prot=
     return best
 
 
-def calibrate_v4(references, case, policy: PolicyV4 = PolicyV4()) -> dict:
+def calibrate(references, case, policy: EvalPolicy = EvalPolicy()) -> dict:
     """Calibrate unimodal structural switches from 3 varied-seed stock calls."""
     if len(references) != 3:
-        raise ValueError("single-structure-v4 calibration requires exactly three independent stock calls")
+        raise ValueError("opendde-eval-v1 calibration requires exactly three independent stock calls")
     missing_metrics = set(CORE_METRICS) - set(case.metric_shapes)
     if missing_metrics:
-        raise ValueError(f"Case missing required v4 core metrics: {sorted(missing_metrics)}")
+        raise ValueError(f"Case missing required core metrics: {sorted(missing_metrics)}")
 
-    errors = [chemistry_v4(sample, case, policy) for sample in references]
+    errors = [check_chemistry(sample, case, policy) for sample in references]
     valid_indices = [i for i, err in enumerate(errors) if not err]
     pairs = []
     for a, b in itertools.combinations(range(3), 2):
@@ -376,11 +376,11 @@ def calibrate_v4(references, case, policy: PolicyV4 = PolicyV4()) -> dict:
     }
 
 
-def assess_v4(candidate, references, calibration, case, policy: PolicyV4 = PolicyV4()) -> dict:
+def assess(candidate, references, calibration, case, policy: EvalPolicy = EvalPolicy()) -> dict:
     """Assess one candidate pairwise against each valid stock reference."""
     if calibration["status"] != "eligible" or not calibration["reference_indices"]:
         raise ValueError("Cannot assess a complex with zero chemically valid stock references")
-    errors = chemistry_v4(candidate, case, policy)
+    errors = check_chemistry(candidate, case, policy)
     u_prot = bool(calibration["unimodal_prot"])
     u_lig = bool(calibration["unimodal_lig"])
 
@@ -416,7 +416,7 @@ def assess_v4(candidate, references, calibration, case, policy: PolicyV4 = Polic
     }
 
 
-def assess_batch_v4(case_assessments: dict[str, dict] | list[dict], policy: PolicyV4 = PolicyV4()) -> dict:
+def assess_batch(case_assessments: dict[str, dict] | list[dict], policy: EvalPolicy = EvalPolicy()) -> dict:
     """3-tier batch acceptance: chemistry floor + per-complex pass rate + 8 batch median caps."""
     items = list(case_assessments.values()) if isinstance(case_assessments, dict) else list(case_assessments)
     if not items:

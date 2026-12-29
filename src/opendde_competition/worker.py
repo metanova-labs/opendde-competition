@@ -1,7 +1,9 @@
-"""Authenticated GPU evaluation worker for single-structure-v4 (1-stage or 2-stage)."""
+"""Authenticated GPU evaluation worker for opendde-eval-v1 (1-stage or 2-stage)."""
 
 import fcntl
 import hashlib
+import os
+import re
 import secrets
 import shutil
 import tempfile
@@ -9,6 +11,7 @@ import threading
 import time
 import uuid
 from dataclasses import asdict, dataclass, replace
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -16,17 +19,17 @@ import httpx
 from .api import ApiError, ApiUnavailable
 from .challenge import Case, Challenge
 from .codec import atomic_json, digest, loads
-from .runner import InfrastructureUnavailable, Quarantined, RunFailure
-from .single_v4 import (
+from .evaluator import (
     CORE_METRICS,
-    PolicyV4,
-    assess_batch_v4,
-    assess_v4,
-    calibrate_v4,
+    EvalPolicy,
+    assess,
+    assess_batch,
+    calibrate,
     round_decision,
     speed_decision,
     validate_output,
 )
+from .runner import InfrastructureUnavailable, Quarantined, RunFailure
 
 
 @dataclass(frozen=True)
@@ -119,6 +122,11 @@ class LeaseGuard:
         self.thread.join(timeout=6)
 
 
+def _safe_label(value: str, fallback: str = "unknown") -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9._@-]+", "_", (value or "").strip()).strip("_")
+    return cleaned[:96] if cleaned else fallback
+
+
 class ApiEvaluator:
     def __init__(
         self,
@@ -132,6 +140,7 @@ class ApiEvaluator:
         featurizer=None,
         msa_fetcher=None,
         msa_cache=None,
+        log_dir=None,
     ):
         if not development and runner.profile.get("isolation") != "local-container":
             raise ValueError("Production evaluations require an isolated Docker container runner")
@@ -143,6 +152,28 @@ class ApiEvaluator:
         self.featurizer = featurizer
         self.msa_fetcher = msa_fetcher
         self.msa_cache = Path(msa_cache) if msa_cache else (self.spool / "msa-cache")
+        env_log = os.environ.get("OPENDDE_LOG_DIR", "").strip()
+        self.log_dir = Path(log_dir) if log_dir else (Path(env_log) if env_log else None)
+        if self.log_dir is not None:
+            (self.log_dir / "miners").mkdir(parents=True, exist_ok=True)
+
+    def _log_validator(self, message: str) -> None:
+        line = f"{datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')} [validator] {message}\n"
+        if self.log_dir is not None:
+            with (self.log_dir / "validator.log").open("a", encoding="utf-8") as stream:
+                stream.write(line)
+
+    def _log_miner(self, job: dict, stderr: str) -> None:
+        if self.log_dir is None or not stderr:
+            return
+        name = _safe_label(job.get("submission_name") or str(job.get("submission", "")), "unnamed")
+        entry = _safe_label(job.get("entry_id") or str(job.get("submission", "")), "unknown")
+        stage = job.get("stage", 1)
+        path = self.log_dir / "miners" / f"{name}__{entry}__stage{stage}.log"
+        ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with path.open("a", encoding="utf-8") as stream:
+            for raw_line in stderr.splitlines():
+                stream.write(f"{ts} {raw_line}\n")
 
     def call(self, job, suffix, value=None, method="POST"):
         return self.api.request(
@@ -157,8 +188,10 @@ class ApiEvaluator:
             self.recover()
         opened = self.api.request("POST", "/v1/batches/open")["batch"]
         if opened is None:
+            self._log_validator("No ready submissions queued for daily batch")
             return None
         batch_id = opened["id"]
+        self._log_validator(f"Opened daily batch={batch_id} evaluations={len(opened.get('evaluations', []))}")
         receipts = []
         while not self.stopping.is_set():
             receipt = self.serve_once()
@@ -169,6 +202,7 @@ class ApiEvaluator:
             if state != "open":
                 break
         summary = self.api.request("GET", f"/v1/batches/{batch_id}")
+        self._log_validator(f"Finished daily batch={batch_id} state={summary['state']} decisions={len(receipts)}")
         return {"batch": summary, "decisions": receipts}
 
     def serve_once(self):
@@ -424,16 +458,21 @@ class ApiEvaluator:
                 )
             raw["run"] = asdict(run)
             atomic_json(local / "run.json", raw)
+            if role == "challenger":
+                self._log_miner(job, run.stderr)
             validate_output(run.output, challenge)
             raw["status"] = "succeeded"
             atomic_json(local / "run.json", raw)
         except Exception as error:
             failure = error
+            err_stderr = getattr(error, "stderr", "")[: 2 * 1024**2]
+            if role == "challenger":
+                self._log_miner(job, f"{type(error).__name__}: {error}\n{err_stderr}")
             raw["reason"] = f"{type(error).__name__}: {error}"[:1024]
             raw["failure"] = {
                 "error_type": type(error).__name__,
                 "message": str(error)[:4096],
-                "stderr": getattr(error, "stderr", "")[: 2 * 1024**2],
+                "stderr": err_stderr,
             }
             atomic_json(local / "run.json", raw)
         finally:
@@ -466,9 +505,9 @@ class ApiEvaluator:
             raise ValueError("Competition contract checksum mismatch")
         if specification.get("executor_profile") != self.runner.profile:
             raise ValueError("Worker runtime differs from the frozen competition contract")
-        if specification.get("evaluator", {}).get("name") != "single-structure-v4":
+        if specification.get("evaluator", {}).get("name") != "opendde-eval-v1":
             raise ValueError("Unsupported evaluator contract")
-        policy = PolicyV4(**specification["evaluator"].get("policy", {}))
+        policy = EvalPolicy(**specification["evaluator"].get("policy", {}))
         roles = {
             "reference": job["contract"]["reference"],
             "incumbent": job["incumbent"],
@@ -554,12 +593,12 @@ class ApiEvaluator:
                     ref_seconds = [r[0].prediction_seconds for r in runs["reference"]]
 
                 for case in challenge.cases:
-                    calibration[case.id] = calibrate_v4(references[case.id], case, policy)
+                    calibration[case.id] = calibrate(references[case.id], case, policy)
 
                 chosen = [c.id for c in challenge.cases if calibration[c.id]["status"] == "eligible"]
                 if not shared:
                     ref_report = {
-                        "evaluator": "single-structure-v4",
+                        "evaluator": "opendde-eval-v1",
                         "policy": specification["evaluator"].get("policy", {}),
                         "cases": calibration,
                         "selected": chosen,
@@ -608,7 +647,7 @@ class ApiEvaluator:
                     samples = validate_output(run.output, batch)
                     checks, rows = {}, []
                     for case in batch.cases:
-                        check = assess_v4(
+                        check = assess(
                             samples[case.id][0], references[case.id], calibration[case.id], case, policy
                         )
                         checks[case.id] = check
@@ -662,7 +701,7 @@ class ApiEvaluator:
                                 }
                             )
 
-                    batch_eval = assess_batch_v4(checks, policy)
+                    batch_eval = assess_batch(checks, policy)
                     batch_reports[role] = batch_eval
                     rows.extend(
                         [
@@ -752,4 +791,9 @@ class ApiEvaluator:
         }
         atomic_json(directory / "decision.json", decision)
         receipt = self.call(job, "decision", decision)
+        self._log_validator(
+            f"Decision submission={job.get('submission_name') or job['submission']} "
+            f"entry_id={job.get('entry_id') or job['submission']} stage={job.get('stage', 1)} "
+            f"outcome={result['outcome']} promoted={result['promoted']} speedup={decision['speedup']}"
+        )
         return self.acknowledge(job, directory, receipt)

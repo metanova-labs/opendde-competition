@@ -1,0 +1,34 @@
+name: opendde-competition
+services:
+  opendde-validator:
+    build: .
+    image: ${VALIDATOR_IMAGE:-urdof7/opendde-validator:latest}
+    container_name: opendde-validator
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 24h
+    env_file:
+      - .env
+    environment:
+      - OPENDDE_DATA_DIR=${OPENDDE_DATA_DIR:-/var/lib/opendde}
+    volumes:
+      - ${OPENDDE_DATA_DIR:-/var/lib/opendde}:${OPENDDE_DATA_DIR:-/var/lib/opendde}
+      - /var/run/docker.sock:/var/run/docker.sock
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    labels:
+      app: opendde_competition
+      role: validator
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: opendde-watchtower
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["--interval", "300", "--cleanup", "--stop-timeout", "24h", "opendde-validator"]

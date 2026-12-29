@@ -1,4 +1,4 @@
-"""Unit tests for single-structure-v4 evaluator, 3-tier batch gate, 2-stage confirmation, and v3 pool registration."""
+"""Unit tests for opendde-eval-v1 evaluator, 3-tier batch gate, 2-stage confirmation, and v3 pool registration."""
 
 import hashlib
 import json
@@ -10,17 +10,17 @@ import pytest
 
 from opendde_competition.challenge import Case
 from opendde_competition.codec import digest
-from opendde_competition.pool import register_pool
-from opendde_competition.single_v4 import (
-    PolicyV4,
-    assess_batch_v4,
-    assess_v4,
-    calibrate_v4,
+from opendde_competition.evaluator import (
+    EvalPolicy,
+    assess,
+    assess_batch,
+    calibrate,
     core_receptor_indices,
     dynamic_pocket_indices,
     round_decision,
     speed_decision,
 )
+from opendde_competition.pool import register_pool
 
 
 def _make_case(case_id="case-000", stratum="small:analogue", seq_cluster="cl-001"):
@@ -127,33 +127,33 @@ def test_dynamic_pocket_and_ordered_core_masks():
 
 def test_unimodal_switches_and_diffuse_nonbinder_retained():
     case = _make_case()
-    policy = PolicyV4()
+    policy = EvalPolicy()
 
     refs_uni = [_make_sample(shift_lig=(0.0, 0.0, 0.0)), _make_sample(shift_lig=(0.2, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 0.2, 0.0))]
-    cal_uni = calibrate_v4(refs_uni, case, policy)
+    cal_uni = calibrate(refs_uni, case, policy)
     assert cal_uni["status"] == "eligible"
     assert cal_uni["unimodal_prot"] is True
     assert cal_uni["unimodal_lig"] is True
 
     refs_diff = [_make_sample(shift_lig=(0.0, 0.0, 0.0)), _make_sample(shift_lig=(5.0, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 6.0, 0.0))]
-    cal_diff = calibrate_v4(refs_diff, case, policy)
+    cal_diff = calibrate(refs_diff, case, policy)
     assert cal_diff["status"] == "eligible"
     assert cal_diff["unimodal_prot"] is True
     assert cal_diff["unimodal_lig"] is False
 
     cand_diff = _make_sample(shift_lig=(3.0, 2.0, 0.0))
-    assert assess_v4(cand_diff, refs_diff, cal_diff, case, policy)["passed"] is True
+    assert assess(cand_diff, refs_diff, cal_diff, case, policy)["passed"] is True
 
     cand_erased = _make_sample(shift_lig=(3.0, 2.0, 0.0), contact_pl=0.0)
-    res_erased = assess_v4(cand_erased, refs_diff, cal_diff, case, policy)
+    res_erased = assess(cand_erased, refs_diff, cal_diff, case, policy)
     assert res_erased["passed"] is False and "contact_probs" in res_erased["failures"]
 
 
 def test_rigid_transform_and_ligand_symmetry_invariance():
     case = _make_case()
-    policy = PolicyV4()
+    policy = EvalPolicy()
     refs = [_make_sample(), _make_sample(shift_lig=(0.1, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 0.1, 0.0))]
-    cal = calibrate_v4(refs, case, policy)
+    cal = calibrate(refs, case, policy)
 
     coords, metrics = _make_sample()
     theta = 1.1
@@ -169,7 +169,7 @@ def test_rigid_transform_and_ligand_symmetry_invariance():
         "token_pair_pde": metrics["token_pair_pde"][np.ix_(tperm, tperm)],
         "contact_probs": metrics["contact_probs"][np.ix_(tperm, tperm)],
     }
-    res = assess_v4((rot_coords, rot_metrics), refs, cal, case, policy)
+    res = assess((rot_coords, rot_metrics), refs, cal, case, policy)
     assert res["passed"] is True
     assert res["match"]["symmetry"] == 1
     assert res["match"]["distances"]["ligand_pocket_rmsd"] < 1e-6
@@ -177,19 +177,19 @@ def test_rigid_transform_and_ligand_symmetry_invariance():
 
 def test_ptm_tightened_cap_and_3A_shift_rejected():
     case = _make_case()
-    policy = PolicyV4()
+    policy = EvalPolicy()
     refs = [_make_sample(), _make_sample(shift_lig=(0.1, 0.0, 0.0)), _make_sample(shift_lig=(0.0, 0.1, 0.0))]
-    cal = calibrate_v4(refs, case, policy)
+    cal = calibrate(refs, case, policy)
 
-    res_shift = assess_v4(_make_sample(shift_lig=(3.2, 0.0, 0.0)), refs, cal, case, policy)
+    res_shift = assess(_make_sample(shift_lig=(3.2, 0.0, 0.0)), refs, cal, case, policy)
     assert res_shift["passed"] is False and "ligand_pocket_rmsd" in res_shift["failures"]
 
-    res_ptm = assess_v4(_make_sample(ptm=0.86), refs, cal, case, policy)
+    res_ptm = assess(_make_sample(ptm=0.86), refs, cal, case, policy)
     assert res_ptm["passed"] is False and "ptm" in res_ptm["failures"]
 
 
 def test_three_tier_batch_gate_speed_and_two_stage_round_decisions():
-    policy = PolicyV4()
+    policy = EvalPolicy()
     good = {
         "passed": True,
         "chem_valid": True,
@@ -209,18 +209,18 @@ def test_three_tier_batch_gate_speed_and_two_stage_round_decisions():
         },
     }
     miss = {**good, "passed": False}
-    assert assess_batch_v4([good] * 37 + [miss] * 3, policy)["passed"] is True
-    assert assess_batch_v4([good] * 35 + [miss] * 5, policy)["passed"] is False
+    assert assess_batch([good] * 37 + [miss] * 3, policy)["passed"] is True
+    assert assess_batch([good] * 35 + [miss] * 5, policy)["passed"] is False
 
     drifted = {
         **good,
         "match": {"distances": {**good["match"]["distances"], "contact_probs": 0.040}},
     }
-    res_drift = assess_batch_v4([drifted] * 40, policy)
+    res_drift = assess_batch([drifted] * 40, policy)
     assert res_drift["passed"] is False and "contact_probs" in res_drift["median_failures"]
 
     bad_chem = {**good, "chem_valid": False, "passed": False}
-    res_chem = assess_batch_v4([good] * 37 + [bad_chem] * 3, policy)
+    res_chem = assess_batch([good] * 37 + [bad_chem] * 3, policy)
     assert res_chem["passed"] is False and res_chem["chem_floor_passed"] is False
 
     timing = {"repeats": 1, "relative_margin": 0.10, "absolute_margin": 1.0, "maximum_cv": 0.10}

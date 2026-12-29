@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from opendde_competition.single_v4 import array, validate_output
+from opendde_competition.evaluator import array, validate_output
 
 
 def encoded(value, dtype="<f4"):

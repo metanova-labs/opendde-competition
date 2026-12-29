@@ -1,6 +1,6 @@
 # OpenDDE Competition
 
-An inference-speed competition for protein–ligand structure prediction using the frozen stock OpenDDE v2 checkpoint (`opendde_v2.pt`). Submissions undergo compliance review before evaluation and run in **daily batches** that share the 3 stock reference calls and incumbent run across all ready challengers, followed by independent Round 2 confirmation for the fastest winner.
+An inference-speed competition for protein–ligand structure prediction using the frozen stock OpenDDE v2 checkpoint (`opendde_v2.pt`). Submissions are private to the organizer (5 credits per submission) and run in **daily batches** that share the 3 stock reference calls and incumbent run across all eligible challengers. To become the new incumbent, a submission must pass `single-structure-v4` fidelity and beat the current incumbent by at least **5%** across two independent confirmation rounds.
 
 ## Docs
 

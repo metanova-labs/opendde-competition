@@ -39,4 +39,8 @@ A round passes fidelity only if:
 - Per-complex pass rate `>= 90.0%` (`>= 36/40`)
 - All 8 batch median caps pass
 
-A round passes speed only if the 3 reference timings are within `maximum_cv` and `incumbent - challenger > max(absolute_margin, incumbent * relative_margin)`.
+A round passes speed only if the 3 reference timings are within `maximum_cv` (`0.10`) and the challenger beats the incumbent by at least **5%** (`relative_margin = 0.05`, `absolute_margin = 1.0 s`): `incumbent - challenger > max(1.0, 0.05 * incumbent)`.
+
+## Submissions
+
+Submissions cost **5 credits** per upload and remain private from other competitors. Each upload is immutable by content hash; changed code or assets require a new submission.

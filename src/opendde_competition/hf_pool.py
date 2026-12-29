@@ -148,12 +148,13 @@ def fetch_openproteinset_msa(
 _CONTAINER_FEATURIZE_SCRIPT = r"""
 import json, os, sys
 from pathlib import Path
+
+os.environ["OPENDDE_ROOT_DIR"] = "/assets/opendde"
+
 import numpy as np
 from rdkit import Chem
 from opendde.data.inference.featurizer import InferenceFeaturizer
 from runner.batch_inference import build_predict_config
-
-os.environ["OPENDDE_ROOT_DIR"] = "/assets/opendde"
 jobs = json.loads(Path("/work/jobs.json").read_text())
 cfg = build_predict_config(
     out_dir="/tmp/feat", model_name="opendde_v2",
@@ -249,6 +250,7 @@ def featurize_with_docker(docker_config, jobs: list[dict], workdir: Path) -> lis
         "docker", "run", "--rm",
         "--network", "none",
         "--read-only",
+        "--env", "OPENDDE_ROOT_DIR=/assets/opendde",
         "--tmpfs", "/tmp:rw,noexec,nosuid,size=2g",
         "--volume", f"{workdir.resolve()}:/work:rw",
     ]

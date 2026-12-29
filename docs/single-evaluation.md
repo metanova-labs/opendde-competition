@@ -2,7 +2,7 @@
 
 ## Draw
 
-Each round draws **40 complexes** (`20` unseen structural analogues + `20` random non-native pairings) across **40 strictly disjoint 30%-identity protein clusters** using `public-block-v2` / `sha256-disjoint-v3` from a registered `schema_version=3` pool. No experimental coordinates are used.
+Each round draws **40 complexes** (`20` exact-protein unseen structural analogues + `20` random non-native pairings) across **40 strictly disjoint 30%-identity protein clusters** (uniform cluster-level sampling balanced across Small / Medium / Large) using `public-block-v2` / `sha256-hf-v4` from [`Metanova/OpenDDE-Eval-Pool`](https://huggingface.co/datasets/Metanova/OpenDDE-Eval-Pool). OpenProteinSet MSAs and OpenDDE CPU featurization run on the fly only for the 40 drawn complexes. No experimental coordinates are used.
 
 ## Daily batched Round 1 & head-to-head Round 2
 

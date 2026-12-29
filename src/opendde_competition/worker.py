@@ -120,7 +120,19 @@ class LeaseGuard:
 
 
 class ApiEvaluator:
-    def __init__(self, api, runner, artifacts, spool, resource, *, development=False):
+    def __init__(
+        self,
+        api,
+        runner,
+        artifacts,
+        spool,
+        resource,
+        *,
+        development=False,
+        featurizer=None,
+        msa_fetcher=None,
+        msa_cache=None,
+    ):
         if not development and runner.profile.get("isolation") != "local-container":
             raise ValueError("Production evaluations require an isolated Docker container runner")
         self.api, self.runner, self.artifacts = api, runner, artifacts
@@ -128,6 +140,9 @@ class ApiEvaluator:
         self.spool.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.current = self.spool / "current.private.json"
         self.stopping = threading.Event()
+        self.featurizer = featurizer
+        self.msa_fetcher = msa_fetcher
+        self.msa_cache = Path(msa_cache) if msa_cache else (self.spool / "msa-cache")
 
     def call(self, job, suffix, value=None, method="POST"):
         return self.api.request(
@@ -259,7 +274,50 @@ class ApiEvaluator:
                 time.sleep(1)
         atomic_json(directory / "draw.json", drawn)
         selected = drawn["selection"]
-        challenge = self._load_challenge(job, directory, selected)
+        challenge, manifest = self._load_challenge(job, directory, selected)
+        self.call(job, "challenge", {"manifest": manifest, "proof": drawn["proof"]}, method="PUT")
+        return challenge, selected
+
+    def _load_challenge(self, job, directory, selected):
+        schema = job["contract"]["specification"].get("output_schema", 2)
+        if selected.get("schema") == 4:
+            from .hf_pool import (
+                featurize_with_docker,
+                fetch_openproteinset_msa,
+                prepare_hf_challenge,
+            )
+
+            featurizer = self.featurizer or (
+                lambda jobs, workdir: featurize_with_docker(self.runner.config, jobs, workdir)
+            )
+            msa_fetcher = self.msa_fetcher or fetch_openproteinset_msa
+            return prepare_hf_challenge(
+                selected,
+                schema=schema,
+                msa_cache=self.msa_cache,
+                workdir=directory,
+                featurizer=featurizer,
+                msa_fetcher=msa_fetcher,
+            )
+        cases = []
+        for row in selected["jobs"]:
+            path = directory / "cases" / (row["artifact"] + ".json")
+            self.api.download(row["artifact"], path, job)
+            data = loads(path.read_bytes())
+            if (
+                digest(data) != row["definition_digest"]
+                or digest(data["model_input"]) != row["input_digest"]
+                or data["id"] != row["id"]
+            ):
+                raise ValueError("Case artifact differs from the committed draw")
+            cases.append(Case.from_dict(data))
+        challenge = Challenge(
+            tuple(cases),
+            selected["samples"],
+            tuple(j["seed"] for j in selected["jobs"]),
+            selected["nonce"],
+            schema=schema,
+        )
         manifest = {
             "challenge": {
                 "schema": challenge.schema,
@@ -279,29 +337,7 @@ class ApiEvaluator:
                 for j in selected["jobs"]
             ],
         }
-        self.call(job, "challenge", {"manifest": manifest, "proof": drawn["proof"]}, method="PUT")
-        return challenge, selected
-
-    def _load_challenge(self, job, directory, selected):
-        cases = []
-        for row in selected["jobs"]:
-            path = directory / "cases" / (row["artifact"] + ".json")
-            self.api.download(row["artifact"], path, job)
-            data = loads(path.read_bytes())
-            if (
-                digest(data) != row["definition_digest"]
-                or digest(data["model_input"]) != row["input_digest"]
-                or data["id"] != row["id"]
-            ):
-                raise ValueError("Case artifact differs from the committed draw")
-            cases.append(Case.from_dict(data))
-        return Challenge(
-            tuple(cases),
-            selected["samples"],
-            tuple(j["seed"] for j in selected["jobs"]),
-            selected["nonce"],
-            schema=job["contract"]["specification"].get("output_schema", 2),
-        )
+        return challenge, manifest
 
     def save_cleanup(self, job, execution, directory, receipt):
         identity = str(uuid.uuid4())
@@ -469,7 +505,7 @@ class ApiEvaluator:
                     headers={"X-Lease-Token": job["token"]},
                 )
                 selected = context["draw"]["selection"]
-                challenge = self._load_challenge(job, directory, selected)
+                challenge, _ = self._load_challenge(job, directory, selected)
             else:
                 challenge, selected = self.draw(job, directory, guard)
 

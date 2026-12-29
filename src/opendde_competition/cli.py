@@ -46,12 +46,21 @@ def main():
     pool.add_argument("--key-env", default="OPENDDE_API_KEY")
     pool.add_argument("--ca-file")
     pool.add_argument("--loopback-http", action="store_true")
+
+    hf_pool = commands.add_parser("register-hf-pool")
+    hf_pool.add_argument("--repo", default="Metanova/OpenDDE-Eval-Pool")
+    hf_pool.add_argument("--revision", required=True)
+    hf_pool.add_argument("--receipt", type=Path, required=True)
+    hf_pool.add_argument("--api-url", required=True)
+    hf_pool.add_argument("--key-env", default="OPENDDE_API_KEY")
+    hf_pool.add_argument("--ca-file")
+    hf_pool.add_argument("--loopback-http", action="store_true")
+
     args = parser.parse_args()
     if args.command == "pack":
         print(pack(args.source, args.destination))
         return
     from .api import ApiClient
-    from .pool import register_pool
 
     api = ApiClient(
         args.api_url,
@@ -60,6 +69,14 @@ def main():
         loopback_http=args.loopback_http,
     )
     try:
+        if args.command == "register-hf-pool":
+            from .hf_pool import register_hf_pool
+
+            result = register_hf_pool(api, args.repo, args.revision, args.receipt)
+            print(dumps(result).decode())
+            return
+        from .pool import register_pool
+
         result = register_pool(
             api,
             args.definitions,

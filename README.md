@@ -16,13 +16,12 @@ uv run --no-sync pytest -q
 uv run --no-sync ruff check src tests scripts examples
 ```
 
-Package a submission or register a `schema_version=3` evaluation pool:
+Package a submission or register the public Hugging Face component pool (`Metanova/OpenDDE-Eval-Pool`):
 
 ```sh
 uv run opendde-contest pack ./my_submission ./submission.tar.gz
-uv run opendde-contest register-pool --definitions pool.jsonl.gz --sha256 <SHA> \
-  --provenance provenance.json --release v4-prod --receipt receipt.json \
-  --api-url https://<api-host>
+uv run opendde-contest register-hf-pool --repo Metanova/OpenDDE-Eval-Pool --revision v1.0.0 \
+  --receipt receipt.json --api-url https://<api-host>
 ```
 
 Run a daily batch on the GPU worker (freezes all ready submissions, shares Round 1 references/incumbent, runs Round 2 confirmation on the fastest qualifier, then exits):

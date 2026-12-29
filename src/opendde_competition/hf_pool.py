@@ -146,21 +146,25 @@ def fetch_openproteinset_msa(
 
 
 _CONTAINER_FEATURIZE_SCRIPT = r"""
-import json, os, sys
+import json, os
+from collections import Counter
 from pathlib import Path
 
 os.environ["OPENDDE_ROOT_DIR"] = "/assets/opendde"
 
 import numpy as np
 from rdkit import Chem
+from rdkit.Chem import AllChem
 from opendde.data.inference.featurizer import InferenceFeaturizer
 from runner.batch_inference import build_predict_config
+
 jobs = json.loads(Path("/work/jobs.json").read_text())
 cfg = build_predict_config(
     out_dir="/tmp/feat", model_name="opendde_v2",
     use_msa=False, use_template=False, use_rna_msa=False, device="cpu",
 )
 featurizer = InferenceFeaturizer(cfg)
+pt = Chem.GetPeriodicTable()
 out = []
 for job in jobs:
     model_input = {
@@ -175,34 +179,68 @@ for job in jobs:
     names = [f"{c}:{int(r)}:{a}" for c, r, a in zip(atoms.chain_id, atoms.res_id, atoms.atom_name, strict=True)]
     receptor = np.flatnonzero(atoms.chain_id == "A").tolist()
     ligand = np.flatnonzero(atoms.chain_id == "L").tolist()
-    lig_set = set(ligand)
-    bond_rows = [(int(a), int(b)) for a, b, _ in atoms.bonds.as_array() if a in lig_set and b in lig_set]
-    bonds = [[a, b, 0.8, 2.2] for a, b in bond_rows]
 
     mol = Chem.MolFromSmiles(job["smiles"])
-    perms = [list(range(n))]
+    if mol is None or mol.GetNumHeavyAtoms() != len(ligand):
+        raise ValueError(f"Ligand atom count mismatch for {job['id']}")
+    counter = Counter()
+    rdkit_names = []
+    for a in mol.GetAtoms():
+        e = a.GetSymbol().upper()
+        counter[e] += 1
+        rdkit_names.append(f"{e}{counter[e]}")
+    lig_by_name = {str(atoms.atom_name[i]): int(i) for i in ligand}
+    if set(rdkit_names) != set(lig_by_name):
+        raise ValueError(f"Ligand atom identity mismatch for {job['id']}")
+    mapping = [lig_by_name[rn] for rn in rdkit_names]
+
+    bonds = []
+    for b in mol.GetBonds():
+        radius = pt.GetRcovalent(b.GetBeginAtom().GetAtomicNum()) + pt.GetRcovalent(b.GetEndAtom().GetAtomicNum())
+        bonds.append([mapping[b.GetBeginAtomIdx()], mapping[b.GetEndAtomIdx()], round(0.7 * radius, 4), round(1.25 * radius, 4)])
+
+    matches = mol.GetSubstructMatches(mol, uniquify=False, useChirality=True, maxMatches=257)
+    if not matches or len(matches) > 256:
+        raise ValueError(f"Ligand symmetry exceeds 256 for {job['id']}")
+    perms = []
+    for match in sorted(set(matches)):
+        p = list(range(n))
+        for src_i, dst_i in enumerate(match):
+            p[mapping[src_i]] = mapping[dst_i]
+        perms.append(p)
+
+    # Derive exact 3D tetrahedral determinant signs from a stereochemistry-verified ETKDGv3 conformer
     chirality = []
-    if mol is not None and mol.GetNumHeavyAtoms() == len(ligand):
-        matches = mol.GetSubstructMatches(mol, uniquify=False, useChirality=True, maxMatches=256)
-        seen_p = {tuple(range(n))}
-        for match in matches:
-            p = list(range(n))
-            for src_i, dst_i in enumerate(match):
-                p[ligand[src_i]] = ligand[dst_i]
-            tp = tuple(p)
-            if tp not in seen_p and all(atoms.element[i] == atoms.element[p[i]] for i in ligand):
-                seen_p.add(tp)
-                perms.append(p)
-        for center_idx, tag in Chem.FindMolChiralCenters(mol, includeUnassigned=False):
-            if tag not in ("R", "S"):
-                continue
-            atom_obj = mol.GetAtomWithIdx(center_idx)
-            nbrs = [nb.GetIdx() for nb in atom_obj.GetNeighbors()]
-            if len(nbrs) >= 3:
-                chirality.append([
-                    ligand[center_idx], ligand[nbrs[0]], ligand[nbrs[1]], ligand[nbrs[2]],
-                    1 if tag == "R" else -1,
-                ])
+    expected_chiral = {
+        idx: tag for idx, tag in Chem.FindMolChiralCenters(mol, includeUnassigned=False) if tag in ("R", "S")
+    }
+    if expected_chiral:
+        m3d = Chem.AddHs(mol)
+        params = AllChem.ETKDGv3()
+        params.randomSeed = 42
+        params.useRandomCoords = True
+        if AllChem.EmbedMolecule(m3d, params) == 0:
+            Chem.AssignStereochemistryFrom3D(m3d)
+            actual = {
+                idx: tag for idx, tag in Chem.FindMolChiralCenters(m3d, includeUnassigned=False) if tag in ("R", "S")
+            }
+            conf = m3d.GetConformer()
+            for center_idx, tag in sorted(expected_chiral.items()):
+                if actual.get(center_idx) != tag:
+                    continue
+                nbrs = [nb.GetIdx() for nb in mol.GetAtomWithIdx(center_idx).GetNeighbors()]
+                if len(nbrs) < 3:
+                    continue
+                pa = np.array(conf.GetAtomPosition(center_idx), dtype=float)
+                pb = np.array(conf.GetAtomPosition(nbrs[0]), dtype=float)
+                pc = np.array(conf.GetAtomPosition(nbrs[1]), dtype=float)
+                pd = np.array(conf.GetAtomPosition(nbrs[2]), dtype=float)
+                vol = float(np.linalg.det(np.stack([pb - pa, pc - pa, pd - pa])))
+                if abs(vol) > 0.05:
+                    chirality.append([
+                        mapping[center_idx], mapping[nbrs[0]], mapping[nbrs[1]], mapping[nbrs[2]],
+                        1 if vol > 0 else -1,
+                    ])
 
     atom_to_token = data["input_feature_dict"]["atom_to_token_idx"].detach().cpu().numpy().astype(int).tolist()
     n_tok = max(atom_to_token) + 1

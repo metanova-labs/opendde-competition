@@ -35,9 +35,9 @@ class Quarantined(RunFailure):
 class Limits:
     setup_seconds: float = 600
     prediction_seconds: float = 1800
-    stdout_bytes: int = 64 * 1024**2
+    stdout_bytes: int = 512 * 1024**2
     stderr_bytes: int = 2 * 1024**2
-    input_bytes: int = 8 * 1024**2
+    input_bytes: int = 1024**3
     memory_bytes: int = 16 * 1024**3
     tmp_bytes: int = 4 * 1024**3
     cpus: int = 4

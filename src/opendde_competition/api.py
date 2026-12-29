@@ -147,7 +147,7 @@ class ApiClient:
 
         return self._retry(send)
 
-    def download(self, sha, destination: Path, job=None, maximum_bytes=256 * 1024**2):
+    def download(self, sha, destination: Path, job=None, maximum_bytes=512 * 1024**2):
         if not re.fullmatch(r"[0-9a-f]{64}", sha):
             raise ValueError("Invalid artifact digest")
         params, headers = self._assigned(job)

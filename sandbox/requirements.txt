@@ -1,0 +1,11 @@
+# Additional optimization & kernel-build packages installed into urdof7/opendde-sandbox
+# on top of aurekaresearch/opendde:v2 (which already provides PyTorch, Triton, opendde,
+# opendde_kernel, rdkit, biotite, numpy, scipy).
+ninja
+einops
+packaging
+setuptools
+wheel
+nvidia-cuda-nvcc
+nvidia-cuda-runtime
+nvidia-cuda-cccl

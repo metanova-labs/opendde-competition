@@ -5,7 +5,7 @@ DATA_DIR="${OPENDDE_DATA_DIR:-/var/lib/opendde}"
 ASSETS_DIR="${DATA_DIR}/assets"
 STATE_DIR="${DATA_DIR}/state"
 LOG_DIR="${DATA_DIR}/logs"
-OPENDDE_IMAGE_REF="${OPENDDE_MODEL_IMAGE:-aurekaresearch/opendde@sha256:3d283d2cbbef944fe4c428a3ab43f980a5cad03b5cdffcd359c39bdbbfeaafcc}"
+OPENDDE_IMAGE_REF="${OPENDDE_MODEL_IMAGE:-urdof7/opendde-sandbox:latest}"
 
 mkdir -p "${ASSETS_DIR}" "${STATE_DIR}" "${LOG_DIR}/miners"
 

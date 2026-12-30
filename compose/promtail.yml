@@ -7,6 +7,6 @@ services:
     env_file:
       - .env
     volumes:
-      - ./ops/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - ${PROMTAIL_CONFIG_PATH:-./ops/promtail/promtail-config.yml}:/etc/promtail/promtail-config.yml:ro
       - ${OPENDDE_DATA_DIR:-/var/lib/opendde}/logs:/data/logs:ro
       - /var/lib/opendde-promtail:/positions

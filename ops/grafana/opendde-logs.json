@@ -103,7 +103,7 @@
         "definition": "label_values({app=\"opendde_competition\", role=\"miner\", submission_name=~\"$submission_name\"}, entry_id)",
         "hide": 0,
         "includeAll": true,
-        "label": "Entry ID (hotkey@epoch)",
+        "label": "Entry ID (hotkey@r<round>)",
         "multi": true,
         "name": "entry_id",
         "options": [],

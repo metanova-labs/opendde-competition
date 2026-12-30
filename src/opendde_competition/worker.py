@@ -191,7 +191,9 @@ class ApiEvaluator:
             self._log_validator("No ready submissions queued for daily batch")
             return None
         batch_id = opened["id"]
-        self._log_validator(f"Opened daily batch={batch_id} evaluations={len(opened.get('evaluations', []))}")
+        round_num = opened.get("round_number")
+        round_tag = f"round={round_num} " if round_num is not None else ""
+        self._log_validator(f"Opened daily batch {round_tag}batch={batch_id} evaluations={len(opened.get('evaluations', []))}")
         receipts = []
         while not self.stopping.is_set():
             receipt = self.serve_once()
@@ -202,7 +204,7 @@ class ApiEvaluator:
             if state != "open":
                 break
         summary = self.api.request("GET", f"/v1/batches/{batch_id}")
-        self._log_validator(f"Finished daily batch={batch_id} state={summary['state']} decisions={len(receipts)}")
+        self._log_validator(f"Finished daily batch {round_tag}batch={batch_id} state={summary['state']} decisions={len(receipts)}")
         return {"batch": summary, "decisions": receipts}
 
     def serve_once(self):

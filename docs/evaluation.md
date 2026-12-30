@@ -43,4 +43,4 @@ A round passes speed only if the 3 reference timings are within `maximum_cv` (`0
 
 ## Submissions
 
-Submissions cost **5 credits** per `(hotkey, epoch)` slot and remain private from other competitors (authorized validators fetch and execute them in isolated sandboxes). Re-uploading with the same hotkey within the same daily UTC epoch overwrites your slot for free; `submission_name` must be unique among active submissions.
+Submissions cost **5 credits** per `(hotkey, round)` slot and remain private from other competitors (authorized validators fetch and execute them in isolated sandboxes). Re-uploading with the same hotkey before the current round starts overwrites your slot for free; once a round starts, edits on that round are locked and new uploads target the next round. `submission_name` must be unique across rounds and hotkeys (reusing your own name is only allowed when overwriting your active slot in the same open round).

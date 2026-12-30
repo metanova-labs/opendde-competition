@@ -23,7 +23,7 @@ if [ ! -f "${ASSETS_DIR}/checkpoint/opendde_v2.pt" ]; then
   if [ ! -d "${SRC_DIR}" ]; then
     git clone --depth 1 --branch v2.0.0 https://github.com/aurekaresearch/OpenDDE.git "${SRC_DIR}"
   fi
-  docker run --rm --entrypoint bash \
+  docker run --rm --user 0:0 --entrypoint bash \
     -v "${SRC_DIR}:/source:ro" -v "${ASSETS_DIR}:/assets" \
     "${IMAGE_ID}" /source/scripts/download_opendde_data.sh \
     --root /assets --checkpoint opendde_v2.pt --skip-search-database

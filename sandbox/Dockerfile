@@ -12,7 +12,19 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY sandbox/requirements.txt /tmp/sandbox-requirements.txt
-RUN /opt/python/current/bin/python -m pip install --no-cache-dir -r /tmp/sandbox-requirements.txt \
+RUN umask 0022 \
+    && CUDA_MM="$(/opt/python/current/bin/python -c 'import torch; print(torch.version.cuda or "")')" \
+    && case "${CUDA_MM}" in \
+        13.*) CUDA_PKGS="nvidia-cuda-nvcc==${CUDA_MM}.* nvidia-cuda-runtime==${CUDA_MM}.* nvidia-cuda-cccl==${CUDA_MM}.*" ;; \
+        12.*) CUDA_PKGS="nvidia-cuda-nvcc-cu12==${CUDA_MM}.* nvidia-cuda-runtime-cu12==${CUDA_MM}.* nvidia-cuda-cccl-cu12==${CUDA_MM}.*" ;; \
+        *)    CUDA_PKGS="nvidia-cuda-nvcc nvidia-cuda-runtime nvidia-cuda-cccl" ;; \
+       esac \
+    && /opt/python/current/bin/python -m pip install \
+        --break-system-packages \
+        --no-cache-dir \
+        --upgrade-strategy only-if-needed \
+        -r /tmp/sandbox-requirements.txt \
+        ${CUDA_PKGS} \
     && rm -f /tmp/sandbox-requirements.txt
 
 # Expose pip-installed NVIDIA CUDA Toolkit (nvcc + headers) as /opt/cuda so PyTorch
@@ -43,7 +55,7 @@ PY
 # Create non-root miner user matching DockerRunner (--user=10001:10001)
 RUN (getent group 10001 || groupadd -g 10001 mineruser) \
     && (id -u 10001 >/dev/null 2>&1 || useradd -u 10001 -g 10001 -M -s /usr/sbin/nologin mineruser) \
-    && chmod -R a+rX /opt/cuda /opt/python
+    && chmod -R a+rX /opt/cuda
 
 ENV CUDA_HOME=/opt/cuda \
     PATH=/opt/cuda/bin:/opt/python/current/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
@@ -58,3 +70,11 @@ ENV CUDA_HOME=/opt/cuda \
     PYTHONUNBUFFERED=1
 
 USER 10001:10001
+
+# Build-time smoke check as UID 10001: verify nvcc, C++ toolchain, CUDA headers, and Python stack.
+RUN nvcc --version \
+    && g++ --version \
+    && cmake --version \
+    && ninja --version \
+    && test -f /opt/cuda/include/cuda_runtime.h \
+    && /opt/python/current/bin/python -c "import torch, triton, einops, opendde, rdkit; print('sandbox ok:', torch.__version__, 'cuda', torch.version.cuda)"

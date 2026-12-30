@@ -5,8 +5,8 @@ services:
     restart: unless-stopped
     command: -config.file=/etc/promtail/promtail-config.yml -config.expand-env=true
     env_file:
-      - ../.env
+      - .env
     volumes:
-      - ../ops/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - ./ops/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
       - ${OPENDDE_DATA_DIR:-/var/lib/opendde}/logs:/data/logs:ro
       - /var/lib/opendde-promtail:/positions

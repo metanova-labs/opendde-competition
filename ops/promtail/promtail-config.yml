@@ -11,7 +11,7 @@ positions:
 clients:
   - url: ${LOKI_URL}
     basic_auth:
-      username: promtail
+      username: ${LOKI_BASIC_AUTH_USERNAME:-promtail}
       password: ${LOKI_BASIC_AUTH_PASSWORD}
 
 scrape_configs:

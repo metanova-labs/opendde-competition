@@ -41,6 +41,22 @@ A round passes fidelity only if:
 
 A round passes speed only if the 3 reference timings are within `maximum_cv` (`0.10`) and the challenger beats the incumbent by at least **5%** (`relative_margin = 0.05`, `absolute_margin = 1.0 s`): `incumbent - challenger > max(1.0, 0.05 * incumbent)`.
 
+## Evaluation hardware & sandbox specs
+
+All competitors, incumbents, and stock references run on the same dedicated production validator hardware inside **`urdof7/opendde-sandbox:latest`**:
+
+| Component | Production validator spec |
+| --- | --- |
+| **GPU** | `1× NVIDIA A100-SXM4-80GB` (`81,920 MiB` HBM2e, compute capability `8.0` / Ampere `SM80`, `400 W` TDP, max clocks `1410 MHz` SM / `1593 MHz` mem) |
+| **Driver / OS** | NVIDIA Driver `595.112.07`, Host CUDA `13.2`, Ubuntu `24.04.5 LTS` |
+| **Host CPU / RAM** | `AMD EPYC 7742` (`16` vCPUs, `118 GiB` RAM) |
+| **Sandbox allocation** | `8` vCPUs, `64 GiB` RAM (`memory-swap = 64 GiB`), `16 GiB` writable `/tmp` (`exec` enabled for JIT caches), `64 MiB` `/dev/shm`, `256` PIDs, `1024` open files |
+| **Timeouts** | `600 s` setup / warm-up (before `READY`), `1800 s` prediction (per 40-complex round) |
+| **Isolation** | `--network=none`, `--read-only` root, `--cap-drop=ALL`, `--security-opt=no-new-privileges:true`, `--user=10001:10001` |
+| **Python & ML stack** | Python `3.13.18` (`/opt/python/current/bin/python`), PyTorch `2.12.1+cu130`, cuDNN `9.20.0`, Triton `3.7.1`, `opendde`, `opendde_kernel` |
+| **JIT / CUDA toolchain** | CUDA Toolkit `13.0` (`nvcc 13.0.88`, `CUDA_HOME=/opt/cuda`), `g++ 13.3.0`, `cmake 3.28.3`, `ninja` |
+| **Scientific libs** | `numpy 2.5.4`, `scipy 1.18.1`, `rdkit 2025.09.6`, `einops 0.8.2`, `biotite` |
+
 ## Submissions
 
 Submissions cost **10 credits** per `(hotkey, round)` slot. Approved evaluated submissions remain private for a **10-day timelock** from receipt (authorized validators fetch and execute them in isolated sandboxes), after which their archives become publicly downloadable via `GET https://opendde-api.metanova-labs.ai/v1/public/submissions` and `GET https://opendde-api.metanova-labs.ai/v1/public/submissions/{id}/archive` (unapproved packages and overwritten drafts are never published). Re-uploading with the same hotkey before the current round starts overwrites your slot for free; once a round starts, edits on that round are locked and new uploads target the next round. `submission_name` must be unique across rounds and hotkeys (reusing your own name is only allowed when overwriting your active slot in the same open round).

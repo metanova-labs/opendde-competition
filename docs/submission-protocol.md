@@ -109,7 +109,7 @@ print(json.dumps(resp.json(), indent=2))
 
 ### Slots, retries, and round cutoffs
 
-- **One paid slot per `(hotkey, round)`:** Your first upload in a round charges **5 credits** (`alpha:68`). The response includes `round`, `entry_id` (`<hotkey>@r<round>`), `submission_id`, `charged`, and `balance_after`.
+- **One paid slot per `(hotkey, round)`:** Your first upload in a round charges **10 credits** (`alpha:68`). The response includes `round`, `entry_id` (`<hotkey>@r<round>`), `submission_id`, `charged`, and `balance_after`.
 - **Free same-round overwrites:** Re-uploading with the same hotkey (with a new `request_id`) **before the current round starts evaluating** costs **0 credits** (`"free": true`), overwrites your slot, and supersedes your earlier unbatched upload. You may reuse your own `submission_name` when overwriting your active slot in the same open round.
 - **Hard round cutoff:** The instant an evaluation round starts, edits and overwrites on that round lock permanently and `round` increments by 1. Any upload after that targets the next round (new paid slot, new unique `submission_name`).
 - **Safe network retries:** If a request times out before you receive the response, retry with the **exact same `request_id` and archive** — the server returns the original receipt (`"replayed": true`) without double-charging.

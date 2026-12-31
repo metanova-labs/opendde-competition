@@ -81,7 +81,7 @@
         "allValue": ".+",
         "current": { "selected": false, "text": ["All"], "value": ["$__all"] },
         "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
-        "definition": "label_values({app=\"opendde_competition\", role=\"miner\"}, submission_name)",
+        "definition": "label_values(submission_name)",
         "hide": 0,
         "includeAll": true,
         "label": "Submission Name",
@@ -91,7 +91,7 @@
         "query": {
           "label": "submission_name",
           "queryType": "label_values",
-          "stream": "{app=\"opendde_competition\", role=\"miner\"}"
+          "stream": ""
         },
         "refresh": 2,
         "regex": "",
@@ -103,7 +103,7 @@
         "allValue": ".+",
         "current": { "selected": false, "text": ["All"], "value": ["$__all"] },
         "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
-        "definition": "label_values({app=\"opendde_competition\", role=\"miner\", submission_name=~\"$submission_name\"}, entry_id)",
+        "definition": "label_values(entry_id)",
         "hide": 0,
         "includeAll": true,
         "label": "Entry ID (hotkey@r<round>)",
@@ -113,10 +113,10 @@
         "query": {
           "label": "entry_id",
           "queryType": "label_values",
-          "stream": "{app=\"opendde_competition\", role=\"miner\", submission_name=~\"$submission_name\"}"
+          "stream": ""
         },
         "refresh": 2,
-        "regex": "",
+        "regex": "/.*@r[0-9]+$/",
         "skipUrlSync": false,
         "sort": 1,
         "type": "query"
@@ -125,7 +125,7 @@
         "allValue": ".+",
         "current": { "selected": false, "text": ["All"], "value": ["$__all"] },
         "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
-        "definition": "label_values({app=\"opendde_competition\", role=\"miner\"}, stage)",
+        "definition": "label_values(stage)",
         "hide": 0,
         "includeAll": true,
         "label": "Stage",
@@ -135,7 +135,7 @@
         "query": {
           "label": "stage",
           "queryType": "label_values",
-          "stream": "{app=\"opendde_competition\", role=\"miner\"}"
+          "stream": ""
         },
         "refresh": 2,
         "regex": "",

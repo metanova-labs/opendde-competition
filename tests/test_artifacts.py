@@ -1,3 +1,5 @@
+import hashlib
+import io
 import os
 import tarfile
 
@@ -39,7 +41,7 @@ def test_materialized_tree_is_readable_under_private_umask(tmp_path, archive_fac
 
 
 @pytest.mark.parametrize(
-    "name", ["../escape", "/absolute", "a/../../escape", "a\\b", "a//b", "./a"]
+    "name", ["../escape", "/absolute", "a/../../escape", "a\\b", "a//b", "a/./b"]
 )
 def test_reject_unsafe_paths(tmp_path, archive_factory, name):
     path, digest = archive_factory({name: "bad"})
@@ -129,3 +131,24 @@ def test_pack_preserves_executable_and_is_reproducible(tmp_path):
     assert pack(source, first) == pack(source, second)
     with tarfile.open(first) as archive:
         assert archive.getmember("run").mode == 0o555
+
+
+def test_accepts_dot_prefixed_tar_c_dir_dot_archives(tmp_path):
+    """Archives created with `tar -czf out.tar.gz -C dir .` include `.` and `./...` entries."""
+    archive_path = tmp_path / "dot.tar.gz"
+    with tarfile.open(archive_path, "w:gz") as tf:
+        root_dir = tarfile.TarInfo(".")
+        root_dir.type = tarfile.DIRTYPE
+        root_dir.mode = 0o755
+        tf.addfile(root_dir)
+        for name, data in (
+            ("./submission.json", b'{"schema":1,"entrypoint":["/opt/python/current/bin/python","/submission/main.py"]}'),
+            ("./main.py", b"print('ok')\n"),
+        ):
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            info.mode = 0o644
+            tf.addfile(info, io.BytesIO(data))
+    sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    art = ArtifactStore(tmp_path / "store").ingest(archive_path, sha)
+    assert (art.directory / "main.py").read_text() == "print('ok')\n"

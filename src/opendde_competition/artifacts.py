@@ -172,6 +172,10 @@ class ArtifactStore:
                 if count > self.limits.members:
                     raise ValueError("Archive member limit exceeded")
                 name = member.name
+                if name in {".", "./"} and member.isdir():
+                    continue
+                if name.startswith("./"):
+                    name = name[2:]
                 path = PurePosixPath(name)
                 if (
                     not name

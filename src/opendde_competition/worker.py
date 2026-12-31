@@ -1,5 +1,6 @@
 """Authenticated GPU evaluation worker for opendde-eval-v1 (1-stage or 2-stage)."""
 
+import contextlib
 import fcntl
 import hashlib
 import os
@@ -163,17 +164,44 @@ class ApiEvaluator:
             with (self.log_dir / "validator.log").open("a", encoding="utf-8") as stream:
                 stream.write(line)
 
-    def _log_miner(self, job: dict, stderr: str) -> None:
-        if self.log_dir is None or not stderr:
-            return
+    def _miner_log_path(self, job: dict) -> Path:
         name = _safe_label(job.get("submission_name") or str(job.get("submission", "")), "unnamed")
         entry = _safe_label(job.get("entry_id") or str(job.get("submission", "")), "unknown")
         stage = job.get("stage", 1)
-        path = self.log_dir / "miners" / f"{name}__{entry}__stage{stage}.log"
+        return self.log_dir / "miners" / f"{name}__{entry}__stage{stage}.log"
+
+    def _log_miner(self, job: dict, stderr: str) -> None:
+        if self.log_dir is None or not stderr:
+            return
         ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        with path.open("a", encoding="utf-8") as stream:
+        with self._miner_log_path(job).open("a", encoding="utf-8") as stream:
             for raw_line in stderr.splitlines():
                 stream.write(f"{ts} {raw_line}\n")
+
+    @contextlib.contextmanager
+    def _stream_miner_log(self, job: dict):
+        if self.log_dir is None:
+            yield None
+            return
+        buf = bytearray()
+        with self._miner_log_path(job).open("a", encoding="utf-8") as stream:
+            def write_chunk(chunk: bytes) -> None:
+                buf.extend(chunk)
+                while (nl := buf.find(b"\n")) != -1:
+                    line = bytes(buf[:nl]).decode("utf-8", errors="replace").rstrip("\r")
+                    del buf[: nl + 1]
+                    ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    stream.write(f"{ts} {line}\n")
+                stream.flush()
+
+            try:
+                yield write_chunk
+            finally:
+                if buf:
+                    line = bytes(buf).decode("utf-8", errors="replace").rstrip("\r")
+                    ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    stream.write(f"{ts} {line}\n")
+                    stream.flush()
 
     def call(self, job, suffix, value=None, method="POST"):
         return self.api.request(
@@ -453,30 +481,56 @@ class ApiEvaluator:
         if prepare := getattr(self.runner, "prepare_execution", None):
             prepare(execution["id"])
         self.call(job, "executions", execution)
+        sub_tag = f" submission={job.get('submission_name') or job.get('submission')}" if role == "challenger" else ""
+        self._log_validator(f"Starting role={role} repeat={repeat} stage={job.get('stage', 1)}{sub_tag}")
         failure = None
         self.runner.last_cleanup = None
         raw = {"status": "failed"}
+        streamed = False
         try:
             guard.require()
             with tempfile.TemporaryDirectory(
                 dir=self.spool, prefix="execution-stage-"
             ) as temporary:
                 artifact = self.artifacts.materialize(artifact_sha, Path(temporary) / "source")
-                run = self.runner.run(
-                    artifact, challenge.payload(), execution_id=execution["id"], cancelled=guard
-                )
+                if role == "challenger" and self.log_dir is not None:
+                    with self._stream_miner_log(job) as on_stderr:
+                        streamed = on_stderr is not None
+                        run = self.runner.run(
+                            artifact,
+                            challenge.payload(),
+                            execution_id=execution["id"],
+                            cancelled=guard,
+                            on_stderr=on_stderr,
+                        )
+                else:
+                    run = self.runner.run(
+                        artifact, challenge.payload(), execution_id=execution["id"], cancelled=guard
+                    )
             raw["run"] = asdict(run)
             atomic_json(local / "run.json", raw)
-            if role == "challenger":
+            if role == "challenger" and not streamed:
                 self._log_miner(job, run.stderr)
             validate_output(run.output, challenge)
             raw["status"] = "succeeded"
             atomic_json(local / "run.json", raw)
+            self._log_validator(
+                f"Finished role={role} repeat={repeat}{sub_tag} status=succeeded "
+                f"setup_s={run.setup_seconds:.1f} pred_s={run.prediction_seconds:.1f}"
+            )
         except Exception as error:
             failure = error
             err_stderr = getattr(error, "stderr", "")[: 2 * 1024**2]
             if role == "challenger":
-                self._log_miner(job, f"{type(error).__name__}: {error}\n{err_stderr}")
+                self._log_miner(
+                    job,
+                    f"{type(error).__name__}: {error}"
+                    if streamed
+                    else f"{type(error).__name__}: {error}\n{err_stderr}",
+                )
+            self._log_validator(
+                f"Finished role={role} repeat={repeat}{sub_tag} status=failed error={type(error).__name__}"
+            )
             raw["reason"] = f"{type(error).__name__}: {error}"[:1024]
             raw["failure"] = {
                 "error_type": type(error).__name__,

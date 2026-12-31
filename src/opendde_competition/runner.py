@@ -63,7 +63,9 @@ class Runner(Protocol):
     def recover(self) -> None: ...
 
 
-def exchange(process: subprocess.Popen, payload: dict, limits: Limits, cancelled=None) -> Run:
+def exchange(
+    process: subprocess.Popen, payload: dict, limits: Limits, cancelled=None, on_stderr=None
+) -> Run:
     wire = dumps(payload) + b"\n"
     if len(wire) > limits.input_bytes:
         raise RunFailure("Challenge exceeds input limit")
@@ -113,6 +115,8 @@ def exchange(process: subprocess.Popen, payload: dict, limits: Limits, cancelled
                 target.extend(chunk)
                 if len(target) > cap:
                     raise RunFailure("Output limit exceeded")
+                if key.data == "err" and on_stderr is not None:
+                    on_stderr(chunk)
                 if key.data == "out" and not ready:
                     if len(stdout) > 1024:
                         raise RunFailure("Readiness message exceeds protocol limit")
@@ -363,11 +367,15 @@ class DockerRunner:
             )
             raise Quarantined("Worker recovery failed") from error
 
-    def run(self, artifact: Artifact, payload: dict, *, execution_id=None, cancelled=None) -> Run:
+    def run(
+        self, artifact: Artifact, payload: dict, *, execution_id=None, cancelled=None, on_stderr=None
+    ) -> Run:
         with self.exclusive():
-            return self._run(artifact, payload, execution_id, cancelled)
+            return self._run(artifact, payload, execution_id, cancelled, on_stderr)
 
-    def _run(self, artifact: Artifact, payload: dict, execution_id=None, cancelled=None) -> Run:
+    def _run(
+        self, artifact: Artifact, payload: dict, execution_id=None, cancelled=None, on_stderr=None
+    ) -> Run:
         self.last_cleanup = None
         if self.marker.exists():
             raise Quarantined("Worker is quarantined")
@@ -382,7 +390,7 @@ class DockerRunner:
             stderr=subprocess.PIPE,
         )
         try:
-            measured = exchange(process, payload, self.config.limits, cancelled)
+            measured = exchange(process, payload, self.config.limits, cancelled, on_stderr)
             inspection = loads(self._command("docker", "container", "inspect", name).stdout)[0]
             if inspection["State"].get("OOMKilled") or inspection["State"]["ExitCode"] != 0:
                 raise RunFailure("Container failed or exceeded memory limit")

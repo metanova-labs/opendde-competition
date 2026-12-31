@@ -51,7 +51,7 @@ All competitors, incumbents, and stock references run on the same dedicated prod
 | **Driver / OS** | NVIDIA Driver `595.112.07`, Host CUDA `13.2`, Ubuntu `24.04.5 LTS` |
 | **Host CPU / RAM** | `AMD EPYC 7742` (`16` vCPUs, `118 GiB` RAM) |
 | **Sandbox allocation** | `8` vCPUs, `64 GiB` RAM (`memory-swap = 64 GiB`), `16 GiB` writable `/tmp` (`exec` enabled for JIT caches), `64 MiB` `/dev/shm`, `256` PIDs, `1024` open files |
-| **Timeouts** | `600 s` setup / warm-up (before `READY`), `1800 s` prediction (per 40-complex round) |
+| **Timeouts** | `600 s` setup / warm-up (before `READY`), `3600 s` prediction (per 40-complex round) |
 | **Isolation** | `--network=none`, `--read-only` root, `--cap-drop=ALL`, `--security-opt=no-new-privileges:true`, `--user=10001:10001` |
 | **Python & ML stack** | Python `3.13.18` (`/opt/python/current/bin/python`), PyTorch `2.12.1+cu130`, cuDNN `9.20.0`, Triton `3.7.1`, `opendde`, `opendde_kernel` |
 | **JIT / CUDA toolchain** | CUDA Toolkit `13.0` (`nvcc 13.0.88`, `CUDA_HOME=/opt/cuda`), `g++ 13.3.0`, `cmake 3.28.3`, `ninja` |

@@ -69,7 +69,7 @@ cat > "${CONFIG_PATH}" <<JSON
       "memory_bytes": ${OPENDDE_MEMORY_BYTES:-34359738368},
       "tmp_bytes": ${OPENDDE_TMP_BYTES:-8589934592},
       "setup_seconds": ${OPENDDE_SETUP_SECONDS:-600},
-      "prediction_seconds": ${OPENDDE_PREDICTION_SECONDS:-1800},
+      "prediction_seconds": ${OPENDDE_PREDICTION_SECONDS:-3600},
       "input_bytes": 1073741824,
       "stdout_bytes": 536870912,
       "stderr_bytes": 2097152,

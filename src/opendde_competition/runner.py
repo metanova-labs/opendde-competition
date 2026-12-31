@@ -34,7 +34,7 @@ class Quarantined(RunFailure):
 @dataclass(frozen=True)
 class Limits:
     setup_seconds: float = 600
-    prediction_seconds: float = 1800
+    prediction_seconds: float = 3600
     stdout_bytes: int = 512 * 1024**2
     stderr_bytes: int = 2 * 1024**2
     input_bytes: int = 1024**3

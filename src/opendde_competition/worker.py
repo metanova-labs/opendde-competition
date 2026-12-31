@@ -193,7 +193,14 @@ class ApiEvaluator:
         batch_id = opened["id"]
         round_num = opened.get("round_number")
         round_tag = f"round={round_num} " if round_num is not None else ""
-        self._log_validator(f"Opened daily batch {round_tag}batch={batch_id} evaluations={len(opened.get('evaluations', []))}")
+        active_subs = len(
+            {
+                e["submission"]
+                for e in opened.get("evaluations", [])
+                if e.get("state") != "interrupted"
+            }
+        )
+        self._log_validator(f"Opened daily batch {round_tag}batch={batch_id} submissions={active_subs}")
         receipts = []
         while not self.stopping.is_set():
             receipt = self.serve_once()

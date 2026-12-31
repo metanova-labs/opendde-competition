@@ -1,0 +1,8 @@
+services:
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: opendde-watchtower
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["--interval", "300", "--cleanup", "--stop-timeout", "24h", "opendde-validator"]

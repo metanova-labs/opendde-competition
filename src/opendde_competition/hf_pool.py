@@ -286,6 +286,7 @@ def featurize_with_docker(docker_config, jobs: list[dict], workdir: Path) -> lis
     (workdir / "run_feat.py").write_text(_CONTAINER_FEATURIZE_SCRIPT)
     argv = [
         "docker", "run", "--rm",
+        "--user", "0:0",
         "--network", "none",
         "--read-only",
         "--env", "OPENDDE_ROOT_DIR=/assets/opendde",

@@ -16,7 +16,7 @@ COPY sandbox/requirements.txt /tmp/sandbox-requirements.txt
 RUN umask 0022 \
     && CUDA_MM="$(/opt/python/current/bin/python -c 'import torch; print(torch.version.cuda or "")')" \
     && case "${CUDA_MM}" in \
-        13.*) CUDA_PKGS="nvidia-cuda-nvcc==${CUDA_MM}.* nvidia-cuda-runtime==${CUDA_MM}.* nvidia-cuda-cccl==${CUDA_MM}.*" ;; \
+        13.*) CUDA_PKGS="nvidia-cuda-nvcc==${CUDA_MM}.* nvidia-nvvm==${CUDA_MM}.* nvidia-cuda-crt==${CUDA_MM}.* nvidia-cuda-runtime==${CUDA_MM}.* nvidia-cuda-cccl==${CUDA_MM}.*" ;; \
         12.*) CUDA_PKGS="nvidia-cuda-nvcc-cu12==${CUDA_MM}.* nvidia-cuda-runtime-cu12==${CUDA_MM}.* nvidia-cuda-cccl-cu12==${CUDA_MM}.*" ;; \
         *)    CUDA_PKGS="nvidia-cuda-nvcc nvidia-cuda-runtime nvidia-cuda-cccl" ;; \
        esac \
@@ -78,4 +78,7 @@ RUN nvcc --version \
     && cmake --version \
     && ninja --version \
     && test -f /opt/cuda/include/cuda_runtime.h \
+    && printf '__global__ void k(){}\n' > /tmp/smoke.cu \
+    && nvcc -arch=sm_80 -c /tmp/smoke.cu -o /tmp/smoke.o \
+    && rm -f /tmp/smoke.cu /tmp/smoke.o \
     && /opt/python/current/bin/python -c "import torch, triton, einops, opendde, rdkit; print('sandbox ok:', torch.__version__, 'cuda', torch.version.cuda)"

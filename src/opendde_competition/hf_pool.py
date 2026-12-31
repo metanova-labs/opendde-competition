@@ -133,6 +133,8 @@ def fetch_openproteinset_msa(
         for name in OPS_A3M_NAMES:
             url = f"{base_url.rstrip('/')}/{protein_id}/a3m/{name}"
             resp = http.get(url)
+            if resp.status_code == 404:
+                continue
             resp.raise_for_status()
             raws.append(resp.content)
         merged = merge_a3ms(raws, sequence)
